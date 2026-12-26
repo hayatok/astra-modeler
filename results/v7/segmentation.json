@@ -1,0 +1,361 @@
+{
+  "blender": "4.3.2",
+  "backend": {
+    "name": "opencv",
+    "numpy": "2.2.4",
+    "opencv": "5.1.0",
+    "worker_numpy": "2.3.5"
+  },
+  "settings": {
+    "size": 384,
+    "clicks_per_class": 12,
+    "oracle": true,
+    "exclude_clicks": true,
+    "methods": [
+      "swatches",
+      "grabcut"
+    ]
+  },
+  "stats": {
+    "pairs": 45,
+    "medians": [
+      0.947875,
+      0.971799
+    ],
+    "wins": 43,
+    "losses": 2,
+    "median_delta": 0.020192999999999905
+  },
+  "views": [
+    {
+      "character": "courier",
+      "yaw": -45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.967952,
+          "grabcut": 0.975931
+        },
+        {
+          "seed": 29,
+          "swatches": 0.958126,
+          "grabcut": 0.975931
+        },
+        {
+          "seed": 83,
+          "swatches": 0.936932,
+          "grabcut": 0.982238
+        }
+      ]
+    },
+    {
+      "character": "courier",
+      "yaw": -22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.955875,
+          "grabcut": 0.971799
+        },
+        {
+          "seed": 29,
+          "swatches": 0.949513,
+          "grabcut": 0.969706
+        },
+        {
+          "seed": 83,
+          "swatches": 0.952521,
+          "grabcut": 0.969719
+        }
+      ]
+    },
+    {
+      "character": "courier",
+      "yaw": 0,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.891842,
+          "grabcut": 0.971404
+        },
+        {
+          "seed": 29,
+          "swatches": 0.93357,
+          "grabcut": 0.970325
+        },
+        {
+          "seed": 83,
+          "swatches": 0.948316,
+          "grabcut": 0.96039
+        }
+      ]
+    },
+    {
+      "character": "courier",
+      "yaw": 22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.968265,
+          "grabcut": 0.976239
+        },
+        {
+          "seed": 29,
+          "swatches": 0.94705,
+          "grabcut": 0.976097
+        },
+        {
+          "seed": 83,
+          "swatches": 0.963356,
+          "grabcut": 0.96943
+        }
+      ]
+    },
+    {
+      "character": "courier",
+      "yaw": 45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.974045,
+          "grabcut": 0.98212
+        },
+        {
+          "seed": 29,
+          "swatches": 0.96545,
+          "grabcut": 0.980352
+        },
+        {
+          "seed": 83,
+          "swatches": 0.966006,
+          "grabcut": 0.982685
+        }
+      ]
+    },
+    {
+      "character": "frost",
+      "yaw": -45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.933748,
+          "grabcut": 0.957101
+        },
+        {
+          "seed": 29,
+          "swatches": 0.947875,
+          "grabcut": 0.957101
+        },
+        {
+          "seed": 83,
+          "swatches": 0.946089,
+          "grabcut": 0.957127
+        }
+      ]
+    },
+    {
+      "character": "frost",
+      "yaw": -22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.932488,
+          "grabcut": 0.949147
+        },
+        {
+          "seed": 29,
+          "swatches": 0.884805,
+          "grabcut": 0.952344
+        },
+        {
+          "seed": 83,
+          "swatches": 0.894911,
+          "grabcut": 0.952333
+        }
+      ]
+    },
+    {
+      "character": "frost",
+      "yaw": 0,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.949908,
+          "grabcut": 0.961915
+        },
+        {
+          "seed": 29,
+          "swatches": 0.951403,
+          "grabcut": 0.961926
+        },
+        {
+          "seed": 83,
+          "swatches": 0.868745,
+          "grabcut": 0.961915
+        }
+      ]
+    },
+    {
+      "character": "frost",
+      "yaw": 22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.945861,
+          "grabcut": 0.959615
+        },
+        {
+          "seed": 29,
+          "swatches": 0.940493,
+          "grabcut": 0.959593
+        },
+        {
+          "seed": 83,
+          "swatches": 0.959608,
+          "grabcut": 0.959615
+        }
+      ]
+    },
+    {
+      "character": "frost",
+      "yaw": 45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.957974,
+          "grabcut": 0.969076
+        },
+        {
+          "seed": 29,
+          "swatches": 0.959835,
+          "grabcut": 0.992326
+        },
+        {
+          "seed": 83,
+          "swatches": 0.960906,
+          "grabcut": 0.969065
+        }
+      ]
+    },
+    {
+      "character": "dawn",
+      "yaw": -45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.93256,
+          "grabcut": 0.993267
+        },
+        {
+          "seed": 29,
+          "swatches": 0.91839,
+          "grabcut": 0.993704
+        },
+        {
+          "seed": 83,
+          "swatches": 0.954376,
+          "grabcut": 0.993323
+        }
+      ]
+    },
+    {
+      "character": "dawn",
+      "yaw": -22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.932052,
+          "grabcut": 0.993562
+        },
+        {
+          "seed": 29,
+          "swatches": 0.877184,
+          "grabcut": 0.813282
+        },
+        {
+          "seed": 83,
+          "swatches": 0.952778,
+          "grabcut": 0.993562
+        }
+      ]
+    },
+    {
+      "character": "dawn",
+      "yaw": 0,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.951907,
+          "grabcut": 0.993368
+        },
+        {
+          "seed": 29,
+          "swatches": 0.926652,
+          "grabcut": 0.994638
+        },
+        {
+          "seed": 83,
+          "swatches": 0.947683,
+          "grabcut": 0.993754
+        }
+      ]
+    },
+    {
+      "character": "dawn",
+      "yaw": 22,
+      "pitch": 10,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.952168,
+          "grabcut": 0.995106
+        },
+        {
+          "seed": 29,
+          "swatches": 0.940839,
+          "grabcut": 0.995414
+        },
+        {
+          "seed": 83,
+          "swatches": 0.950115,
+          "grabcut": 0.995064
+        }
+      ]
+    },
+    {
+      "character": "dawn",
+      "yaw": 45,
+      "pitch": 0,
+      "results": [
+        {
+          "seed": 7,
+          "swatches": 0.924119,
+          "grabcut": 0.918432
+        },
+        {
+          "seed": 29,
+          "swatches": 0.940307,
+          "grabcut": 0.995228
+        },
+        {
+          "seed": 83,
+          "swatches": 0.939425,
+          "grabcut": 0.995359
+        }
+      ]
+    }
+  ]
+}

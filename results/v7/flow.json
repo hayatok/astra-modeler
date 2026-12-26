@@ -1,0 +1,4490 @@
+{
+  "format": "astra-fit-report-1",
+  "part": "hair",
+  "source": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+  "stage": null,
+  "stage_frame": null,
+  "backend": {
+    "name": "opencv",
+    "numpy": "2.2.4",
+    "opencv": "5.1.0",
+    "worker_numpy": "2.3.5"
+  },
+  "blender": "4.3.2",
+  "mode": "suggest",
+  "guide": {
+    "format": "astra-fit-1",
+    "part": "hair",
+    "locks": [
+      "Crest",
+      "Parting",
+      "Wispy"
+    ],
+    "targets": [
+      {
+        "id": "fringe",
+        "ref": "face",
+        "match": "Hair.*",
+        "roi": [
+          296,
+          256,
+          179,
+          190
+        ],
+        "goal": "contour",
+        "source": {
+          "colors": [
+            "262030",
+            "413550",
+            "534669",
+            "726495",
+            "9585B8"
+          ],
+          "radius": 36,
+          "close": 1,
+          "largest": true
+        },
+        "ignore": [
+          [
+            296,
+            336,
+            50,
+            110
+          ],
+          [
+            445,
+            331,
+            30,
+            115
+          ]
+        ]
+      },
+      {
+        "id": "hairline",
+        "ref": "face",
+        "match": "Hair.*",
+        "roi": [
+          118,
+          85,
+          534,
+          443
+        ],
+        "role": "guard",
+        "source": {
+          "colors": [
+            "262030",
+            "413550",
+            "534669",
+            "726495",
+            "9585B8"
+          ],
+          "radius": 36,
+          "close": 1,
+          "largest": true
+        },
+        "ignore": [
+          [
+            266,
+            336,
+            80,
+            110
+          ],
+          [
+            445,
+            331,
+            83,
+            115
+          ],
+          [
+            211,
+            184,
+            80,
+            111
+          ]
+        ]
+      }
+    ]
+  },
+  "stamp": "d12c055a17e7d81f3588fbab0127b12444ee9e5cd16d6ce4d43aacd48917c05c",
+  "corrections": null,
+  "edited": [],
+  "frames": {
+    "face": {
+      "image_sha256": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+      "reference_key": "3f66152b16d2dc608e29aa0f76bddd1ebb02ac603bebbafa3038caf9c359242d",
+      "camera": {
+        "view": "front",
+        "center": [
+          0.0,
+          0.0,
+          8.63
+        ],
+        "scale": 380.0,
+        "width": 792,
+        "height": 1024
+      },
+      "crop": [
+        744,
+        0,
+        792,
+        1024
+      ],
+      "calibration": "fixed"
+    }
+  },
+  "limits": {
+    "slack_px": 0.35,
+    "gain_px": 0.15,
+    "iou_loss": 0.01,
+    "iris_visible": 0.75,
+    "visibility_loss": 0.05
+  },
+  "targets": [
+    {
+      "id": "fringe",
+      "ref": "face",
+      "match": [
+        "Hair.*"
+      ],
+      "roi": [
+        296,
+        256,
+        179,
+        190
+      ],
+      "goal": "contour",
+      "role": "fit",
+      "tolerance": 2.0,
+      "min_pixels": 8,
+      "source": {
+        "colors": [
+          "262030",
+          "413550",
+          "534669",
+          "726495",
+          "9585B8"
+        ],
+        "radius": 36,
+        "close": 1,
+        "largest": true
+      }
+    },
+    {
+      "id": "hairline",
+      "ref": "face",
+      "match": [
+        "Hair.*"
+      ],
+      "roi": [
+        118,
+        85,
+        534,
+        443
+      ],
+      "goal": "contour",
+      "role": "guard",
+      "tolerance": 2.0,
+      "min_pixels": 8,
+      "source": {
+        "colors": [
+          "262030",
+          "413550",
+          "534669",
+          "726495",
+          "9585B8"
+        ],
+        "radius": 36,
+        "close": 1,
+        "largest": true
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "base",
+      "recipe_id": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+      "patch": {},
+      "targets": {
+        "fringe": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 16807,
+          "model_pixels": 19257,
+          "valid_pixels": 25060,
+          "missing": 629,
+          "outside": 3079,
+          "target_center_px": [
+            382.9956863211757,
+            314.6900398643422
+          ],
+          "model_center_px": [
+            386.4399698810822,
+            318.7976579944955
+          ],
+          "delta_px": [
+            -3.4442835599065234,
+            -4.107618130153298
+          ],
+          "iou": 0.8135371618223876,
+          "center_px": 5.360561159450234,
+          "contour_px": 7.140933601510612,
+          "p95_px": 22.135944366455078,
+          "f1": 0.19860252867019862,
+          "defects": [
+            {
+              "kind": "outside",
+              "box": [
+                19,
+                34,
+                23,
+                44
+              ],
+              "area": 482,
+              "at": [
+                33,
+                68
+              ],
+              "gap_px": 11.662,
+              "mass": 2729.76,
+              "visible_piece": "Hair.LeftArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                152,
+                11,
+                25,
+                62
+              ],
+              "area": 527,
+              "at": [
+                166,
+                35
+              ],
+              "gap_px": 11.402,
+              "mass": 2698.77,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                100,
+                99,
+                29,
+                69
+              ],
+              "area": 487,
+              "at": [
+                116,
+                167
+              ],
+              "gap_px": 10.44,
+              "mass": 2129.25,
+              "visible_piece": "Hair.Parting"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                71,
+                158,
+                26,
+                25
+              ],
+              "area": 288,
+              "at": [
+                81,
+                175
+              ],
+              "gap_px": 12.0,
+              "mass": 1749.18,
+              "visible_piece": "Hair.Crest"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                52,
+                88,
+                18,
+                49
+              ],
+              "area": 232,
+              "at": [
+                57,
+                114
+              ],
+              "gap_px": 7.616,
+              "mass": 1022.77,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                62,
+                161,
+                9,
+                16
+              ],
+              "area": 41,
+              "at": [
+                62,
+                175
+              ],
+              "gap_px": 9.22,
+              "mass": 229.59,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                112,
+                134,
+                11,
+                20
+              ],
+              "area": 49,
+              "at": [
+                115,
+                151
+              ],
+              "gap_px": 6.325,
+              "mass": 198.06,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                45,
+                63,
+                4,
+                15
+              ],
+              "area": 23,
+              "at": [
+                46,
+                73
+              ],
+              "gap_px": 4.0,
+              "mass": 68.96,
+              "visible_piece": "Face.Head"
+            }
+          ],
+          "flow": {
+            "Crest": {
+              "method": "lucas_kanade",
+              "tracks": 6,
+              "inliers": 6,
+              "delta_px": [
+                0.7723541259765625,
+                -18.795166015625
+              ],
+              "spread_px": 0.4610799551010132,
+              "reverse_px": 0.6293448209762573,
+              "start_px": [
+                71.5,
+                176.5
+              ]
+            },
+            "Wispy": {
+              "method": "normal",
+              "tracks": 30,
+              "inliers": 24,
+              "delta_px": [
+                -4.656702573753764,
+                -1.9958730459442138
+              ],
+              "spread_px": 0.2947437317906334,
+              "reverse_px": 0.5,
+              "start_px": [
+                141.0,
+                120.0
+              ],
+              "axis": [
+                0.9191347836973565,
+                0.39394320580207237
+              ]
+            }
+          },
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8001615264247135,
+              "center_px": 5.839423271118034,
+              "contour_px": 7.64736286668435
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8043347078346575,
+              "center_px": 5.4994373258910665,
+              "contour_px": 7.422607643164989
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8079339345425068,
+              "center_px": 5.166436595972403,
+              "contour_px": 7.201710416356802
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.809439676930843,
+              "center_px": 5.706176707519419,
+              "contour_px": 7.3629871911368845
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8135371618223876,
+              "center_px": 5.360561159450234,
+              "contour_px": 7.140933601510612
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8171454628362973,
+              "center_px": 5.020117566086661,
+              "contour_px": 6.909017789656758
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8207768375981241,
+              "center_px": 5.498668728642601,
+              "contour_px": 7.099106016140379
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8250380904012189,
+              "center_px": 5.149466776536298,
+              "contour_px": 6.849141291559572
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.828727868181353,
+              "center_px": 4.799571118052375,
+              "contour_px": 6.594406697367905
+            }
+          ],
+          "outside_owners": {
+            "Hair.Crest": 1154,
+            "Hair.Wispy": 769,
+            "Hair.LeftArc": 654,
+            "Hair.RightArc": 270,
+            "Hair.Parting": 158,
+            "Hair.Cap": 74
+          },
+          "missing_owners": {
+            "Face.Head": 573,
+            "Face.R.Eye.Brow": 56
+          },
+          "fringe": {
+            "Crest": {
+              "columns": 13,
+              "dy_px": -17.0,
+              "mad_px": 3.0,
+              "dz": 0.04481564043373164
+            },
+            "Wispy": {
+              "columns": 20,
+              "dy_px": -15.0,
+              "mad_px": 2.5,
+              "dz": 0.03954321214741027
+            }
+          }
+        },
+        "hairline": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 122021,
+          "model_pixels": 120972,
+          "valid_pixels": 209337,
+          "missing": 11266,
+          "outside": 10217,
+          "target_center_px": [
+            394.0093057752354,
+            297.31986707206136
+          ],
+          "model_center_px": [
+            396.2310947987964,
+            306.80936084383166
+          ],
+          "delta_px": [
+            -2.221789023560973,
+            -9.489493771770299
+          ],
+          "iou": 0.837542915047112,
+          "center_px": 9.746119151215181,
+          "contour_px": 9.909720417826122,
+          "p95_px": 36.81564331054683,
+          "f1": 0.19067156737043053,
+          "defects": [
+            {
+              "kind": "missing",
+              "box": [
+                199,
+                2,
+                200,
+                42
+              ],
+              "area": 2869,
+              "at": [
+                211,
+                13
+              ],
+              "gap_px": 13.601,
+              "mass": 18610.37,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                18,
+                329,
+                29,
+                88
+              ],
+              "area": 959,
+              "at": [
+                26,
+                354
+              ],
+              "gap_px": 26.833,
+              "mass": 15467.75,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                471,
+                265,
+                47,
+                78
+              ],
+              "area": 1056,
+              "at": [
+                507,
+                322
+              ],
+              "gap_px": 21.095,
+              "mass": 9055.12,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                153,
+                409,
+                41,
+                32
+              ],
+              "area": 772,
+              "at": [
+                175,
+                420
+              ],
+              "gap_px": 22.204,
+              "mass": 7653.89,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                72,
+                20,
+                99,
+                113
+              ],
+              "area": 1143,
+              "at": [
+                155,
+                27
+              ],
+              "gap_px": 16.492,
+              "mass": 7507.09,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                330,
+                182,
+                41,
+                62
+              ],
+              "area": 822,
+              "at": [
+                354,
+                222
+              ],
+              "gap_px": 11.662,
+              "mass": 4634.63,
+              "visible_piece": "Hair.RightArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                35,
+                376,
+                26,
+                47
+              ],
+              "area": 596,
+              "at": [
+                42,
+                401
+              ],
+              "gap_px": 12.53,
+              "mass": 3929.91,
+              "visible_piece": "Hair.Curl2-01"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                420,
+                327,
+                25,
+                114
+              ],
+              "area": 813,
+              "at": [
+                435,
+                343
+              ],
+              "gap_px": 10.0,
+              "mass": 3848.85,
+              "visible_piece": "Hair.L.Tendril"
+            }
+          ],
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8352946535675783,
+              "center_px": 10.34114784567887,
+              "contour_px": 9.960774024263277
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8356184088001272,
+              "center_px": 10.051579019551582,
+              "contour_px": 9.963764685447675
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8369959753967652,
+              "center_px": 9.539913905203866,
+              "contour_px": 9.965046561787375
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8371655645210216,
+              "center_px": 10.040106266044031,
+              "contour_px": 9.91067039593181
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.837542915047112,
+              "center_px": 9.746119151215181,
+              "contour_px": 9.909720417826122
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8389502029051465,
+              "center_px": 9.203716637315626,
+              "contour_px": 9.907364308683265
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.838150992169087,
+              "center_px": 9.91160079106259,
+              "contour_px": 9.89793087131651
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8388092295326848,
+              "center_px": 9.614471852888855,
+              "contour_px": 9.880903061282527
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.840472224123898,
+              "center_px": 9.046442851686455,
+              "contour_px": 9.866209254603639
+            }
+          ],
+          "outside_owners": {
+            "Hair.Crest": 1164,
+            "Hair.L.Tendril": 1134,
+            "Hair.R.Loop1": 1070,
+            "Hair.Wispy": 769,
+            "Hair.LeftArc": 654,
+            "Hair.RightArc": 619,
+            "Hair.Curl1-02": 448,
+            "Hair.Curl2-01": 415
+          },
+          "missing_owners": {
+            "(background)": 9270,
+            "Face.Head": 693,
+            "Face.L.Ear.Shell": 271,
+            "Face.L.Ear.Drop.Jewel": 189,
+            "Face.L.Ear.Drop.Hoop": 167,
+            "Face.R.Ear.Drop.Jewel": 151,
+            "Face.R.Ear.Drop.Hoop": 144,
+            "Face.L.Ear.Drop.Rim": 90
+          }
+        }
+      },
+      "visibility": [
+        {
+          "yaw": -60,
+          "side": "L",
+          "bare": 228,
+          "visible": 13,
+          "ratio": 0.05702,
+          "blocked": {
+            "Hair.Crest": 215
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -60,
+          "side": "R",
+          "bare": 2676,
+          "visible": 2676,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "L",
+          "bare": 700,
+          "visible": 511,
+          "ratio": 0.73,
+          "blocked": {
+            "Hair.Crest": 188,
+            "Hair.Wispy": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "R",
+          "bare": 2918,
+          "visible": 2918,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "L",
+          "bare": 1132,
+          "visible": 1131,
+          "ratio": 0.99912,
+          "blocked": {
+            "Hair.Wispy": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "R",
+          "bare": 2973,
+          "visible": 2973,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "L",
+          "bare": 1443,
+          "visible": 1443,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "R",
+          "bare": 2947,
+          "visible": 2947,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "L",
+          "bare": 2412,
+          "visible": 2412,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "R",
+          "bare": 2444,
+          "visible": 2443,
+          "ratio": 0.99959,
+          "blocked": {
+            "Hair.LeftArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "L",
+          "bare": 2860,
+          "visible": 2859,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "R",
+          "bare": 1395,
+          "visible": 1276,
+          "ratio": 0.9147,
+          "blocked": {
+            "Hair.Crest": 119
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "L",
+          "bare": 2869,
+          "visible": 2868,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "R",
+          "bare": 1067,
+          "visible": 670,
+          "ratio": 0.62793,
+          "blocked": {
+            "Hair.Crest": 397
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "L",
+          "bare": 2797,
+          "visible": 2796,
+          "ratio": 0.99964,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "R",
+          "bare": 614,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 614
+          },
+          "status": "review"
+        },
+        {
+          "yaw": 60,
+          "side": "L",
+          "bare": 2536,
+          "visible": 2536,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 60,
+          "side": "R",
+          "bare": 190,
+          "visible": 35,
+          "ratio": 0.18421,
+          "blocked": {
+            "Hair.Crest": 112,
+            "Hair.Parting": 43
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 542,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Comma": 33,
+            "Hair.Crest": 509
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 2388,
+          "visible": 1991,
+          "ratio": 0.83375,
+          "blocked": {
+            "Hair.LeftArc": 20,
+            "Hair.R.Feather": 377
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 2286,
+          "visible": 2002,
+          "ratio": 0.87577,
+          "blocked": {
+            "Hair.L.Feather": 253,
+            "Hair.RightArc": 31
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 486,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 486
+          },
+          "status": "review"
+        }
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "blocked": [],
+      "eligible": false,
+      "reasons": [],
+      "files": {
+        "face.crop.png": "8410d449657dacb0feefb3927ad34ff7ca742556ce00508e5ff79cf60dac22a4",
+        "face.ids.png": "6a44092335aa7e6e93930c03dbe5fa527667f667ddea370814ef37f55fd5b995",
+        "face.preview.png": "f5659c3c04ec38e4a7caf5a5fb41f85bdce2192b4e539bd10731f32fafa431f1",
+        "fringe.diff.png": "21f752774b7539c27e0b421323fc5d41c7871b252d9bb713147e6634e07fd83a",
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "fringe.ref.png": "3c629e94155d38a1536084e2351d250cb9795dc09dbea1558315f36682ea0e9c",
+        "fringe.valid.png": "0223ca486addd0b9c619f0ae54f74844e29361516aa1d5cc45c0aead61b6fa59",
+        "hairline.diff.png": "8a8e9abdd9419212e00ccca468e722c099ff3ab5f060d6d8473d41708f8ab69c",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f",
+        "hairline.ref.png": "08f43dfc70664934b93407e6b9466d056b88e522cad6f88957a878511e8ab943",
+        "hairline.valid.png": "4b34c7b035984a9fb78cb6f77bbb917be947c105cd91c6ff4270c2dfcb95834e",
+        "inspection.json": "08be7b5927d7966ae89e58de41b2a0764f35fc179c758fae247e1fca0f5dce58",
+        "pieces.json": "b69a7408b3596968ff19411848edcebeddc277a75d7966e24945c7adcd72d0c8",
+        "recipe.json": "03ba183a5d907c4f083645f69bdb55abeffe7c62f143b6748aa62f97cec66733"
+      },
+      "rig": {
+        "preserve": true,
+        "parents": {
+          "Root": null,
+          "Hips": "Root",
+          "Spine": "Hips",
+          "Chest": "Spine",
+          "Neck": "Chest",
+          "Head": "Neck",
+          "Shoulder.L": "Chest",
+          "UpperArm.L": "Shoulder.L",
+          "Forearm.L": "UpperArm.L",
+          "Hand.L": "Forearm.L",
+          "Thumb.01.L": "Hand.L",
+          "Thumb.02.L": "Thumb.01.L",
+          "Thumb.03.L": "Thumb.02.L",
+          "Index.01.L": "Hand.L",
+          "Index.02.L": "Index.01.L",
+          "Index.03.L": "Index.02.L",
+          "Middle.01.L": "Hand.L",
+          "Middle.02.L": "Middle.01.L",
+          "Middle.03.L": "Middle.02.L",
+          "Ring.01.L": "Hand.L",
+          "Ring.02.L": "Ring.01.L",
+          "Ring.03.L": "Ring.02.L",
+          "Little.01.L": "Hand.L",
+          "Little.02.L": "Little.01.L",
+          "Little.03.L": "Little.02.L",
+          "Thigh.L": "Hips",
+          "Shin.L": "Thigh.L",
+          "Foot.L": "Shin.L",
+          "Shoulder.R": "Chest",
+          "UpperArm.R": "Shoulder.R",
+          "Forearm.R": "UpperArm.R",
+          "Hand.R": "Forearm.R",
+          "Thumb.01.R": "Hand.R",
+          "Thumb.02.R": "Thumb.01.R",
+          "Thumb.03.R": "Thumb.02.R",
+          "Index.01.R": "Hand.R",
+          "Index.02.R": "Index.01.R",
+          "Index.03.R": "Index.02.R",
+          "Middle.01.R": "Hand.R",
+          "Middle.02.R": "Middle.01.R",
+          "Middle.03.R": "Middle.02.R",
+          "Ring.01.R": "Hand.R",
+          "Ring.02.R": "Ring.01.R",
+          "Ring.03.R": "Ring.02.R",
+          "Little.01.R": "Hand.R",
+          "Little.02.R": "Little.01.R",
+          "Little.03.R": "Little.02.R",
+          "Thigh.R": "Hips",
+          "Shin.R": "Thigh.R",
+          "Foot.R": "Shin.R",
+          "Skirt.01.A": "Hips",
+          "Skirt.01.B": "Skirt.01.A",
+          "Skirt.02.A": "Hips",
+          "Skirt.02.B": "Skirt.02.A",
+          "Skirt.03.A": "Hips",
+          "Skirt.03.B": "Skirt.03.A",
+          "Skirt.04.A": "Hips",
+          "Skirt.04.B": "Skirt.04.A",
+          "Skirt.05.A": "Hips",
+          "Skirt.05.B": "Skirt.05.A",
+          "Skirt.06.A": "Hips",
+          "Skirt.06.B": "Skirt.06.A",
+          "Skirt.07.A": "Hips",
+          "Skirt.07.B": "Skirt.07.A",
+          "Skirt.08.A": "Hips",
+          "Skirt.08.B": "Skirt.08.A",
+          "Hair.Curl1-01.A": "Head",
+          "Hair.Curl1-01.B": "Hair.Curl1-01.A",
+          "Hair.Curl1-02.A": "Head",
+          "Hair.Curl1-02.B": "Hair.Curl1-02.A",
+          "Hair.Curl1-03.A": "Head",
+          "Hair.Curl1-03.B": "Hair.Curl1-03.A",
+          "Hair.Curl1-04.A": "Head",
+          "Hair.Curl1-04.B": "Hair.Curl1-04.A",
+          "Hair.Curl1-05.A": "Head",
+          "Hair.Curl1-05.B": "Hair.Curl1-05.A",
+          "Hair.Curl1-06.A": "Head",
+          "Hair.Curl1-06.B": "Hair.Curl1-06.A",
+          "Hair.Curl1-07.A": "Head",
+          "Hair.Curl1-07.B": "Hair.Curl1-07.A",
+          "Hair.Curl1-08.A": "Head",
+          "Hair.Curl1-08.B": "Hair.Curl1-08.A",
+          "Hair.Curl2-01.A": "Head",
+          "Hair.Curl2-01.B": "Hair.Curl2-01.A",
+          "Hair.Curl2-02.A": "Head",
+          "Hair.Curl2-02.B": "Hair.Curl2-02.A",
+          "Hair.Curl2-03.A": "Head",
+          "Hair.Curl2-03.B": "Hair.Curl2-03.A",
+          "Hair.Curl2-04.A": "Head",
+          "Hair.Curl2-04.B": "Hair.Curl2-04.A",
+          "Hair.Curl2-05.A": "Head",
+          "Hair.Curl2-05.B": "Hair.Curl2-05.A",
+          "Hair.Curl2-06.A": "Head",
+          "Hair.Curl2-06.B": "Hair.Curl2-06.A",
+          "Hair.Curl2-07.A": "Head",
+          "Hair.Curl2-07.B": "Hair.Curl2-07.A",
+          "Hair.R.Loop1.A": "Head",
+          "Hair.R.Loop1.B": "Hair.R.Loop1.A",
+          "Hair.R.Loop2.A": "Head",
+          "Hair.R.Loop2.B": "Hair.R.Loop2.A",
+          "Hair.R.Loop3.A": "Head",
+          "Hair.R.Loop3.B": "Hair.R.Loop3.A",
+          "Hair.R.Flyaway.A": "Head",
+          "Hair.R.Flyaway.B": "Hair.R.Flyaway.A",
+          "Hair.R.Tendril.A": "Head",
+          "Hair.R.Tendril.B": "Hair.R.Tendril.A",
+          "Hair.L.Loop1.A": "Head",
+          "Hair.L.Loop1.B": "Hair.L.Loop1.A",
+          "Hair.L.Loop2.A": "Head",
+          "Hair.L.Loop2.B": "Hair.L.Loop2.A",
+          "Hair.L.Loop3.A": "Head",
+          "Hair.L.Loop3.B": "Hair.L.Loop3.A",
+          "Hair.L.Flyaway.A": "Head",
+          "Hair.L.Flyaway.B": "Hair.L.Flyaway.A",
+          "Hair.L.Tendril.A": "Head",
+          "Hair.L.Tendril.B": "Hair.L.Tendril.A",
+          "Hair.Back1.A": "Head",
+          "Hair.Back1.B": "Hair.Back1.A",
+          "Hair.Back2.A": "Head",
+          "Hair.Back2.B": "Hair.Back2.A",
+          "Hair.Back3.A": "Head",
+          "Hair.Back3.B": "Hair.Back3.A",
+          "Hair.Back4.A": "Head",
+          "Hair.Back4.B": "Hair.Back4.A",
+          "Hair.Back5.A": "Head",
+          "Hair.Back5.B": "Hair.Back5.A",
+          "Hair.Back6.A": "Head",
+          "Hair.Back6.B": "Hair.Back6.A",
+          "Hair.Back7.A": "Head",
+          "Hair.Back7.B": "Hair.Back7.A",
+          "Hair.R.Roll4.A": "Head",
+          "Hair.R.Roll4.B": "Hair.R.Roll4.A",
+          "Hair.R.Roll5.A": "Head",
+          "Hair.R.Roll5.B": "Hair.R.Roll5.A",
+          "Hair.R.BehindEar.A": "Head",
+          "Hair.R.BehindEar.B": "Hair.R.BehindEar.A",
+          "Hair.L.Roll4.A": "Head",
+          "Hair.L.Roll4.B": "Hair.L.Roll4.A",
+          "Hair.L.Roll5.A": "Head",
+          "Hair.L.Roll5.B": "Hair.L.Roll5.A",
+          "Hair.L.BehindEar.A": "Head",
+          "Hair.L.BehindEar.B": "Hair.L.BehindEar.A",
+          "Hair.Crest.A": "Head",
+          "Hair.Crest.B": "Hair.Crest.A",
+          "Pendant.L": "Head",
+          "Pendant.R": "Head"
+        }
+      }
+    },
+    {
+      "id": "r1-full",
+      "recipe_id": "3dd30598131447566e2a80e99ea5e2634c96cd1328d104983719d32d3850bdd3",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0.004863,
+                0,
+                0.049266
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                -0.011948,
+                0,
+                0.005961
+              ]
+            }
+          }
+        }
+      },
+      "targets": {
+        "fringe": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 16807,
+          "model_pixels": 18224,
+          "valid_pixels": 25060,
+          "missing": 630,
+          "outside": 2047,
+          "target_center_px": [
+            382.9956863211757,
+            314.6900398643422
+          ],
+          "model_center_px": [
+            385.1979258121159,
+            314.80415935030726
+          ],
+          "delta_px": [
+            -2.202239490940201,
+            -0.11411948596503407
+          ],
+          "iou": 0.8580142144902938,
+          "center_px": 2.2051943298796775,
+          "contour_px": 5.26785092760187,
+          "p95_px": 20.673198890686027,
+          "f1": 0.37980122017586576,
+          "defects": [
+            {
+              "kind": "outside",
+              "box": [
+                19,
+                34,
+                23,
+                44
+              ],
+              "area": 482,
+              "at": [
+                33,
+                68
+              ],
+              "gap_px": 11.662,
+              "mass": 2729.76,
+              "visible_piece": "Hair.LeftArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                154,
+                11,
+                23,
+                54
+              ],
+              "area": 391,
+              "at": [
+                166,
+                35
+              ],
+              "gap_px": 11.402,
+              "mass": 2003.3,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                52,
+                88,
+                20,
+                52
+              ],
+              "area": 254,
+              "at": [
+                57,
+                114
+              ],
+              "gap_px": 7.616,
+              "mass": 1132.44,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                100,
+                143,
+                17,
+                25
+              ],
+              "area": 137,
+              "at": [
+                116,
+                167
+              ],
+              "gap_px": 10.44,
+              "mass": 641.0,
+              "visible_piece": "Hair.Parting"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                62,
+                163,
+                9,
+                14
+              ],
+              "area": 38,
+              "at": [
+                64,
+                175
+              ],
+              "gap_px": 14.422,
+              "mass": 361.63,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                118,
+                99,
+                11,
+                32
+              ],
+              "area": 97,
+              "at": [
+                123,
+                115
+              ],
+              "gap_px": 5.0,
+              "mass": 303.12,
+              "visible_piece": "Hair.Wispy"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                81,
+                157,
+                7,
+                7
+              ],
+              "area": 21,
+              "at": [
+                81,
+                163
+              ],
+              "gap_px": 5.0,
+              "mass": 70.25,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                45,
+                63,
+                4,
+                15
+              ],
+              "area": 23,
+              "at": [
+                46,
+                73
+              ],
+              "gap_px": 4.0,
+              "mass": 68.96,
+              "visible_piece": "Face.Head"
+            }
+          ],
+          "flow": {
+            "Crest": {
+              "method": "lucas_kanade",
+              "tracks": 7,
+              "inliers": 7,
+              "delta_px": [
+                0.06212615966796875,
+                0.0266876220703125
+              ],
+              "spread_px": 0.6545910239219666,
+              "reverse_px": 0.5280861258506775,
+              "start_px": [
+                72.0,
+                157.0
+              ]
+            },
+            "Wispy": {
+              "method": "normal",
+              "tracks": 66,
+              "inliers": 54,
+              "delta_px": [
+                -0.38759700282788967,
+                -0.1759392979450065
+              ],
+              "spread_px": 0.42544687014042964,
+              "reverse_px": 0.0,
+              "start_px": [
+                130.5,
+                130.5
+              ],
+              "axis": [
+                0.9105797831474735,
+                0.4133333503639647
+              ]
+            }
+          },
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8450396719740135,
+              "center_px": 2.6138020692896977,
+              "contour_px": 5.717778624685398
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8485603690545628,
+              "center_px": 2.429235629957963,
+              "contour_px": 5.551211606464447
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8518162393162393,
+              "center_px": 2.361719323538833,
+              "contour_px": 5.383112446862517
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8549736267249187,
+              "center_px": 2.391537727600452,
+              "contour_px": 5.4117301177937165
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8580142144902938,
+              "center_px": 2.2051943298796775,
+              "contour_px": 5.26785092760187
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8604849909197735,
+              "center_px": 2.1395969340731136,
+              "contour_px": 5.123549045115682
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8661108122646585,
+              "center_px": 2.028212886868202,
+              "contour_px": 5.135447478175966
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8675156509176521,
+              "center_px": 1.837363906302122,
+              "contour_px": 5.02169547120968
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8671114219615861,
+              "center_px": 1.774859325366844,
+              "contour_px": 4.9621397925526995
+            }
+          ],
+          "outside_owners": {
+            "Hair.LeftArc": 654,
+            "Hair.Wispy": 432,
+            "Hair.Parting": 351,
+            "Hair.RightArc": 277,
+            "Hair.Crest": 226,
+            "Hair.Cap": 107
+          },
+          "missing_owners": {
+            "Face.Head": 574,
+            "Face.R.Eye.Brow": 56
+          },
+          "fringe": {
+            "Crest": {
+              "columns": 12,
+              "dy_px": -1.0,
+              "mad_px": 1.5,
+              "dz": 0.0026362141431606847
+            },
+            "Wispy": {
+              "columns": 22,
+              "dy_px": -3.0,
+              "mad_px": 1.0,
+              "dz": 0.007908642429482055
+            }
+          }
+        },
+        "hairline": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 122021,
+          "model_pixels": 119939,
+          "valid_pixels": 209337,
+          "missing": 11267,
+          "outside": 9185,
+          "target_center_px": [
+            394.0093057752354,
+            297.31986707206136
+          ],
+          "model_center_px": [
+            396.1267019068026,
+            306.0993213216718
+          ],
+          "delta_px": [
+            -2.1173961315672045,
+            -8.779454249610467
+          ],
+          "iou": 0.8441229821806929,
+          "center_px": 9.031178400351697,
+          "contour_px": 9.512445810413022,
+          "p95_px": 36.81564331054683,
+          "f1": 0.22846984352597502,
+          "defects": [
+            {
+              "kind": "missing",
+              "box": [
+                199,
+                2,
+                200,
+                42
+              ],
+              "area": 2869,
+              "at": [
+                211,
+                13
+              ],
+              "gap_px": 13.601,
+              "mass": 18610.37,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                18,
+                329,
+                29,
+                88
+              ],
+              "area": 959,
+              "at": [
+                26,
+                354
+              ],
+              "gap_px": 26.833,
+              "mass": 15467.75,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                471,
+                265,
+                47,
+                78
+              ],
+              "area": 1056,
+              "at": [
+                507,
+                322
+              ],
+              "gap_px": 21.095,
+              "mass": 9055.12,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                153,
+                409,
+                41,
+                32
+              ],
+              "area": 772,
+              "at": [
+                175,
+                420
+              ],
+              "gap_px": 22.204,
+              "mass": 7653.89,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                72,
+                20,
+                99,
+                113
+              ],
+              "area": 1143,
+              "at": [
+                155,
+                27
+              ],
+              "gap_px": 16.492,
+              "mass": 7507.09,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                332,
+                182,
+                39,
+                62
+              ],
+              "area": 686,
+              "at": [
+                354,
+                222
+              ],
+              "gap_px": 11.662,
+              "mass": 3939.17,
+              "visible_piece": "Hair.RightArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                35,
+                376,
+                26,
+                47
+              ],
+              "area": 596,
+              "at": [
+                42,
+                401
+              ],
+              "gap_px": 12.53,
+              "mass": 3929.91,
+              "visible_piece": "Hair.Curl2-01"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                420,
+                327,
+                25,
+                114
+              ],
+              "area": 813,
+              "at": [
+                435,
+                343
+              ],
+              "gap_px": 10.0,
+              "mass": 3848.85,
+              "visible_piece": "Hair.L.Tendril"
+            }
+          ],
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8420210893619626,
+              "center_px": 9.63876580558711,
+              "contour_px": 9.553305364481423
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8422273427843311,
+              "center_px": 9.354997042095112,
+              "contour_px": 9.568264882132986
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8435089384106771,
+              "center_px": 8.847871919549494,
+              "contour_px": 9.580058755949052
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.843918882765263,
+              "center_px": 9.319566265721308,
+              "contour_px": 9.497212664225394
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8441229821806929,
+              "center_px": 9.031178400351697,
+              "contour_px": 9.512445810413022
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8453218162360495,
+              "center_px": 8.489867373037887,
+              "contour_px": 9.528179051298835
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8447456743957947,
+              "center_px": 9.187308134233644,
+              "contour_px": 9.482035966209251
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8449801344743276,
+              "center_px": 8.89602588261102,
+              "contour_px": 9.493637795165913
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8460247647653784,
+              "center_px": 8.326924671391142,
+              "contour_px": 9.519091762521265
+            }
+          ],
+          "outside_owners": {
+            "Hair.L.Tendril": 1134,
+            "Hair.R.Loop1": 1070,
+            "Hair.LeftArc": 654,
+            "Hair.RightArc": 626,
+            "Hair.Curl1-02": 448,
+            "Hair.Wispy": 432,
+            "Hair.Curl2-01": 415,
+            "Hair.L.Loop3": 410
+          },
+          "missing_owners": {
+            "(background)": 9270,
+            "Face.Head": 694,
+            "Face.L.Ear.Shell": 271,
+            "Face.L.Ear.Drop.Jewel": 189,
+            "Face.L.Ear.Drop.Hoop": 167,
+            "Face.R.Ear.Drop.Jewel": 151,
+            "Face.R.Ear.Drop.Hoop": 144,
+            "Face.L.Ear.Drop.Rim": 90
+          }
+        }
+      },
+      "visibility": [
+        {
+          "yaw": -60,
+          "side": "L",
+          "bare": 228,
+          "visible": 25,
+          "ratio": 0.10965,
+          "blocked": {
+            "Hair.Crest": 42,
+            "Hair.Parting": 161
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -60,
+          "side": "R",
+          "bare": 2676,
+          "visible": 2676,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "L",
+          "bare": 700,
+          "visible": 674,
+          "ratio": 0.96286,
+          "blocked": {
+            "Hair.Wispy": 26
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "R",
+          "bare": 2918,
+          "visible": 2918,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "L",
+          "bare": 1132,
+          "visible": 1132,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "R",
+          "bare": 2973,
+          "visible": 2973,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "L",
+          "bare": 1443,
+          "visible": 1443,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "R",
+          "bare": 2947,
+          "visible": 2947,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "L",
+          "bare": 2412,
+          "visible": 2412,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "R",
+          "bare": 2444,
+          "visible": 2443,
+          "ratio": 0.99959,
+          "blocked": {
+            "Hair.LeftArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "L",
+          "bare": 2860,
+          "visible": 2859,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "R",
+          "bare": 1395,
+          "visible": 1370,
+          "ratio": 0.98208,
+          "blocked": {
+            "Hair.Crest": 19,
+            "Hair.Parting": 6
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "L",
+          "bare": 2869,
+          "visible": 2868,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "R",
+          "bare": 1067,
+          "visible": 808,
+          "ratio": 0.75726,
+          "blocked": {
+            "Hair.Crest": 117,
+            "Hair.Parting": 142
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "L",
+          "bare": 2797,
+          "visible": 2796,
+          "ratio": 0.99964,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "R",
+          "bare": 614,
+          "visible": 125,
+          "ratio": 0.20358,
+          "blocked": {
+            "Hair.Crest": 243,
+            "Hair.Parting": 246
+          },
+          "status": "review"
+        },
+        {
+          "yaw": 60,
+          "side": "L",
+          "bare": 2536,
+          "visible": 2536,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 60,
+          "side": "R",
+          "bare": 190,
+          "visible": 147,
+          "ratio": 0.77368,
+          "blocked": {
+            "Hair.Parting": 43
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 542,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Comma": 33,
+            "Hair.Crest": 509
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 2388,
+          "visible": 1991,
+          "ratio": 0.83375,
+          "blocked": {
+            "Hair.LeftArc": 20,
+            "Hair.R.Feather": 377
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 2286,
+          "visible": 2002,
+          "ratio": 0.87577,
+          "blocked": {
+            "Hair.L.Feather": 253,
+            "Hair.RightArc": 31
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 486,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 486
+          },
+          "status": "review"
+        }
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "blocked": [],
+      "eligible": false,
+      "reasons": [
+        "rig_hierarchy_changed"
+      ],
+      "files": {
+        "face.ids.png": "107b30c4ec8cf90fb1019cea9b8858a607d3e4695d947ffb9126ded3bf7f344a",
+        "face.preview.png": "fa20825add31497d0b4791e83eaf83e32d8b0193b8080fc7a979abfedacad37f",
+        "fringe.diff.png": "f925630230185c4c17b7e476bc58ae7f3bf5077938cf2eac70ff434a1a509ff8",
+        "fringe.model.png": "647d5d109d8f8465447268814f05b9b9d7bb4692210264acf7596511db7bc096",
+        "hairline.diff.png": "fe7ebb5fc17e1e906a0ae9284f027450b3e53348e9bd7dfc46433de30dd21532",
+        "hairline.model.png": "f89a319c699c5603428caf67197501cc5f82a39cdb119ae6e2e15f0eb5fa0231",
+        "inspection.json": "a5c4b524e914a66257d1b63269a891094a3b8bf91818b3ae850bcde23660d649",
+        "pieces.json": "b69a7408b3596968ff19411848edcebeddc277a75d7966e24945c7adcd72d0c8",
+        "recipe.json": "4f16c03e155a63ef79a9987c1bbc64bd91b1cbcebaba7f845e9232a22f90b0ae"
+      },
+      "rig": {
+        "preserve": true,
+        "parents": {
+          "Root": null,
+          "Hips": "Root",
+          "Spine": "Hips",
+          "Chest": "Spine",
+          "Neck": "Chest",
+          "Head": "Neck",
+          "Shoulder.L": "Chest",
+          "UpperArm.L": "Shoulder.L",
+          "Forearm.L": "UpperArm.L",
+          "Hand.L": "Forearm.L",
+          "Thumb.01.L": "Hand.L",
+          "Thumb.02.L": "Thumb.01.L",
+          "Thumb.03.L": "Thumb.02.L",
+          "Index.01.L": "Hand.L",
+          "Index.02.L": "Index.01.L",
+          "Index.03.L": "Index.02.L",
+          "Middle.01.L": "Hand.L",
+          "Middle.02.L": "Middle.01.L",
+          "Middle.03.L": "Middle.02.L",
+          "Ring.01.L": "Hand.L",
+          "Ring.02.L": "Ring.01.L",
+          "Ring.03.L": "Ring.02.L",
+          "Little.01.L": "Hand.L",
+          "Little.02.L": "Little.01.L",
+          "Little.03.L": "Little.02.L",
+          "Thigh.L": "Hips",
+          "Shin.L": "Thigh.L",
+          "Foot.L": "Shin.L",
+          "Shoulder.R": "Chest",
+          "UpperArm.R": "Shoulder.R",
+          "Forearm.R": "UpperArm.R",
+          "Hand.R": "Forearm.R",
+          "Thumb.01.R": "Hand.R",
+          "Thumb.02.R": "Thumb.01.R",
+          "Thumb.03.R": "Thumb.02.R",
+          "Index.01.R": "Hand.R",
+          "Index.02.R": "Index.01.R",
+          "Index.03.R": "Index.02.R",
+          "Middle.01.R": "Hand.R",
+          "Middle.02.R": "Middle.01.R",
+          "Middle.03.R": "Middle.02.R",
+          "Ring.01.R": "Hand.R",
+          "Ring.02.R": "Ring.01.R",
+          "Ring.03.R": "Ring.02.R",
+          "Little.01.R": "Hand.R",
+          "Little.02.R": "Little.01.R",
+          "Little.03.R": "Little.02.R",
+          "Thigh.R": "Hips",
+          "Shin.R": "Thigh.R",
+          "Foot.R": "Shin.R",
+          "Skirt.01.A": "Hips",
+          "Skirt.01.B": "Skirt.01.A",
+          "Skirt.02.A": "Hips",
+          "Skirt.02.B": "Skirt.02.A",
+          "Skirt.03.A": "Hips",
+          "Skirt.03.B": "Skirt.03.A",
+          "Skirt.04.A": "Hips",
+          "Skirt.04.B": "Skirt.04.A",
+          "Skirt.05.A": "Hips",
+          "Skirt.05.B": "Skirt.05.A",
+          "Skirt.06.A": "Hips",
+          "Skirt.06.B": "Skirt.06.A",
+          "Skirt.07.A": "Hips",
+          "Skirt.07.B": "Skirt.07.A",
+          "Skirt.08.A": "Hips",
+          "Skirt.08.B": "Skirt.08.A",
+          "Hair.Curl1-01.A": "Head",
+          "Hair.Curl1-01.B": "Hair.Curl1-01.A",
+          "Hair.Curl1-02.A": "Head",
+          "Hair.Curl1-02.B": "Hair.Curl1-02.A",
+          "Hair.Curl1-03.A": "Head",
+          "Hair.Curl1-03.B": "Hair.Curl1-03.A",
+          "Hair.Curl1-04.A": "Head",
+          "Hair.Curl1-04.B": "Hair.Curl1-04.A",
+          "Hair.Curl1-05.A": "Head",
+          "Hair.Curl1-05.B": "Hair.Curl1-05.A",
+          "Hair.Curl1-06.A": "Head",
+          "Hair.Curl1-06.B": "Hair.Curl1-06.A",
+          "Hair.Curl1-07.A": "Head",
+          "Hair.Curl1-07.B": "Hair.Curl1-07.A",
+          "Hair.Curl1-08.A": "Head",
+          "Hair.Curl1-08.B": "Hair.Curl1-08.A",
+          "Hair.Curl2-01.A": "Head",
+          "Hair.Curl2-01.B": "Hair.Curl2-01.A",
+          "Hair.Curl2-02.A": "Head",
+          "Hair.Curl2-02.B": "Hair.Curl2-02.A",
+          "Hair.Curl2-03.A": "Head",
+          "Hair.Curl2-03.B": "Hair.Curl2-03.A",
+          "Hair.Curl2-04.A": "Head",
+          "Hair.Curl2-04.B": "Hair.Curl2-04.A",
+          "Hair.Curl2-05.A": "Head",
+          "Hair.Curl2-05.B": "Hair.Curl2-05.A",
+          "Hair.Curl2-06.A": "Head",
+          "Hair.Curl2-06.B": "Hair.Curl2-06.A",
+          "Hair.Curl2-07.A": "Head",
+          "Hair.Curl2-07.B": "Hair.Curl2-07.A",
+          "Hair.R.Loop1.A": "Head",
+          "Hair.R.Loop1.B": "Hair.R.Loop1.A",
+          "Hair.R.Loop2.A": "Head",
+          "Hair.R.Loop2.B": "Hair.R.Loop2.A",
+          "Hair.R.Loop3.A": "Head",
+          "Hair.R.Loop3.B": "Hair.R.Loop3.A",
+          "Hair.R.Flyaway.A": "Head",
+          "Hair.R.Flyaway.B": "Hair.R.Flyaway.A",
+          "Hair.R.Tendril.A": "Head",
+          "Hair.R.Tendril.B": "Hair.R.Tendril.A",
+          "Hair.L.Loop1.A": "Head",
+          "Hair.L.Loop1.B": "Hair.L.Loop1.A",
+          "Hair.L.Loop2.A": "Head",
+          "Hair.L.Loop2.B": "Hair.L.Loop2.A",
+          "Hair.L.Loop3.A": "Head",
+          "Hair.L.Loop3.B": "Hair.L.Loop3.A",
+          "Hair.L.Flyaway.A": "Head",
+          "Hair.L.Flyaway.B": "Hair.L.Flyaway.A",
+          "Hair.L.Tendril.A": "Head",
+          "Hair.L.Tendril.B": "Hair.L.Tendril.A",
+          "Hair.Back1.A": "Head",
+          "Hair.Back1.B": "Hair.Back1.A",
+          "Hair.Back2.A": "Head",
+          "Hair.Back2.B": "Hair.Back2.A",
+          "Hair.Back3.A": "Head",
+          "Hair.Back3.B": "Hair.Back3.A",
+          "Hair.Back4.A": "Head",
+          "Hair.Back4.B": "Hair.Back4.A",
+          "Hair.Back5.A": "Head",
+          "Hair.Back5.B": "Hair.Back5.A",
+          "Hair.Back6.A": "Head",
+          "Hair.Back6.B": "Hair.Back6.A",
+          "Hair.Back7.A": "Head",
+          "Hair.Back7.B": "Hair.Back7.A",
+          "Hair.R.Roll4.A": "Head",
+          "Hair.R.Roll4.B": "Hair.R.Roll4.A",
+          "Hair.R.Roll5.A": "Head",
+          "Hair.R.Roll5.B": "Hair.R.Roll5.A",
+          "Hair.R.BehindEar.A": "Head",
+          "Hair.R.BehindEar.B": "Hair.R.BehindEar.A",
+          "Hair.L.Roll4.A": "Head",
+          "Hair.L.Roll4.B": "Hair.L.Roll4.A",
+          "Hair.L.Roll5.A": "Head",
+          "Hair.L.Roll5.B": "Hair.L.Roll5.A",
+          "Hair.L.BehindEar.A": "Head",
+          "Hair.L.BehindEar.B": "Hair.L.BehindEar.A",
+          "Pendant.L": "Head",
+          "Pendant.R": "Head"
+        }
+      },
+      "stability": {
+        "nominal": true,
+        "passes": 9,
+        "total": 9,
+        "reasons": {},
+        "example_failure": null
+      },
+      "rig_delta": {
+        "status": "changed",
+        "added": [],
+        "removed": [
+          "Hair.Crest.A",
+          "Hair.Crest.B"
+        ],
+        "reparented": {}
+      },
+      "comparisons": [
+        {
+          "against": "base",
+          "reasons": [],
+          "delta": {
+            "fringe": {
+              "gain_px": 1.8730826739087423,
+              "delta_iou": 0.04447705266790625
+            },
+            "hairline": {
+              "gain_px": 0.3972746074131006,
+              "delta_iou": 0.006580067133580947
+            }
+          },
+          "max_visibility_loss": 0.0,
+          "mean_gain_units": 0.004929164931338796
+        }
+      ]
+    },
+    {
+      "id": "r1-half",
+      "recipe_id": "32d34f046589a238b0478d562d1a758b0dbe745698d7e2761f35b29fd31c3077",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0.002431,
+                0,
+                0.024633
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                -0.005974,
+                0,
+                0.002981
+              ]
+            }
+          }
+        }
+      },
+      "targets": {
+        "fringe": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 16807,
+          "model_pixels": 18708,
+          "valid_pixels": 25060,
+          "missing": 613,
+          "outside": 2514,
+          "target_center_px": [
+            382.9956863211757,
+            314.6900398643422
+          ],
+          "model_center_px": [
+            385.8535385931152,
+            316.5978191148172
+          ],
+          "delta_px": [
+            -2.857852271939521,
+            -1.9077792504749596
+          ],
+          "iou": 0.8381553749805911,
+          "center_px": 3.436123000821228,
+          "contour_px": 6.051802427715122,
+          "p95_px": 21.076860332489005,
+          "f1": 0.22211938917167975,
+          "defects": [
+            {
+              "kind": "outside",
+              "box": [
+                19,
+                34,
+                23,
+                44
+              ],
+              "area": 482,
+              "at": [
+                33,
+                68
+              ],
+              "gap_px": 11.662,
+              "mass": 2729.76,
+              "visible_piece": "Hair.LeftArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                152,
+                11,
+                25,
+                62
+              ],
+              "area": 463,
+              "at": [
+                166,
+                35
+              ],
+              "gap_px": 11.402,
+              "mass": 2318.17,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                100,
+                99,
+                29,
+                69
+              ],
+              "area": 353,
+              "at": [
+                116,
+                167
+              ],
+              "gap_px": 10.44,
+              "mass": 1451.34,
+              "visible_piece": "Hair.Parting"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                52,
+                88,
+                20,
+                52
+              ],
+              "area": 250,
+              "at": [
+                57,
+                114
+              ],
+              "gap_px": 7.616,
+              "mass": 1106.6,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                71,
+                160,
+                11,
+                14
+              ],
+              "area": 60,
+              "at": [
+                77,
+                169
+              ],
+              "gap_px": 6.708,
+              "mass": 231.56,
+              "visible_piece": "Hair.Crest"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                62,
+                163,
+                8,
+                14
+              ],
+              "area": 36,
+              "at": [
+                62,
+                176
+              ],
+              "gap_px": 9.487,
+              "mass": 197.59,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                112,
+                143,
+                7,
+                11
+              ],
+              "area": 23,
+              "at": [
+                113,
+                151
+              ],
+              "gap_px": 5.657,
+              "mass": 85.16,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                45,
+                63,
+                4,
+                15
+              ],
+              "area": 23,
+              "at": [
+                46,
+                73
+              ],
+              "gap_px": 4.0,
+              "mass": 68.96,
+              "visible_piece": "Face.Head"
+            }
+          ],
+          "flow": {
+            "Crest": {
+              "method": "lucas_kanade",
+              "tracks": 6,
+              "inliers": 5,
+              "delta_px": [
+                0.4092864990234375,
+                -9.64642333984375
+              ],
+              "spread_px": 0.5675104856491089,
+              "reverse_px": 0.6088158488273621,
+              "start_px": [
+                72.0,
+                167.0
+              ]
+            },
+            "Wispy": {
+              "method": "normal",
+              "tracks": 57,
+              "inliers": 42,
+              "delta_px": [
+                -2.3433820746522125,
+                -1.039769972292538
+              ],
+              "spread_px": 0.33609037713165923,
+              "reverse_px": 1.0,
+              "start_px": [
+                135.0,
+                127.5
+              ],
+              "axis": [
+                0.9140622768150769,
+                0.40557385776654475
+              ]
+            }
+          },
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8238134801121612,
+              "center_px": 3.9218697186892193,
+              "contour_px": 6.609923638202261
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8281945162959131,
+              "center_px": 3.6223705381065407,
+              "contour_px": 6.391492902578496
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8322732012513034,
+              "center_px": 3.3646702611320376,
+              "contour_px": 6.156429955200159
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8340434375974228,
+              "center_px": 3.7435769397798047,
+              "contour_px": 6.273993269376656
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8381553749805911,
+              "center_px": 3.436123000821228,
+              "contour_px": 6.051802427715122
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8418691978721184,
+              "center_px": 3.16745982330044,
+              "contour_px": 5.829277462885515
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8459641020258214,
+              "center_px": 3.4635981619421847,
+              "contour_px": 5.944422225669317
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8496680779886049,
+              "center_px": 3.146811666515924,
+              "contour_px": 5.719188692410212
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8530728316393702,
+              "center_px": 2.860942468806081,
+              "contour_px": 5.492738696369694
+            }
+          ],
+          "outside_owners": {
+            "Hair.LeftArc": 654,
+            "Hair.Crest": 639,
+            "Hair.Wispy": 579,
+            "Hair.Parting": 278,
+            "Hair.RightArc": 274,
+            "Hair.Cap": 90
+          },
+          "missing_owners": {
+            "Face.Head": 557,
+            "Face.R.Eye.Brow": 56
+          },
+          "fringe": {
+            "Crest": {
+              "columns": 14,
+              "dy_px": -9.0,
+              "mad_px": 2.0,
+              "dz": 0.02372592728844616
+            },
+            "Wispy": {
+              "columns": 22,
+              "dy_px": -9.0,
+              "mad_px": 2.0,
+              "dz": 0.02372592728844616
+            }
+          }
+        },
+        "hairline": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 122021,
+          "model_pixels": 120423,
+          "valid_pixels": 209337,
+          "missing": 11250,
+          "outside": 9652,
+          "target_center_px": [
+            394.0093057752354,
+            297.31986707206136
+          ],
+          "model_center_px": [
+            396.1846283517268,
+            306.4129568271842
+          ],
+          "delta_px": [
+            -2.1753225764913964,
+            -9.093089755122833
+          ],
+          "iou": 0.8412582685896122,
+          "center_px": 9.349668957054735,
+          "contour_px": 9.677807636640406,
+          "p95_px": 36.81564331054683,
+          "f1": 0.19550196368443218,
+          "defects": [
+            {
+              "kind": "missing",
+              "box": [
+                199,
+                2,
+                200,
+                42
+              ],
+              "area": 2869,
+              "at": [
+                211,
+                13
+              ],
+              "gap_px": 13.601,
+              "mass": 18610.37,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                18,
+                329,
+                29,
+                88
+              ],
+              "area": 959,
+              "at": [
+                26,
+                354
+              ],
+              "gap_px": 26.833,
+              "mass": 15467.75,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                471,
+                265,
+                47,
+                78
+              ],
+              "area": 1056,
+              "at": [
+                507,
+                322
+              ],
+              "gap_px": 21.095,
+              "mass": 9055.12,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                153,
+                409,
+                41,
+                32
+              ],
+              "area": 772,
+              "at": [
+                175,
+                420
+              ],
+              "gap_px": 22.204,
+              "mass": 7653.89,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                72,
+                20,
+                99,
+                113
+              ],
+              "area": 1143,
+              "at": [
+                155,
+                27
+              ],
+              "gap_px": 16.492,
+              "mass": 7507.09,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                330,
+                182,
+                41,
+                62
+              ],
+              "area": 758,
+              "at": [
+                354,
+                222
+              ],
+              "gap_px": 11.662,
+              "mass": 4254.03,
+              "visible_piece": "Hair.RightArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                35,
+                376,
+                26,
+                47
+              ],
+              "area": 596,
+              "at": [
+                42,
+                401
+              ],
+              "gap_px": 12.53,
+              "mass": 3929.91,
+              "visible_piece": "Hair.Curl2-01"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                420,
+                327,
+                25,
+                114
+              ],
+              "area": 813,
+              "at": [
+                435,
+                343
+              ],
+              "gap_px": 10.0,
+              "mass": 3848.85,
+              "visible_piece": "Hair.L.Tendril"
+            }
+          ],
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.838915531293601,
+              "center_px": 9.952585878087733,
+              "contour_px": 9.740920972676246
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.839257068568344,
+              "center_px": 9.666282219669874,
+              "contour_px": 9.74476687387569
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8406796205350334,
+              "center_px": 9.157350818563335,
+              "contour_px": 9.742565055573042
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8408910891089109,
+              "center_px": 9.640539477368085,
+              "contour_px": 9.679043547346964
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8412582685896122,
+              "center_px": 9.349668957054735,
+              "contour_px": 9.677807636640406
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8426549454567616,
+              "center_px": 8.80809897837484,
+              "contour_px": 9.677134450709485
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8418902615946123,
+              "center_px": 9.508494454753253,
+              "contour_px": 9.652709451792429
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.842455947975206,
+              "center_px": 9.214560762054353,
+              "contour_px": 9.640931452083946
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8440531662974563,
+              "center_px": 8.646109647973839,
+              "contour_px": 9.631904394414473
+            }
+          ],
+          "outside_owners": {
+            "Hair.L.Tendril": 1134,
+            "Hair.R.Loop1": 1070,
+            "Hair.LeftArc": 654,
+            "Hair.Crest": 653,
+            "Hair.RightArc": 623,
+            "Hair.Wispy": 579,
+            "Hair.Curl1-02": 448,
+            "Hair.Curl2-01": 415
+          },
+          "missing_owners": {
+            "(background)": 9270,
+            "Face.Head": 677,
+            "Face.L.Ear.Shell": 271,
+            "Face.L.Ear.Drop.Jewel": 189,
+            "Face.L.Ear.Drop.Hoop": 167,
+            "Face.R.Ear.Drop.Jewel": 151,
+            "Face.R.Ear.Drop.Hoop": 144,
+            "Face.L.Ear.Drop.Rim": 90
+          }
+        }
+      },
+      "visibility": [
+        {
+          "yaw": -60,
+          "side": "L",
+          "bare": 228,
+          "visible": 25,
+          "ratio": 0.10965,
+          "blocked": {
+            "Hair.Crest": 163,
+            "Hair.Parting": 40
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -60,
+          "side": "R",
+          "bare": 2676,
+          "visible": 2676,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "L",
+          "bare": 700,
+          "visible": 617,
+          "ratio": 0.88143,
+          "blocked": {
+            "Hair.Crest": 52,
+            "Hair.Wispy": 31
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "R",
+          "bare": 2918,
+          "visible": 2918,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "L",
+          "bare": 1132,
+          "visible": 1132,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "R",
+          "bare": 2973,
+          "visible": 2973,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "L",
+          "bare": 1443,
+          "visible": 1443,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "R",
+          "bare": 2947,
+          "visible": 2947,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "L",
+          "bare": 2412,
+          "visible": 2412,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "R",
+          "bare": 2444,
+          "visible": 2443,
+          "ratio": 0.99959,
+          "blocked": {
+            "Hair.LeftArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "L",
+          "bare": 2860,
+          "visible": 2859,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "R",
+          "bare": 1395,
+          "visible": 1344,
+          "ratio": 0.96344,
+          "blocked": {
+            "Hair.Crest": 50,
+            "Hair.Parting": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "L",
+          "bare": 2869,
+          "visible": 2868,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "R",
+          "bare": 1067,
+          "visible": 756,
+          "ratio": 0.70853,
+          "blocked": {
+            "Hair.Crest": 295,
+            "Hair.Parting": 16
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "L",
+          "bare": 2797,
+          "visible": 2796,
+          "ratio": 0.99964,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "R",
+          "bare": 614,
+          "visible": 15,
+          "ratio": 0.02443,
+          "blocked": {
+            "Hair.Crest": 597,
+            "Hair.Parting": 2
+          },
+          "status": "review"
+        },
+        {
+          "yaw": 60,
+          "side": "L",
+          "bare": 2536,
+          "visible": 2536,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 60,
+          "side": "R",
+          "bare": 190,
+          "visible": 111,
+          "ratio": 0.58421,
+          "blocked": {
+            "Hair.Crest": 36,
+            "Hair.Parting": 43
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 542,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Comma": 33,
+            "Hair.Crest": 509
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 2388,
+          "visible": 1991,
+          "ratio": 0.83375,
+          "blocked": {
+            "Hair.LeftArc": 20,
+            "Hair.R.Feather": 377
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 2286,
+          "visible": 2002,
+          "ratio": 0.87577,
+          "blocked": {
+            "Hair.L.Feather": 253,
+            "Hair.RightArc": 31
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 486,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 486
+          },
+          "status": "review"
+        }
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "blocked": [],
+      "eligible": false,
+      "reasons": [
+        "rig_hierarchy_changed"
+      ],
+      "files": {
+        "face.ids.png": "7d9459a82b4b7d0e9c6fd55641d76a96b492c7d76658b45de9d525e231ddbaf9",
+        "face.preview.png": "db7fb2c716f2af87d506250516a46f5fb0c76c55e46dfd16751575a603da922a",
+        "fringe.diff.png": "cb62c4afbd8e36e3142a74d2109d8f47d23a1f74dab25dd1edd70c02df24449e",
+        "fringe.model.png": "2d6bca731451e725ca3a353dc162c37ceec213de8c4a7ecf41ab97d1c08498ed",
+        "hairline.diff.png": "d9d222a5c9975015d5e9ecfaa4e593b64ce032f34065ce6cadb8fb3bdcae94ca",
+        "hairline.model.png": "1d463de9006b5a591d56b80cef8e0ccc3803a40bc3a2f03907df04082c338233",
+        "inspection.json": "175701f611b09f61b93b13ccd5eb8c9d0bc0c0c5e422d5662c68474de870728e",
+        "pieces.json": "b69a7408b3596968ff19411848edcebeddc277a75d7966e24945c7adcd72d0c8",
+        "recipe.json": "f0c3a56f7b183fa7d6de3693395c17a71dd11f8e04aec3a4a0d87605c54e54d5"
+      },
+      "rig": {
+        "preserve": true,
+        "parents": {
+          "Root": null,
+          "Hips": "Root",
+          "Spine": "Hips",
+          "Chest": "Spine",
+          "Neck": "Chest",
+          "Head": "Neck",
+          "Shoulder.L": "Chest",
+          "UpperArm.L": "Shoulder.L",
+          "Forearm.L": "UpperArm.L",
+          "Hand.L": "Forearm.L",
+          "Thumb.01.L": "Hand.L",
+          "Thumb.02.L": "Thumb.01.L",
+          "Thumb.03.L": "Thumb.02.L",
+          "Index.01.L": "Hand.L",
+          "Index.02.L": "Index.01.L",
+          "Index.03.L": "Index.02.L",
+          "Middle.01.L": "Hand.L",
+          "Middle.02.L": "Middle.01.L",
+          "Middle.03.L": "Middle.02.L",
+          "Ring.01.L": "Hand.L",
+          "Ring.02.L": "Ring.01.L",
+          "Ring.03.L": "Ring.02.L",
+          "Little.01.L": "Hand.L",
+          "Little.02.L": "Little.01.L",
+          "Little.03.L": "Little.02.L",
+          "Thigh.L": "Hips",
+          "Shin.L": "Thigh.L",
+          "Foot.L": "Shin.L",
+          "Shoulder.R": "Chest",
+          "UpperArm.R": "Shoulder.R",
+          "Forearm.R": "UpperArm.R",
+          "Hand.R": "Forearm.R",
+          "Thumb.01.R": "Hand.R",
+          "Thumb.02.R": "Thumb.01.R",
+          "Thumb.03.R": "Thumb.02.R",
+          "Index.01.R": "Hand.R",
+          "Index.02.R": "Index.01.R",
+          "Index.03.R": "Index.02.R",
+          "Middle.01.R": "Hand.R",
+          "Middle.02.R": "Middle.01.R",
+          "Middle.03.R": "Middle.02.R",
+          "Ring.01.R": "Hand.R",
+          "Ring.02.R": "Ring.01.R",
+          "Ring.03.R": "Ring.02.R",
+          "Little.01.R": "Hand.R",
+          "Little.02.R": "Little.01.R",
+          "Little.03.R": "Little.02.R",
+          "Thigh.R": "Hips",
+          "Shin.R": "Thigh.R",
+          "Foot.R": "Shin.R",
+          "Skirt.01.A": "Hips",
+          "Skirt.01.B": "Skirt.01.A",
+          "Skirt.02.A": "Hips",
+          "Skirt.02.B": "Skirt.02.A",
+          "Skirt.03.A": "Hips",
+          "Skirt.03.B": "Skirt.03.A",
+          "Skirt.04.A": "Hips",
+          "Skirt.04.B": "Skirt.04.A",
+          "Skirt.05.A": "Hips",
+          "Skirt.05.B": "Skirt.05.A",
+          "Skirt.06.A": "Hips",
+          "Skirt.06.B": "Skirt.06.A",
+          "Skirt.07.A": "Hips",
+          "Skirt.07.B": "Skirt.07.A",
+          "Skirt.08.A": "Hips",
+          "Skirt.08.B": "Skirt.08.A",
+          "Hair.Curl1-01.A": "Head",
+          "Hair.Curl1-01.B": "Hair.Curl1-01.A",
+          "Hair.Curl1-02.A": "Head",
+          "Hair.Curl1-02.B": "Hair.Curl1-02.A",
+          "Hair.Curl1-03.A": "Head",
+          "Hair.Curl1-03.B": "Hair.Curl1-03.A",
+          "Hair.Curl1-04.A": "Head",
+          "Hair.Curl1-04.B": "Hair.Curl1-04.A",
+          "Hair.Curl1-05.A": "Head",
+          "Hair.Curl1-05.B": "Hair.Curl1-05.A",
+          "Hair.Curl1-06.A": "Head",
+          "Hair.Curl1-06.B": "Hair.Curl1-06.A",
+          "Hair.Curl1-07.A": "Head",
+          "Hair.Curl1-07.B": "Hair.Curl1-07.A",
+          "Hair.Curl1-08.A": "Head",
+          "Hair.Curl1-08.B": "Hair.Curl1-08.A",
+          "Hair.Curl2-01.A": "Head",
+          "Hair.Curl2-01.B": "Hair.Curl2-01.A",
+          "Hair.Curl2-02.A": "Head",
+          "Hair.Curl2-02.B": "Hair.Curl2-02.A",
+          "Hair.Curl2-03.A": "Head",
+          "Hair.Curl2-03.B": "Hair.Curl2-03.A",
+          "Hair.Curl2-04.A": "Head",
+          "Hair.Curl2-04.B": "Hair.Curl2-04.A",
+          "Hair.Curl2-05.A": "Head",
+          "Hair.Curl2-05.B": "Hair.Curl2-05.A",
+          "Hair.Curl2-06.A": "Head",
+          "Hair.Curl2-06.B": "Hair.Curl2-06.A",
+          "Hair.Curl2-07.A": "Head",
+          "Hair.Curl2-07.B": "Hair.Curl2-07.A",
+          "Hair.R.Loop1.A": "Head",
+          "Hair.R.Loop1.B": "Hair.R.Loop1.A",
+          "Hair.R.Loop2.A": "Head",
+          "Hair.R.Loop2.B": "Hair.R.Loop2.A",
+          "Hair.R.Loop3.A": "Head",
+          "Hair.R.Loop3.B": "Hair.R.Loop3.A",
+          "Hair.R.Flyaway.A": "Head",
+          "Hair.R.Flyaway.B": "Hair.R.Flyaway.A",
+          "Hair.R.Tendril.A": "Head",
+          "Hair.R.Tendril.B": "Hair.R.Tendril.A",
+          "Hair.L.Loop1.A": "Head",
+          "Hair.L.Loop1.B": "Hair.L.Loop1.A",
+          "Hair.L.Loop2.A": "Head",
+          "Hair.L.Loop2.B": "Hair.L.Loop2.A",
+          "Hair.L.Loop3.A": "Head",
+          "Hair.L.Loop3.B": "Hair.L.Loop3.A",
+          "Hair.L.Flyaway.A": "Head",
+          "Hair.L.Flyaway.B": "Hair.L.Flyaway.A",
+          "Hair.L.Tendril.A": "Head",
+          "Hair.L.Tendril.B": "Hair.L.Tendril.A",
+          "Hair.Back1.A": "Head",
+          "Hair.Back1.B": "Hair.Back1.A",
+          "Hair.Back2.A": "Head",
+          "Hair.Back2.B": "Hair.Back2.A",
+          "Hair.Back3.A": "Head",
+          "Hair.Back3.B": "Hair.Back3.A",
+          "Hair.Back4.A": "Head",
+          "Hair.Back4.B": "Hair.Back4.A",
+          "Hair.Back5.A": "Head",
+          "Hair.Back5.B": "Hair.Back5.A",
+          "Hair.Back6.A": "Head",
+          "Hair.Back6.B": "Hair.Back6.A",
+          "Hair.Back7.A": "Head",
+          "Hair.Back7.B": "Hair.Back7.A",
+          "Hair.R.Roll4.A": "Head",
+          "Hair.R.Roll4.B": "Hair.R.Roll4.A",
+          "Hair.R.Roll5.A": "Head",
+          "Hair.R.Roll5.B": "Hair.R.Roll5.A",
+          "Hair.R.BehindEar.A": "Head",
+          "Hair.R.BehindEar.B": "Hair.R.BehindEar.A",
+          "Hair.L.Roll4.A": "Head",
+          "Hair.L.Roll4.B": "Hair.L.Roll4.A",
+          "Hair.L.Roll5.A": "Head",
+          "Hair.L.Roll5.B": "Hair.L.Roll5.A",
+          "Hair.L.BehindEar.A": "Head",
+          "Hair.L.BehindEar.B": "Hair.L.BehindEar.A",
+          "Pendant.L": "Head",
+          "Pendant.R": "Head"
+        }
+      },
+      "stability": {
+        "nominal": true,
+        "passes": 9,
+        "total": 9,
+        "reasons": {},
+        "example_failure": null
+      },
+      "rig_delta": {
+        "status": "changed",
+        "added": [],
+        "removed": [
+          "Hair.Crest.A",
+          "Hair.Crest.B"
+        ],
+        "reparented": {}
+      },
+      "comparisons": [
+        {
+          "against": "base",
+          "reasons": [],
+          "delta": {
+            "fringe": {
+              "gain_px": 1.08913117379549,
+              "delta_iou": 0.02461821315820356
+            },
+            "hairline": {
+              "gain_px": 0.23191278118571645,
+              "delta_iou": 0.0037153535425001882
+            }
+          },
+          "max_visibility_loss": 0.0,
+          "mean_gain_units": 0.0028661346678828686
+        }
+      ]
+    },
+    {
+      "id": "r1-quarter",
+      "recipe_id": "0affb07f242e41062221339385c7c7c70e8ece4c44ef354cdb2d873880ad4fcb",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0.001216,
+                0,
+                0.012316
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                -0.002987,
+                0,
+                0.00149
+              ]
+            }
+          }
+        }
+      },
+      "targets": {
+        "fringe": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 16807,
+          "model_pixels": 18966,
+          "valid_pixels": 25060,
+          "missing": 620,
+          "outside": 2779,
+          "target_center_px": [
+            382.9956863211757,
+            314.6900398643422
+          ],
+          "model_center_px": [
+            386.1359801750501,
+            317.6278076558051
+          ],
+          "delta_px": [
+            -3.140293853874425,
+            -2.937767791462875
+          ],
+          "iou": 0.8264576738486674,
+          "center_px": 4.300223841294561,
+          "contour_px": 6.5967280492293945,
+          "p95_px": 22.032915592193604,
+          "f1": 0.2135124918382075,
+          "defects": [
+            {
+              "kind": "outside",
+              "box": [
+                19,
+                34,
+                23,
+                44
+              ],
+              "area": 482,
+              "at": [
+                33,
+                68
+              ],
+              "gap_px": 11.662,
+              "mass": 2729.76,
+              "visible_piece": "Hair.LeftArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                152,
+                11,
+                25,
+                62
+              ],
+              "area": 494,
+              "at": [
+                166,
+                35
+              ],
+              "gap_px": 11.402,
+              "mass": 2491.18,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                100,
+                99,
+                29,
+                69
+              ],
+              "area": 426,
+              "at": [
+                116,
+                167
+              ],
+              "gap_px": 10.44,
+              "mass": 1851.8,
+              "visible_piece": "Hair.Parting"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                52,
+                88,
+                19,
+                50
+              ],
+              "area": 242,
+              "at": [
+                57,
+                114
+              ],
+              "gap_px": 7.616,
+              "mass": 1072.73,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                71,
+                158,
+                24,
+                21
+              ],
+              "area": 177,
+              "at": [
+                79,
+                172
+              ],
+              "gap_px": 9.22,
+              "mass": 828.97,
+              "visible_piece": "Hair.Crest"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                62,
+                161,
+                9,
+                16
+              ],
+              "area": 40,
+              "at": [
+                62,
+                175
+              ],
+              "gap_px": 9.0,
+              "mass": 216.37,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                112,
+                141,
+                8,
+                13
+              ],
+              "area": 32,
+              "at": [
+                114,
+                150
+              ],
+              "gap_px": 6.325,
+              "mass": 136.13,
+              "visible_piece": "Face.Head"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                45,
+                63,
+                4,
+                15
+              ],
+              "area": 23,
+              "at": [
+                46,
+                73
+              ],
+              "gap_px": 4.0,
+              "mass": 68.96,
+              "visible_piece": "Face.Head"
+            }
+          ],
+          "flow": {
+            "Crest": {
+              "method": "lucas_kanade",
+              "tracks": 7,
+              "inliers": 7,
+              "delta_px": [
+                0.8370513916015625,
+                -14.422882080078125
+              ],
+              "spread_px": 0.9893016815185547,
+              "reverse_px": 0.6067122220993042,
+              "start_px": [
+                72.0,
+                171.0
+              ]
+            },
+            "Wispy": {
+              "method": "normal",
+              "tracks": 40,
+              "inliers": 30,
+              "delta_px": [
+                -3.200160098165115,
+                -1.3256167813138866
+              ],
+              "spread_px": 0.57582431065752,
+              "reverse_px": 0.5,
+              "start_px": [
+                137.5,
+                124.5
+              ],
+              "axis": [
+                0.923872686888486,
+                0.3826999587424195
+              ]
+            }
+          },
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8117894089931373,
+              "center_px": 4.787909872631738,
+              "contour_px": 7.151530776306803
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8162984130224014,
+              "center_px": 4.46310359122157,
+              "contour_px": 6.925411732058194
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.820322945592924,
+              "center_px": 4.1583856194458555,
+              "contour_px": 6.693839710503488
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8221185876082612,
+              "center_px": 4.6319051456998315,
+              "contour_px": 6.824589554737112
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8264576738486674,
+              "center_px": 4.300223841294561,
+              "contour_px": 6.5967280492293945
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.830220713073005,
+              "center_px": 3.9859050581455975,
+              "contour_px": 6.360819109174478
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8340407909721503,
+              "center_px": 4.391165512122606,
+              "contour_px": 6.511000170724172
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.837982777290775,
+              "center_px": 4.053335311401052,
+              "contour_px": 6.276350072232432
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8416376578168027,
+              "center_px": 3.7255871285156728,
+              "contour_px": 6.02731778595446
+            }
+          ],
+          "outside_owners": {
+            "Hair.Crest": 886,
+            "Hair.Wispy": 673,
+            "Hair.LeftArc": 654,
+            "Hair.RightArc": 270,
+            "Hair.Parting": 222,
+            "Hair.Cap": 74
+          },
+          "missing_owners": {
+            "Face.Head": 564,
+            "Face.R.Eye.Brow": 56
+          },
+          "fringe": {
+            "Crest": {
+              "columns": 14,
+              "dy_px": -13.0,
+              "mad_px": 3.0,
+              "dz": 0.0342707838610889
+            },
+            "Wispy": {
+              "columns": 21,
+              "dy_px": -12.0,
+              "mad_px": 2.0,
+              "dz": 0.03163456971792822
+            }
+          }
+        },
+        "hairline": {
+          "status": "measured",
+          "issues": [],
+          "warnings": [
+            "target_clipped",
+            "model_clipped"
+          ],
+          "target_pixels": 122021,
+          "model_pixels": 120681,
+          "valid_pixels": 209337,
+          "missing": 11257,
+          "outside": 9917,
+          "target_center_px": [
+            394.0093057752354,
+            297.31986707206136
+          ],
+          "model_center_px": [
+            396.20692983982565,
+            306.59660178487087
+          ],
+          "delta_px": [
+            -2.1976240645902294,
+            -9.276734712809514
+          ],
+          "iou": 0.8395155300216769,
+          "center_px": 9.533486165150244,
+          "contour_px": 9.793390811362938,
+          "p95_px": 36.81564331054683,
+          "f1": 0.19370936477891756,
+          "defects": [
+            {
+              "kind": "missing",
+              "box": [
+                199,
+                2,
+                200,
+                42
+              ],
+              "area": 2869,
+              "at": [
+                211,
+                13
+              ],
+              "gap_px": 13.601,
+              "mass": 18610.37,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                18,
+                329,
+                29,
+                88
+              ],
+              "area": 959,
+              "at": [
+                26,
+                354
+              ],
+              "gap_px": 26.833,
+              "mass": 15467.75,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                471,
+                265,
+                47,
+                78
+              ],
+              "area": 1056,
+              "at": [
+                507,
+                322
+              ],
+              "gap_px": 21.095,
+              "mass": 9055.12,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                153,
+                409,
+                41,
+                32
+              ],
+              "area": 772,
+              "at": [
+                175,
+                420
+              ],
+              "gap_px": 22.204,
+              "mass": 7653.89,
+              "visible_piece": "Hair.Cap"
+            },
+            {
+              "kind": "missing",
+              "box": [
+                72,
+                20,
+                99,
+                113
+              ],
+              "area": 1143,
+              "at": [
+                155,
+                27
+              ],
+              "gap_px": 16.492,
+              "mass": 7507.09,
+              "visible_piece": "(background)"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                330,
+                182,
+                41,
+                62
+              ],
+              "area": 789,
+              "at": [
+                354,
+                222
+              ],
+              "gap_px": 11.662,
+              "mass": 4427.05,
+              "visible_piece": "Hair.RightArc"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                35,
+                376,
+                26,
+                47
+              ],
+              "area": 596,
+              "at": [
+                42,
+                401
+              ],
+              "gap_px": 12.53,
+              "mass": 3929.91,
+              "visible_piece": "Hair.Curl2-01"
+            },
+            {
+              "kind": "outside",
+              "box": [
+                420,
+                327,
+                25,
+                114
+              ],
+              "area": 813,
+              "at": [
+                435,
+                343
+              ],
+              "gap_px": 10.0,
+              "mass": 3848.85,
+              "visible_piece": "Hair.L.Tendril"
+            }
+          ],
+          "shifts": [
+            {
+              "offset": [
+                -1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8370983572879653,
+              "center_px": 10.13290486648889,
+              "contour_px": 9.855853286580055
+            },
+            {
+              "offset": [
+                -1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8374658573596359,
+              "center_px": 9.845097800744012,
+              "contour_px": 9.858077909517686
+            },
+            {
+              "offset": [
+                -1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8388940470935631,
+              "center_px": 9.334882584030424,
+              "contour_px": 9.856507351988999
+            },
+            {
+              "offset": [
+                0,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8391085910600683,
+              "center_px": 9.825792394259196,
+              "contour_px": 9.79593431983858
+            },
+            {
+              "offset": [
+                0,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8395155300216769,
+              "center_px": 9.533486165150244,
+              "contour_px": 9.793390811362938
+            },
+            {
+              "offset": [
+                0,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8409320713118181,
+              "center_px": 8.991531940757962,
+              "contour_px": 9.789915123850008
+            },
+            {
+              "offset": [
+                1,
+                -1
+              ],
+              "status": "measured",
+              "iou": 0.8401432599253219,
+              "center_px": 9.69532336911021,
+              "contour_px": 9.772513487742732
+            },
+            {
+              "offset": [
+                1,
+                0
+              ],
+              "status": "measured",
+              "iou": 0.8407481152723736,
+              "center_px": 9.399910494482086,
+              "contour_px": 9.758614819268736
+            },
+            {
+              "offset": [
+                1,
+                1
+              ],
+              "status": "measured",
+              "iou": 0.8423929616979751,
+              "center_px": 8.831666311349492,
+              "contour_px": 9.744999587446525
+            }
+          ],
+          "outside_owners": {
+            "Hair.L.Tendril": 1134,
+            "Hair.R.Loop1": 1070,
+            "Hair.Crest": 896,
+            "Hair.Wispy": 673,
+            "Hair.LeftArc": 654,
+            "Hair.RightArc": 619,
+            "Hair.Curl1-02": 448,
+            "Hair.Curl2-01": 415
+          },
+          "missing_owners": {
+            "(background)": 9270,
+            "Face.Head": 684,
+            "Face.L.Ear.Shell": 271,
+            "Face.L.Ear.Drop.Jewel": 189,
+            "Face.L.Ear.Drop.Hoop": 167,
+            "Face.R.Ear.Drop.Jewel": 151,
+            "Face.R.Ear.Drop.Hoop": 144,
+            "Face.L.Ear.Drop.Rim": 90
+          }
+        }
+      },
+      "visibility": [
+        {
+          "yaw": -60,
+          "side": "L",
+          "bare": 228,
+          "visible": 23,
+          "ratio": 0.10088,
+          "blocked": {
+            "Hair.Crest": 193,
+            "Hair.Parting": 11,
+            "Hair.Wispy": 1
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -60,
+          "side": "R",
+          "bare": 2676,
+          "visible": 2676,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "L",
+          "bare": 700,
+          "visible": 566,
+          "ratio": 0.80857,
+          "blocked": {
+            "Hair.Crest": 124,
+            "Hair.Wispy": 10
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": -45,
+          "side": "R",
+          "bare": 2918,
+          "visible": 2918,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "L",
+          "bare": 1132,
+          "visible": 1132,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -35,
+          "side": "R",
+          "bare": 2973,
+          "visible": 2973,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "L",
+          "bare": 1443,
+          "visible": 1443,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": -28,
+          "side": "R",
+          "bare": 2947,
+          "visible": 2947,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "L",
+          "bare": 2412,
+          "visible": 2412,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 0,
+          "side": "R",
+          "bare": 2444,
+          "visible": 2443,
+          "ratio": 0.99959,
+          "blocked": {
+            "Hair.LeftArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "L",
+          "bare": 2860,
+          "visible": 2859,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 28,
+          "side": "R",
+          "bare": 1395,
+          "visible": 1315,
+          "ratio": 0.94265,
+          "blocked": {
+            "Hair.Crest": 80
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "L",
+          "bare": 2869,
+          "visible": 2868,
+          "ratio": 0.99965,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 35,
+          "side": "R",
+          "bare": 1067,
+          "visible": 723,
+          "ratio": 0.6776,
+          "blocked": {
+            "Hair.Crest": 341,
+            "Hair.Parting": 3
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "L",
+          "bare": 2797,
+          "visible": 2796,
+          "ratio": 0.99964,
+          "blocked": {
+            "Hair.RightArc": 1
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "side": "R",
+          "bare": 614,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 614
+          },
+          "status": "review"
+        },
+        {
+          "yaw": 60,
+          "side": "L",
+          "bare": 2536,
+          "visible": 2536,
+          "ratio": 1.0,
+          "blocked": {},
+          "status": "visible"
+        },
+        {
+          "yaw": 60,
+          "side": "R",
+          "bare": 190,
+          "visible": 71,
+          "ratio": 0.37368,
+          "blocked": {
+            "Hair.Crest": 76,
+            "Hair.Parting": 43
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 542,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Comma": 33,
+            "Hair.Crest": 509
+          },
+          "status": "review"
+        },
+        {
+          "yaw": -45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 2388,
+          "visible": 1991,
+          "ratio": 0.83375,
+          "blocked": {
+            "Hair.LeftArc": 20,
+            "Hair.R.Feather": 377
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "L",
+          "bare": 2286,
+          "visible": 2002,
+          "ratio": 0.87577,
+          "blocked": {
+            "Hair.L.Feather": 253,
+            "Hair.RightArc": 31
+          },
+          "status": "visible"
+        },
+        {
+          "yaw": 45,
+          "pitch": 35,
+          "side": "R",
+          "bare": 486,
+          "visible": 0,
+          "ratio": 0.0,
+          "blocked": {
+            "Hair.Crest": 486
+          },
+          "status": "review"
+        }
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "blocked": [],
+      "eligible": true,
+      "reasons": [],
+      "files": {
+        "face.ids.png": "6e2cb1be31865fb98c3301f55d7e2bcd9d765f3e215682620143be3f040a5435",
+        "face.preview.png": "0a8b1a7c4391297045027b33830ff983c6094b50d05782b6dd98794d6619e6f3",
+        "fringe.diff.png": "4ceea94427623c81f66e353dbb6fe69bf3e77c0dfa208a2cb33a4a0f9c44f3a2",
+        "fringe.model.png": "3eb3bce491698b7269d51358ff4cdb1cd4177ad1c17eafddfe07d89b8f96bb83",
+        "hairline.diff.png": "f1724ad90b886e800a38ee1324f4a067f1f8cf9fdfc7643abffdcdecaf634e9b",
+        "hairline.model.png": "ca956d030d596846c4b8ba0a32f7b07341f5e7f4850575c27515a4be4e1bcdab",
+        "inspection.json": "e8f8cedf5b47d29155b1b7d41013e6789696cfa6b25792ed7b4733cb745073a8",
+        "pieces.json": "b69a7408b3596968ff19411848edcebeddc277a75d7966e24945c7adcd72d0c8",
+        "recipe.json": "be80aed738ac0d5945f295d689acf4f0ac7c0e0c0f31137bdce0ef72e5e76b32"
+      },
+      "rig": {
+        "preserve": true,
+        "parents": {
+          "Root": null,
+          "Hips": "Root",
+          "Spine": "Hips",
+          "Chest": "Spine",
+          "Neck": "Chest",
+          "Head": "Neck",
+          "Shoulder.L": "Chest",
+          "UpperArm.L": "Shoulder.L",
+          "Forearm.L": "UpperArm.L",
+          "Hand.L": "Forearm.L",
+          "Thumb.01.L": "Hand.L",
+          "Thumb.02.L": "Thumb.01.L",
+          "Thumb.03.L": "Thumb.02.L",
+          "Index.01.L": "Hand.L",
+          "Index.02.L": "Index.01.L",
+          "Index.03.L": "Index.02.L",
+          "Middle.01.L": "Hand.L",
+          "Middle.02.L": "Middle.01.L",
+          "Middle.03.L": "Middle.02.L",
+          "Ring.01.L": "Hand.L",
+          "Ring.02.L": "Ring.01.L",
+          "Ring.03.L": "Ring.02.L",
+          "Little.01.L": "Hand.L",
+          "Little.02.L": "Little.01.L",
+          "Little.03.L": "Little.02.L",
+          "Thigh.L": "Hips",
+          "Shin.L": "Thigh.L",
+          "Foot.L": "Shin.L",
+          "Shoulder.R": "Chest",
+          "UpperArm.R": "Shoulder.R",
+          "Forearm.R": "UpperArm.R",
+          "Hand.R": "Forearm.R",
+          "Thumb.01.R": "Hand.R",
+          "Thumb.02.R": "Thumb.01.R",
+          "Thumb.03.R": "Thumb.02.R",
+          "Index.01.R": "Hand.R",
+          "Index.02.R": "Index.01.R",
+          "Index.03.R": "Index.02.R",
+          "Middle.01.R": "Hand.R",
+          "Middle.02.R": "Middle.01.R",
+          "Middle.03.R": "Middle.02.R",
+          "Ring.01.R": "Hand.R",
+          "Ring.02.R": "Ring.01.R",
+          "Ring.03.R": "Ring.02.R",
+          "Little.01.R": "Hand.R",
+          "Little.02.R": "Little.01.R",
+          "Little.03.R": "Little.02.R",
+          "Thigh.R": "Hips",
+          "Shin.R": "Thigh.R",
+          "Foot.R": "Shin.R",
+          "Skirt.01.A": "Hips",
+          "Skirt.01.B": "Skirt.01.A",
+          "Skirt.02.A": "Hips",
+          "Skirt.02.B": "Skirt.02.A",
+          "Skirt.03.A": "Hips",
+          "Skirt.03.B": "Skirt.03.A",
+          "Skirt.04.A": "Hips",
+          "Skirt.04.B": "Skirt.04.A",
+          "Skirt.05.A": "Hips",
+          "Skirt.05.B": "Skirt.05.A",
+          "Skirt.06.A": "Hips",
+          "Skirt.06.B": "Skirt.06.A",
+          "Skirt.07.A": "Hips",
+          "Skirt.07.B": "Skirt.07.A",
+          "Skirt.08.A": "Hips",
+          "Skirt.08.B": "Skirt.08.A",
+          "Hair.Curl1-01.A": "Head",
+          "Hair.Curl1-01.B": "Hair.Curl1-01.A",
+          "Hair.Curl1-02.A": "Head",
+          "Hair.Curl1-02.B": "Hair.Curl1-02.A",
+          "Hair.Curl1-03.A": "Head",
+          "Hair.Curl1-03.B": "Hair.Curl1-03.A",
+          "Hair.Curl1-04.A": "Head",
+          "Hair.Curl1-04.B": "Hair.Curl1-04.A",
+          "Hair.Curl1-05.A": "Head",
+          "Hair.Curl1-05.B": "Hair.Curl1-05.A",
+          "Hair.Curl1-06.A": "Head",
+          "Hair.Curl1-06.B": "Hair.Curl1-06.A",
+          "Hair.Curl1-07.A": "Head",
+          "Hair.Curl1-07.B": "Hair.Curl1-07.A",
+          "Hair.Curl1-08.A": "Head",
+          "Hair.Curl1-08.B": "Hair.Curl1-08.A",
+          "Hair.Curl2-01.A": "Head",
+          "Hair.Curl2-01.B": "Hair.Curl2-01.A",
+          "Hair.Curl2-02.A": "Head",
+          "Hair.Curl2-02.B": "Hair.Curl2-02.A",
+          "Hair.Curl2-03.A": "Head",
+          "Hair.Curl2-03.B": "Hair.Curl2-03.A",
+          "Hair.Curl2-04.A": "Head",
+          "Hair.Curl2-04.B": "Hair.Curl2-04.A",
+          "Hair.Curl2-05.A": "Head",
+          "Hair.Curl2-05.B": "Hair.Curl2-05.A",
+          "Hair.Curl2-06.A": "Head",
+          "Hair.Curl2-06.B": "Hair.Curl2-06.A",
+          "Hair.Curl2-07.A": "Head",
+          "Hair.Curl2-07.B": "Hair.Curl2-07.A",
+          "Hair.R.Loop1.A": "Head",
+          "Hair.R.Loop1.B": "Hair.R.Loop1.A",
+          "Hair.R.Loop2.A": "Head",
+          "Hair.R.Loop2.B": "Hair.R.Loop2.A",
+          "Hair.R.Loop3.A": "Head",
+          "Hair.R.Loop3.B": "Hair.R.Loop3.A",
+          "Hair.R.Flyaway.A": "Head",
+          "Hair.R.Flyaway.B": "Hair.R.Flyaway.A",
+          "Hair.R.Tendril.A": "Head",
+          "Hair.R.Tendril.B": "Hair.R.Tendril.A",
+          "Hair.L.Loop1.A": "Head",
+          "Hair.L.Loop1.B": "Hair.L.Loop1.A",
+          "Hair.L.Loop2.A": "Head",
+          "Hair.L.Loop2.B": "Hair.L.Loop2.A",
+          "Hair.L.Loop3.A": "Head",
+          "Hair.L.Loop3.B": "Hair.L.Loop3.A",
+          "Hair.L.Flyaway.A": "Head",
+          "Hair.L.Flyaway.B": "Hair.L.Flyaway.A",
+          "Hair.L.Tendril.A": "Head",
+          "Hair.L.Tendril.B": "Hair.L.Tendril.A",
+          "Hair.Back1.A": "Head",
+          "Hair.Back1.B": "Hair.Back1.A",
+          "Hair.Back2.A": "Head",
+          "Hair.Back2.B": "Hair.Back2.A",
+          "Hair.Back3.A": "Head",
+          "Hair.Back3.B": "Hair.Back3.A",
+          "Hair.Back4.A": "Head",
+          "Hair.Back4.B": "Hair.Back4.A",
+          "Hair.Back5.A": "Head",
+          "Hair.Back5.B": "Hair.Back5.A",
+          "Hair.Back6.A": "Head",
+          "Hair.Back6.B": "Hair.Back6.A",
+          "Hair.Back7.A": "Head",
+          "Hair.Back7.B": "Hair.Back7.A",
+          "Hair.R.Roll4.A": "Head",
+          "Hair.R.Roll4.B": "Hair.R.Roll4.A",
+          "Hair.R.Roll5.A": "Head",
+          "Hair.R.Roll5.B": "Hair.R.Roll5.A",
+          "Hair.R.BehindEar.A": "Head",
+          "Hair.R.BehindEar.B": "Hair.R.BehindEar.A",
+          "Hair.L.Roll4.A": "Head",
+          "Hair.L.Roll4.B": "Hair.L.Roll4.A",
+          "Hair.L.Roll5.A": "Head",
+          "Hair.L.Roll5.B": "Hair.L.Roll5.A",
+          "Hair.L.BehindEar.A": "Head",
+          "Hair.L.BehindEar.B": "Hair.L.BehindEar.A",
+          "Hair.Crest.A": "Head",
+          "Hair.Crest.B": "Hair.Crest.A",
+          "Pendant.L": "Head",
+          "Pendant.R": "Head"
+        }
+      },
+      "stability": {
+        "nominal": true,
+        "passes": 9,
+        "total": 9,
+        "reasons": {},
+        "example_failure": null
+      },
+      "rig_delta": {
+        "status": "same",
+        "added": [],
+        "removed": [],
+        "reparented": {}
+      },
+      "comparisons": [
+        {
+          "against": "base",
+          "reasons": [],
+          "delta": {
+            "fringe": {
+              "gain_px": 0.5442055522812179,
+              "delta_iou": 0.012920512026279862
+            },
+            "hairline": {
+              "gain_px": 0.11632960646318402,
+              "delta_iou": 0.0019726149745649124
+            }
+          },
+          "max_visibility_loss": 0.0,
+          "mean_gain_units": 0.0014321198744242578
+        }
+      ]
+    }
+  ],
+  "stop": "round_limit",
+  "selected_locks": [
+    "Crest",
+    "Wispy"
+  ],
+  "solver": "contour_flow",
+  "stability_px": 1,
+  "id": "83884f955be76dd1754515b6ed5f0c6cd43017b214cb4b5d9f3735a7f95d1466"
+}

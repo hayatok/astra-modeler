@@ -23,17 +23,25 @@ from .observe import compare, manifest, observe
 from .scene import DEFAULT_VIEWS
 
 
+def blend_path(**kwargs):
+    """Support // paths on both sides of Blender's file-path property change."""
+    options = kwargs.pop("options", {"ANIMATABLE"})
+    if "is_path_supports_blend_relative" in bpy.types.StringProperty.bl_rna.properties:
+        options = options | {"PATH_SUPPORTS_BLEND_RELATIVE"}
+    return StringProperty(options=options, **kwargs)
+
+
 def choices(keys):
     return [(k, k.capitalize(), "") for k in keys]
 
 
 class ASTRA_PG_Settings(PropertyGroup):
-    folder: StringProperty(name="Output", subtype="DIR_PATH", default="//AstraViews/")
+    folder: blend_path(name="Output", subtype="DIR_PATH", default="//AstraViews/")
     size: IntProperty(name="Pixels", min=64, max=2048, default=384)
     geometry: EnumProperty(name="Mesh", items=choices(("evaluated", "base")))
     selected: BoolProperty(name="Selected meshes only")
     view: EnumProperty(name="View", items=choices(DEFAULT_VIEWS))
-    source: StringProperty(name="Observation", subtype="DIR_PATH", options={"HIDDEN"})
+    source: blend_path(name="Observation", subtype="DIR_PATH", options={"HIDDEN"})
     baseline: StringProperty(options={"HIDDEN"})
     last: StringProperty(options={"HIDDEN"})
     token: StringProperty(options={"HIDDEN"})

@@ -180,6 +180,14 @@ def choices(row, part, plan=None, strength=1, directions=(1, -1)):
     if part not in PARTS:
         raise ValueError("Unknown part")
     if plan is not None:
+        if isinstance(plan, dict) and plan.get("format") == "astra-fit-plan-1":
+            fields = ("format", "source", "part", "report", "candidates", "id")
+            keys(plan, fields, fields, "fit plan")
+            if plan["id"] != fingerprint({k: v for k, v in plan.items() if k != "id"}):
+                raise ValueError("The Fit plan was modified. Re-run the measurement.")
+            if plan["source"] != fingerprint(row) or plan["part"] != part:
+                raise ValueError("This Fit plan belongs to another recipe or part")
+            plan = {"candidates": plan["candidates"]}
         keys(plan, ("candidates",), ("candidates",), "plan")
         specs = plan["candidates"]
         if not isinstance(specs, list) or not 1 <= len(specs) <= 6:

@@ -34,7 +34,7 @@ from .registration import align
 from .requests import analyze, retry
 from .review import inspect, view_label
 from .spec import Index, Project, identifier, read
-from .ui import choices, new_folder, show
+from .ui import blend_path, choices, new_folder, show
 from .variants import choose, preview
 
 
@@ -42,7 +42,7 @@ class ASTRA_PG_Row(PropertyGroup):
     key: StringProperty()
     title: StringProperty()
     subtitle: StringProperty()
-    path: StringProperty(subtype="FILE_PATH")
+    path: blend_path(subtype="FILE_PATH")
     prompt: StringProperty()
     names: StringProperty()
     detail: StringProperty()
@@ -50,7 +50,7 @@ class ASTRA_PG_Row(PropertyGroup):
 
 
 class ASTRA_PG_Workspace(PropertyGroup):
-    project: StringProperty(name="Project JSON", subtype="FILE_PATH")
+    project: blend_path(name="Project JSON", subtype="FILE_PATH")
     part: StringProperty(name="Part ID", default="accessory")
     label: StringProperty(name="Description")
     isolate: BoolProperty(name="Ask for a separate part")
@@ -76,18 +76,18 @@ class ASTRA_PG_Workspace(PropertyGroup):
         maxlen=63,
         description="Optional original or approved image ID. Prefer a perpendicular view to clarify depth",
     )
-    recipe: StringProperty(name="Recipe JSON", subtype="FILE_PATH")
-    variants: StringProperty(name="Preview folder", subtype="DIR_PATH")
+    recipe: blend_path(name="Recipe JSON", subtype="FILE_PATH")
+    variants: blend_path(name="Preview folder", subtype="DIR_PATH")
     choice: StringProperty(name="Choice ID")
     require_pass: BoolProperty(name="Require all checks to pass")
     sheets: CollectionProperty(type=ASTRA_PG_Row)
     items: CollectionProperty(type=ASTRA_PG_Row)
     candidates: CollectionProperty(type=ASTRA_PG_Row)
-    latest: StringProperty(name="Latest output", subtype="DIR_PATH")
+    latest: blend_path(name="Latest output", subtype="DIR_PATH")
     summary: StringProperty()
-    queue: StringProperty(name="Requests JSON", subtype="FILE_PATH")
+    queue: blend_path(name="Requests JSON", subtype="FILE_PATH")
     request: StringProperty(name="Request ID")
-    reply: StringProperty(name="Image", subtype="FILE_PATH")
+    reply: blend_path(name="Image", subtype="FILE_PATH")
     ref: StringProperty(name="Image ID", default="front")
     parent: StringProperty(name="Sheet ID")
     use_crop: BoolProperty(name="Use a region of the image")
@@ -103,7 +103,7 @@ class ASTRA_PG_Workspace(PropertyGroup):
     regions: CollectionProperty(type=ASTRA_PG_Row)
     region_path: StringProperty()
     region_sha: StringProperty()
-    meta: StringProperty(
+    meta: blend_path(
         name="Metadata JSON", subtype="FILE_PATH", description="Optional crop, markers and scope"
     )
     view: EnumProperty(

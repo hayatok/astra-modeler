@@ -21,7 +21,7 @@ from ..motion import Changes, execute
 from ..observe import fresh
 from ..projection import World
 from ..spec import Project, read
-from ..ui import choices, new_folder
+from ..ui import blend_path, choices, new_folder
 from ..variants import choose, preview
 from ..workspace_ui import load_project, local, queue, sheets
 from . import briefs, stage, study
@@ -42,7 +42,7 @@ EXAMPLES = (
 
 
 class ASTRA_PG_Surface(PropertyGroup):
-    guide: StringProperty(name="Surface guide", subtype="FILE_PATH")
+    guide: blend_path(name="Surface guide", subtype="FILE_PATH")
     example: EnumProperty(name="Example", items=EXAMPLES)
     request: EnumProperty(name="Drawing", items=choices(briefs.KINDS), default="normal")
     part: StringProperty(name="Part ID", default="face")
@@ -64,8 +64,8 @@ class ASTRA_PG_Surface(PropertyGroup):
         name="Greeting loop", description="Add a four second motion study on the new armature"
     )
     status: StringProperty(name="Status", options={"HIDDEN"})
-    last: StringProperty(name="Study", subtype="DIR_PATH")
-    candidate: StringProperty(name="Comparison", subtype="DIR_PATH")
+    last: blend_path(name="Study", subtype="DIR_PATH")
+    candidate: blend_path(name="Comparison", subtype="DIR_PATH")
     pending: StringProperty(options={"HIDDEN"})
     saved_stage: StringProperty(options={"HIDDEN"})
 
@@ -186,6 +186,13 @@ class ASTRA_OT_Surface(Operator):
                 )
                 s.saved_stage = destination.name
                 _activate_camera(context, destination.camera)
+                try:
+                    from ..fit.service import after_stage
+
+                    after_stage(context, scene, destination)
+                except Exception as exc:
+                    destination.astra_fit.status = "Recheck skipped • " + str(exc)
+                    self.report({"WARNING"}, destination.astra_fit.status)
                 self.report({"INFO"}, "Created " + info["scene"])
                 return {"FINISHED"}
             elif self.action == "camera":

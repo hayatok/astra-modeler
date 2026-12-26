@@ -26,7 +26,8 @@ def sources(codex):
         if guide.is_symlink() or "# Astra Modeler " + VERSION not in guide.read_text(encoding="utf-8"):
             raise ValueError("Unexpected skill version")
         yield "astra-modeler/SKILL.md", guide
-    for path in sorted(SOURCE.rglob("*")):
+    # The archive order is independent of case folding by the host OS.
+    for path in sorted(SOURCE.rglob("*"), key=lambda p: p.relative_to(SOURCE).as_posix()):
         relative = path.relative_to(SOURCE)
         if any(p.startswith(".") or p == "__pycache__" for p in relative.parts):
             continue

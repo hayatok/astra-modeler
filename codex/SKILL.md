@@ -1,13 +1,27 @@
 ---
 name: astra-modeler
-description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, original and supplemental drawings, request briefs, fit checks, cel materials, expressions, rigged pose tests, per-part rendering, aesthetic A/B reviews and saved-file verification. Use for Astra projects and Astra image briefs.
+description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, calibrated reference masks, optional OpenCV, original and supplemental drawings, request briefs, fit checks, cel materials, expressions, rigged pose tests, per-part rendering, aesthetic A/B reviews and saved-file verification. Use for Astra projects and Astra image briefs.
 ---
 
-# Astra Modeler 0.6.0
+# Astra Modeler 0.7.0
 
 Set AGENT to the absolute path of `scripts/astra_modeler/agent.py` next to this skill. The JSON recipes in the sibling `demo` directory and the illustrated workflow in `QUICKSTART.md` and `MANUAL-ja.md` use the same CLI. Use normal Python 3 with Blender 4.3+ on PATH or set BLENDER to its executable. The CLI runs a separate local Blender with automatic script execution disabled. The user's open session and unsaved state are separate.
 
 Keep the source, references and previous results intact. Use trusted files, a new output directory for every call and a new .blend name outside that directory when saving. Parse stdout as JSON. Inspect the output images. CLI success alone does not imply the mesh passed its checks. Do not edit a user's real rig, shape keys or linked data destructively.
+
+## Reference Fit
+
+Use `scripts/astra_modeler/FIT-ja.md` for a guide schema, sample pixels and the manual correction loop. Measure only accepted original or approved drawings. Keep the same crops, calibrated cameras and masks across trials. Use `fit-guide --project project.json --refs face -o editor` to prepare a local pixel selection page. The included hair and eye coordinates belong to the bundled courier figure. Build a guide for the user's own calibration. Keep independent checks under the report role.
+
+Run `python "$AGENT" fit --recipe character.json --project project.json --guide guide.json --suggest -o measurement`. The default backend uses Blender. For HSV, GrabCut or OpenCV distances, run the same CLI with a trusted external venv interpreter and `--backend opencv`. Never execute project-supplied code or install wheels into Blender. Fit proposals are bounded and limited to eyes and hair. When a small registration error could reverse a choice, add `--stability` with the OpenCV backend to require every one-pixel shift to pass in up to three required views. Treat counts as a sensitivity check, never a probability. Inspect the original pixels, masks, per-piece errors, exclusions, adverse angles and checks. Use `--corrections` for mask edits downloaded from the report.
+
+For named fringe controls, use Blender's Pick in 3D or pass `--locks Crest Wispy` with a subset allowed by the hair guide. Keep the original guide to preserve brush corrections. With `--backend opencv --suggest --flow`, inspect local excess and missing regions, forward/backward tracks and normal correspondences. An axis-only match constrains one direction. Model-space tip offsets preserve depth. Leave unsupported directions alone. Independently review the regenerated candidate and its visibility checks. Use standard vertical suggestions when desired.
+
+For a complete figure, keep the generated bone hierarchy check enabled. Full and half steps can cross a hair-bone length threshold. Fit may try a quarter step in that case. Read the actual changes to names and parents in rig_delta. Use --allow-rig-change only when a new hierarchy is intended. Recheck older plans with fit --plan first. Bone layout equality does not establish animation or weighting compatibility. Compare the saved stage too, as ink modifiers affect masks.
+
+When measurement/plan.json exists, pass it to `studio --recipe character.json --part hair --plan measurement/plan.json` with a fresh output directory and the same part as the guide. Review actual renders before choosing a recipe. A lower geometric distance does not establish the user's preference. Saved stages are measurement-only. Use `fit-compare first second -o comparison` for two compatible baseline folders. Reports contain drawing crops and mesh names. Keep them local unless sharing is authorized.
+
+Use `fit-recheck original.blend --name Name --project project.json --guide guide.json -o before`, then run the same command for the revised stage with `--baseline before -o after`. Specify `--stage` when multiple stages exist. Add `--study measurement` only for an exact proposal match. Keep the same backend, reference files, corrections, frame and pose. Read recheck.json and compare the pre-finish and post-finish changes, ink sensitivity, rig, masks, and visible iris counts. Check actual renders for shader effects. In Blender, Fit uses an isolated background snapshot. Wait for completion before referencing an output and repeat after editing the source. Never replace an earlier model.
 
 ## Character review
 

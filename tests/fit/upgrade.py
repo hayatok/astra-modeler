@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Open a real 0.6 project after updating in place, then go back in a separate profile."""
+
+import hashlib
+import shutil
+import sys
+import tomllib
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tests" / "studio"))
+from install import isolated
+
+BASE = ROOT / "dist/astra_modeler-0.6.0.zip"
+SAMPLE = ROOT / "results/v6/Lyra-Studio.blend"
+VERIFY = """
+import bpy, addon_utils, sys, tomllib
+from pathlib import Path
+name="bl_ext.user_default.astra_modeler"
+assert addon_utils.check(name)==(True,True)
+pkg=Path(sys.modules[name].__file__).parent
+manifest=tomllib.loads((pkg/'blender_manifest.toml').read_text('utf-8'))
+assert manifest["version"]==expected,(manifest["version"],expected)
+assert hasattr(bpy.context.scene,"astra_studio")
+assert hasattr(bpy.context.scene,"astra_fit") == (expected!="0.6.0")
+meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+assert len(meshes)>=300 and any("Hair.Crest" in o.name for o in meshes)
+assert "cv2" not in sys.modules
+print("OPENED PROJECT", expected, len(meshes))
+"""
+CANCEL = """
+import importlib, time
+Task=importlib.import_module(name+".fit.task").Task
+dest=Path.cwd()/"出力先 Test"/"Cancelled"
+task=Task(dest)
+try:
+    task.launch(bpy.app.binary_path, ["probe","builtin"])
+    start=time.monotonic()
+    task.cancel()
+    while task.poll() is None:
+        if time.monotonic()-start>5:
+            raise RuntimeError("Cancel did not stop the background task")
+        time.sleep(0.02)
+finally:
+    task.close()
+elapsed=time.monotonic()-start
+assert elapsed<5 and not task.root.exists() and not dest.exists()
+print("CANCELLED JOB", round(elapsed,3))
+addon_utils.disable(name,default_set=False)
+assert not hasattr(bpy.context.scene,"astra_fit")
+"""
+
+
+MOVE = """
+import bpy, warnings
+from pathlib import Path
+scene=bpy.context.scene
+s=scene.astra_fit
+home=Path.cwd()
+with warnings.catch_warnings():
+    warnings.simplefilter("error", RuntimeWarning)
+    scene.astra.folder="//Output/"
+    s.guide="//Refs/guide.json"
+    s.project="//Refs/project.json"
+    s.corrections="//Refs/edits.json"
+    scene.astra_studio.plan="//Refs/plan.json"
+if "is_path_supports_blend_relative" in bpy.types.StringProperty.bl_rna.properties:
+    assert s.bl_rna.properties['project'].is_path_supports_blend_relative
+    assert not bpy.context.preferences.addons[name].preferences.bl_rna.properties["fit_python"].is_path_supports_blend_relative
+copy=home/"Relocation"/"copy.blend"
+bpy.ops.wm.save_as_mainfile(filepath=str(copy),relative_remap=False)
+assert copy.is_file()
+"""
+REOPEN = """
+import bpy
+from pathlib import Path
+scene=bpy.context.scene
+s=scene.astra_fit
+base=Path(bpy.data.filepath).parent
+assert Path(bpy.path.abspath(scene.astra.folder))==base/"Output"
+for path in (s.project, s.guide, s.corrections, scene.astra_studio.plan):
+    assert path.replace(chr(92),"/").startswith("//Refs/")
+    resolved=Path(bpy.path.abspath(path))
+    assert resolved.parent==base/"Refs" and resolved.read_text()=="{}"
+assert s.backend=="builtin"
+print("RELOCATION PASS")
+"""
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def run(zip_path):
+    with zipfile.ZipFile(zip_path) as z:
+        current = tomllib.loads(z.read("blender_manifest.toml").decode())["version"]
+    before = sha(SAMPLE)
+    for versions in (((BASE, "0.6.0"), (zip_path, current)), ((BASE, "0.6.0"),)):
+        with isolated() as (home, call):
+            model = home / "保管した作例 Lyra.blend"
+            shutil.copyfile(SAMPLE, model)
+            for f, version in versions:
+                call("--command", "extension", "install-file", "-r", "user_default", "-e", f)
+                if version == current:
+                    refs = home / "Relocation" / "Refs"
+                    refs.mkdir(parents=True)
+                    for key in ("project", "guide", "edits", "plan"):
+                        (refs / (key + ".json")).write_text("{}", encoding="utf-8")
+                expr = "expected=" + repr(version) + "\n" + VERIFY
+                result = call(
+                    model,
+                    "--python-exit-code",
+                    "1",
+                    "--python-expr",
+                    expr + (MOVE + CANCEL if version == current else ""),
+                )
+                if "OPENED PROJECT" not in result or (version == current and "CANCELLED JOB" not in result):
+                    raise AssertionError(result[-1500:])
+                for line in result.splitlines():
+                    if line.startswith(("OPENED PROJECT", "CANCELLED JOB")):
+                        print(line, flush=True)
+                if version == current:
+                    folder = home / "移動後 Project"
+                    (home / "Relocation").rename(folder)
+                    moved = call(folder / "copy.blend", "--python-exit-code", "1", "--python-expr", REOPEN)
+                    assert "RELOCATION PASS" in moved, moved[-1200:]
+                    print("RELOCATION PASS", flush=True)
+                assert sha(model) == before
+    assert before == sha(SAMPLE)
+    print("UPGRADE AND ROLLBACK PASS", current)
+
+
+if __name__ == "__main__":
+    run(Path(sys.argv[1]).resolve())

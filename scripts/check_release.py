@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Offline checks for the v0.6 Lyra release. No Blender, API access or external packages required."""
+"""Offline checks for the Reference Fit release and the archived v0.6 Lyra release. No Blender, API access or external packages required."""
 
 import base64
 import hashlib
@@ -7,7 +7,8 @@ import json
 import sys
 from collections import Counter
 
-from package import DIST, EXT, ROOT, SKILL, package
+from check_fit import check_fit
+from package import DIST, EXT, ROOT, SKILL, VERSION
 
 sys.path.insert(0, str(ROOT))
 RESULT = ROOT / "results/v6"
@@ -33,6 +34,11 @@ def check_hashes():
         "dist/" + EXT.name,
         "dist/" + SKILL.name,
         "results/v6/Lyra-Studio.blend",
+        "results/v7/validation.json",
+        "dist/Astra-" + VERSION + "-Fit-ja.html",
+        "dist/Astra-" + VERSION + "-Locks-ja.html",
+        "dist/Astra-" + VERSION + "-Flow-ja.html",
+        "dist/Astra-" + VERSION + "-Finish-ja.html",
     } <= seen
     print("File hashes", len(index))
 
@@ -206,11 +212,12 @@ def main():
     assert validation["blender_tests"] == 217 and validation["offline_python"] == 13
     assert validation["isolated_install"] == validation["report_dom"] == "pass"
     assert validation["human_ballots"] == 0
-    for archive in (EXT, SKILL):
-        package(archive, validate=True)
-        entry = validation["packages"][archive.name]
-        assert entry["sha256"] == hashlib.sha256(archive.read_bytes()).hexdigest()
+    # Compare 0.6 to the archived bytes. Only the current pair should match the working source.
+    for name in ("astra_modeler-0.6.0.zip", "astra-modeler-codex-0.6.0.zip"):
+        entry = validation["packages"][name]
+        assert entry["sha256"] == hashlib.sha256((DIST / name).read_bytes()).hexdigest()
         assert entry["studio"] == entry["surface"] == "pass"
+    check_fit()
     model()
     report(trials())
     check_hashes()

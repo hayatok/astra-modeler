@@ -137,6 +137,79 @@ def add_commands(commands):
     judge.add_argument("--ids", nargs="+", help="Specific alternatives to compare to base")
     judge.add_argument("--views", nargs="+", help="Select presentation frames")
     judge.add_argument("--expect", help="Optional plan ID to lock the submission to a dry run")
+    pair = commands.add_parser("fit-compare", help="Compare two measured baselines with identical targets")
+    _output(pair)
+    pair.add_argument("before", type=Path, help="First Reference Fit directory")
+    pair.add_argument("after", type=Path, help="Second Reference Fit directory")
+
+    author = commands.add_parser(
+        "fit-guide", help="Prepare an offline editor for measurement regions and sample pixels"
+    )
+    _project(author, required=True)
+    _output(author)
+    author.add_argument("--refs", required=True, nargs="+", help="Reference IDs to include in the editor")
+    author.add_argument("--lock", type=Path, help="Reuse cameras from align's alignment.json")
+
+    post = commands.add_parser(
+        "fit-recheck",
+        help="Reopen a finished stage, isolate ink, compare against the recipe and a prior finish",
+    )
+    _source(post)
+    _output(post)
+    _project(post, required=True)
+    post.add_argument("--name", default="Lyra")
+    post.add_argument("--stage", help="Astra stage name. Required if there are several")
+    post.add_argument("--guide", type=Path, required=True)
+    post.add_argument("--lock", type=Path)
+    post.add_argument("--corrections", type=Path)
+    post.add_argument("--backend", choices=("builtin", "opencv"), default="builtin")
+    post.add_argument(
+        "--baseline", type=Path, help="Previous fit-recheck or fit --stage directory using this guide"
+    )
+    post.add_argument(
+        "--study",
+        type=Path,
+        help="Optional original Fit proposal directory, matched by recipe and projection",
+    )
+
+    fit = commands.add_parser(
+        "fit", help="Compare visible pieces to calibrated reference masks in a locked frame"
+    )
+    _source(fit, optional=True)
+    _project(fit, required=True)
+    _output(fit)
+    fit.add_argument("--recipe", type=Path, help="One complete character instead of a .blend")
+    fit.add_argument("--name", default="Lyra", help="Editable character name in the .blend")
+    fit.add_argument(
+        "--locks",
+        nargs="+",
+        help="Move only these fringe locks from the guide. Does not change reference masks.",
+    )
+    fit.add_argument("--stage", help="Measure this saved Astra stage as-is (read only)")
+    fit.add_argument("--guide", type=Path, required=True, help="Local astra-fit-1 JSON")
+    fit.add_argument("--lock", type=Path, help="Reuse cameras from align's alignment.json")
+    fit.add_argument("--corrections", type=Path, help="Mask corrections downloaded from a Fit report")
+    fit.add_argument(
+        "--flow",
+        action="store_true",
+        help="Track visible fringe contours across reference views for X/Z tip proposals (OpenCV + --suggest)",
+    )
+    fit.add_argument("--backend", choices=("builtin", "opencv"), default="builtin")
+    fit.add_argument(
+        "--stability",
+        action="store_true",
+        help="Require every one-pixel registration shift to pass (OpenCV)",
+    )
+    fit.add_argument(
+        "--allow-rig-change",
+        action="store_true",
+        help="Permit generated bone additions, removals or reparenting in a full figure study",
+    )
+    action = fit.add_mutually_exclusive_group()
+    action.add_argument("--suggest", action="store_true", help="Try bounded eyes or fringe edits")
+    action.add_argument("--plan", type=Path, help="Measure explicit Studio alternatives")
+    fit.add_argument("--rounds", type=int, default=1, help="1 to 3 proposal rounds with --suggest")
+
     studio = commands.add_parser(
         "studio", help="Compare localized variations with locked cameras and lighting"
     )
@@ -461,6 +534,26 @@ def execute_command(context, args):
         from .studio.verify import run as verify
 
         result.update(verify(context, args, out))
+        return result
+    if name == "fit-compare":
+        from .fit.compare import compare
+
+        result.update(compare(args.before, args.after, out))
+        return result
+    if name == "fit-guide":
+        from .fit.author import create as author
+
+        result.update(author(project, out, args.refs, args.lock))
+        return result
+    if name == "fit-recheck":
+        from .fit.recheck import run
+
+        result.update(run(context, args, project, out))
+        return result
+    if name == "fit":
+        from .fit.session import run
+
+        result.update(run(context, args, project, out))
         return result
     if name == "studio":
         from .studio.session import run

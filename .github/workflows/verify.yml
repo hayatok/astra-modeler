@@ -20,6 +20,12 @@ jobs:
           python-version: '3.12'
       - run: python scripts/package.py --check
       - run: python scripts/check_release.py
+      - name: Test the public asset set and checksums
+        run: |
+          python scripts/release.py "$RUNNER_TEMP/preview"
+          python scripts/release.py "$RUNNER_TEMP/preview" --check
+          cd "$RUNNER_TEMP/preview"
+          sha256sum --check SHA256SUMS.txt
 
   blender:
     name: Blender installation and fitting / ${{ matrix.os }}
@@ -41,6 +47,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare external OpenCV
-        run: python -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86
+        run: 'python -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86'
       - name: Test the distributed ZIP with a clean Blender home
         run: python scripts/test_platform.py --download

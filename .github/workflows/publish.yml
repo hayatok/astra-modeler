@@ -1,0 +1,86 @@
+name: Publish Astra Modeler
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable tag matching the manifest, including the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astra-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release Astra Modeler v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - id: version
+        shell: bash
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="$(python -c 'import tomllib; print("v"+tomllib.load(open("astra_modeler/blender_manifest.toml","rb"))["version"])')"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$REQUESTED_TAG" == "$tag" ]]
+          else
+            [[ "$(git log -1 --format=%s)" == "Release Astra Modeler $tag" ]]
+          fi
+          echo "tag=$tag" >>"$GITHUB_OUTPUT"
+      - run: python scripts/check_release.py
+      - run: python scripts/release.py "$RUNNER_TEMP/verified"
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/release.py "$RUNNER_TEMP/assets"
+      - name: Verify every draft asset before publication
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          # Existing tags, drafts and releases are immutable for this workflow.
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$TAG" <<<"$existing"; then
+            echo "::error::This tag exists"
+            exit 1
+          fi
+          gh release create "$TAG" "$RUNNER_TEMP"/assets/* --draft --target "$GITHUB_SHA" \
+            --title "Astra Modeler $TAG — Reference Fit" --notes-file docs/v7/release-ja.md
+          gh release download "$TAG" --dir "$RUNNER_TEMP/download"
+          python scripts/release.py "$RUNNER_TEMP/download" --check
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release view "$TAG" --json url,isDraft,isPrerelease,tagName

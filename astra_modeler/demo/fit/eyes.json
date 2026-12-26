@@ -1,0 +1,8 @@
+{
+  "format":"astra-fit-1",
+  "part":"eyes",
+  "targets":[
+    {"id":"right","ref":"face","match":"Face.R.Eye.Iris","roi":[290,378,70,65],"goal":"center","source":{"colors":["274056","326483","47999F","87DEE7","17374C"],"radius":39,"close":2,"largest":true}},
+    {"id":"left","ref":"face","match":"Face.L.Eye.Iris","roi":[432,362,72,74],"goal":"center","source":{"colors":["274056","326483","47999F","87DEE7","17374C"],"radius":39,"close":2,"largest":true}}
+  ]
+}

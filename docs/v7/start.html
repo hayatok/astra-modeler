@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:;style-src 'unsafe-inline';base-uri 'none'">
+<title>Astra Modeler 0.7.0 ｜ Reference Fit の使い方</title>
+<style>
+*{box-sizing:border-box}
+html{color:#142f39;background:#f3f6f6;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK JP",sans-serif;scroll-behavior:smooth}
+body{margin:0 auto;max-width:1160px;background:white;padding:clamp(18px,4.8vw,70px)}
+h1,h2,h3{line-height:1.48}h1{font-size:clamp(27px,4.4vw,47px);letter-spacing:-.02em;margin:.25em 0}
+h2{font-size:clamp(21px,3vw,26px);margin:1.55em 0 .6em;border-top:1px solid #b4ccca;padding-top:1.1em}
+h2 span{color:#307b78;padding-right:.6em;font:500 .8em ui-monospace,monospace}
+small,.meta{font:600 13px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#14645f}
+b,strong{font-weight:670}p{margin:.55em 0 1em}
+nav{display:flex;flex-wrap:wrap;gap:5px 20px;margin:14px 0 25px}
+a{color:#116667;font-weight:600;text-underline-offset:4px}
+img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;margin:8px 0;color:#3e5960;line-height:1.7}
+figure{margin:18px 0 12px}
+li{margin:.33em 0}ol,ul{padding-left:1.6em}
+code,kbd{font:500 .91em/1.65 ui-monospace,"DejaVu Sans Mono",monospace;background:#e6f2f0;border-radius:5px;padding:.13em .32em;overflow-wrap:anywhere}
+pre{background:#143d48;color:#f2fafc;padding:17px;margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;font:14px/1.75 ui-monospace,"DejaVu Sans Mono",monospace}
+aside{background:#eef6f4;border-left:3px solid #207472;padding:13px 17px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:10px 7px;border-bottom:1px solid #c2d9d7;text-align:right}
+td:first-child,th:first-child{text-align:left}th{font-weight:550;color:#3b595f}
+summary{color:#126562;cursor:pointer;font-weight:600;margin:15px 0}
+footer{margin:35px 0 0;border-top:1px solid #94b6b6;padding:18px 0;color:#48626a;font-size:.9rem}
+@media(max-width:610px){html{font-size:15px}body{padding:17px}td,th{font-size:13px;padding:7px 2px}pre{font-size:12px;padding:12px}aside{padding:9px 12px}}
+@media print{h2,h3,figure{break-inside:avoid}body{padding:8px}nav{display:none}}
+</style>
+<body><header id="top">
+<div class="meta">ASTRA MODELER　 /　 0.7.0</div>
+<h1>3Dビューで毛束を選び、設定画と比べる</h1>
+<p>Reference Fit は、設定画と3Dモデルの違いを部位ごとに調べる機能です。どの毛束を動かすかを選べます。OpenCV を使うと、輪郭が余る場所や足りない場所を特定し、複数の向きから毛先の移動量を推定できます。採用する案は作者が選びます。</p>
+<nav><a href="#install">導入</a><a href="#reference">設定画の準備</a><a href="#locks">毛束の選択</a><a href="#job">計測と補正</a><a href="#post">仕上げの確認</a><a href="#quality">検証結果</a></nav>
+</header>
+<figure><img alt="ライラの3Dビューで、中央3束からCrestを除いてPartingとWispyを選んだ状態" src="selection.png">
+<figcaption>Blender 4.3.2 で配布ZIPをインストールした画面。画面左上の「＋」が動かせる毛束です。選択中の形を3Dビューに重ねて表示します。</figcaption></figure>
+<h2 id="install"><span>01</span>アドオンを入れる</h2>
+<ol>
+<li>Blender 4.3以降の「プリファレンス → アドオン → ディスクからインストール」で <code>astra_modeler-0.7.0.zip</code> を選びます。展開は不要です。<strong>Codex用とソースコード用のZIPは別のファイルです。</strong></li>
+<li>有効化して、3Dビューのオブジェクトモードで <kbd>N</kbd> → <b>Astra → Astra • Reference Fit</b> を開きます。<b>Output</b> は書き込み可能な場所を指定します。</li>
+<li>追加環境を用意する前に試すなら <b>Built-in → Examples → Try Lyra • Temporary demo</b> で同梱例を計測できます。</li>
+</ol>
+<aside>v0.6と拡張IDは共通です。作業中のファイルは保存してから更新し、新旧を併用する場合はBlenderの設定環境を分けます。</aside>
+<h3>OpenCV を利用する</h3>
+<p>外部 Python 3.12 の専用環境を用意します。必要なパッケージの取得は初回だけです。拡張機能に <code>cv2</code> のバイナリは含めていません。</p>
+<b>Linux ・ macOS</b>
+<pre>python3.12 -m venv .astra-cv
+.astra-cv/bin/python -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86</pre>
+<b>Windows PowerShell</b>
+<pre>py -3.12 -m venv .astra-cv
+.\.astra-cv\Scripts\python.exe -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86</pre>
+<p>プリファレンスの Astra Modeler に、作成した環境の Python 実行ファイルの絶対パスを指定します。Linux では <code>.astra-cv/bin/python</code>、Windows では <code>.astra-cv\Scripts\python.exe</code> の場所です。<b>Backend → OpenCV → Test OpenCV worker</b> で接続を確認します。自分で用意した信頼できる環境を使ってください。</p>
+<h2 id="reference"><span>02</span>カメラとマスクを決める</h2>
+<ul>
+<li><b>Project</b> に <code>astra-project-1</code> のファイルを指定します。元画像、切り出し範囲、正投影の向き、中心、縮尺を設定画に合わせます。</li>
+<li><b>Fit guide</b> に部位と計測範囲を指定した <code>astra-fit-1</code> のガイドを読み込みます。新しく作るときは <b>New guide</b> から開始します。</li>
+<li>最初の <b>Measure</b> で対象色、除外範囲、モデルの位置を確認します。HSV や GrabCut で眉・影・飾りまで拾った場合はマスクを手直しし、同じマスクで前後を計測します。</li>
+</ul>
+<p>初めての設定には、配布ファイルの <code>FIT-ja.md</code> と <code>astra_modeler/demo/fit</code> の例を参照してください。</p>
+<p>ブラウザーでは「設定画のマスクを修正」から「塗る」または「消す」を選びます。「変更箇所」の緑が追加、桃が削除です。面積を確認し、保存した JSON を <b>Mask edits</b> に指定して再計測してください。</p>
+<h2 id="locks"><span>03</span>動かせる毛束を決める</h2>
+<p><b>Fringe locks → Pick in 3D</b> で左クリックすると選択を切り替えます。<kbd>Enter</kbd> で確定し、<kbd>Esc</kbd> で開始前に戻します。Blenderの通常の選択は維持されます。<b>Only</b> で1束だけ、<b>Use selected</b> で現在選んだオブジェクトから指定できます。</p>
+<ul>
+<li>ガイドの <code>locks</code> で許可する名前は <b>Crest、Parting、Wispy、LeftArc、RightArc、Comma</b> の部分集合です。省略時は最初の3つです。</li>
+<li>手前に飾りがあると、裏の毛束はクリックできません。視点を変えるか、一覧から選びます。</li>
+<li>選択は変更可能な制御点だけを制限します。比較する対象とマスクは固定です。仕上げ側の選択は <b>Edit these in source</b> で原型に渡せます。</li>
+</ul>
+<figure><img loading="lazy" alt="設定画との差分を表示しながら毛束を選ぶ画面" src="viewport.png">
+<figcaption>計測後に選択を開くと、左に細部の差分を表示します。橙が不足、青が張り出し、緑が重なりです。OpenCV の白い輪は大きくずれた箇所の目印です。顔が見えている箇所で髪が足りない場合もあります。</figcaption></figure>
+<p><kbd>M</kbd> で設定画全体・拡大・非表示、<kbd>Tab</kbd> で対象を切り替えます。表示は直近に計測した形です。形状を手で直した後はもう一度 <b>Measure</b> を押してください。</p>
+<h2 id="job"><span>04</span>比較し、変更案を調べる</h2>
+<p>原型で <b>Track fringe contours</b> を有効にして <b>Suggest</b> を実行します。まず <b>Max rounds</b> は1回で、必要に応じて <b>Check ±1 px</b> を使うと位置合わせのずれに弱い候補も見つけられます。</p>
+<ul>
+<li>OpenCV は輪郭の距離画像から不足・突出を連結領域として抽出します。往復の Lucas–Kanade 追跡と外れ値除去で毛先付近の対応点を求め、動きの制約が一方向なら輪郭の法線成分を使います。</li>
+<li>複数のカメラを使って毛先の左右と上下の移動を推定します。奥行きは保持します。視点が矛盾する場合や投影から動きを決められない場合は無理に移動しません。</li>
+<li>実際にメッシュを組み直し、輪郭、重なり、11方向での虹彩の遮り、リグ構成を確認します。条件を満たした候補だけを <b>Send plan to Studio</b> で比較に送ります。<b>Suggest</b> は元の形を上書きしません。</li>
+</ul>
+<p>複数の毛束を同時に動かす案がすべて保留になった場合、追跡できた毛束から最大 2 本を選び、1 本ずつ半量で検査します。どの部位を確認するかは同じです。</p>
+<figure><img loading="lazy" alt="輪郭誤差は小さくなったが生成ボーン構成が変わるため保留した例" src="flow.png" style="max-width:825px;margin:auto">
+<figcaption>全量案では輪郭平均が 7.14 → 5.27 px と小さくなりましたが、ボーンが 2 本減るので保留になりました。候補ごとに数値と保留理由を確認します。</figcaption></figure>
+<aside>サイドバーから実行する Reference Fit のジョブは同時に1件です。<b>Cancel job</b> で中止できます。選択や入力欄が変わった結果は <b>Open earlier snapshot</b> に分けます。処理中に形状・ポーズ・外部ファイルを編集した場合は再計測してください。Studioの比較レンダー、ステージそのものの作成、CLIでの処理は同期実行です。</aside>
+<h2 id="post"><span>05</span>線を付けた後にもう一度測る</h2>
+<ol>
+<li>原型の <b>Finish review → Recheck after creating stage</b> をオンにして <b>Make stage</b> を実行します。すでに仕上げシーンがある場合は <b>Recheck finish</b> を押します。</li>
+<li><b>Open recheck</b> の結果で、原型、Astraの輪郭線を外した状態、現在の仕上げを比べます。<b>Use as finish baseline</b> を押すと、次の編集の基準になります。</li>
+<li>別の計測を基準にするときは <b>Earlier finish</b> に同じ校正条件の計測フォルダを指定します。ポーズ・輪郭線・表示条件の違い、仕上げ後の改善の逆転を確認します。</li>
+</ol>
+<p>「追加視点での虹彩の見え方」を開くと、最大 6 方向でどの部品がどちらの目を隠すか分かります。角度によっては自然に隠れます。制作者が意図を確認するための参考情報です。</p>
+<p>この検査が扱うのは評価済み形状の投影です。最終レンダーでの色、つや、半透明、合成効果は作者が画像を見て確認します。表示差による警告は比較の条件を調べる手がかりになります。</p>
+<h2 id="quality"><span>06</span>動作と効果の検証</h2>
+<p>ライラの設定画で2束を対象にした例です。全量・半量案は生成リグが変わるため保留。4分の1案は146本のボーンの親子関係を維持し、位置をずらした9条件で通過しました。選んだ案を別ステージに仕上げ、保存して開き直しました。</p>
+<table><thead><tr><th>前髪の輪郭平均</th><th>修正前</th><th>修正後</th></tr></thead>
+<tbody><tr><td>原型</td><td>7.141 px</td><td>6.597 px</td></tr><tr><td>仕上げ後</td><td>8.661 px</td><td>8.058 px</td></tr></tbody></table>
+<p>別の試験では既知の毛先の変位を2方向から復元し、両方の輪郭平均が3.5 px以上から0.1 px未満になりました。既知の変位に対する精度と、手描き資料での実測結果は区別しています。</p>
+<ul>
+<li>Linux の Blender 4.3.2 での回帰試験と外部Pythonの試験は計300件です。配布ZIPからの新規インストール、再起動後の3Dビュー、処理の取消・選択の変更・再評価も点検しました。</li>
+<li>OpenCV 4.11 と 5.1 で輪郭追跡を確認しました。Linux の Blender 4.3.2、4.5.10、5.0.1、5.2.0 では配布 ZIP を導入し、3D ビューの選択と取消、差分の切替、仕上げ後の検査を確認しました。</li>
+<li>同じリリースの <code>Astra-0.7.0-Flow-ja.html</code> と <code>Astra-0.7.0-Finish-ja.html</code> は、それぞれ追跡結果と仕上げ時の検査記録です。ダウンロードし、ブラウザーで開いて確認できます。</li>
+</ul>
+<footer>hayatok/astra-modeler　／　Reference Fit　／　v0.7.0<br><a href="#top">先頭へ戻る</a></footer>
+</body></html>

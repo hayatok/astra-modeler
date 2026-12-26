@@ -1,0 +1,119 @@
+{
+  "candidates": [
+    {
+      "id": "Iterated",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0,
+                0,
+                0.019772
+              ]
+            },
+            "Parting": {
+              "tip": [
+                0,
+                0,
+                -0.021749
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                0,
+                0,
+                0.017136
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CrestWispy",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0,
+                0,
+                0.011204
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                0,
+                0,
+                0.009886
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PartingWispy",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Parting": {
+              "tip": [
+                0,
+                0,
+                -0.023726
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                0,
+                0,
+                0.019772
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Crest",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0,
+                0,
+                0.011204
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CrestParting",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0,
+                0,
+                0.011204
+              ]
+            },
+            "Parting": {
+              "tip": [
+                0,
+                0,
+                -0.011863
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "scene": "courier",
+  "guide": "hair",
+  "mode": "measure",
+  "seconds": {
+    "builtin": {
+      "median": 13.374,
+      "low": 13.1694,
+      "high": 15.082
+    },
+    "opencv": {
+      "median": 13.5375,
+      "low": 12.6975,
+      "high": 14.1376
+    }
+  },
+  "samples": [
+    {
+      "backend": {
+        "name": "builtin",
+        "numpy": "2.2.4"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.1694,
+      "id": "4f097d78ba6398ba68bc1e13c97c2f5b0d83eaab625d62915a1d36a41164c636",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933601510612,
+        "hairline": 9.909720417826122
+      }
+    },
+    {
+      "backend": {
+        "name": "opencv",
+        "numpy": "2.2.4",
+        "opencv": "5.1.0",
+        "worker_numpy": "2.3.5"
+      },
+      "blender": "4.3.2",
+      "seconds": 14.1376,
+      "id": "d8671f1e2b9a152a93fc4066d492a2599eea2da4edea8ce10e9ccbf64bf6129a",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933600015825,
+        "hairline": 9.909720416725078
+      }
+    },
+    {
+      "backend": {
+        "name": "opencv",
+        "numpy": "2.2.4",
+        "opencv": "5.1.0",
+        "worker_numpy": "2.3.5"
+      },
+      "blender": "4.3.2",
+      "seconds": 12.6975,
+      "id": "d8671f1e2b9a152a93fc4066d492a2599eea2da4edea8ce10e9ccbf64bf6129a",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933600015825,
+        "hairline": 9.909720416725078
+      }
+    },
+    {
+      "backend": {
+        "name": "builtin",
+        "numpy": "2.2.4"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.316,
+      "id": "4f097d78ba6398ba68bc1e13c97c2f5b0d83eaab625d62915a1d36a41164c636",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933601510612,
+        "hairline": 9.909720417826122
+      }
+    },
+    {
+      "backend": {
+        "name": "opencv",
+        "numpy": "2.2.4",
+        "opencv": "5.1.0",
+        "worker_numpy": "2.3.5"
+      },
+      "blender": "4.3.2",
+      "seconds": 14.0625,
+      "id": "d8671f1e2b9a152a93fc4066d492a2599eea2da4edea8ce10e9ccbf64bf6129a",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933600015825,
+        "hairline": 9.909720416725078
+      }
+    },
+    {
+      "backend": {
+        "name": "builtin",
+        "numpy": "2.2.4"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.8244,
+      "id": "4f097d78ba6398ba68bc1e13c97c2f5b0d83eaab625d62915a1d36a41164c636",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933601510612,
+        "hairline": 9.909720417826122
+      }
+    },
+    {
+      "backend": {
+        "name": "builtin",
+        "numpy": "2.2.4"
+      },
+      "blender": "4.3.2",
+      "seconds": 15.082,
+      "id": "4f097d78ba6398ba68bc1e13c97c2f5b0d83eaab625d62915a1d36a41164c636",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933601510612,
+        "hairline": 9.909720417826122
+      }
+    },
+    {
+      "backend": {
+        "name": "opencv",
+        "numpy": "2.2.4",
+        "opencv": "5.1.0",
+        "worker_numpy": "2.3.5"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.5375,
+      "id": "d8671f1e2b9a152a93fc4066d492a2599eea2da4edea8ce10e9ccbf64bf6129a",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933600015825,
+        "hairline": 9.909720416725078
+      }
+    },
+    {
+      "backend": {
+        "name": "builtin",
+        "numpy": "2.2.4"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.374,
+      "id": "4f097d78ba6398ba68bc1e13c97c2f5b0d83eaab625d62915a1d36a41164c636",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933601510612,
+        "hairline": 9.909720417826122
+      }
+    },
+    {
+      "backend": {
+        "name": "opencv",
+        "numpy": "2.2.4",
+        "opencv": "5.1.0",
+        "worker_numpy": "2.3.5"
+      },
+      "blender": "4.3.2",
+      "seconds": 13.4836,
+      "id": "d8671f1e2b9a152a93fc4066d492a2599eea2da4edea8ce10e9ccbf64bf6129a",
+      "hashes": {
+        "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+        "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+        "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+        "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+      },
+      "distances": {
+        "fringe": 7.140933600015825,
+        "hairline": 9.909720416725078
+      }
+    }
+  ]
+}

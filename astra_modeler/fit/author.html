@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>計測ガイドを作成 · Astra Modeler</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#172635;font:14px/1.6 system-ui,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:24px}
+header,.row,label,li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:18px;gap:14px}
+h1{margin:0;font-size:24px;letter-spacing:-.04em}
+h2{margin:0;font-size:15px}
+p,small{font-size:12px;color:#5b6979;margin:6px 0 10px}
+label{font-size:13px;margin:9px 0}
+b{font-size:15px}
+header i{background:#172635;color:#72edde;border-radius:10px;display:inline-grid;place-items:center;width:34px;height:34px;font:23px system-ui}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:16px}
+section{min-width:0;padding:16px;border-radius:12px;background:white;border:1px solid #d9dfe5}
+section+section{margin-top:12px}
+button,select,input{border-radius:6px;border:1px solid #d9dfe5;padding:6px 10px;cursor:pointer;background:#fff;color:#172635;font:inherit;max-width:100%;accent-color:#00786a}
+input[type=text]{cursor:text}
+.primary,button[aria-pressed=true]{background:#172635;color:white}
+button:not(:disabled):hover{border-color:#00786a}
+button:disabled{opacity:.5;cursor:default}
+.grow{flex:1}
+#vp{background:#222932;overflow:auto;height:clamp(360px,67vh,780px);border-radius:9px;display:flex;align-items:flex-start}
+canvas{margin:auto;cursor:crosshair;touch-action:none;flex:none;image-rendering:pixelated}
+#tools button{font-size:12px}
+#info,#xy{font:12px/1.5 monospace;margin:8px 0;overflow-wrap:anywhere}
+#notice{font-size:13px;color:#974812;margin:9px 0}
+#colors{display:flex;gap:4px;flex-wrap:wrap}
+#colors i{display:block;width:16px;height:16px;border-radius:4px;border:1px solid #ccc}
+li{margin:6px 0;font-size:12px;overflow-wrap:anywhere}
+ol{list-style:none;padding:0}
+#save{width:100%;padding:8px}
+@media(max-width:860px){main{padding:12px}.grid{grid-template-columns:1fr}#vp{height:50vh}h1{font-size:20px}}
+</style>
+<main><header><i>✧</i><b>Astra Modeler</b><h1>計測ガイドを作成</h1><div class="grow"></div>
+<label>Studio の部位<select id="part"><option value="hair">髪</option><option value="eyes">目</option><option value="face">顔</option><option value="body">体</option><option value="costume">衣装</option><option value="detail">装飾</option></select></label></header>
+<div class="grid"><section>
+<div class="row"><label>設定画<select id="ref"></select></label><span class="grow"></span>
+<label>倍率<select id="zoom"><option value="0">自動</option><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
+<label><input id="preview" type="checkbox" checked>色の範囲を表示</label></div>
+<div id="vp"><canvas id="map" aria-label="計測範囲を指定する設定画"></canvas></div>
+<div id="xy"></div>
+<div class="row" id="tools"><button id="roi" aria-pressed="true">測定範囲</button><button id="sample">色を採取</button>
+<button id="ignore">除外範囲</button><button id="fg">前景 ＋</button><button id="bg">背景 −</button>
+<div class="grow"></div><button id="undo">戻す</button><button id="clear">クリア</button></div>
+<p id="help"></p><p>緑色は採取色と許容差から求めた概算です。島の除去、穴埋め、GrabCut の結果は再計測時に確認できます。</p>
+</section><aside>
+<section><h2>1　計測対象を選択</h2>
+<label>部品<select id="piece"><option value="Hair.*">髪全体・前髪</option><option value="Face.R.Eye.Iris">右の虹彩（正面の画面左）</option><option value="Face.L.Eye.Iris">左の虹彩（正面の画面右）</option><option value="Face.Head">顔</option><option value="Hair.Crest">前髪 Crest</option><option value="custom">部品名を指定</option></select></label>
+<input id="custom" type="text" hidden placeholder="例　Skirt.*" maxlength="96">
+<label>基準<select id="goal"><option value="contour">輪郭</option><option value="center">重心</option></select></label>
+<label>用途<select id="role"><option value="fit">調整に使う</option><option value="guard">悪化を監視</option><option value="report">検証専用</option></select></label>
+<p id="advice"></p>
+</section>
+<section><h2>2　範囲と色を指定</h2>
+<p>設定画をドラッグして四角で囲み、測りたい色を数か所クリックしてください。別の色も追加できます。</p>
+<div id="info"></div><div id="colors"></div>
+<label>色の許容差<input class="grow" type="range" id="radius" min="0" max="150" value="34"><output id="number">34</output></label>
+<label><input type="checkbox" id="largest" checked>最大の連結領域を使う</label>
+<label>穴埋めの半径<select id="close"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>px</label>
+<details><summary>GrabCut を使う場合</summary><p>「前景 ＋」「背景 −」で対象と背景を各5点以上なぞると有効になります。計測には OpenCV が必要です。使わない場合は点を追加する必要はありません。</p></details>
+<div id="notice" role="status"></div>
+<button class="primary" id="add">この範囲を追加</button>
+</section>
+<section><h2>3　ガイドを書き出す</h2><ol id="list"></ol>
+<button id="save" class="primary" disabled>ガイドを保存</button>
+<p>保存した JSON を Blender の Fit guide または CLI の --guide で指定してください。元の設定画、切り抜き、カメラの一致を再確認します。</p></section>
+</aside></div></main>
+<script>
+"use strict";
+const views=/*DATA*/;
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s;
+const cv=$("map"),ctx=cv.getContext("2d",{willReadFrequently:true});
+let photo,view=0,seq=0,mode="roi",drag=null,next=1;
+const targets=[],history=[];
+const blank=()=>({box:null,samples:[],ignore:[],fg:[],bg:[]});
+let current=blank();
+const messages={roi:"測りたい輪郭を囲みます。虹彩は縁が切れないように余白を含めます。",sample:"測定範囲内で対象を数か所クリック。色は64点まで採取できます。",ignore:"採取したくない眉やアクセサリーなどをドラッグで囲みます。",fg:"対象に含めたい部分を5点以上なぞります。",bg:"対象から外したい部分を5点以上なぞります。"};
+function setMode(name){mode=name;txt("help",messages[name]);for(const k of Object.keys(messages))$(k).setAttribute("aria-pressed",String(k===name))}
+function box(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0])+1,Math.abs(a[1]-b[1])+1]}
+function inside([x,y],b){return !!b&&x>=b[0]&&y>=b[1]&&x<b[0]+b[2]&&y<b[1]+b[3]}
+function valid(p){return inside(p,current.box)&&!current.ignore.some(b=>inside(p,b))}
+function color([x,y]){const i=(y*cv.width+x)*4;return Array.from(photo.data.subarray(i,i+3))}
+function hex(p){return "#"+color(p).map(k=>k.toString(16).padStart(2,"0")).join("")}
+function scale(){
+ const vp=$("vp"),z=+$("zoom").value||Math.min((vp.clientWidth-4)/cv.width,(vp.clientHeight-4)/cv.height);
+ cv.style.width=cv.width*z+"px";cv.style.height=cv.height*z+"px"
+}
+function warn(s){txt("notice",s)}
+function position(e){
+ const r=cv.getBoundingClientRect();
+ return [Math.min(cv.width-1,Math.max(0,Math.floor((e.clientX-r.left)*cv.width/r.width))),Math.min(cv.height-1,Math.max(0,Math.floor((e.clientY-r.top)*cv.height/r.height)))]
+}
+function remember(){history.push(JSON.parse(JSON.stringify(current)));if(history.length>40)history.shift()}
+function draw(){
+ if(!photo)return;
+ ctx.putImageData(photo,0,0);
+ const colors=current.samples.map(color),radius=+$("radius").value,ratio=cv.width/cv.getBoundingClientRect().width;
+ txt("number",radius);
+ if(current.box&&colors.length&&$("preview").checked){
+   const [x,y,w,h]=current.box,render=ctx.getImageData(x,y,w,h),d=render.data;
+   for(let i=0;i<d.length;i+=4){
+     for(const [red,green,blue] of colors){
+       if((red-d[i])**2+(green-d[i+1])**2+(blue-d[i+2])**2<=radius**2){
+         d[i]=d[i]*.35+33;d[i+1]=d[i+1]*.35+153;d[i+2]=d[i+2]*.35+117;break
+       }
+     }
+   }
+   ctx.putImageData(render,x,y)
+ }
+ ctx.lineWidth=1.6*ratio;
+ for(const t of targets)if(t.ref===views[view].id){ctx.strokeStyle="#55b9ff";ctx.strokeRect(...t.roi)}
+ if(current.box){ctx.strokeStyle="#ffe37a";ctx.strokeRect(...current.box)}
+ for(const b of current.ignore){ctx.fillStyle="#182132ce";ctx.fillRect(...b)}
+ if(drag&&["roi","ignore"].includes(mode)){ctx.strokeStyle="white";ctx.strokeRect(...box(drag.start,drag.end))}
+ for(const [key,swatch] of [["samples","#ffcb43"],["fg","#42ffda"],["bg","#ff5b80"]]){
+   for(const [x,y] of current[key]){
+      ctx.beginPath();ctx.arc(x+.5,y+.5,2.5*ratio,0,2*Math.PI);ctx.fillStyle=swatch;ctx.fill();ctx.strokeStyle="#182132";ctx.lineWidth=ratio;ctx.stroke()
+   }
+ }
+ txt("info",(current.box?current.box.join(" · "):"範囲未指定")+"　前景 "+current.fg.length+" / 背景 "+current.bg.length);
+ $("colors").replaceChildren();
+ for(const p of current.samples){const i=document.createElement("i");i.style.backgroundColor=hex(p);i.title=hex(p);$("colors").append(i)}
+ $("undo").disabled=!history.length;
+ $("save").disabled=!targets.length||!!current.box;
+}
+function seed(p){
+ if(!valid(p))return;
+ const key=mode==="sample"?"samples":mode;
+ const clash=(list)=>list.some(q=>q[0]===p[0]&&q[1]===p[1]);
+ if(key!=="samples"&&clash(current[key==="fg"?"bg":"fg"]))return;
+ if(!clash(current[key])&&current[key].length<64)current[key].push(p)
+}
+cv.onpointerdown=e=>{
+ if(!photo||drag||e.button!==0)return;
+ warn("");
+ const p=position(e);
+ if(!current.box&&mode!=="roi")return warn("先に測定範囲を囲んでください。");
+ if(!["roi","ignore"].includes(mode)&&!valid(p))return warn("除外部分を避け、範囲の中を選んでください。");
+ cv.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,start:p,end:p};remember();
+ if(!["roi","ignore"].includes(mode))seed(p);
+ draw()
+};
+cv.onpointermove=e=>{
+ if(!photo)return;
+ const p=position(e);
+ txt("xy",views[view].id+"　"+cv.width+" × "+cv.height+" px　·　"+views[view].scale+" px/unit　·　("+p.join(", ")+")　"+hex(p));
+ if(!drag||e.pointerId!==drag.id)return;
+ if(["fg","bg"].includes(mode)){
+   const [x,y]=drag.end,n=Math.max(1,Math.ceil(Math.hypot(p[0]-x,p[1]-y)));
+   for(let i=1;i<=n;i++)seed([Math.round(x+i*(p[0]-x)/n),Math.round(y+i*(p[1]-y)/n)])
+ }
+ drag.end=p;draw()
+};
+cv.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const b=box(drag.start,position(e));drag=null;
+ if(mode==="roi"){
+   if(Math.min(b[2],b[3])<8)warn("幅と高さは各 8 px 以上必要です。");
+   else{current=blank();current.box=b;setMode("sample")}
+ }else if(mode==="ignore"){
+   if(current.ignore.length===64)warn("除外範囲は 64 個までです。");
+   else if([...current.samples,...current.fg,...current.bg].some(p=>inside(p,b)))warn("選択済みの点が含まれています。");
+   else current.ignore.push(b)
+ }
+ draw()
+};
+cv.onpointercancel=()=>{if(drag){drag=null;current=history.pop()||blank();draw()}};
+async function load(){
+ const id=++seq;photo=null;drag=null;current=blank();history.length=0;setMode("roi");
+ const img=new Image();img.src=views[view].src;await img.decode();if(id!==seq)return;
+ cv.width=img.width;cv.height=img.height;ctx.drawImage(img,0,0);photo=ctx.getImageData(0,0,cv.width,cv.height);
+ scale();draw();txt("xy",views[view].id+"　"+cv.width+" × "+cv.height+" px　·　"+views[view].scale+" px/unit")
+}
+function refresh(){
+ $("list").replaceChildren();
+ for(const t of targets){
+   const li=document.createElement("li"),span=document.createElement("span"),b=document.createElement("button");
+   span.textContent=t.ref+" · "+t.id+" · "+t.role+"  "+t.match;span.className="grow";b.textContent="削除";
+   b.onclick=()=>{targets.splice(targets.indexOf(t),1);refresh()};
+   li.append(span,b);$("list").append(li)
+ }
+ $("part").disabled=targets.length>0;
+ draw()
+}
+$("add").onclick=()=>{
+ const c=current;
+ if(!c.box||!c.samples.length)return warn("範囲を囲んだ後、色を1点以上採取してください。");
+ if(targets.length>=24)return warn("一度に測定できるのは24部位までです。");
+ if(targets.reduce((n,t)=>n+t.roi[2]*t.roi[3],c.box[2]*c.box[3])>8000000)return warn("合計が8メガピクセルを超えます。");
+ const source={samples:c.samples,radius:+$("radius").value,largest:$("largest").checked,close:+$("close").value};
+ if(c.fg.length||c.bg.length){
+   if(Math.min(c.fg.length,c.bg.length)<5)return warn("前景と背景を各5点以上なぞってください。");
+   source.grabcut={foreground:c.fg,background:c.bg}
+ }
+ const match=$("piece").value==="custom"?$("custom").value.trim():$("piece").value;
+ if(!match||/^[*?]/.test(match))return warn("部品名を指定してください。");
+ const ref=views[view].id,role=$("role").value,goal=$("goal").value;
+ if(goal==="center"&&role==="fit"&&targets.some(t=>t.match===match&&t.ref===ref&&t.goal==="center"&&t.role==="fit"))return warn("同じ部品の重心は1ビューにつき1つ選択します。");
+ const label=match==="Hair.*"?"hair":match.endsWith(".Eye.Iris")?"iris-"+match[5]:"region";
+ const target={id:label+"-"+(next++),ref,match,role,goal,roi:c.box,source};
+ if(c.ignore.length)target.ignore=c.ignore;
+ targets.push(target);
+ warn("追加しました。別の範囲も追加できます。");
+ if($("piece").value==="Face.R.Eye.Iris")$("piece").value="Face.L.Eye.Iris";
+ current=blank();history.length=0;setMode("roi");refresh()
+};
+$("save").onclick=()=>{
+ const frames=Object.fromEntries(views.filter(v=>targets.some(t=>t.ref===v.id)).map(v=>[v.id,v.frame]));
+ const part=$("part").value;
+ const data={format:"astra-fit-1",part,frames,targets};
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="guide-"+part+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$("undo").onclick=()=>{current=history.pop()||blank();warn("");if(!current.box)setMode("roi");draw()};
+$("clear").onclick=()=>{remember();current=blank();warn("");setMode("roi");draw()};
+$("part").onchange=()=>{
+ const part=$("part").value;
+ $("piece").value=({hair:"Hair.*",eyes:"Face.R.Eye.Iris",face:"Face.Head"})[part]||"custom";
+ $("piece").onchange();
+ txt("advice",part==="eyes"?"間隔や高さを提案するには同じビューの左右を別々に追加します。":part==="hair"?"前髪の提案では、毛先とその下の肌を範囲に含めます。":"この部位は計測と Studio プランの比較に対応しています。")
+};
+$("piece").onchange=()=>{$("custom").hidden=$("piece").value!=="custom";$("goal").value=$("piece").value.endsWith(".Iris")?"center":"contour"};
+$("preview").onchange=draw;$("radius").oninput=draw;
+for(const k of Object.keys(messages))$(k).onclick=()=>setMode(k);
+views.forEach((v,i)=>{const opt=document.createElement("option");opt.value=i;opt.textContent=v.id;$("ref").append(opt)});
+$("ref").onchange=()=>{
+ if(current.box){$("ref").value=view;warn("追加またはクリアしてから設定画を切り替えてください。");return}
+ view=+$("ref").value;warn("");load()
+};
+$("zoom").onchange=scale;window.addEventListener("resize",scale);$("part").onchange();load().catch(e=>warn(e.message));
+</script>
+</html>

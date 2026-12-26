@@ -2,6 +2,7 @@
 def register():
     from . import ui, workspace_ui
     from .character import ui as character_ui
+    from .fit import ui as fit_ui
     from .studio import ui as studio_ui
     from .surface import ui as surface_ui
 
@@ -14,6 +15,11 @@ def register():
                 surface_ui.register()
                 try:
                     studio_ui.register()
+                    try:
+                        fit_ui.register()
+                    except Exception:
+                        studio_ui.unregister()
+                        raise
                 except Exception:
                     surface_ui.unregister()
                     raise
@@ -31,9 +37,11 @@ def register():
 def unregister():
     from . import ui, workspace_ui
     from .character import ui as character_ui
+    from .fit import ui as fit_ui
     from .studio import ui as studio_ui
     from .surface import ui as surface_ui
 
+    fit_ui.unregister()
     studio_ui.unregister()
     surface_ui.unregister()
     character_ui.unregister()

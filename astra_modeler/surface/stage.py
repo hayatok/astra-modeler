@@ -180,6 +180,7 @@ def make(
         scene[STAMP] = name
         scene["source_scene"] = source.name
         scene["style"] = style
+        scene["astra_ink_weight"] = stroke if style == "cel" else 0.0
         shots = _group(scene, "Astra • Cameras")
         groups, objects = {}, {}
         for key, obj in source_objects.items():

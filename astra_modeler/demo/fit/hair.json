@@ -1,0 +1,93 @@
+{
+  "format": "astra-fit-1",
+  "part": "hair",
+  "locks": [
+    "Crest",
+    "Parting",
+    "Wispy"
+  ],
+  "targets": [
+    {
+      "id": "fringe",
+      "ref": "face",
+      "match": "Hair.*",
+      "roi": [
+        296,
+        256,
+        179,
+        190
+      ],
+      "goal": "contour",
+      "source": {
+        "colors": [
+          "262030",
+          "413550",
+          "534669",
+          "726495",
+          "9585B8"
+        ],
+        "radius": 36,
+        "close": 1,
+        "largest": true
+      },
+      "ignore": [
+        [
+          296,
+          336,
+          50,
+          110
+        ],
+        [
+          445,
+          331,
+          30,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "hairline",
+      "ref": "face",
+      "match": "Hair.*",
+      "roi": [
+        118,
+        85,
+        534,
+        443
+      ],
+      "role": "guard",
+      "source": {
+        "colors": [
+          "262030",
+          "413550",
+          "534669",
+          "726495",
+          "9585B8"
+        ],
+        "radius": 36,
+        "close": 1,
+        "largest": true
+      },
+      "ignore": [
+        [
+          266,
+          336,
+          80,
+          110
+        ],
+        [
+          445,
+          331,
+          83,
+          115
+        ],
+        [
+          211,
+          184,
+          80,
+          111
+        ]
+      ]
+    }
+  ]
+}

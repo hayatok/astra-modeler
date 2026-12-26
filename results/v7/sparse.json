@@ -1,0 +1,251 @@
+{
+  "name": "Lyra",
+  "image": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+  "points": "6aa45dc4e18b261c35c6d37733c14944b21171e3b54d1645930b659cef9d3c11",
+  "opencv": "5.1.0",
+  "labels": 64,
+  "radius": 34,
+  "close": 1,
+  "stats": {
+    "swatches": {
+      "low": 59,
+      "median": 60,
+      "high": 60,
+      "center": 60
+    },
+    "grabcut": {
+      "low": 60,
+      "median": 61,
+      "high": 62,
+      "center": 62
+    }
+  },
+  "samples": [
+    {
+      "offset": [
+        -2,
+        -2
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15
+        ],
+        "correct": 62
+      }
+    },
+    {
+      "offset": [
+        -2,
+        0
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15
+        ],
+        "correct": 62
+      }
+    },
+    {
+      "offset": [
+        -2,
+        2
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17
+        ],
+        "correct": 61
+      }
+    },
+    {
+      "offset": [
+        0,
+        -2
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      }
+    },
+    {
+      "offset": [
+        0,
+        0
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15
+        ],
+        "correct": 62
+      }
+    },
+    {
+      "offset": [
+        0,
+        2
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17
+        ],
+        "correct": 61
+      }
+    },
+    {
+      "offset": [
+        2,
+        -2
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15
+        ],
+        "correct": 62
+      }
+    },
+    {
+      "offset": [
+        2,
+        0
+      ],
+      "swatches": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      }
+    },
+    {
+      "offset": [
+        2,
+        2
+      ],
+      "swatches": {
+        "missed": [
+          1
+        ],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 59
+      },
+      "grabcut": {
+        "missed": [],
+        "extra": [
+          14,
+          15,
+          17,
+          19
+        ],
+        "correct": 60
+      }
+    }
+  ]
+}

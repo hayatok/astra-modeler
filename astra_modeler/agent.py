@@ -196,6 +196,10 @@ def main(argv):
         "--astra-worker",
         *argv,
     ]
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("OPENAI_")}
+    if args.command in ("fit", "fit-recheck") and args.backend == "opencv":
+        # Do not resolve symlinks here. A venv selects packages by the path to its executable.
+        env["ASTRA_FIT_PYTHON"] = os.path.abspath(sys.executable)
     try:
         proc = subprocess.run(
             cmd,
@@ -203,7 +207,7 @@ def main(argv):
             stderr=subprocess.STDOUT,
             encoding="utf-8",
             errors="replace",
-            env={k: v for k, v in os.environ.items() if not k.upper().startswith("OPENAI_")},
+            env=env,
         )
     except FileNotFoundError:
         raise SystemExit("Blender not found. Set BLENDER to its executable path.")
