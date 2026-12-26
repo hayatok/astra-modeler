@@ -64,6 +64,8 @@ def test(archive):
             "left",
             "right",
             "full",
+            "upper_l",
+            "steep_r",
             "--direction",
             "plus",
             "--size",
@@ -75,6 +77,8 @@ def test(archive):
         )
         assert study["checks"] == {"base": True, "plus": True}
         assert (root / "比較/index.html").is_file()
+        checks = json.loads((root / "比較/base/inspection.json").read_text(encoding="utf-8"))
+        assert {v.get("pitch", 0) for v in checks["visibility"]} == {0, 35, 45}
         plan = cli("judge", "比較", "--reference", home / "demo/character/reference.png", "-o", "計画")
         assert plan["calls"] == 0 and plan["planned_calls"] == 4 and not plan["live"]
         cli("judge", "比較", "--expect", plan["plan_id"], "-o", "変更", reject=True)
@@ -137,6 +141,7 @@ def test(archive):
             "front",
             "left",
             "right",
+            "upper_l",
             "--require-pass",
             "-o",
             "検査",

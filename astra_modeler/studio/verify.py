@@ -11,7 +11,7 @@ from ..scene import local_vertices, topology
 from ..spec import digest, fingerprint, integer
 from ..surface import expressions, stage
 from . import audit, light, optics, session
-from .design import SHOTS
+from .design import SHOTS, elevated
 from .records import Study
 
 
@@ -112,6 +112,7 @@ def run(context, args, out):
         if "face" in groups
         else []
     )
+    extra = list(dict.fromkeys([*extra, *elevated(views)]))
     checks = session.inspect(context, row, source["pins"], extra_angles=extra)
     scene = saved or stage.make(context, args.name, samples=samples)[0]
     context.window.scene = scene

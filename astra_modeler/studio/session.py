@@ -16,7 +16,7 @@ from ..projection import World
 from ..spec import Project, digest, fingerprint, integer, read
 from ..surface import stage
 from . import contours, optics, options
-from .design import SHOTS
+from .design import SHOTS, elevated
 
 
 def source(context, name):
@@ -101,7 +101,7 @@ def build_one(context, choice, folder, views, size, samples):
         with Changes(context) as txn:
             _, records = construct(context, txn, [row])
             txn.commit()
-        assessment = inspect(context, row, records[0]["pins"])
+        assessment = inspect(context, row, records[0]["pins"], extra_angles=elevated(views))
         if assessment["failures"]:
             assessment["failures"] = json.loads(
                 json.dumps(assessment["failures"], allow_nan=False).replace(
@@ -133,7 +133,7 @@ def create(
     integer(size, 128, 1536, "size")
     integer(samples, 1, 128, "samples")
     views = views or options.default_views(row, part)
-    if not 1 <= len(views) <= len(SHOTS) or len(set(views)) != len(views) or not set(views) <= set(SHOTS):
+    if not 1 <= len(views) <= 24 or len(set(views)) != len(views) or not set(views) <= set(SHOTS):
         raise ValueError("Choose distinct shots from " + ", ".join(SHOTS))
     if part not in options.PARTS:
         raise ValueError("Choose a studio part")

@@ -243,6 +243,20 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             transport.clean(png(1)[:-6] + b"broken")
 
+    def test_high_and_horizontal_occlusions_stay_separate(self):
+        checks = self.study.checks
+        for key in ("base", "plus"):
+            checks[key]["visibility"].append(dict(yaw=45, pitch=35, side="R", bare=100, ratio=0.88))
+        self.assertEqual(judge.blockers(self.study, "plus", self.study.views), [])
+        levels = checks["plus"]["visibility"]
+        for index in [-2, -1]:
+            with self.subTest(index=index):
+                levels[index]["ratio"] = 0.21
+                self.assertIn("lost_eye_visibility", judge.blockers(self.study, "plus", self.study.views))
+                levels[index]["ratio"] = 0.88
+        levels.pop()
+        self.assertIn("incomplete_visibility", judge.blockers(self.study, "plus", self.study.views))
+
     def test_reversed_ballot_and_holdout(self):
         ballot = dict(format="astra-ballot-1", study=self.study.id, a="plus", b="base", choice="A")
         self.assertEqual(preference.vote(self.study, ballot), ("plus", "alternative"))

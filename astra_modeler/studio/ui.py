@@ -49,6 +49,7 @@ class ASTRA_PG_Studio(PropertyGroup):
             ("focus", "Per part", "Use the recommended views"),
             ("check", "Head audit", "Also from above, below and without hair"),
             ("quick", "Quick", "Front and both 45 degree views"),
+            ("above", "High angles", "Compare front and obliques with 35 and 45 degree elevations"),
         ),
     )
     plan: StringProperty(name="Custom plan", subtype="FILE_PATH")
@@ -191,6 +192,7 @@ class ASTRA_OT_Studio(Operator):
                         "full",
                     ],
                     "quick": ["front", "left", "right"],
+                    "above": ["front", "left", "right", "full", "upper_l", "upper_r", "steep_l", "steep_r"],
                 }[s.views]
                 create(
                     context,

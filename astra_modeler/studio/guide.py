@@ -40,9 +40,10 @@ def write_guide(folder, study):
             lines.append("- 主な形状から離れているグループを確認する。対象は " + "、".join(names) + "。")
         for v in report["visibility"]:
             if v["status"] == "review":
+                elevation = f"・上{v['pitch']}°" if "pitch" in v else ""
                 block = max(v["blocked"], key=v["blocked"].get, default="未特定")
                 lines.append(
-                    f"- {v['yaw']:+}° の {v['side']} 側の虹彩は {v['ratio']:.0%} 見える。主な遮蔽物は {block}。意図した重なりか、毛先だけ動かせるかを確認する。"
+                    f"- {v['yaw']:+}°{elevation} の {v['side']} 側の虹彩は {v['ratio']:.0%} 見える。主な遮蔽物は {block}。意図した重なりか、毛先だけ動かせるかを確認する。"
                 )
         for view, r in report["contours"].items():
             if r["status"] == "review":

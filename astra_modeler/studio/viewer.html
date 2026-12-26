@@ -21,7 +21,7 @@ footer{margin:18px 0;border-top:1px solid #cad3da;padding-top:18px}input{accent-
 const review=/*STUDY*/;
 const get=id=>document.getElementById(id), select=get('pair'), stage=get('stage'),layer=get('topLayer'),mode=get('mode'),slider=get('ratio'),msg=get('msg');
 let order,view=review.views[0],loop,flip=false;
-const label={front:'正面',left:'左斜め',right:'右斜め',profile:'横顔',profile_l:'横顔 左',three_l:'−30°',three_r:'+30°',high_l:'左上',high_r:'右上',low_l:'左下',low_r:'右下',eyes:'目元',bare:'髪なし',bare_l:'髪なし 左',bare_r:'髪なし 右',full:'全景',turn:'全景 斜め',back:'背面',side:'全景 横',rear_l:'全景 後方',torso:'胸元',hem:'裾'};
+const label={front:'正面',left:'左斜め',right:'右斜め',profile:'横顔',profile_l:'横顔 左',three_l:'−30°',three_r:'+30°',upper_l:'左上 35°',upper:'上 35°',upper_r:'右上 35°',steep_l:'左上 45°',steep:'上 45°',steep_r:'右上 45°',high_l:'左上',high_r:'右上',low_l:'左下',low_r:'右下',eyes:'目元',bare:'髪なし',bare_l:'髪なし 左',bare_r:'髪なし 右',full:'全景',turn:'全景 斜め',back:'背面',side:'全景 横',rear_l:'全景 後方',torso:'胸元',hem:'裾'};
 get('title').textContent=review.part+'　 /　'+review.study.slice(0,8);
 function render(){
  for(let i=0;i<2;i++)get(['a','b'][i]).src=(order[i]||order[0])+'/'+view+'.png';

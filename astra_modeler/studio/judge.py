@@ -113,7 +113,11 @@ def blockers(study, key, views):
 
     # This test is only a guard against newly hidden eyes in primary views.
     def masked(k):
-        return {(v["yaw"], v["side"]): v for v in study.checks[k]["visibility"] if abs(v["yaw"]) <= 45}
+        return {
+            (v["yaw"], v.get("pitch", 0), v["side"]): v
+            for v in study.checks[k]["visibility"]
+            if abs(v["yaw"]) <= 45
+        }
 
     old, new = masked("base"), masked(key)
     if not old or old.keys() != new.keys():

@@ -272,6 +272,11 @@ class Native(unittest.TestCase):
         a = next(m for _, (_, _, m), bare, y, p in directions if (y, p, bare) == (45, 35, False))
         np.testing.assert_allclose(a.T @ a, np.eye(3), atol=1e-6)
         self.assertGreater(-a[2, 1], 0.56)
+        np.testing.assert_allclose(optics.axes(row, "upper_r")[2], a, atol=1e-6)
+        np.testing.assert_allclose(-optics.axes(row, "steep_l")[2][2, 1], np.sqrt(0.5), atol=1e-6)
+        self.assertEqual(
+            design.elevated(["front", "upper_l", "steep", "steep_r"]), [(-45, 35), (0, 45), (45, 45)]
+        )
         details = [key for key, _, _ in audit.focused(C, meshes, row)]
         self.assertIn("eye-L", details)
         self.assertNotIn("hand-L", details)

@@ -56,7 +56,15 @@ pairs.json の a と b は登録パネルの ID。points の各行はそれぞ�
 | detail | hair.star_size と outfit.bow_scale | 星とリボンの大きさと固定位置 |
 | finish | art の face_line, hair_line, cloth_line, shade, softness, shine, contact, gradient | 輪郭線、肌の影の濃さと境界、髪の艶 |
 
-angles は頭の向きを基準にする。front、left (-45°)、right (+45°)、three_l、three_r、high_l、high_r、low_l、low_r、profile_l、profile、eyes、bare、bare_l、bare_r。全景 full、turn、back、side、rear_l と torso、hem は体軸基準。画面の左右とキャラクター自身の L/R は区別する。
+顔の視点は頭の向きを基準にする。front、left (-45°)、right (+45°)、three_l、three_r、high_l、high_r、low_l、low_r、profile_l、profile、eyes、bare、bare_l、bare_r。全景 full、turn、back、side、rear_l と torso、hem は体軸基準。画面の左右とキャラクター自身の L/R は区別する。
+
+斜め上でだけ髪に隠れる場合は、パネルで **Shots → High angles** を選ぶ。上35°は upper_l、upper、upper_r、上45°は steep_l、steep、steep_r。左右は横方向に45°、中央は正面。inspection.json にも指定した仰角の虹彩の遮蔽が加わる。1回の studio は24視点まで。
+
+~~~bash
+python "$AGENT" studio --recipe astra_modeler/demo/studio/lyra.json --plan examples/studio/elevated.json --part hair --views front left right full upper_l upper_r steep_l steep_r --size 352 --samples 4 -o elevated
+~~~
+
+この例では中央の3束を対象にする。横から見える目を上方からも見せたい場合、毛先を額寄りにしすぎると肌に埋まり、高くしすぎると正面の分け目や表情が変わる。毛束の長さ、太さ、奥行きの違う lift と short を見比べ、原画と照らして残す案を決める。
 
 hair.locks のキーは Hair. を除いた名前。tip と bend は頭部ローカルの3次元移動、width は全体倍率、taper は先端側の倍率、roll は先端までの回転角、fork は枝先の移動ベクトル。edges は既存の制御点の順に [左端X,右端X,Z] を並べる。中心と半幅を再計算し、奥行きは保持する。左右対称の毛束は反転前の座標で指定。枝の追加は別の .blend に組み立てる。
 

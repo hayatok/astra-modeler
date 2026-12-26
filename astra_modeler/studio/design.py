@@ -18,6 +18,12 @@ SHOTS = {
     "three_r": 30,
     "profile": 80,
     "profile_l": -80,
+    "upper_l": -45,
+    "upper": 0,
+    "upper_r": 45,
+    "steep_l": -45,
+    "steep": 0,
+    "steep_r": 45,
     "high_l": -45,
     "high_r": 45,
     "low_l": -45,
@@ -34,6 +40,13 @@ SHOTS = {
     "hem": -18,
     "eyes": 0,
 }
+PITCH = {"upper": 35, "steep": 45, "high": 20, "low": -15}
+
+
+def elevated(views):
+    return [(SHOTS[k], PITCH[k.split("_")[0]]) for k in views if k.split("_")[0] in ("upper", "steep")]
+
+
 WIDE = {"full", "turn", "back", "side", "rear_l", "torso", "hem"}
 DEFAULTS = {
     "face_line": 1,
@@ -110,7 +123,7 @@ def framing(row, shot):
         if shot == "eyes":
             span = 0.935
             center[2] -= 0.064
-    pitch = 20 if shot.startswith("high_") else -15 if shot.startswith("low_") else 0
+    pitch = PITCH.get(shot.split("_")[0], 0)
     orient = rotation([0, 0, SHOTS[shot]]) @ rotation([-pitch, 0, 0])
     if face:
         mat = rotation(angles(row))
