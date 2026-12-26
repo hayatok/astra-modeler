@@ -1,0 +1,86 @@
+{
+  "opencv": "5.1.0",
+  "numpy": "2.3.5",
+  "repeat": 7,
+  "opencv_threads": 1,
+  "panels": {
+    "eyes": {
+      "blender": "4.3.2",
+      "numpy": "2.2.4",
+      "shape": [
+        145,
+        310
+      ],
+      "largest_ms": 0.6081,
+      "edges_ms": 1.0482,
+      "silhouette": {
+        "count": 945,
+        "ms": 1.4011,
+        "cv_ms": 0.5136,
+        "max_abs_error_px": 7.62939453125e-06
+      },
+      "detail": {
+        "count": 3396,
+        "ms": 7.5932,
+        "cv_ms": 1.1134,
+        "max_abs_error_px": 0.0
+      },
+      "cv_largest_ms": 0.2165,
+      "largest_pixels_changed": 0,
+      "canny_ms": 0.2575,
+      "canny_vs_edges_iou": 0.61084
+    },
+    "figure": {
+      "blender": "4.3.2",
+      "numpy": "2.2.4",
+      "shape": [
+        1024,
+        400
+      ],
+      "largest_ms": 7.9375,
+      "edges_ms": 10.4572,
+      "silhouette": {
+        "count": 4755,
+        "ms": 11.7238,
+        "cv_ms": 6.4333,
+        "max_abs_error_px": 0.0
+      },
+      "detail": {
+        "count": 16529,
+        "ms": 55.9885,
+        "cv_ms": 7.7728,
+        "max_abs_error_px": 0.0
+      },
+      "cv_largest_ms": 1.5589,
+      "largest_pixels_changed": 0,
+      "canny_ms": 1.6598,
+      "canny_vs_edges_iou": 0.67045
+    },
+    "portrait": {
+      "blender": "4.3.2",
+      "numpy": "2.2.4",
+      "shape": [
+        1024,
+        792
+      ],
+      "largest_ms": 8.1805,
+      "edges_ms": 21.6426,
+      "silhouette": {
+        "count": 5549,
+        "ms": 13.7017,
+        "cv_ms": 11.55,
+        "max_abs_error_px": 1.52587890625e-05
+      },
+      "detail": {
+        "count": 32320,
+        "ms": 134.8796,
+        "cv_ms": 17.4208,
+        "max_abs_error_px": 0.0
+      },
+      "cv_largest_ms": 3.5228,
+      "largest_pixels_changed": 0,
+      "canny_ms": 3.6217,
+      "canny_vs_edges_iou": 0.57679
+    }
+  }
+}

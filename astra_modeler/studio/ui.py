@@ -23,7 +23,7 @@ from ..motion import Changes
 from ..projection import World
 from ..spec import Project, fingerprint, read
 from ..surface.stage import STAMP
-from ..ui import choices, new_folder
+from ..ui import blend_path, choices, new_folder
 from .options import PARTS, STEPS, single
 from .records import Study
 from .session import create, source
@@ -52,14 +52,14 @@ class ASTRA_PG_Studio(PropertyGroup):
             ("above", "High angles", "Compare front and obliques with 35 and 45 degree elevations"),
         ),
     )
-    plan: StringProperty(name="Custom plan", subtype="FILE_PATH")
+    plan: blend_path(name="Custom plan", subtype="FILE_PATH")
     manual: BoolProperty(name="Adjust individual controls")
     lock: StringProperty(name="Lock name", default="Crest")
     tip: FloatVectorProperty(name="Tip offset", size=3, min=-0.32, max=0.32, subtype="XYZ")
     loaded: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
-    folder: StringProperty(name="Comparison", subtype="DIR_PATH")
+    folder: blend_path(name="Comparison", subtype="DIR_PATH")
     pick: StringProperty(name="Chosen ID", default="plus")
-    best: StringProperty(name="Best recipe", subtype="FILE_PATH")
+    best: blend_path(name="Best recipe", subtype="FILE_PATH")
     status: StringProperty(name="Status", options={"SKIP_SAVE"})
 
 
@@ -166,6 +166,9 @@ class ASTRA_OT_Studio(Operator):
                 sync(s, source(context, c.name))
                 s.status = "Edit a control and preview the change"
             elif self.action == "render":
+                from ..fit.ui import check_transfer
+
+                linked = check_transfer(context)
                 row = source(context, c.name)
                 plan = (
                     read(bpy.path.abspath(s.plan))
@@ -207,7 +210,10 @@ class ASTRA_OT_Studio(Operator):
                     direction="both" if plan else s.direction,
                 )
                 s.folder = str(out)
-                s.pick = next(iter(list(Study(out).items)[1:]), "base")
+                study = Study(out)
+                scene.astra_fit.sent_study = str(out) if linked else ""
+                scene.astra_fit.sent_study_id = study.id if linked else ""
+                s.pick = next(iter(list(study.items)[1:]), "base")
                 s.status = "Open index.html in the comparison folder"
             elif self.action == "import_best":
                 path = (
@@ -231,7 +237,12 @@ class ASTRA_OT_Studio(Operator):
                 path = Path(bpy.path.abspath(s.folder))
                 study = Study(path)
                 if self.action == "apply":
+                    from ..fit.ui import check_transfer
+
+                    linked = check_transfer(context, apply=True, study=study)
                     row = apply(context, study, s.pick, c.name)
+                    if linked:
+                        scene.astra_fit.study = scene.astra_fit.folder
                     refresh(c, row)
                     s.status = "Applied • " + s.pick + " • recreate stage"
                 elif self.action == "folder":

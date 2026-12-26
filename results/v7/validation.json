@@ -1,0 +1,299 @@
+{
+  "version": "0.7.0",
+  "platform": "Linux x86_64",
+  "blender": "4.3.2",
+  "suites": {
+    "integration": 15,
+    "v2-suite": 73,
+    "v3-suite": 78,
+    "v31-suite": 40,
+    "studio-blender": 11,
+    "external": 13,
+    "fit-blender": 22,
+    "fit-gates": 16,
+    "fit-safety": 23,
+    "fit-vision": 9
+  },
+  "total": 300,
+  "blender_tests": 239,
+  "offline_python": 61,
+  "packages": {
+    "astra-modeler-codex-0.7.0.zip": {
+      "sha256": "f039d3c5255d92687adecca623e5c31870ea6af5acc137e12316c6a8579e45f8",
+      "files": 152,
+      "surface": "pass",
+      "studio": "pass",
+      "fit": "pass"
+    },
+    "astra_modeler-0.7.0.zip": {
+      "sha256": "8f7babc854081f0cd48efbb1a42b5f21153738828d128e61aa7063e97f83282a",
+      "files": 151,
+      "surface": "pass",
+      "studio": "pass",
+      "fit": "pass"
+    }
+  },
+  "isolated_install": "pass",
+  "manifest": "pass",
+  "report_dom": "pass",
+  "legacy_cli": "pass",
+  "fit_html": {
+    "guide": "pass",
+    "viewer": "pass",
+    "pair": "pass",
+    "corrected_foreground": [
+      16807,
+      16758
+    ],
+    "flow": "pass",
+    "picker": "pass",
+    "recheck": "pass"
+  },
+  "roundtrip": {
+    "checkpoints": [
+      {
+        "id": "base",
+        "blocked": [],
+        "reasons": [],
+        "left_center_px": 3.0159602496295577
+      },
+      {
+        "id": "r1-full",
+        "blocked": [],
+        "reasons": [
+          "visibility_loss:(28, 0, 'R')"
+        ],
+        "left_center_px": 0.15177174265566257
+      },
+      {
+        "id": "r1-half",
+        "blocked": [],
+        "reasons": [],
+        "left_center_px": 1.5370626366379738
+      },
+      {
+        "id": "r2-full",
+        "blocked": [],
+        "reasons": [
+          "visibility_loss:(28, 0, 'R')"
+        ],
+        "left_center_px": 0.15420190198162412
+      },
+      {
+        "id": "r2-half",
+        "blocked": [],
+        "reasons": [],
+        "left_center_px": 0.8934098815595488
+      }
+    ],
+    "applied": {
+      "id": "r2-half",
+      "patch": {
+        "face": {
+          "spacing": 0.976667
+        }
+      }
+    }
+  },
+  "fit_blender_workers": [
+    {
+      "python": "3.12",
+      "opencv": "4.11.0",
+      "numpy": "1.26.4"
+    },
+    {
+      "python": "3.12",
+      "opencv": "5.1.0",
+      "numpy": "2.3.5"
+    }
+  ],
+  "additional_bpy_modules": [
+    {
+      "bpy": "4.5.10",
+      "numpy": "1.26.4",
+      "python": "3.11",
+      "worker_opencv": "4.11.0",
+      "fit_blender": 22,
+      "roundtrip": "pass"
+    },
+    {
+      "bpy": "5.0.1",
+      "numpy": "1.26.4",
+      "python": "3.11",
+      "worker_opencv": "4.11.0",
+      "fit_blender": 22,
+      "roundtrip": "pass"
+    },
+    {
+      "bpy": "5.2.0",
+      "numpy": "2.5.5",
+      "python": "3.13",
+      "worker_opencv": "5.1.0",
+      "fit_blender": 22,
+      "roundtrip": "pass"
+    }
+  ],
+  "native": {
+    "mode": "Blender 4.3.2, Xvfb, software GL",
+    "events": [
+      "pick",
+      "reference_inset",
+      "switch_mode",
+      "switch_target",
+      "block_click_through",
+      "escape",
+      "confirm",
+      "export",
+      "cancel",
+      "stale",
+      "recheck",
+      "baseline",
+      "source",
+      "from_selection",
+      "reset"
+    ],
+    "timers": 149,
+    "packaged_worker": "opencv"
+  },
+  "recheck": {
+    "face": "r2-half",
+    "hair": "r1-quarter",
+    "reports": [
+      "flow-before",
+      "flow-finish",
+      "reversed-finish"
+    ]
+  },
+  "optical_flow": [
+    {
+      "opencv": "4.11.0",
+      "requested": [
+        0.032,
+        0,
+        0.012
+      ],
+      "recovered": [
+        0.031509,
+        0,
+        0.011919
+      ],
+      "views": {
+        "straight": [
+          3.607666625514902,
+          0.062247469881653056
+        ],
+        "angled": [
+          3.5878236842244053,
+          0.05226369895352516
+        ]
+      },
+      "stability": 81,
+      "blocked_negative": [
+        "checks_failed",
+        "visibility_loss:(0, 0, 'R')",
+        "visibility_loss:(28, 0, 'R')",
+        "visibility_loss:(35, 0, 'R')"
+      ],
+      "mixed": {
+        "eligible": [
+          "r1-Wispy-half"
+        ],
+        "blocked_loss": 0.45283,
+        "accepted_loss": 0.0,
+        "views": {
+          "straightWispy": [
+            4.575139438058434,
+            3.5114132287036965
+          ],
+          "angledWispy": [
+            4.839006548802804,
+            3.591973396737678
+          ]
+        },
+        "stability": 81
+      }
+    },
+    {
+      "opencv": "5.1.0",
+      "requested": [
+        0.032,
+        0,
+        0.012
+      ],
+      "recovered": [
+        0.031509,
+        0,
+        0.011919
+      ],
+      "views": {
+        "straight": [
+          3.607666625514902,
+          0.062247469881653056
+        ],
+        "angled": [
+          3.5878236842244053,
+          0.05226369895352516
+        ]
+      },
+      "stability": 81,
+      "blocked_negative": [
+        "checks_failed",
+        "visibility_loss:(0, 0, 'R')",
+        "visibility_loss:(28, 0, 'R')",
+        "visibility_loss:(35, 0, 'R')"
+      ],
+      "mixed": {
+        "eligible": [
+          "r1-Wispy-half"
+        ],
+        "blocked_loss": 0.45283,
+        "accepted_loss": 0.0,
+        "views": {
+          "straightWispy": [
+            4.575139438058434,
+            3.5114132287036965
+          ],
+          "angledWispy": [
+            4.839006548802804,
+            3.591973396737678
+          ]
+        },
+        "stability": 81
+      }
+    }
+  ],
+  "applications": {
+    "4.3.2": {
+      "cancel_seconds": 0.024,
+      "upgrade": "pass",
+      "relocation": "pass",
+      "restore": "pass",
+      "flow": "pass",
+      "native": "pass"
+    },
+    "4.5.10": {
+      "cancel_seconds": 0.021,
+      "upgrade": "pass",
+      "relocation": "pass",
+      "restore": "pass",
+      "flow": "pass",
+      "native": "pass"
+    },
+    "5.0.1": {
+      "cancel_seconds": 0.02,
+      "upgrade": "pass",
+      "relocation": "pass",
+      "restore": "pass",
+      "flow": "pass",
+      "native": "pass"
+    },
+    "5.2.0": {
+      "cancel_seconds": 0.021,
+      "upgrade": "pass",
+      "relocation": "pass",
+      "restore": "pass",
+      "flow": "pass",
+      "native": "pass"
+    }
+  }
+}

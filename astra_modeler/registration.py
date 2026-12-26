@@ -40,7 +40,7 @@ def image_data(path):
         bpy.data.images.remove(image)
 
 
-def component(mask):
+def component(mask, *, first_pixel=False):
     """Largest 4-connected component by union of horizontal spans."""
     changes = np.diff(np.pad(mask.astype(np.int8), ((0, 0), (1, 1))), axis=1)
     y, x = np.nonzero(changes == 1)
@@ -68,7 +68,10 @@ def component(mask):
             else:
                 j += 1
     groups = np.array([find(i) for i in range(len(parent))])
-    label = np.bincount(groups, weights=end - x).argmax()
+    counts = np.bincount(groups, weights=end - x)
+    # Align retains its original span-root tie break. Fit agrees with SAUF's
+    # first foreground pixel even when two spans merge below another island.
+    label = groups[(counts[groups] == counts.max()).argmax()] if first_pixel else counts.argmax()
     out = np.zeros_like(mask)
     for i in np.flatnonzero(groups == label):
         out[y[i], x[i] : end[i]] = True
@@ -224,11 +227,8 @@ def edges(rgb):
     )
 
 
-def compare_image(world, ref, folder=None, locked=None):
-    name = identifier(ref["id"])
-    if world.project.status(ref) != "accepted" or ref.get("purpose") == "structure":
-        raise ValueError(f"{name}: pending or rejected reference is excluded")
-    rgb, mask = reference_arrays(world.project, ref)
+def reference_key(project, ref):
+    """Bind reference pixels and calibration to a reusable camera lock."""
     evidence = {
         k: v
         for k, v in ref.items()
@@ -237,9 +237,17 @@ def compare_image(world, ref, folder=None, locked=None):
     for key in ["image", "mask"]:
         if key in ref:
             evidence[key] = ref.get("sha256" if key == "image" else "mask_sha256") or digest(
-                world.project.asset(ref, key)
+                project.asset(ref, key)
             )
-    ref_key = fingerprint(evidence)
+    return fingerprint(evidence)
+
+
+def compare_image(world, ref, folder=None, locked=None):
+    name = identifier(ref["id"])
+    if world.project.status(ref) != "accepted" or ref.get("purpose") == "structure":
+        raise ValueError(f"{name}: pending or rejected reference is excluded")
+    rgb, mask = reference_arrays(world.project, ref)
+    ref_key = reference_key(world.project, ref)
     scope = world.project.scope(ref)
     names = world.resolve(["@" + p for p in scope]) if scope else world.scene.names
     geo = world.group(names) if scope else world.scene

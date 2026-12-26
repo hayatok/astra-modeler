@@ -1,0 +1,39 @@
+{
+  "format": "astra-fit-plan-1",
+  "source": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+  "part": "hair",
+  "report": "e8d463505771dc780c392908d01554f8a34e1872e7b28665217b9063ec10d914",
+  "candidates": [
+    {
+      "id": "r1-half",
+      "patch": {
+        "hair": {
+          "locks": {
+            "Crest": {
+              "tip": [
+                0,
+                0,
+                0.022408
+              ]
+            },
+            "Parting": {
+              "tip": [
+                0,
+                0,
+                -0.023726
+              ]
+            },
+            "Wispy": {
+              "tip": [
+                0,
+                0,
+                0.019772
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "id": "d0fd6bafebb35cec54dcae3e582dfa6d023c9803204a8e636ba775b0e8ab067b"
+}

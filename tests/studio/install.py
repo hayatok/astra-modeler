@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 CHECK = """
@@ -26,7 +27,8 @@ print("ASTRA INSTALLED AND REOPENED")
 """
 
 
-def run(path):
+@contextmanager
+def isolated():
     blender = os.environ.get("BLENDER", "blender")
     with tempfile.TemporaryDirectory() as temp:
         home = Path(temp)
@@ -56,7 +58,7 @@ def run(path):
                 cmd, env=env, cwd=home, capture_output=True, text=True, encoding="utf-8", errors="replace"
             )
             if p.returncode:
-                raise RuntimeError((p.stdout + p.stderr)[-2000:])
+                raise RuntimeError((p.stdout + p.stderr)[-4500:])
             return p.stdout
 
         # Keep all preferences and extension directories inside the isolated home.
@@ -66,6 +68,11 @@ def run(path):
             "--python-expr",
             "import bpy, os; from pathlib import Path; root=Path.cwd().resolve(); assert all(Path(bpy.utils.user_resource(k)).resolve().is_relative_to(root) for k in ('EXTENSIONS','CONFIG'))",
         )
+        yield home, call
+
+
+def run(path):
+    with isolated() as (_, call):
         call("--command", "extension", "install-file", "-r", "user_default", "-e", path)
         result = call("--python-exit-code", "1", "--python-expr", CHECK)
         if "ASTRA INSTALLED AND REOPENED" not in result:

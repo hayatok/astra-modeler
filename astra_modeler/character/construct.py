@@ -267,7 +267,7 @@ def _revision(row, context):
     return root, stored, spec
 
 
-def _add(context, txn, row):
+def _add(context, txn, row, inspect_layout=None):
     if not isinstance(row, dict) or "name" not in row:
         raise ValueError("Each character assembly needs a name")
     boolean_flags(row, "update")
@@ -286,6 +286,8 @@ def _add(context, txn, row):
     txn.vertex_budget -= total
     if not frame.pieces or txn.vertex_budget < 0 or len(frame.pieces) > 1500:
         raise ValueError("Character budget exceeded. Reduce detail or split the build.")
+    if inspect_layout is not None:
+        inspect_layout(frame, spec)
     meshes = {_name(name + "." + key): piece for key, piece in frame.pieces.items()}
     if revise:
         if set(meshes) != set(stored["objects"]):
@@ -368,12 +370,12 @@ def _add(context, txn, row):
     return created, receipt
 
 
-def construct(context, txn, rows):
+def construct(context, txn, rows, *, inspect_layout=None):
     if not isinstance(rows, list) or not 1 <= len(rows) <= 32:
         raise ValueError("Use a list of 1 to 32 character assemblies")
     created, receipts = [], []
     for row in rows:
-        new, description = _add(context, txn, row)
+        new, description = _add(context, txn, row, inspect_layout)
         created.extend(new)
         receipts.append(description)
     return created, receipts

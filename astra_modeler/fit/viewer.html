@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Reference Fit · Astra Modeler</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172635;--soft:#5b6979;--paper:#f3f5f8;--line:#d9dfe5;--blue:#175f71;--teal:#00786a;--warn:#9c4e15;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,100%);margin:auto;padding:24px 30px 46px}
+header,.row,nav,.toolbar,article>div:first-child,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+header{margin-bottom:22px}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:22px;background:var(--ink);color:#72edde}
+.brand{font-weight:730;font-size:15px;letter-spacing:.015em}
+h1,h2,p{margin:0}
+h1{font-size:26px;font-weight:690;letter-spacing:-.04em}
+h2{font-size:15px;font-weight:700}
+p,small,.soft,footer{color:var(--soft);font-size:12px}
+small,code,pre{font-family:var(--mono);overflow-wrap:anywhere}
+a,button,input,select{font:inherit;accent-color:var(--teal)}
+button,select{line-height:1.5;cursor:pointer;padding:7px 12px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px}
+button:hover,select:hover{border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+nav{gap:5px;padding:6px;background:#e5ebef;border-radius:10px}
+nav button{border:1px solid transparent;background:transparent;white-space:nowrap;font-size:13px;padding:6px 12px}
+nav button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 5px #25374719;border-color:#ced6dd}
+.d{display:inline-block;width:8px;height:8px;border-radius:50%;background:#98a4ae;margin-right:6px}
+.good .d{background:var(--teal)}.hold .d{background:#d78331}
+.toolbar{justify-content:space-between;gap:14px;margin:0 0 16px}
+label{font-size:13px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:18px;align-items:start}
+article,section{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}
+article{padding:18px}
+article>div:first-child{justify-content:space-between}
+section{padding:17px 18px}
+aside{display:grid;gap:12px;min-width:0}
+#switch{font-size:12px;gap:4px}
+#switch button{padding:5px 9px}
+#viewport{background:#222932;box-shadow:inset 0 0 20px #0001;overflow:auto;height:clamp(300px,51vh,575px);display:flex;align-items:flex-start;border-radius:8px;margin-top:14px;position:relative;overscroll-behavior:contain}
+canvas{image-rendering:pixelated;display:block;margin:auto;flex:none;cursor:crosshair;touch-action:pan-x pan-y}
+canvas.paint{touch-action:none;cursor:crosshair;outline:2px solid #5fe2d2;outline-offset:-2px}
+#point{font:12px/1.5 var(--mono);margin:9px 0;color:var(--soft);overflow-wrap:anywhere}
+#legend{gap:13px;font-size:12px;padding-top:5px;justify-content:flex-start}
+#legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#legend select{font-size:12px;padding:4px 6px}
+.spacer{flex:1}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+summary{font-weight:620;cursor:pointer}
+details p{margin-top:9px}
+.brush{margin:12px 0 8px;gap:6px}
+.brush button{font-size:12px}
+input[type=range]{width:100px}
+#status{font-weight:700;font-size:15px}
+section.good{border-left:4px solid var(--teal)}section.hold{border-left:4px solid #d78331}
+.good #status,.pos{color:var(--teal)}
+.hold #status,.neg{color:var(--warn)}
+#why,#tips{margin-top:6px;white-space:pre-line;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:9px 0 4px}
+th,td{text-align:right;padding:7px 1px;border-bottom:1px solid #e9edf0}
+th{font-size:11px;color:var(--soft);font-weight:580}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:none}
+tr.focus td{font-weight:700}
+#views{display:grid;gap:4px;margin:11px 0}
+#views span{text-align:center;padding:4px 0;border-radius:3px;font-size:11px}
+#views .cell{background:#f0f4f6}
+#views .loss{background:#ffded0;color:#8c3009}
+#views .gain{background:#e1f5ee;color:#00624d}
+.scroll{overflow:auto}
+pre{white-space:pre-wrap;background:#f4f6f8;border-radius:6px;padding:12px;font-size:12px;max-height:340px;overflow:auto}
+footer{margin:16px 0;align-items:flex-start}
+footer span{overflow-wrap:anywhere}
+#notice{font-size:12px;color:var(--warn);font-weight:600}
+@media(max-width:900px){main{padding:18px 13px}.grid{grid-template-columns:1fr}#viewport{height:42vh}header{gap:6px}h1{font-size:21px}article,section{padding:13px}.toolbar{gap:10px}#views{min-width:324px}}
+.stage{background:white;padding:13px 18px 15px;border:1px solid var(--line);border-radius:13px;margin-bottom:16px}
+#frames{display:flex;gap:10px;margin:10px 0;overflow:auto}
+.frame{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;padding:0 0 7px;overflow:hidden;background:#f5f7f9;color:var(--soft);font-size:12px;border:0;gap:6px}
+.frame:hover{outline:2px solid #5485ff;outline-offset:-2px}
+.frame>span{position:relative;display:block;max-width:100%}
+.frame img{display:block;max-width:100%;max-height:clamp(180px,32vh,360px);object-fit:contain}
+.frame i{display:block;position:absolute;box-shadow:0 0 0 1px #17263582,0 0 0 3px #ffbf66;pointer-events:none}
+#frames.clean i{display:none}dialog{border:0;border-radius:10px;padding:12px}dialog::backdrop{background:#172635bb}
+dialog img{display:block;max-width:88vw;max-height:82vh;min-width:min(60vw,500px);object-fit:contain}
+dialog button{float:right;margin:0 0 8px 8px}
+#all button{border:none;color:var(--blue);padding:3px 2px;overflow-wrap:anywhere;text-align:left}
+#all table{table-layout:auto}#all td{font-size:12px}
+#all table th{text-align:right}#all th:first-child{text-align:left}
+@media(max-width:670px){.stage{padding:10px}#frames{gap:5px}.frame{font-size:11px}.frame img{max-height:165px}}
+#post{margin-bottom:16px;padding:16px 19px}
+#post h2{margin-bottom:5px}#post .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#post th,#post td{text-align:right;white-space:nowrap;padding:7px 11px;font-size:12px}
+#post th:first-child,#post td:first-child,#post th:last-child,#post td:last-child{text-align:left}
+#post td:last-child{white-space:normal;min-width:160px}
+#post .post-scroll{overflow-x:auto;margin:9px 0}
+#post table{min-width:740px}#post td button{padding:3px 7px;font-size:12px}
+#post .good,#post .hold{border-radius:6px;padding:4px 10px;font-weight:600;font-size:12px}
+#post .good{background:#ddf5ec;color:#006158}#post .hold{background:#ffedd8;color:#934915}
+#post .neg{font-weight:600}#post .focus{background:#ebf9f6}
+#post .advice{margin-top:5px;font-size:13px;line-height:1.7}
+#post .detail{margin-top:7px}
+@media(max-width:650px){#post{padding:11px}}
+#locations{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
+#zoneList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:5px;margin:9px 0}
+#zoneList button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:7px;font-size:12px;padding:7px 10px}
+#zoneList span{display:block;overflow-wrap:anywhere}
+#zoneList strong{font-weight:680;min-width:max-content}
+#zoneList button:before{display:inline-block;width:4px;align-self:stretch;flex:0 0 4px;border-radius:4px;background:var(--flag);content:""}
+#zoneList .outside{--flag:#5485ff}#zoneList .missing{--flag:#ffb23e}#zoneList .flow{--flag:#36c6a1}
+</style></head>
+<body><main>
+<header>
+ <div class="row"><span class="mark" aria-hidden="true">✧</span><span class="brand">Astra Modeler</span><span class="soft">/</span><h1>Reference Fit</h1></div>
+ <div class="row"><span id="part"></span><small id="engine"></small></div>
+</header>
+<div class="toolbar"><nav id="variants" aria-label="候補"></nav>
+<label>計測部位<select id="region"></select></label></div>
+<section id="post" hidden></section>
+<div class="stage">
+ <div class="row"><h2>同じカメラでの比較</h2><span class="soft" id="camera"></span><div class="spacer"></div><label><input type="checkbox" id="boxes" checked>測定範囲</label></div>
+ <div id="frames"></div>
+ <p>画像を選ぶと拡大できます。3D 側は頂点色と簡易照明による形状プレビューです。シェーダーや透明表現は省略しています。</p>
+</div>
+<dialog id="large"><button id="dismiss">閉じる</button><img alt="選択した画像"></dialog>
+<div class="grid"><article>
+ <div><h2 id="title"></h2><div class="row" id="switch">
+ <button id="diff" aria-pressed="true">差分</button><button id="ref">設定画</button><button id="mask">抽出</button><button id="model">3D投影</button><button id="overlay">輪郭</button></div></div>
+ <div id="viewport"><canvas id="map" aria-label="設定画と3D投影の照合"></canvas></div>
+ <div id="point" aria-live="polite"></div>
+ <div class="row" id="legend"><span><i style="background:#ffb23e"></i>設定画のみ</span><span><i style="background:#5485ff"></i>モデルのみ</span><span><i style="background:#64e2bc"></i>重なり</span><span><i style="background:#262936"></i>除外</span>
+ <div class="spacer"></div><label>倍率<select id="zoom"><option value="0">自動</option><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label></div>
+ <div id="locations" hidden><div class="row"><h2>局所差分</h2><span class="soft">OpenCV</span></div>
+ <div id="zoneList"></div><p id="zoneNote"></p></div>
+ <details id="edit"><summary>設定画のマスクを修正</summary>
+ <p>「塗る」か「消す」を選び、画像をドラッグします。除外部分は変更できません。表示中の数値は計測時のままです。保存後に補正ファイルを指定して再計測してください。</p>
+ <div class="row brush" id="tools"><button id="off" aria-pressed="true">確認</button><button id="add">塗る</button><button id="remove">消す</button><label>半径<input type="range" id="size" min="1" max="30" value="4"><output id="radius">4 px</output></label></div>
+ <div class="row brush"><button id="undo">ひとつ戻す</button><button id="reset">この部位を戻す</button><button id="download" class="primary">修正を保存</button></div>
+ <div class="row brush"><button id="original">修正前</button><button id="delta">変更箇所</button><button id="revised">修正後</button></div>
+ <p id="amount"></p>
+ <div id="notice" role="status"></div>
+ </details>
+</article>
+<aside>
+ <section id="decision"><div id="status"></div><p id="why"></p></section>
+ <section><div class="row"><h2>設定画とのずれ</h2><div class="spacer"></div><span class="soft" id="role"></span></div>
+ <table><thead><tr><th>指標</th><th>元の形</th><th>選択中</th><th>変化</th></tr></thead><tbody id="metrics"></tbody></table>
+ <p id="tips"></p></section>
+ <section id="all"></section>
+ <section id="visibility"><h2>髪に隠れずに見える虹彩</h2><div class="scroll"><div id="views"></div></div>
+ <p id="visibilityHelp"></p></section>
+ <section><h2>差分がある位置の部品</h2><div id="pieces"></div><details><summary>造形パラメーターと測定条件</summary><pre id="patch"></pre></details></section>
+</aside></div>
+<footer><span id="stamp"></span><span>ローカル表示　·　設定画の切り抜きと測定値を含みます</span></footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const r=data.report,$=id=>document.getElementById(id);
+const make=(tag,txt,cn="")=>{const el=document.createElement(tag);el.textContent=txt;el.className=cn;return el};
+const text=(id,v)=>$(id).textContent=v;
+const paired=r.mode==="pair",base=r.candidates[0], region=$("region"), canvas=$("map"), ctx=canvas.getContext("2d");
+const edits=new Map(), changed=new Set(), histories=new Map(), touched=new Set(r.edited||[]);
+let active=paired?1:0,index=0,mode="diff",tool="off",pixels=null,generation=0,drag=null;
+const fmt=(n,k=2)=>n==null?"—":n.toFixed(k);
+const signed=(n,k=2)=>n==null?"—":Math.abs(n)<.5*10**-k?fmt(0,k):(n>0?"+":"")+fmt(n,k);
+const partName={eyes:"目",hair:"髪",face:"顔",costume:"衣装",body:"体",detail:"装飾",finish:"仕上げ"};
+const roleName={fit:"調整",guard:"悪化を監視",report:"検証専用"};
+const reason={
+ "no_consistent_flow":"追跡点が不足、移動量が微小、またはビュー間で移動方向が不一致",
+ "rig_unavailable":"ボーン構成の確認に失敗","rig_hierarchy_changed":"ボーン名または親子関係が変わるため保留",
+ "shift_sensitive":"1 px の位置ずれで結論が変化","iris_occluded":"隠れている虹彩の重心は判定を保留","target_clipped":"設定画の対象が計測範囲に接触", "model_clipped":"モデルが計測範囲に接触",
+ "target_no_boundary":"設定画の内部に輪郭なし","model_no_boundary":"投影の内部に輪郭なし",
+ "target_too_small":"設定画の抽出面積が不足","model_too_small":"投影面積が不足",
+ "need_paired_iris_centers":"同じビューに両目の虹彩が必要です","no_consistent_fringe_step":"前髪の下端の対応が不足しています",
+ "unmeasurable":"計測保留","no_gain":"改善幅が基準未満","checks_failed":"形状検査に未通過項目あり",
+ "regression":"ずれが拡大","overlap_loss":"重なりが低下","visibility_loss":"虹彩の露出低下","visibility_missing":"虹彩の見え方を判定できません",
+ "blocked":"比較元を要確認","no_eye_step":"目の移動案なし","at_control_limit":"調整範囲の上限","repeated_recipe":"同一レシピ"
+};
+function explain(v){const [tag,...tail]=v.split(":");return [reason[tag]||tag,...tail].join("　")}
+function scene(t){
+ const i=t.ref,c=r.frames[i].camera,[x,y,w,h]=t.roi;
+ txtCamera();
+ function txtCamera(){
+   let view=typeof c.view==="string"?c.view:"yaw "+(c.view.yaw||0)+"°　pitch "+(c.view.pitch||0)+"°　roll "+(c.view.roll||0)+"°";
+   text("camera",i+"　·　"+view+"　·　"+fmt(c.scale,1)+" px/unit")
+ }
+ const frames=$("frames");frames.replaceChildren();
+ let sources=[["設定画",data.crops[i]],[paired?"比較前":"元の形",data.candidates[0].previews[i]]];
+ if(paired||active)sources.push([paired?"比較後":r.candidates[active].id,data.candidates[paired?1:active].previews[i]]);
+ for(const [label,src] of sources){
+   const b=make("button","","frame"),span=make("span",""),img=make("img",""),box=make("i","");
+   img.alt=label;img.src=src;
+   Object.assign(box.style,{left:(x/c.width*100)+"%",top:(y/c.height*100)+"%",width:(w/c.width*100)+"%",height:(h/c.height*100)+"%"});
+   span.append(img,box);b.append(span,document.createTextNode(label));
+   b.onclick=()=>{$("large").querySelector("img").src=img.src;$("large").showModal()};
+   frames.append(b)
+ }
+}
+$("boxes").onchange=()=>{$("frames").classList.toggle("clean",!$("boxes").checked)};
+$("dismiss").onclick=()=>$("large").close();
+$("large").onclick=e=>{if(e.target===$("large"))$("large").close()};
+function summary(){
+ const el=$("all");el.replaceChildren();
+ if(r.targets.length<2){el.hidden=true;return}
+ const table=make("table",""),row=make("tr","");
+ for(const label of ["部位","基準","元の形",paired?"比較後":"選択中","変化"])row.append(make("th",label));
+ table.append(row);
+ r.targets.forEach((t,i)=>{
+   const tr=make("tr","",i===index?"focus":""),key=t.goal+"_px";
+   const button=make("button",t.id);
+   button.onclick=()=>{index=i;region.value=i;load()};
+   const cell=make("td","");cell.append(button);
+   const old=base.targets[t.id][key],v=r.candidates[paired?1:active].targets[t.id][key];
+   const d=v==null||old==null?null:v-old;
+   tr.append(cell,make("td",t.goal==="center"?"重心":"輪郭"),make("td",fmt(old)),make("td",fmt(v)),make("td",signed(d),d==null||Math.abs(d)<.005?"":d<0?"pos":"neg"));
+   table.append(tr)
+ });
+ el.append(make("h2","部位ごとのずれ（px）"),table,make("p","部位名で表示を切り替えられます。画角と尺度が異なるビューは個別に確認してください。"))
+}
+
+const labelsPost={
+ distance_regression:"距離が許容外まで悪化",overlap_regression:"IoU が許容外まで低下",
+ distance_f1_disagree:"距離と F1 の方向が不一致",distance_iou_disagree:"距離と IoU の方向が不一致",
+ iris_loss:"虹彩の可視率低下",iris_hidden:"虹彩が消失",unmeasurable:"測定不可",
+ unmeasurable_baseline:"比較元の測定不可",unmeasurable_recipe:"原型の測定不可",unmeasurable_original:"変更前の原型の測定不可",
+ reversed_contour_px:"輪郭誤差の変化が逆転",reversed_center_px:"重心誤差の変化が逆転",
+ reversed_iou:"IoU の変化が逆転",reversed_f1:"F1 の変化が逆転",
+ viewport_render_differ:"表示とレンダーの設定差あり",baseline_viewport_render_differ:"比較元で表示とレンダーの設定差あり",
+ multiple_rigs:"複数のリグ",pose_changed:"ポーズまたは表情が変化",layer_changed:"ビューレイヤーが変化",
+ ink_changed:"輪郭線の構成・幅が変化",rigs_changed:"ボーン構成が変化",frame_changed:"フレームが変化",
+ style_changed:"仕上げ方式が変化",baseline_context_unknown:"比較元にリグや線幅の記録なし",
+ proposal_held:"元の提案は保留",rig_plan_mismatch:"予定したリグと一致せず",recipe_failed:"原型の検査に要確認項目あり",
+ backend_changed:"計測環境が変化",subframe_changed:"サブフレームが変化",source_transform_changed:"原型の配置が変化"
+};
+function anglePanel(p,el){
+ if(!p.angles?.length)return;
+ const details=make("details",""),caption=make("summary","");
+ const flags=p.angles.filter(v=>v.issues.length).length;
+ caption.textContent="追加視点での虹彩の見え方　/　"+new Set(p.angles.map(v=>v.yaw+","+v.pitch)).size+" 方向"+(flags?"　·　要確認 "+flags+" 件":"");
+ details.id="angles";details.append(caption);
+ details.append(make("p","設定画の視線方向から 5° 以上離れた視点で、顔だけのときに見える虹彩のうち、仕上げ後も見える割合を測定します。顔だけで 24 画素未満なら保留。視点連動の変形は現在の状態に固定します。候補の採否には使いません。"));
+ const scroll=make("div","","post-scroll"),table=make("table",""),head=make("tr","");
+ for(const label of ["左右角 / 仰角","目","前版","線なし","仕上げ","遮蔽物（画素）","参考情報"])head.append(make("th",label));
+ table.append(head);
+ const pc=x=>x==null?"—":(x*100).toFixed(1)+"%";
+ const names={ink_loss:"輪郭線で露出低下",too_small:"画素不足",iris_loss:"前版より露出低下",iris_hidden:"全遮蔽"};
+ for(const v of p.angles){
+  const tr=make("tr","");
+  const blocked=Object.entries(v.blocked).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+" ("+n+")").join("、");
+  tr.append(make("td",v.yaw+"° / "+v.pitch+"°"),make("td",v.side),make("td",pc(v.before)),make("td",pc(v.without_ink)),make("td",pc(v.ratio)),make("td",blocked||"—"),make("td",v.issues.map(k=>names[k]||k).join("・")||"—",v.issues.length?"neg":""));
+  table.append(tr);
+ }
+ scroll.append(table);details.append(scroll);el.append(details)
+}
+function postPanel(){
+ const p=r.recheck,el=$("post");
+ if(!p)return;
+ el.hidden=false;el.replaceChildren();
+ const pairedStage=p.against==="stage",pending=p.status==="review";
+ const describe=key=>labelsPost[key]||key;
+ const bar=make("div","","bar"),head=make("div","");
+ head.append(make("h2",pairedStage?"仕上げ後の再評価　/　2 つの仕上げを比較":"仕上げ後の再評価　/　原型と仕上げを比較"),
+ make("p",p.stage.scene+"　·　フレーム "+p.stage.frame+"　·　可視メッシュ "+p.stage.visible_meshes+"　·　輪郭線 "+p.stage.ink.count+"　·　ボーン "+p.stage.rigs.map(x=>x.count).join(" / ")+(p.candidate?"　·　"+p.candidate:"")));
+ bar.append(head,make("span",pending?"要確認　"+p.warnings.length+" 件":"必須項目の警告なし",pending?"hold":"good"));el.append(bar);
+ if(p.context_warnings.length)el.append(make("p",p.context_warnings.map(describe).join("　·　"),"advice neg"));
+ const scroll=make("div","","post-scroll"),table=make("table",""),row=make("tr","");
+ const labels=pairedStage?["部位","原型の前後","仕上げ前版","線なし新版","仕上げ新版","IoU の前後","F1 の前後","確認事項"]:["部位","原型","線なし","仕上げ","IoU の前後","F1 の前後","確認事項"];
+ for(const label of labels)row.append(make("th",label));
+ table.append(row);
+ r.targets.forEach((t,i)=>{
+  const target=p.targets[t.id],tr=make("tr","",i===index?"focus":"");
+  const btn=make("button",t.id);btn.onclick=()=>{index=i;region.value=i;load()};
+  const td=make("td","");td.append(btn);tr.append(td);
+  const prev=target.baseline||target.recipe,now=target.finished,k=t.goal+"_px";
+  const pc=v=>v==null?"—":(100*v).toFixed(2)+"%";
+  const dist=v=>v?fmt(v[k]):"—";
+  if(pairedStage)tr.append(make("td",dist(target.original)+" → "+dist(target.recipe)));
+  tr.append(make("td",dist(prev)),make("td",dist(target.without_ink)),make("td",dist(now)),
+   make("td",pc(prev.iou)+" → "+pc(now.iou)),make("td",pc(prev.f1)+" → "+pc(now.f1)),
+   make("td",(target.role==="report"?"参考　":"")+(target.issues.map(describe).join("・")||"—"),target.issues.length?"neg":""));
+  table.append(tr);
+ });
+ scroll.append(table);el.append(scroll);
+ const t=p.targets[r.targets[index].id],g=t.ink_effect[t.goal+"_px"];
+ const hint=t.ref+" ・ "+r.targets[index].id+"　"+(t.goal==="center"?"重心":"輪郭平均")+"（px）　/　輪郭線での誤差変化 "+(g==null?"—":signed(-g)+" px")+"　/　F1 許容 "+t.tolerance+" px";
+ el.append(make("p",hint,"detail"));
+ el.append(make("p","原型はレシピの再構築。線なしは仕上げシーンで Astra の輪郭線だけを外した投影です。シェーダー・透過や好みは別途レンダーで確認します。"));
+ anglePanel(p,el);
+}
+let focusMark=null;
+function locations(t,s){
+ const list=$("zoneList"),panel=$("locations");list.replaceChildren();focusMark=null;
+ const zones=s.defects||[],vectors=Object.entries(s.flow||{});
+ panel.hidden=!zones.length&&!vectors.length;
+ if(panel.hidden)return;
+ function entry(kind,label,right,mark){
+   const button=make("button","",kind);button.setAttribute("aria-pressed","false");
+   button.append(make("span",label),make("strong",right));list.append(button);
+   button.onclick=()=>{
+     if(!pixels||changed.has(index))return;
+     focusMark=focusMark===mark?null:mark;
+     for(const b of list.children)b.setAttribute("aria-pressed",String(b===button&&focusMark!=null));
+     setTool("off");switchTo("diff");
+     if(focusMark){
+       const v=$("viewport"),scale=canvas.getBoundingClientRect().width/canvas.width;
+       v.scrollTo(Math.max(0,mark.at[0]*scale-v.clientWidth/2),Math.max(0,mark.at[1]*scale-v.clientHeight/2));
+       text("point",label+"　("+[Math.round(mark.at[0])+t.roi[0],Math.round(mark.at[1])+t.roi[1]].join(", ")+")");
+     }else text("point","画像上を指すと部品名と座標を表示")
+   }
+ }
+ for(const [k,f] of vectors){
+   const [x,y]=f.delta_px;
+   entry("flow",k+"　"+(f.method==="normal"?(f.axis?"法線のみ":"法線照合"):"双方向追跡")+" "+f.inliers+" / "+f.tracks,"X "+signed(x,1)+"　Y "+signed(y,1),{at:f.start_px,vector:[x,y]})
+ }
+ for(const z of zones){
+   entry(z.kind,(z.kind==="outside"?"突出":"不足")+"　"+z.visible_piece,fmt(z.gap_px,1)+" px　"+z.area+" 画素",z)
+ }
+ const msg=[];
+ if(zones.length)msg.push("許容幅と 1 px を超える連結領域を各 4 件まで表示。値は切り抜き・除外境界までで打ち切った最大距離です。部品名はその位置に見えるメッシュで、不足の原因とは限りません。");
+ if(vectors.length)msg.push("矢印は輪郭から推定した移動量です。法線のみの場合は輪郭に沿う方向を推定しません。画面右と下が正方向です。");
+ text("zoneNote",msg.join(" "));
+}
+function mark(){
+ if(!focusMark||mode!=="diff"||changed.has(index))return;
+ const [x,y]=focusMark.at,v=focusMark.vector,b=focusMark.box;
+ ctx.save();ctx.translate(.5,.5);
+ const size=Math.max(1,Math.min(canvas.width,canvas.height)/160);
+ for(const pass of [0,1]){
+   ctx.lineWidth=(pass?1:2.4)*size;ctx.strokeStyle=pass?"#ffffff":"#142435";
+   ctx.beginPath();ctx.arc(x,y,size*2.6,0,2*Math.PI);ctx.stroke();
+   if(b)ctx.strokeRect(b[0]-1,b[1]-1,b[2]+1,b[3]+1);
+   if(v){
+     const a=Math.atan2(v[1],v[0]),u=x+v[0],w=y+v[1],d=Math.min(size*5,Math.hypot(...v)*.45);
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,w);
+     for(const k of [-.6,.6]){ctx.moveTo(u,w);ctx.lineTo(u-d*Math.cos(a+k),w-d*Math.sin(a+k))}ctx.stroke()
+   }
+ }
+ ctx.restore()
+}
+function info(){
+ const item=r.candidates[active],t=r.targets[index],s=item.targets[t.id],b=base.targets[t.id];
+ scene(t);summary();postPanel();locations(t,s);
+ text("title",t.id+"  /  "+t.ref);
+ text("role",roleName[t.role]+"　"+t.roi[2]+" × "+t.roi[3]+" px");
+ const input=paired?r.inputs[active]:r;
+ text("engine",(input.backend.opencv?"OpenCV "+input.backend.opencv:"Built-in")+"  ·  Blender "+input.blender);
+ text("stamp","FIT  /  "+r.id.slice(0,14)+"　 ·　"+(input.stage||"Recipe")+"　"+input.source.slice(0,10));
+ const good=item.eligible,fail=item.blocked.length||!paired&&active>0&&!good;
+ $("decision").className=good?"good":fail?"hold":"";
+ text("status",good?"Studio で確認できる候補":fail?"保留":r.stage?"保存済みステージの計測":"基準モデル");
+ const count=r.candidates.filter(a=>a.eligible).length;
+ const why=[...new Set([...item.blocked,...item.reasons])].map(explain);
+ if(r.solver==="contour_flow")why.push("毛先を双方向に追跡し、手掛かりの少ない輪郭では法線方向を照合。奥行きは固定。");
+ if(r.selected_locks)why.push("動かす毛束　"+r.selected_locks.join(" ・ "));
+ if(paired){
+   text("status",active?"比較後のモデル":"比較前のモデル");
+   why.push("設定画・カメラ・抽出マスクは同一です。変化は比較後から比較前を引いた値です。");
+ }
+ if(!why.length)why.push(active?"必須の計測と形状検査を通過。適用前にレンダーを確認してください。":r.mode==="measure"?"計測のみ。モデルは変更されていません。":count+" 件の候補が通過しました。候補名を選ぶと差分を確認できます。");
+ if(!active&&reason[r.stop])why.push(reason[r.stop]);
+ if(item.stability){
+   const a=item.stability;
+   why.push("位置ずれの全試行で "+a.total+" 通り中 "+a.passes+" 通りが通過。設定画ごとに X・Y を 1 px の範囲でずらしました。")
+ }
+ if(item.rig){
+   const rg=item.rig,rd=item.rig_delta;
+   if(rg.error)why.push("リグの構成を確認できません。"+rg.error);
+   if(rg.parents)why.push("生成予定のボーン "+Object.keys(rg.parents).length+" 本　構成の維持 "+(rg.preserve?"有効":"無効"));
+   if(rd&&rd.status==="changed"){
+     if(rd.removed.length)why.push("削除　"+rd.removed.join("、"));
+     if(rd.added.length)why.push("追加　"+rd.added.join("、"));
+     if(Object.keys(rd.reparented).length)why.push("親の変更　"+Object.keys(rd.reparented).join("、"));
+   }
+   if(rd&&rd.status==="same")why.push("ボーン名と親子関係は基準と一致。動きとウェイトは別途確認してください。")
+ }
+ text("why",why.join("\n"));
+ const rows=$("metrics");rows.replaceChildren();
+ for(const [key,name,unit] of [["center_px","重心距離",1],["contour_px","輪郭平均",1],["p95_px","輪郭 P95",1],["iou","重なり IoU",100],["f1","輪郭 F1",100]]){
+   const tr=make("tr","",key===t.goal+"_px"?"focus":"");
+   const a=b[key],v=s[key],k=unit===100?1:2,d=a==null||v==null?null:(v-a)*unit;
+   const f=x=>x==null?"—":fmt(x*unit,k)+(unit===100?"%":"");
+   const cls=d==null||Math.abs(d)<.5*10**-k?"":(unit===100?d:-d)>0?"pos":"neg";
+   tr.append(make("td",name+(unit===1?" (px)":"")),make("td",f(a)),make("td",f(v)),make("td",active?signed(d,k):"—",cls));rows.append(tr)
+ }
+ let tips=s.issues.map(explain);
+ if(s.iris_visibility){
+    const v=s.iris_visibility,owners=Object.keys(v.blocked);
+    if(v.ratio!=null)tips.push("設定画の角度での虹彩可視率 "+fmt(v.ratio*100,1)+"%"+(owners.length?"　遮蔽 "+owners.join(", "):""))
+ }
+ if(t.goal==="contour"&&s.warnings.length)tips.push("切り抜きや除外領域の境界は輪郭計算から除外。");
+ if(s.delta_px&&!s.issues.length&&t.goal==="center")tips.push("設定画までの移動量　X "+signed(s.delta_px[0])+"　Y "+signed(s.delta_px[1])+" px");
+ tips.push("F1 の許容距離 "+t.tolerance+" px。割合の変化はポイント表示。");
+ text("tips",tips.join("\n"));
+ showViews(item);
+ const list=$("pieces");list.replaceChildren();
+ for(const [label,who] of [["モデルのみ",s.outside_owners],["設定画のみ",s.missing_owners]]){
+   const p=make("p","");p.style.marginTop="8px";
+   p.append(make("b",label+"　"),make("code",Object.entries(who).slice(0,3).map(([n,v])=>n+" ("+v+")").join(" · ")||"なし"));list.append(p);
+ }
+ text("patch",JSON.stringify({patch:item.patch,fringe:s.fringe,flow:s.flow,defects:s.defects,stability:item.stability,rig_delta:item.rig_delta,limits:r.limits,check:item.checks,frame:r.frames[t.ref],target:t},null,2))
+}
+function showViews(item){
+ const root=$("views"),all=item.visibility;root.replaceChildren();$("visibility").hidden=!all.length;if(!all.length)return;
+ const columns=all.filter(v=>v.side==="L");root.style.gridTemplateColumns="18px repeat("+columns.length+", minmax(23px,1fr))";
+ root.append(make("span",""));
+ for(const v of columns)root.append(make("span",(v.pitch?"↑":"")+v.yaw));
+ for(const side of ["L","R"]){
+   root.append(make("span",side));
+   all.forEach((v,i)=>{
+     if(v.side!==side)return;
+     const b=base.visibility[i],d=b.ratio==null||v.ratio==null?null:v.ratio-b.ratio;
+     const cell=make("span",v.bare<24?"—":fmt(v.ratio*100,0),"cell "+(d<-r.limits.visibility_loss-1e-9?"loss":d>.01?"gain":""));
+     cell.title="yaw "+v.yaw+"°  pitch "+(v.pitch||0)+"°　変化 "+signed(d==null?null:100*d,1)+" pt\n"+Object.keys(v.blocked).join(" / ");
+     root.append(cell)
+   });
+ }
+ text("visibilityHelp","髪なしの状態に対する可視率（%）。↑ は俯瞰 35°。元から "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
+}
+async function decode(uri,crop){
+ const img=new Image();img.src=uri;await img.decode();
+ const [x,y,w,h]=crop||[0,0,img.naturalWidth,img.naturalHeight];
+ const c=document.createElement("canvas");c.width=w;c.height=h;
+ const g=c.getContext("2d");g.drawImage(img,-x,-y);
+ return g.getImageData(0,0,w,h).data
+}
+function binary(a){
+ const arr=new Uint8Array(a.length/4);
+ for(let i=0;i<arr.length;i++)arr[i]=a[i*4]>127?1:0;
+ return arr
+}
+function scale(){
+ const v=$("viewport"),zoom=+$("zoom").value||Math.min((v.clientWidth-4)/canvas.width,(v.clientHeight-4)/canvas.height);
+ canvas.style.width=canvas.width*zoom+"px";canvas.style.height=canvas.height*zoom+"px";
+}
+function render(){
+ if(!pixels)return;
+ const {photo,valid,model,original,output}=pixels,mask=edits.get(index)||original;
+ const raw=output.data,w=canvas.width;
+ let before=0,added=0,removed=0;
+ for(let i=0;i<mask.length;i++){
+   const k=i*4,m=model[i],a=mask[i],gray=(photo[k]+photo[k+1]+photo[k+2])*.18+55;
+   let x=photo[k],y=photo[k+1],z=photo[k+2];
+   if(valid[i]){
+      before+=original[i];
+      if(a!==original[i]){if(a)added++;else removed++}
+   }
+   if(mode==="delta"){
+     if(a&&!original[i]){x=70;y=245;z=200}
+     else if(!a&&original[i]){x=255;y=108;z=143}
+     else x=y=z=gray*.72
+   }else if(mode==="diff"){
+     if(a&&m){x=gray*.37+63;y=gray*.37+142.38;z=gray*.37+118.44}
+     else if(a){x=255;y=178;z=62}
+     else if(m){x=84;y=133;z=255}
+     else x=y=z=gray
+   }else if((mode==="mask"&&a)||(mode==="original"&&original[i])){
+      x=x*.38+14;y=y*.38+144;z=z*.38+111
+   }else if(mode==="model"){
+      if(m){x=116;y=169;z=255}
+      else{x=gray*.4;y=x+4;z=x+10}
+   }else if(mode==="overlay"){
+      const edge=i>w&&i<mask.length-w&&i%w!==0&&i%w!==w-1;
+      const rim=q=>q[i]&&(!q[i+1]||!q[i-1]||!q[i+w]||!q[i-w]);
+      if(edge&&rim(mask)&&rim(model)){x=100;y=250;z=190}
+      else if(edge&&rim(mask)){x=255;y=178;z=62}
+      else if(edge&&rim(model)){x=84;y=133;z=255}
+   }
+   if(!valid[i]&&mode!=="ref"){x=38;y=41;z=54}
+   raw[k]=x;raw[k+1]=y;raw[k+2]=z;raw[k+3]=255
+ }
+ ctx.putImageData(output,0,0);
+ if(added||removed)changed.add(index);else changed.delete(index);
+ if(!changed.has(index)&&mode==="delta"){switchTo("mask");return}
+ text("amount",before+" → "+(before+added-removed)+" px　追加（緑） "+added+"　削除（桃） "+removed);
+ $("delta").disabled=!changed.has(index);
+ for(const b of $("zoneList").children)b.disabled=changed.has(index);
+ mark();
+ $("undo").disabled=!histories.get(index)?.length;$("reset").disabled=!edits.has(index);
+ $("download").disabled=!changed.size&&!touched.size;
+ text("notice",changed.size?"未反映の編集　"+changed.size+" 部位。保存した JSON で再計測してください。":"");
+}
+async function load(){
+ const seq=++generation;drag=null;pixels=null;
+ if(["original","delta"].includes(mode))switchTo("mask");
+ const t=r.targets[index],a=data.targets[index],b=data.candidates[active];
+ const [x,y,w,h]=t.roi;
+ canvas.width=w;canvas.height=h;scale();
+ $("viewport").scrollTo(0,0);info();text("point","読み込み中…");
+ [...$("variants").children].forEach((el,i)=>el.setAttribute("aria-pressed",String(i===active)));
+ const [photo,mask,valid,model,ids]=await Promise.all([decode(a.ref),decode(a.mask),decode(a.valid),decode(b.models[index]),decode(b.ids[t.ref],t.roi)]);
+ if(generation!==seq)return;
+ pixels={photo,original:binary(mask),valid:binary(valid),model:binary(model),ids,output:ctx.createImageData(w,h)};
+ render();text("point","画像上を指すと部品名と座標を表示　·　原点 ("+x+", "+y+")")
+}
+function switchTo(id){
+ mode=id;
+ if(mode!=="diff"){
+   focusMark=null;
+   for(const b of $("zoneList").children)b.setAttribute("aria-pressed","false")
+ }
+ for(const id of ["original","delta","revised"])$(id).setAttribute("aria-pressed",String((id==="revised"?"mask":id)===mode));
+ for(const b of $("switch").children)b.setAttribute("aria-pressed",String(b.id===mode));
+ render()
+}
+function setTool(id){
+ tool=id;drag=null;canvas.classList.toggle("paint",tool!=="off");
+ for(const b of $("tools").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.id===id));
+ if(tool!=="off")switchTo("mask")
+}
+function point(e){
+ const rect=canvas.getBoundingClientRect(),w=canvas.width,h=canvas.height;
+ const x=Math.min(w-1,Math.max(0,Math.floor((e.clientX-rect.left)*w/rect.width)));
+ const y=Math.min(h-1,Math.max(0,Math.floor((e.clientY-rect.top)*h/rect.height)));
+ return [x,y]
+}
+function inspect(e){
+ if(!pixels)return;
+ const [x,y]=point(e),p=y*canvas.width+x,k=4*p,a=pixels.ids,roi=r.targets[index].roi;
+ const name=data.candidates[active].pieces[a[k]+256*a[k+1]+65536*a[k+2]]||"背景";
+ const c=Array.from(pixels.photo.slice(k,k+3),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+ text("point","("+[x+roi[0],y+roi[1]].join(", ")+")　#"+c+"　"+name+(pixels.valid[p]?"":"　除外"))
+}
+function paint(e){
+ if(!drag||e.pointerId!==drag.pointer||!pixels)return;
+ const [x,y]=point(e),a=edits.get(index),w=canvas.width,h=canvas.height;
+ const rad=+$("size").value,n=Math.max(1,Math.ceil(Math.hypot(drag.x-x,drag.y-y)/Math.max(1,rad/2)));
+ for(let k=1;k<=n;k++){
+   const u=Math.round(drag.x+(x-drag.x)*k/n),v=Math.round(drag.y+(y-drag.y)*k/n);
+   for(let b=Math.max(0,v-rad);b<Math.min(h,v+rad+1);b++){
+     for(let j=Math.max(0,u-rad);j<Math.min(w,u+rad+1);j++){
+       const i=b*w+j;
+       if((j-u)**2+(b-v)**2<=rad**2&&pixels.valid[i])a[i]=tool==="add"?1:0
+     }
+   }
+ }
+ drag.x=x;drag.y=y;render()
+}
+canvas.onpointerdown=e=>{
+ if(!pixels||tool==="off"||e.button!==0||drag)return;
+ const prev=edits.get(index),history=histories.get(index)||[];
+ history.push(prev);if(history.length>Math.max(2,Math.min(32,Math.floor(4000000/pixels.original.length))))history.shift();
+ histories.set(index,history);edits.set(index,(prev||pixels.original).slice());
+ const [x,y]=point(e);drag={x,y,pointer:e.pointerId};canvas.setPointerCapture(e.pointerId);paint(e)
+};
+canvas.onpointermove=e=>{inspect(e);paint(e)};
+canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.pointer===e.pointerId)drag=null};
+$("size").oninput=e=>text("radius",e.target.value+" px");
+$("undo").onclick=()=>{
+ const history=histories.get(index);if(!history?.length)return;
+ const prev=history.pop();if(prev)edits.set(index,prev);else edits.delete(index);render()
+};
+$("reset").onclick=()=>{histories.delete(index);edits.delete(index);render()};
+for(const id of ["original","delta","revised"])$(id).onclick=()=>{
+ setTool("off");switchTo(id==="revised"?"mask":id)
+};
+$("edit").ontoggle=()=>{
+ if(!$("edit").open){setTool("off");if(["delta","original"].includes(mode))switchTo("diff")}
+};
+function spans(arr){
+ const list=[];
+ for(let i=0;i<arr.length;){
+   if(!arr[i]){i++;continue}
+   const start=i;while(i<arr.length&&arr[i])i++;list.push(start,i-start)
+ }
+ if(list.length>500000)throw Error("修正点が多すぎます。範囲を小さくしてください。");
+ return list
+}
+$("download").onclick=async()=>{
+ try{
+   const masks=Object.create(null);
+   for(let i=0;i<r.targets.length;i++){
+     const key=r.targets[i].id;
+     if(changed.has(i))masks[key]=spans(edits.get(i));
+     else if(touched.has(key))masks[key]=spans(binary(await decode(data.targets[i].mask)))
+   }
+   const blob=new Blob([JSON.stringify({format:"astra-fit-masks-1",stamp:r.stamp,masks})],{type:"application/json"});
+   if(blob.size>32*1024**2)throw Error("補正が 32 MB を超えました。範囲を小さくしてください。");
+   const a=make("a","");a.href=URL.createObjectURL(blob);a.download="fit-"+r.part+"-"+r.stamp.slice(0,8)+".json";
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }catch(err){text("notice",err.message)}
+};
+for(const b of $("switch").children)b.onclick=()=>{if(b.id!=="mask"&&b.id!=="diff")setTool("off");switchTo(b.id)};
+for(const b of $("tools").querySelectorAll("button"))b.onclick=()=>setTool(b.id);
+$("zoom").onchange=scale;window.addEventListener("resize",scale);
+r.candidates.forEach((item,i)=>{
+ const b=make("button","",i===0||paired?"":item.eligible?"good":"hold");b.append(make("i","","d"),document.createTextNode(paired?(i===0?"比較前":"比較後"):i===0?"元の形":item.id));
+ b.onclick=()=>{active=i;load()};$("variants").append(b)
+});
+r.targets.forEach((t,i)=>{const opt=make("option",t.id+" · "+t.ref);opt.value=i;region.append(opt)});
+region.onchange=()=>{index=+region.value;load()};
+text("part",(partName[r.part]||r.part)+(r.recheck?"　·　仕上げ検査":paired?"　·　2モデル比較":""));
+
+
+load().catch(e=>text("point",e.message));
+</script>
+</body></html>

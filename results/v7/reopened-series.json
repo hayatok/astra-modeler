@@ -1,0 +1,3326 @@
+{
+  "format": "astra-fit-reopen-study-1",
+  "cases": {
+    "base": {
+      "key": "Base",
+      "source": "rig",
+      "choice": "base",
+      "rig": {
+        "file": "358e5e810fee4cd916ce19bf83cbc4e8bb4f5157e3d74bcc154ea0ae4913e3fd",
+        "blender": "4.3.2",
+        "report": "e11279311941293b28c62e0fd622bc0aede1023808cc032a9c3a1c28a674b19c",
+        "recipe": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+        "choice": "base",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "358e5e810fee4cd916ce19bf83cbc4e8bb4f5157e3d74bcc154ea0ae4913e3fd",
+        "name": "Lyra",
+        "recipe": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "e6940949f9e5fca96571bebf1137282b656ef84f3dac7aa3a231e930e497ef18",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "8310fbb8416bf8e43e91163878847332b3f20586c4f4785f0905a0642f491c11",
+                "changed_pixels": 0,
+                "iou": 0.8017556693489393,
+                "contour_px": 8.66103656741387,
+                "p95_px": 26.87563486099243,
+                "f1": [
+                  0.1108139090561712,
+                  0.19417259786476868,
+                  0.26666270289553484,
+                  0.30828677353663,
+                  0.3708397811730346
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "4c17ae59891d1ee10af5ab383581a3e9cdef9e4e56d4c875b62558bae92f1239",
+                "changed_pixels": 0,
+                "iou": 0.8426760952103893,
+                "contour_px": 10.33625813736171,
+                "p95_px": 40.01499938964844,
+                "f1": [
+                  0.10993136001133436,
+                  0.18004810256753065,
+                  0.2674085737332076,
+                  0.32079135789233015,
+                  0.3890622598116251
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "91d172851746fad9fb436c16cae572e32f568ea7b9fd6e9a6f3b58ea26dfb0f9",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+                "changed_pixels": 881,
+                "iou": 0.8135371618223876,
+                "contour_px": 7.14093360422749,
+                "p95_px": 22.135944366455078,
+                "f1": [
+                  0.12057416267942583,
+                  0.19860252867019862,
+                  0.26334999157729244,
+                  0.3178400546821599,
+                  0.42078254144930644
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "0ba96a389dc05ff626abbad5b15ac36c83076558e167f45cd416e0ef6b693348",
+                "changed_pixels": 4594,
+                "iou": 0.837542915047112,
+                "contour_px": 9.909922397759374,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11815686206671716,
+                  0.19067156737043053,
+                  0.2565953026319523,
+                  0.30740709635155894,
+                  0.39296771887429294
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "08549d309a09fe001199eadd77bce35b299a4ac48c430a27a7699ae0cee27f01",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "bfba7029eb4b34c1218d7838d01fc92e20ae16e97abce3cb7e922bfcbf0ee38f",
+                "changed_pixels": 431,
+                "iou": 0.8078922612269149,
+                "contour_px": 7.776894166479336,
+                "p95_px": 24.225977611541744,
+                "f1": [
+                  0.11934361014420686,
+                  0.1961165048543689,
+                  0.2722063037249284,
+                  0.3275459963721172,
+                  0.3686996547756042
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "cd47076bfbdf01f0ed8c6373d5318aa3d888d896d114b97223d7e9af00ee3e98",
+                "changed_pixels": 2257,
+                "iou": 0.8405437884933153,
+                "contour_px": 10.095541829597305,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.1143809678303528,
+                  0.195695615280463,
+                  0.2626878603392892,
+                  0.31924924516938824,
+                  0.3823699453769313
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "f04492a1b381eacd40a6efe39197862fd3e868c25aab8613e33b05afce4b5f33",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "deb86d873be4d7bc50683a733c112bd8ffba453c2d32bbefeb7a47f948dff423",
+                "changed_pixels": 416,
+                "iou": 0.7943902790451948,
+                "contour_px": 9.725310277249992,
+                "p95_px": 29.21642303466797,
+                "f1": [
+                  0.10969123947407297,
+                  0.16933710717799833,
+                  0.22284096360609168,
+                  0.28902477334326904,
+                  0.3533153783345723
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "caf12c1ac97797b7e56883a08f3281030e7a51d826bccdd56faaa05644c4e5f3",
+                "changed_pixels": 2251,
+                "iou": 0.8437365794422972,
+                "contour_px": 10.657520889019121,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11103487388597204,
+                  0.17558295751268907,
+                  0.25004436683206616,
+                  0.318504132892924,
+                  0.3943882884521084
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "e9de478b3ea9b06a76512355970fec2a6a854e904060f9fade109ce70dd27988",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "e24543a7f54f0ad51dfcc911d74529543eb587c2782dc60f01252324e2e1b173",
+                "changed_pixels": 798,
+                "iou": 0.7873277454183832,
+                "contour_px": 10.629311122082608,
+                "p95_px": 32.0506326675415,
+                "f1": [
+                  0.10284905174633141,
+                  0.14748157990095423,
+                  0.2153050120115804,
+                  0.2810304449648712,
+                  0.32426704344754503
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "924c098724779e2a5d702e7b325190e9574dc307339310535cccbf23a8f3230e",
+                "changed_pixels": 4382,
+                "iou": 0.8435867096840574,
+                "contour_px": 11.00869627101622,
+                "p95_px": 43.517676544189406,
+                "f1": [
+                  0.1117948165310631,
+                  0.17175636949816503,
+                  0.24529793441261113,
+                  0.3081689870433479,
+                  0.3853363019493686
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "a45a3811fb69ea32eec1ef91f2ed6c8fffa497a7d91ab59aa325e0b47208d441"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "358e5e810fee4cd916ce19bf83cbc4e8bb4f5157e3d74bcc154ea0ae4913e3fd",
+        "recipe": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "3b3c2c9dda4194d2ce1b0f3aac739c41134caa180a016a1ae99c330ac19037a8",
+            "match": {
+              "mean_abs_rgb": 0.001616,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "f91b0e1d39160138ee9331091add5b918fe25ea073323d4147b3f18496430d0b",
+            "match": {
+              "mean_abs_rgb": 0.001869,
+              "fraction_over_12": 4.7e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "5851775da70286f8ee4d2a0e0366d5e51c8d1588cfde4561afb0c88283900483",
+            "match": {
+              "mean_abs_rgb": 0.001279,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "34a6e60d57488f5a6cf74bd2fe725c47f634b8b830e791bbfa2c6cd4cc122d69",
+            "match": {
+              "mean_abs_rgb": 0.001015,
+              "fraction_over_12": 1.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "38a2e81d392605de2a47e4b6fad5e64ecedb2a3aa9e59feed856a17f70b2f34d",
+            "match": {
+              "mean_abs_rgb": 0.001454,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "1b6aee44602054a5ec89856991de696af1b3dc5fa8701e9a08b9a3ba41c0f0a8",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "5f8088443ae5dd54e0dec9050d0c9181d08fbba22a2bc3f9d976b7ee87fadc77"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "8eaa2c3f0c8d8b07e68c675871102246645b34976991877bd9f0008901bd41c3"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "077d48c3146c7682420233d41d60ab918e976a964052cbe467f0d8238b6381fa"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "e22e0b30c21a4843ee6a450d989205aa0b1dd50766ccab5e1b1beb3c42b1ad07"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "fa089d0bc413cda52b66a15b5fc13d4e0673751aeaa7e57f3bc96d751ee8491d"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "f1198fb49774646ab96393036aecdbc581738857ced4484a6077335ffed1a155"
+          }
+        },
+        "frames": {},
+        "reference": "6ee25d254a319474c58a330123c94abb658581e3a147a7305ca988da44b4768e",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "crest": {
+      "key": "Crest",
+      "source": "locks-1",
+      "choice": "r1-quarter",
+      "rig": {
+        "file": "5e908b39196d13f7017447c153739ad00a88a7972022643006bb2c727fcc3c22",
+        "blender": "4.3.2",
+        "report": "5126f854b9f05813780a932fbadd3bc2c931bfeeecca86f976072ceeaccbdd17",
+        "recipe": "d20b4a7db6379f80b51072feb0aa789ea74667f88338b267e2d7557478f3fc1a",
+        "choice": "r1-quarter",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "5e908b39196d13f7017447c153739ad00a88a7972022643006bb2c727fcc3c22",
+        "name": "Lyra",
+        "recipe": "d20b4a7db6379f80b51072feb0aa789ea74667f88338b267e2d7557478f3fc1a",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "550d22bd2f51caf8b6078b2fe080eed723e71df63266e77215723880bcfae0e1",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "569cf03d77191e3d54a9a61763687ac1a4af3d85f55a0451a79a531ca45f43ff",
+                "changed_pixels": 0,
+                "iou": 0.8087765041570325,
+                "contour_px": 8.249743823166964,
+                "p95_px": 26.87563486099243,
+                "f1": [
+                  0.13133264002377062,
+                  0.20486310549492628,
+                  0.25984371443744786,
+                  0.31072749691738594,
+                  0.389063906390639
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "e8f362a2c210242165d67fd00f0295f9ee1cf209afac3139fab8b54db2e6a13a",
+                "changed_pixels": 0,
+                "iou": 0.8437964491384269,
+                "contour_px": 10.248312279310996,
+                "p95_px": 40.01499938964844,
+                "f1": [
+                  0.11403150222795363,
+                  0.18217937090790393,
+                  0.2659384655555072,
+                  0.32127207465235535,
+                  0.39280084133101806
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "a87387a763f53f5f77d36c4a8e216663b9dddc2a1de9ec73cc5bba11339538e3",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "3983317b0c634db9f9dfa49ca919022ecebf916db4069a6fc97ff9c90e0238ae",
+                "changed_pixels": 900,
+                "iou": 0.8207523224529164,
+                "contour_px": 6.8305141609985665,
+                "p95_px": 22.135944366455078,
+                "f1": [
+                  0.11936011245397181,
+                  0.20890374802041173,
+                  0.2754767790036374,
+                  0.32661972474966855,
+                  0.4156420749617611
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "83bba08680578692e5694cc37caa0af4c4b8dc1f779c56fb445fded454d44249",
+                "changed_pixels": 4613,
+                "iou": 0.8386532476088784,
+                "contour_px": 9.841138081221262,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11789899985678935,
+                  0.19274598094929696,
+                  0.2590892841497074,
+                  0.309252867352646,
+                  0.3919461668688864
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "810af3241e2ab7deaa3e72db6d22737a9d4bc7e8ad1d5d8c1fe08e2846424e87",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "f4f353290eca82593b37065b9c16dd2ea29c884f365216a610e5ca268e02205b",
+                "changed_pixels": 441,
+                "iou": 0.8152108734759145,
+                "contour_px": 7.382403529023417,
+                "p95_px": 24.225977611541744,
+                "f1": [
+                  0.13719806763285022,
+                  0.21106116865350794,
+                  0.28428285334753844,
+                  0.3265020329149824,
+                  0.37541592865991624
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "3d795ad5a56a62add7d4f258ce4fa24fb23a406612ba3f3cc486bf1b88ca8957",
+                "changed_pixels": 2267,
+                "iou": 0.8416907976382987,
+                "contour_px": 10.009799019733585,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.118,
+                  0.19875276539287565,
+                  0.2651721768678309,
+                  0.31902667714558036,
+                  0.38372012192424604
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "ba4aa8351401d505b49426d7e74cfd326f903ba19a376405f9582e244c268c70",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "9df735e0b2b7b1fbbb3d6497b36516894edac96712408057ed333dbfe6c6908b",
+                "changed_pixels": 421,
+                "iou": 0.8011333365622124,
+                "contour_px": 9.22511697122493,
+                "p95_px": 29.21642303466797,
+                "f1": [
+                  0.1207677594711587,
+                  0.17537962211661065,
+                  0.23038415301526924,
+                  0.3046101169852851,
+                  0.37433527049161935
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "06d8c0ba81ef5bc9c7a68adb584ecb7efb9b8a798507570c5f14807c13ef162e",
+                "changed_pixels": 2256,
+                "iou": 0.844832443653618,
+                "contour_px": 10.554126471386484,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11322776231098268,
+                  0.17678406547684636,
+                  0.2515357076318269,
+                  0.321664079028745,
+                  0.3985978664384979
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "2d166370c03ec8fa06f70a8499f8da29449edc6b6392ed3ce2070734fb49f0cd",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "2e41bfdf13e92197b8e929fab1c2b27b360a7d650fc1b45fa49241715c4d4629",
+                "changed_pixels": 815,
+                "iou": 0.7932054585361199,
+                "contour_px": 10.150386111763176,
+                "p95_px": 32.0506326675415,
+                "f1": [
+                  0.09311320754716981,
+                  0.14690372156094622,
+                  0.23502913199679829,
+                  0.29879247402415055,
+                  0.341694137881611
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "89c888f8de12b9557e9f241779ea7f6d71f146cc4b26dadbea67b9b5fc41ce70",
+                "changed_pixels": 4399,
+                "iou": 0.8445588992715768,
+                "contour_px": 10.91303800392669,
+                "p95_px": 43.517676544189406,
+                "f1": [
+                  0.10982898127906204,
+                  0.17159325952674903,
+                  0.24917938531396722,
+                  0.3117655904336739,
+                  0.38879001356503534
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "932e773390ada2616817b5c03bd94cfa88938839797888ac305cb8f4ba0ce3cf"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "5e908b39196d13f7017447c153739ad00a88a7972022643006bb2c727fcc3c22",
+        "recipe": "d20b4a7db6379f80b51072feb0aa789ea74667f88338b267e2d7557478f3fc1a",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "c08d2bd89baa9469e1098261b6a37b9c0c1fc8056715f8aecf6fc97434259c27",
+            "match": {
+              "mean_abs_rgb": 0.001589,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "ae434a5d27abeb00b8281aaace37b9b8873f191d04d85d4a0e511c178fbd34d0",
+            "match": {
+              "mean_abs_rgb": 0.001829,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "c1e9e826587bc2729f2f5b8e55638a80546453b44c915e1b9ef8b0cb0284927f",
+            "match": {
+              "mean_abs_rgb": 0.001277,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "7044d4d092b33716c213dec27fa7638d8aa46a4eddd7f063ee661b014f49dc6a",
+            "match": {
+              "mean_abs_rgb": 0.00087,
+              "fraction_over_12": 7e-06,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "395967291a5878c17d2e0e62007a0e6f1458ded0bceb3576ff40bd02781a459e",
+            "match": {
+              "mean_abs_rgb": 0.001465,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "3fa4eafc00126140a7197b25c17679227885cfb60d0a9e5b7fb9d8d1d699ca3c",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "e00f2f8d1a6c26f729dbaeb78ce0b66da2f646249fb89c88fdf1bf9589ee1a73"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "63f04541361930aadf0f3392baf9bacdffe7fe89b4bcc011a58555fd86ecb2f5"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "33af3e60b8d4058906ed50a758397463c375047eed78521e171e5220490b88bc"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "de25df834af548c50631053c0aa889405d0189ef61e8e899f8ac56d3f3eee68a"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "b44dc93ccb7d1fa38aef164076ccd9ebda1d94000a24cb54fd66e1053ab23ded"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "52bedd63b3784431738129aaa06c7ce1e96f4f40ab91be2987143ae2c322028e"
+          }
+        },
+        "frames": {},
+        "reference": "cc18520bae788118506beb038b58f06870379f58fcdb973e965fc5fe9cfdef54",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "crest-parting": {
+      "key": "CrestParting",
+      "source": "locks-3",
+      "choice": "r1-quarter",
+      "rig": {
+        "file": "2c9ed04fcb78d513b41341473cc9a2ba82a30bdb4083551f18c4843df039be79",
+        "blender": "4.3.2",
+        "report": "838ec9b853419aa985c4907ca53c72acc9cfb83237d36901241482eeba2670be",
+        "recipe": "f68280e507bb4b15377c8e3218e77699a85400732b065508be6bfd588428df72",
+        "choice": "r1-quarter",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "2c9ed04fcb78d513b41341473cc9a2ba82a30bdb4083551f18c4843df039be79",
+        "name": "Lyra",
+        "recipe": "f68280e507bb4b15377c8e3218e77699a85400732b065508be6bfd588428df72",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "c57e392ff00afbcf2d9fbc5249f46dfe548b9cb62ea4e6661ea39e19ebc34ee0",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "9f7f97ef20e48f1a0ceddc9d842bef230f9f5cb04189aadf73af4ee97beff190",
+                "changed_pixels": 0,
+                "iou": 0.8102644619989205,
+                "contour_px": 8.49874514093459,
+                "p95_px": 26.939726638793942,
+                "f1": [
+                  0.09768350544236674,
+                  0.1587826086956522,
+                  0.20710059171597633,
+                  0.31574116567232674,
+                  0.391923623555583
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "74c8f679483c83cc69566b47800c36c1e2ee975fb4df160865e8abb80893dd89",
+                "changed_pixels": 0,
+                "iou": 0.8440087503826426,
+                "contour_px": 10.29943259650162,
+                "p95_px": 40.06244354248046,
+                "f1": [
+                  0.10714105205118585,
+                  0.17271999629626628,
+                  0.2551149557116424,
+                  0.32229208237254564,
+                  0.39336539740358173
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "d5d23960003eeca57b61fc0097627d37c2ae64ba5d07b022251222e10f671a43",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "fdfd6e0df255bb1559c52519af70aae37efb4ee0e8fb22d19d3128e7ddbbe640",
+                "changed_pixels": 912,
+                "iou": 0.8246957403651115,
+                "contour_px": 6.863357164886156,
+                "p95_px": 22.135944366455078,
+                "f1": [
+                  0.10212840501007268,
+                  0.20474380443546603,
+                  0.27190631866659526,
+                  0.30934088152042055,
+                  0.390357369422711
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "a71eca53000d212ee671f62ccbbc8a1f073cb15075691d228effef6ee0282e6e",
+                "changed_pixels": 4625,
+                "iou": 0.8392392028590466,
+                "contour_px": 9.845287971853434,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11433434014551769,
+                  0.19191118160190326,
+                  0.25838820525677253,
+                  0.30567557356379554,
+                  0.3867666207598888
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "cd3d6bbeedd677cdeec5c043ff1819f85844f841355dd637e161e79830455b1b",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "f125cda00eff35e9756af50a0de8208c7e8adff2100b4f6281c0816440ea7386",
+                "changed_pixels": 449,
+                "iou": 0.8176649543663658,
+                "contour_px": 7.522220511435259,
+                "p95_px": 24.225977611541744,
+                "f1": [
+                  0.11045588947728906,
+                  0.1809432146294514,
+                  0.2603385986464777,
+                  0.3094825147299408,
+                  0.3838200815367538
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "e784c3809e122f42a4ab749d72351fa3d5a58f316c374d84eea0616f37cf0ed7",
+                "changed_pixels": 2275,
+                "iou": 0.8420530249484939,
+                "contour_px": 10.035506635331918,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.11247809649394862,
+                  0.19254140910388545,
+                  0.2602477437096517,
+                  0.31552452759175087,
+                  0.3854685513581214
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "372d272df535310f12f9ed4eb8de2b6db8b30d90e1db7bb1361cd066dc24c3c5",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "e73dc6644c7bb4c032c4a272b13f17dee06f70fdf450e65e563b46e3ca4d48ca",
+                "changed_pixels": 418,
+                "iou": 0.8016030128917001,
+                "contour_px": 9.404188849380459,
+                "p95_px": 29.21642303466797,
+                "f1": [
+                  0.10174499860240385,
+                  0.14021217846243278,
+                  0.23105614448370632,
+                  0.28990292920379174,
+                  0.3544801901928865
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "35b1740805e317f0a954f23f60a7689aefb2dbe3d22b3c8b895548b81d155de8",
+                "changed_pixels": 2253,
+                "iou": 0.8448838036518852,
+                "contour_px": 10.588646539609112,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.10933805017630856,
+                  0.16959294761999996,
+                  0.25165653355041095,
+                  0.3186658867930521,
+                  0.3945968093072361
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "26925ccab741e6c8be22c0c1ff8c910008ea020ac52333783f289570c68a9e83",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "6f4e51eac5df7096b3cc1f1b7bb8e661d9fd28ff32254df27f53b2e95b0b7d24",
+                "changed_pixels": 812,
+                "iou": 0.792669012075687,
+                "contour_px": 10.464708485504193,
+                "p95_px": 33.04910678863525,
+                "f1": [
+                  0.08490709331173106,
+                  0.177204112885583,
+                  0.23203831825439064,
+                  0.2616687691475942,
+                  0.2964855104377698
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "4aef000bd9e9e11e1ad4aadb681730e1002c49bc56f66ab717d2822e5c06d0b3",
+                "changed_pixels": 4396,
+                "iou": 0.8444472225081994,
+                "contour_px": 10.971692098475456,
+                "p95_px": 43.9749900817871,
+                "f1": [
+                  0.10816531875308501,
+                  0.17767257985319854,
+                  0.24863553668890237,
+                  0.3044151585514502,
+                  0.37970666773381445
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "5ce79a312133740ca4467e34130672dc061c2c573657d8f1f7b4f2508e8cbaf2"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "2c9ed04fcb78d513b41341473cc9a2ba82a30bdb4083551f18c4843df039be79",
+        "recipe": "f68280e507bb4b15377c8e3218e77699a85400732b065508be6bfd588428df72",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "36956612bb38cd4406b97cb17968c146dac36276cfe88bb58d2a668c2b384a59",
+            "match": {
+              "mean_abs_rgb": 0.001298,
+              "fraction_over_12": 2e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "aa9b81359898e5f8cb39a8fe335cf583a284f09b27c2602e717dbb4ad41478dd",
+            "match": {
+              "mean_abs_rgb": 0.001804,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "38ff332061f2de61c57e29d64b8f3a089294dc954e313b26d66bf934ec06a513",
+            "match": {
+              "mean_abs_rgb": 0.001377,
+              "fraction_over_12": 6.1e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "56d3fdfb8c41fd7c1afafaff7284b7c55e5206082fe09067b259b8113eaf6117",
+            "match": {
+              "mean_abs_rgb": 0.000873,
+              "fraction_over_12": 7e-06,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "f113d3fe238ae2704d088cbe84e9660a61998dea8fe71d65e504fa7cdc8fd2e5",
+            "match": {
+              "mean_abs_rgb": 0.001478,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "140c8be5e24e6600ee8e48f1968069c6e6f442558978711eaa23c406fcff519f",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "e29f50ccf7ee4a62c062c98e762fb60fb1850837adadd960aeba59f66d8964c3"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "7eb817ada12f82ff978c9c30ecc235ef1e29b8692f7dcf9b5ac9a7c780972258"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "c38fed4341a33330a6f153ac1f86dfccea41bdb5976766e6d29b59bcb8bc8042"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "9d90b1162c6a49b4a8abb8b9857d07eeab3a481bd9f8236602e85cc17dd57644"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "b4f71e092198287ca7102584073a46f31bcb51d48582901757af8ce46bd382c0"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "963243e828677310c81cde15044310f8e273fdfed56f2a461b8d881ebef828da"
+          }
+        },
+        "frames": {},
+        "reference": "cc18520bae788118506beb038b58f06870379f58fcdb973e965fc5fe9cfdef54",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "wispy": {
+      "key": "Wispy",
+      "source": "wispy",
+      "choice": "r1-full",
+      "rig": {
+        "file": "9046e54f0829f2673d41136837164392333cc86a9242a063f84a8caa71c68522",
+        "blender": "4.3.2",
+        "report": "ed7644fe09d62e5925225e3fd16a6afb31c3e4f95a4e3451837f1d00b0b62ebf",
+        "recipe": "9a403177f54e1bb8b33b0acacf3524e74cb81eae842c0a15376a05ea5c23ab12",
+        "choice": "r1-full",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "9046e54f0829f2673d41136837164392333cc86a9242a063f84a8caa71c68522",
+        "name": "Lyra",
+        "recipe": "9a403177f54e1bb8b33b0acacf3524e74cb81eae842c0a15376a05ea5c23ab12",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "5a44ef65527910ef641493ee1b4e5f7de1fc5068acef79209874393e0b9a75c6",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "6b56c63c0cdeb553b53454ff236afb0a2cb520a333f4539d2d0dd7203aca5ce6",
+                "changed_pixels": 0,
+                "iou": 0.8246378990627976,
+                "contour_px": 7.4587010740180775,
+                "p95_px": 25.747657585144037,
+                "f1": [
+                  0.17276422764227642,
+                  0.2666624896226563,
+                  0.3474954898233463,
+                  0.3902953123284663,
+                  0.4753413815376497
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "15747806de632f9acb23a5bc1f0fcf455a7e2643b3b77c2f89eda0e2e4b6ca88",
+                "changed_pixels": 0,
+                "iou": 0.8462650458021557,
+                "contour_px": 10.111251233479157,
+                "p95_px": 40.01499938964844,
+                "f1": [
+                  0.1222657115025901,
+                  0.194418523996707,
+                  0.28353112767155353,
+                  0.3370965465447151,
+                  0.40978625011306835
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "c0e11aa6728c1c5464e630dbb57a5a498135f0089e6c8f347104b8f8db39531f",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "8afe4870ed839f3caffc01cfd9d420cf9f8dd8d46204b1e7bf02f3a6776f7ff7",
+                "changed_pixels": 818,
+                "iou": 0.8301450169700709,
+                "contour_px": 6.365645477586334,
+                "p95_px": 21.076860332489005,
+                "f1": [
+                  0.1724907063197026,
+                  0.2694260054666146,
+                  0.3691786531022249,
+                  0.44579086178629973,
+                  0.5438515081206496
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "ca9d0f4971f8ff8ebf768ba4a7b918acb5e6bce6852a7dda32490eee009d8b94",
+                "changed_pixels": 4531,
+                "iou": 0.8400734457275528,
+                "contour_px": 9.773208702897094,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.1286551516182406,
+                  0.2049131216297184,
+                  0.2778842585618919,
+                  0.33313024595458635,
+                  0.4175083029109211
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "5fef5876f155bccdb2e06e9567a142e76eeb4d2040fef7a56a79208320d2ab3d",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "e646506798b46236c8652e7995a14804532aed4b18cbb4f8b5d05a809ba06900",
+                "changed_pixels": 393,
+                "iou": 0.8280290340591848,
+                "contour_px": 6.8093529845123175,
+                "p95_px": 23.217387294769285,
+                "f1": [
+                  0.19033959080362792,
+                  0.28892041065685437,
+                  0.35497070318104346,
+                  0.4273646707275025,
+                  0.49084626499968587
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "bb7f950baa9eb15790277f2471681f1a2a977ef9c3c1514226226bf60838a071",
+                "changed_pixels": 2219,
+                "iou": 0.8436567051657067,
+                "contour_px": 9.919964450537979,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.12853954270946097,
+                  0.2142239559399482,
+                  0.27922117054944356,
+                  0.33918788685752344,
+                  0.4068438667109596
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "3c99f7a6f871ff8a97a2806938fb609cc83a7ead996240d0193369c3853d8878",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "455f7738c1006b965e82224173de70046d0d41e938055c3defd768239ffb576f",
+                "changed_pixels": 394,
+                "iou": 0.817423082621364,
+                "contour_px": 8.33163982630564,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.15396408234778797,
+                  0.23021795892668656,
+                  0.3003395142334813,
+                  0.3782567641607312,
+                  0.4476892772362241
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "c47345ecffedcdccf48d6fdbcc22e3577ae74b262fc246672744128b4b05a015",
+                "changed_pixels": 2229,
+                "iou": 0.8474145238768014,
+                "contour_px": 10.389080001036021,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11989324574009444,
+                  0.18779722756248102,
+                  0.26555166362976623,
+                  0.3362567622349274,
+                  0.41302782446467046
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "8bed3d69ab8608f2c31a30ee39f30ff0f8c9fae4ba1c2cb609f4487cf434d03a",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "da679cd902f2ff98f5b5420031271254c91b9f71e5878b36b01469d45cff51c8",
+                "changed_pixels": 770,
+                "iou": 0.8093638974059474,
+                "contour_px": 9.149978470630359,
+                "p95_px": 32.0506326675415,
+                "f1": [
+                  0.09425780319275674,
+                  0.18012081274025263,
+                  0.27205857879846895,
+                  0.35737307583219446,
+                  0.4150654036986919
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "10bf408cba0f075bf5d7f7b81f5d8e8631c129f92ae823b3e0e0cd29f4abb47f",
+                "changed_pixels": 4354,
+                "iou": 0.8471649237263744,
+                "contour_px": 10.717663743028835,
+                "p95_px": 43.517676544189406,
+                "f1": [
+                  0.1101270250050581,
+                  0.1782881752349453,
+                  0.25649723333121016,
+                  0.32320104821961587,
+                  0.4031699286414536
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "f2aa66ef159f610824d1be17433d056cc991c0be7f397f87e20f842cdc9aa99c"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "9046e54f0829f2673d41136837164392333cc86a9242a063f84a8caa71c68522",
+        "recipe": "9a403177f54e1bb8b33b0acacf3524e74cb81eae842c0a15376a05ea5c23ab12",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "92b46eae40b6d212d0f63f8a7b1cde411f228b5bbf517acef0fc252bffafec6a",
+            "match": {
+              "mean_abs_rgb": 0.001612,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "28d7e9a64be1050fe628c9b15b8534b24be105b292bfe6a760f7274c9c7fb6b6",
+            "match": {
+              "mean_abs_rgb": 0.001869,
+              "fraction_over_12": 4.7e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "bac5f20dccf9eb04997ccf3851a7587a043f42921ea8b996c64368305dddbc98",
+            "match": {
+              "mean_abs_rgb": 0.00127,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "9ccc2fd17c111f215f1ca9be489ee7d285243366c2a409853de6f44b8ab2ba6e",
+            "match": {
+              "mean_abs_rgb": 0.001017,
+              "fraction_over_12": 1.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "dc2afd9e643a02db54cc188ec432a196a8a5e1e06c18e7b4de109d9266a25c86",
+            "match": {
+              "mean_abs_rgb": 0.001451,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "985def46a60abf03a7d5684e4dbded08792ff7bdf3c188c76f01a874e69afc9c",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "dea903c8dc577b2ddf5a964ce002e79b0ec39854395805024372dbdca9ec4ee4"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "22c68fc66d32e02ba10ff4badcbbebf6daefaed108624d19965400e7617144e8"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "6a20b0090484139dbad657751f51a27452c4b71ca6edaa819248e357ff55d172"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "1d0478b856415df396f19a373a5247e8df71341cfac080492e80517bfe6634ad"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "9b451c5032c1d83dff90f4319b14725e1fb41de535c8a99aca73cb9bdbc57225"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "c8d89f18d13452f689557d1201e7af3715a963dc9c209d62f3a53d206bbf3aa1"
+          }
+        },
+        "frames": {},
+        "reference": "f4464929c3b0790e51f8ab93f4df80c7be8a8834c53d314d8b0e7be0c20c0414",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "wispy-half": {
+      "key": "WispyHalf",
+      "source": "wispy",
+      "choice": "r1-half",
+      "rig": {
+        "file": "76598aa44eb4c61b120f64d94925aa694a2f3ca3f59407cc5aa2a1c27970a3a3",
+        "blender": "4.3.2",
+        "report": "ed7644fe09d62e5925225e3fd16a6afb31c3e4f95a4e3451837f1d00b0b62ebf",
+        "recipe": "368106228ff9f4204062d7f1e78b009babd83ca9e192efdfdbb5b3791ca3bb1b",
+        "choice": "r1-half",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "76598aa44eb4c61b120f64d94925aa694a2f3ca3f59407cc5aa2a1c27970a3a3",
+        "name": "Lyra",
+        "recipe": "368106228ff9f4204062d7f1e78b009babd83ca9e192efdfdbb5b3791ca3bb1b",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "cfa185a160c03f305c175ba90bd73c19b1336d7b17b67a321fc1f800b137313b",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "e5a43b8671c0aa9ae5e92d4a8d5b60264a9f0c4d6270465ae0c0b3a509bcf84e",
+                "changed_pixels": 0,
+                "iou": 0.8135132463424278,
+                "contour_px": 8.10114508964047,
+                "p95_px": 26.5875599861145,
+                "f1": [
+                  0.10792262151664844,
+                  0.18214542836573072,
+                  0.2560040053620169,
+                  0.33335835835835836,
+                  0.44667874172919825
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "163d79f04da42f50682b5cde28a654f0e5caa4c556907a724b25465da3fea05c",
+                "changed_pixels": 0,
+                "iou": 0.8445376266929769,
+                "contour_px": 10.23509634518791,
+                "p95_px": 40.01499938964844,
+                "f1": [
+                  0.10925034554669125,
+                  0.1775255982604233,
+                  0.26521583118771674,
+                  0.32585956224164464,
+                  0.4045369539892164
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "9f80f89aee1363a9b67c047138d0617641aca5c9876112533324beeb46f21032",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "5a0178476dd364561c5b4246bc0b99a374029a33628b5930f780fe9332273920",
+                "changed_pixels": 850,
+                "iou": 0.8257348071927054,
+                "contour_px": 6.6619661311950535,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.12884615384615383,
+                  0.24828555282330123,
+                  0.35379410343160944,
+                  0.4114679623556518,
+                  0.5135141237835031
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "7159dd362acee1416c6ccf433420a1d4c88fda2c3ef98421a3f41724018f8ddf",
+                "changed_pixels": 4563,
+                "iou": 0.8394035595493359,
+                "contour_px": 9.826209899298,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11981598511904959,
+                  0.20077451705316773,
+                  0.27513201177347946,
+                  0.3266011899232954,
+                  0.411831042855827
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "d34f4fd88ee291f459d34fc0f702a336f05eab0b8efcaeac0df79ea8d284fe51",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "29ff5bccdcfd6d4962a9d9bf5ff92f72185c7e97c81573127f61c26987a36e63",
+                "changed_pixels": 413,
+                "iou": 0.819723113964687,
+                "contour_px": 7.267150103071374,
+                "p95_px": 24.049657344818108,
+                "f1": [
+                  0.1183431952662722,
+                  0.1926782273603083,
+                  0.3166535869551677,
+                  0.4050260116446916,
+                  0.450402144772118
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "d75ba9c999778440c4c18b1e144a3d8d2a0c86c5a54e0bf435649716e09b2149",
+                "changed_pixels": 2239,
+                "iou": 0.8423829197992159,
+                "contour_px": 10.004521429146436,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.11407913235589476,
+                  0.1948907259802706,
+                  0.2717196048316675,
+                  0.3351523319374554,
+                  0.39924409556547463
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "13dab57adb1dd62456744053ecad7677cae11db6eff2f92e7df8bfa33820aef3",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "30df0f7b1e369567fbe7df1d82f08d94fdf1cb1c4ffe0ed25f2940047bdc0567",
+                "changed_pixels": 407,
+                "iou": 0.8056069307894481,
+                "contour_px": 9.090619707569248,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.10245901639344264,
+                  0.15765219500363814,
+                  0.21129806207138002,
+                  0.2762077963153317,
+                  0.40181185742905573
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "b812476c0fcf3963b852e5f88afc41ed6b25ee9c2c49c563f9afe3dc0bbe5f33",
+                "changed_pixels": 2242,
+                "iou": 0.8455471549722138,
+                "contour_px": 10.537968997406148,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.10956916545884625,
+                  0.17326466382782288,
+                  0.2477900419668798,
+                  0.31601775389732034,
+                  0.4040510441718648
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "3a384d393a9063a4efddeda88585696b67a6ea2bcfe52d3e482abffb3719f892",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "15e1889e0c29dbaf20191aaafb3d3715be7341bdd8b5f4e060e6e8fa51da1015",
+                "changed_pixels": 777,
+                "iou": 0.798233826070263,
+                "contour_px": 9.962074452898758,
+                "p95_px": 32.0506326675415,
+                "f1": [
+                  0.09505891206697867,
+                  0.13366244568800825,
+                  0.20444933920704847,
+                  0.2691559637743867,
+                  0.31566167543504653
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "ba36fa9123e7a860804b338ff2d887210a53c4e3e1c93b8d40537550052a2324",
+                "changed_pixels": 4361,
+                "iou": 0.8453766164904115,
+                "contour_px": 10.878007151279709,
+                "p95_px": 43.517676544189406,
+                "f1": [
+                  0.1102551286594032,
+                  0.16903831310659684,
+                  0.24313321180252076,
+                  0.3058304431159586,
+                  0.3836823523392062
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "d16bcfc970cf75d0c01e1961a12a349289385aaf33fec00e4bb2d6db8c78c4c8"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "76598aa44eb4c61b120f64d94925aa694a2f3ca3f59407cc5aa2a1c27970a3a3",
+        "recipe": "368106228ff9f4204062d7f1e78b009babd83ca9e192efdfdbb5b3791ca3bb1b",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "88a6116f530a0923cd9ebb99a2891f88c1e46bb47127b9b1adf49404681db76a",
+            "match": {
+              "mean_abs_rgb": 0.001648,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "c939d6a178f02e7ef88918674814a832079f6c86b863327ba25db1c5eec89c8a",
+            "match": {
+              "mean_abs_rgb": 0.001869,
+              "fraction_over_12": 4.7e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "acb64357089da19545e5455967101ba47ca4ea62644929c103944fe9904e9bdd",
+            "match": {
+              "mean_abs_rgb": 0.001275,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "605d2c6c60b757059986d9a4d94199a980cb987ae5041eea7a5a4d3444bb8894",
+            "match": {
+              "mean_abs_rgb": 0.001015,
+              "fraction_over_12": 1.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "10881e5752b840064cbb41311c38a621dfac2b9e3fae43304c0f8ed58116eea9",
+            "match": {
+              "mean_abs_rgb": 0.001546,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "2cc8b9fa5ea41e24f72e03008f26a2f14a1abfe91a3e990f92e91f60666b4f43",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "27fb43d8bf35ce0935c2a7f2f65b0affe9fb3b7081fe681222d0630e76e67fe7"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "a1d2c15efe061490fbd22e41cb75d5113fbe58f58de0a0e3568a23e66bd5b8f2"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "2e12af90d7cb854306103bf69062e6760fa670c2e2954099f44d5b103b075c02"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "e58c3b40ccf10e185a87936af40444474417564b0fc017129a7b2cf18df767ab"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "5aba27374d274564a3ca7b56c9951cdb5388cb64a1a57bdee2fe3ce6da2e9798"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "d17803623908ab41638e13333db7d243b18bc98a6dd47d46c289632ba034d321"
+          }
+        },
+        "frames": {},
+        "reference": "f4464929c3b0790e51f8ab93f4df80c7be8a8834c53d314d8b0e7be0c20c0414",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "crest-wispy": {
+      "key": "CrestWispy",
+      "source": "locks-5",
+      "choice": "r1-quarter",
+      "rig": {
+        "file": "289c80690c11ad5505b4b6fcf5b5bc32b7fea75c9183e2ea7fa2a24c8d241c96",
+        "blender": "4.3.2",
+        "report": "12f88cb298df013f88a8238457bd14895847e1375a8fd3725b06d58e29fb6e6d",
+        "recipe": "f72d72fbcb928292b626d91625adc8d3b52079fb4c256a04173c1a7b378c86ac",
+        "choice": "r1-quarter",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "289c80690c11ad5505b4b6fcf5b5bc32b7fea75c9183e2ea7fa2a24c8d241c96",
+        "name": "Lyra",
+        "recipe": "f72d72fbcb928292b626d91625adc8d3b52079fb4c256a04173c1a7b378c86ac",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "24a7d68feaca485b13490bb2e1320b83a2be0763b74986b9571d4dc3928eb480",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "34a417d95b5b7289fe2cd573238e0fea31bbf09bd94f682467ed74551610010d",
+                "changed_pixels": 0,
+                "iou": 0.8143564356435643,
+                "contour_px": 8.00660725293357,
+                "p95_px": 26.5875599861145,
+                "f1": [
+                  0.1326729701335735,
+                  0.20058314900462496,
+                  0.25610623666113347,
+                  0.3065353529947011,
+                  0.3861574726916844
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "8489fba5d4fffa340b400238956b8695501a802e354b4147ddd992b636398922",
+                "changed_pixels": 0,
+                "iou": 0.8446723885283651,
+                "contour_px": 10.206189328249998,
+                "p95_px": 40.01499938964844,
+                "f1": [
+                  0.11426585307110212,
+                  0.18121450838183578,
+                  0.2651404186790446,
+                  0.32040549617940345,
+                  0.39219444423854216
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "75cbd25085956236c440df9782c876ce9121ffd259c18219b38951040c4a9e3d",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "6e638d07a8290bf6a0bafc24f3e21045c7008bf4ce53185686fd2bb6186dc358",
+                "changed_pixels": 887,
+                "iou": 0.8268798528810789,
+                "contour_px": 6.579634314445956,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.12220774103597733,
+                  0.20703142683821196,
+                  0.2782259976561601,
+                  0.3940032214099864,
+                  0.4791500057123272
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "3a25c1091d31645acff1a2e81f35077941a4b7d8ad133668963ccdd6c6232ae8",
+                "changed_pixels": 4600,
+                "iou": 0.8395791643926991,
+                "contour_px": 9.796488986585441,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11848211085822268,
+                  0.19231555526853025,
+                  0.25960169761409535,
+                  0.32312910521936705,
+                  0.40499599496735383
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "f8746044f37be7aba247da24a6711d0aa48094ffd27deac5a28bde1c86ce140e",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "66036be134180dbbe5c036e7467eb1c14b21cadd6308c6316078f7560c7d5f91",
+                "changed_pixels": 435,
+                "iou": 0.8211304435281103,
+                "contour_px": 7.099298777702799,
+                "p95_px": 24.049657344818108,
+                "f1": [
+                  0.141747572815534,
+                  0.2132792485055508,
+                  0.2857762594219403,
+                  0.32627895350774877,
+                  0.44571980909804865
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "4b9e5ad3d1ebc463838908d79a1a8bbf895650f7373de7855c21d3965d5b9ca9",
+                "changed_pixels": 2261,
+                "iou": 0.8426021426044011,
+                "contour_px": 9.956315556110326,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.11891891891891893,
+                  0.1991818408096899,
+                  0.2654462772072722,
+                  0.31895870451595076,
+                  0.398221266586746
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "d11cc4f37402f61a7337203d28ae702ac6eab4273cbb155f07a299832f24e29f",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "dade2afbec78793a7fd89e17e7a51be8d66a718e6f77633073c52c7b35b8450b",
+                "changed_pixels": 414,
+                "iou": 0.8067661109486205,
+                "contour_px": 8.958374812160967,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.11796688648800337,
+                  0.17204301075268816,
+                  0.22425703116104304,
+                  0.298119390226528,
+                  0.3674712913053668
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "d672c96c59f2e1f960f5e757e83d7d0136e298acffee373df6d3324efdf587e9",
+                "changed_pixels": 2249,
+                "iou": 0.8457331146519032,
+                "contour_px": 10.506540366929155,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11264313883209885,
+                  0.17603976725677598,
+                  0.2502990258560059,
+                  0.3203480324302946,
+                  0.39722347126873186
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "8407ded3f306f8508ed1149f8d5ff254c10cee017bf81ec853a7d97d4ec6fcbb",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "5bc4733511252d95ad567498ff3f82220151b4244825253613d3bc06a3694fc7",
+                "changed_pixels": 803,
+                "iou": 0.7987225050427432,
+                "contour_px": 9.840529264782315,
+                "p95_px": 32.0506326675415,
+                "f1": [
+                  0.09621004566210045,
+                  0.1448409049107964,
+                  0.22706553797832,
+                  0.2931449188214071,
+                  0.33557215243323135
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "7988557aaea9a32ae2fb9781550358d95db27faea4aee88fc33f1e94ddbec5b6",
+                "changed_pixels": 4387,
+                "iou": 0.8454564202277314,
+                "contour_px": 10.85062219858113,
+                "p95_px": 43.517676544189406,
+                "f1": [
+                  0.11043692906882516,
+                  0.17116119425586152,
+                  0.2475963915580174,
+                  0.3106200602004526,
+                  0.3875628122454407
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "3677a4cba1ffadaa8a69ee6b750f3dbe0c4d012d7a995c53b26a14304f1484a7"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "289c80690c11ad5505b4b6fcf5b5bc32b7fea75c9183e2ea7fa2a24c8d241c96",
+        "recipe": "f72d72fbcb928292b626d91625adc8d3b52079fb4c256a04173c1a7b378c86ac",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "bfda634b2d43ed0fbf8a3bcbd9c3c010bbd678fa51257609bbf88e1d40d396c7",
+            "match": {
+              "mean_abs_rgb": 0.001585,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "82f7fd1bda6dbe63fbd431cd268fa17e1e67f62253daa83e78060d54cad51c5e",
+            "match": {
+              "mean_abs_rgb": 0.001829,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "4fab75d7c2fab4eaebcc59daac06686aa0848faef5998e6a6be3140d41ba1802",
+            "match": {
+              "mean_abs_rgb": 0.001282,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "6fe220ab3ff381934a42294a1b86b8ce1e68f4bb62631f79c4c32a57652d99b2",
+            "match": {
+              "mean_abs_rgb": 0.00087,
+              "fraction_over_12": 7e-06,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "38c2639871ce3a507908abb15281ca107834c0b89709fcc7074e0870822377f8",
+            "match": {
+              "mean_abs_rgb": 0.001465,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "36a3a65c5f600d4488ef51cacfbd0815cfa8ab3fba0b2aded4f1e7bcd571cec2",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "660e3f3cb6c5e72cb04fcbac8ec3226b79e6afde1eb0711afd828a0e41845407"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "ca6a4ca11bed8074bd95ef2ecfcefe0e1ec7ea19975f9741c50b8a83415f5660"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "4542019faacb4d4657ac6d777489174815f3e4c059b0c51266b1a9096a687084"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "f857712ed4220ece026de4f525c7da2d34607b104c96c67fb48d1964bf2175c0"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "a6f590a5e97cd52b5e1b1c6a2fe5a3cf8c77c2d2ac6296d2db98c051cb16fe50"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "ecc611b3a081d1be6e5b78036f804328bc6bc0e81a78c14dd63e9508e1bc9fbf"
+          }
+        },
+        "frames": {},
+        "reference": "cc18520bae788118506beb038b58f06870379f58fcdb973e965fc5fe9cfdef54",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "parting-wispy": {
+      "key": "PartingWispy",
+      "source": "locks-6",
+      "choice": "r1-half",
+      "rig": {
+        "file": "6e3a729f45ad6e703cdd4be7c8933b3741ae06d3022ec8a6203354ee49d0b176",
+        "blender": "4.3.2",
+        "report": "3d0f1808d640db20b7381c7c7aa31d72b4968e00e28f42c3a977c2e6abf46207",
+        "recipe": "51abb95e9b60031e738f695908d182e563e354483ee5d828530d0dc245c0947b",
+        "choice": "r1-half",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "6e3a729f45ad6e703cdd4be7c8933b3741ae06d3022ec8a6203354ee49d0b176",
+        "name": "Lyra",
+        "recipe": "51abb95e9b60031e738f695908d182e563e354483ee5d828530d0dc245c0947b",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "d8425a2f47e0cf13171814f0f6bea1c09236f33976ed5800cd9eb37c7e07144a",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "9b0014328e8b0ac25141b81d3a3585a9b4e82690c2c78478b572f0fe38038ac5",
+                "changed_pixels": 0,
+                "iou": 0.8157907674155647,
+                "contour_px": 8.474899378678371,
+                "p95_px": 26.939726638793942,
+                "f1": [
+                  0.08705654994708507,
+                  0.13833584048609268,
+                  0.2506380386280935,
+                  0.33126142595978064,
+                  0.42562292802908785
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "87ce30e057262659470f89e496af0985d5f5248e7f7d531b01e8603c3bbc9c20",
+                "changed_pixels": 0,
+                "iou": 0.8448583612776985,
+                "contour_px": 10.30549782572536,
+                "p95_px": 40.06244354248046,
+                "f1": [
+                  0.10507867140427532,
+                  0.1686894333151661,
+                  0.2641082202248597,
+                  0.3253983930373503,
+                  0.4002073315071988
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "7889c99a60b7146ee8d0120498068cd3baab7f6bb3d54fd8d953e78611538995",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "73220b3305229ea5e97c49b7b2eb5809e7778e8ea45e50cc188fb911664ce994",
+                "changed_pixels": 865,
+                "iou": 0.831243336548713,
+                "contour_px": 6.795204269765552,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.10111906072280315,
+                  0.21961400662475494,
+                  0.32845568876484477,
+                  0.3838547197568271,
+                  0.5211591001569493
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "e86329244ede170a0b948f9029eb05876b71226c7bba2f8b8df37ccc24967c2f",
+                "changed_pixels": 4578,
+                "iou": 0.8402184037743565,
+                "contour_px": 9.846086254277907,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11415334953558383,
+                  0.19498950625713984,
+                  0.27014774942893993,
+                  0.32115269078271663,
+                  0.41365485889966264
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "51537b46f2f7e24bd8869c23c6a1f09ba4a216d1f46a1639970999f7160358b3",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "234c24f37b94914e12755c4167ac9adcf04884a89281ec5e98dcda48bcde2ca1",
+                "changed_pixels": 422,
+                "iou": 0.8238261738261738,
+                "contour_px": 7.640455853300518,
+                "p95_px": 25.026903629302975,
+                "f1": [
+                  0.08259587020648966,
+                  0.14760579879923855,
+                  0.2656779001800227,
+                  0.40030252282426665,
+                  0.4596332009831726
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "7cb4b72697c031fc348a6b122c85f38ebe8bda4086e3ad325d06674f07276d29",
+                "changed_pixels": 2248,
+                "iou": 0.8429863947113106,
+                "contour_px": 10.076196587229884,
+                "p95_px": 38.20994567871094,
+                "f1": [
+                  0.10678442392613409,
+                  0.18570993104103914,
+                  0.26133552662207665,
+                  0.3340955921169467,
+                  0.40090638688697006
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "48a187b7e917f049739080a88421896659fa2234a33f21916a37cbad66b60388",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "b70d253d1d7bc74fb9a265e754f58152456f7d6f8c8ea15c6506f7ccebfd37f6",
+                "changed_pixels": 399,
+                "iou": 0.8066295669005565,
+                "contour_px": 9.352065956358095,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.10142407683391291,
+                  0.19523649781952365,
+                  0.22974685300455977,
+                  0.2589612289685443,
+                  0.35842944933854026
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "e43c91b8d07e455120b89c70103b8fe6851778ce5f9e8750a55132695e54dd51",
+                "changed_pixels": 2234,
+                "iou": 0.8456685792228202,
+                "contour_px": 10.585710769219954,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.1093331095971286,
+                  0.18077063701355334,
+                  0.25158065416892056,
+                  0.3126218394522982,
+                  0.3955232884314921
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "c489b68c9d904a1ef96decf9de285f9585cf6506b99a993e71f14d27e90ecb22",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "01ad162fc1907bd7f8dcf3447c38d74d503a89b8707d6125e47a26e4202b1b1d",
+                "changed_pixels": 771,
+                "iou": 0.7978353120678968,
+                "contour_px": 10.443608181493055,
+                "p95_px": 34.06976814270019,
+                "f1": [
+                  0.1472569778633301,
+                  0.17758046614872366,
+                  0.2073443942985162,
+                  0.22874004131012096,
+                  0.2693901767173793
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "2d276a78de25e08b329383fb9d68a3b939f95ff94e6e4e7333847c56d7d7f225",
+                "changed_pixels": 4355,
+                "iou": 0.8452676108147875,
+                "contour_px": 10.969793149030826,
+                "p95_px": 44.05677413940429,
+                "f1": [
+                  0.12061297084736265,
+                  0.1777445847829523,
+                  0.24372512989819825,
+                  0.29801823617356765,
+                  0.3746346188752688
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "c79d663a49c6b3273d9c0b7f7a5dc0ccb47d4be61e387423502f8d4955ec4382"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "6e3a729f45ad6e703cdd4be7c8933b3741ae06d3022ec8a6203354ee49d0b176",
+        "recipe": "51abb95e9b60031e738f695908d182e563e354483ee5d828530d0dc245c0947b",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "64a9cfc6a3f7a11547139ac331d4fb3890c9c7e8a882fb897778d40119d7401a",
+            "match": {
+              "mean_abs_rgb": 0.001587,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "93800765c7be8bd557a0d1696ab3dc88d9000fd2397cf97f45d9624d439f71f2",
+            "match": {
+              "mean_abs_rgb": 0.001829,
+              "fraction_over_12": 4.7e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "d795501c8dbc7c18e38be9a3fb4f611ee7048e17be0031698811da22e334834b",
+            "match": {
+              "mean_abs_rgb": 0.001275,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "9ff8b2fcb1f05ee58acdc3c4d43c52cb54936f5fb3ee99333819d5162726c058",
+            "match": {
+              "mean_abs_rgb": 0.00104,
+              "fraction_over_12": 1.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "875f4e59678be0b43172f2b8334137f8fcf2636ff576032d6c1a6484e560086d",
+            "match": {
+              "mean_abs_rgb": 0.001625,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "98fd609e71a085ac9bee79ca73e7ae3d6325bd96b45dffb19af635259af68abb",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "4c2dba2888488cfea4746a5623cde06c9c4476c203e3ff412a326e366176d606"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "14230284e1b68f4858fb0d7fda8a0a9caff12f27c0fda86d4965383e160e302e"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "3b826f63240424b0ec39f7142fe76b1b0bf8f64fcbb8a828027a677938c307ae"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "c8ff85929c641bc25b56b90eb4d33f8a72361c140c9ae420226bdc657c0cca3e"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "c765cfe5249f65c4c2b5117afc3698eb144cef89e80e8d51be4b6310ec06543c"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "9897f5123d8a9524604d1f88ba750ba01fe93dc39504ba1d97f194d2213ea5ae"
+          }
+        },
+        "frames": {},
+        "reference": "cc18520bae788118506beb038b58f06870379f58fcdb973e965fc5fe9cfdef54",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "quarter": {
+      "key": "Quarter",
+      "source": "rig",
+      "choice": "r1-quarter",
+      "rig": {
+        "file": "d618b63018cc7035ccc8ae7d3d7b4381c1c2c8adda88a8336d143fee4b251218",
+        "blender": "4.3.2",
+        "report": "e11279311941293b28c62e0fd622bc0aede1023808cc032a9c3a1c28a674b19c",
+        "recipe": "c0b586be92a7b6ebed3fa185d2d31f5beccca556c9db4723f4ad6a093e2d5698",
+        "choice": "r1-quarter",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "d618b63018cc7035ccc8ae7d3d7b4381c1c2c8adda88a8336d143fee4b251218",
+        "name": "Lyra",
+        "recipe": "c0b586be92a7b6ebed3fa185d2d31f5beccca556c9db4723f4ad6a093e2d5698",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "b7bc55cabdd6144ce272c50164ea7453ec9a5d312d99dd9eb2acdfb8aef2ac86",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "d5dda6972638f8e6d6a04a1cc566e7dbc77a22c819ff020af7a6c9e4509f5b82",
+                "changed_pixels": 0,
+                "iou": 0.8158388466475758,
+                "contour_px": 8.2583593330598,
+                "p95_px": 26.939726638793942,
+                "f1": [
+                  0.09866698884458944,
+                  0.15399239543726234,
+                  0.20274934899775932,
+                  0.3115455100794136,
+                  0.3902913854032207
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "4b9aa5760753eab4111be650be3240c28b96edad4f586103f88f29c83981b962",
+                "changed_pixels": 0,
+                "iou": 0.8448845377774457,
+                "contour_px": 10.2573980045562,
+                "p95_px": 40.06244354248046,
+                "f1": [
+                  0.10736056969213298,
+                  0.1717350412254821,
+                  0.2542927853990015,
+                  0.3214253799712129,
+                  0.39298711909455664
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "2e251fac105a04fb42ae73d9a748c5428128d97265f6b6fb3d4540c60ebafeb0",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "275c07c8528ba1af6a1e21b465f2329f9e4ed8d9a0835c4bce2e46a3f52579ff",
+                "changed_pixels": 899,
+                "iou": 0.8308414553247946,
+                "contour_px": 6.613771122655636,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.10480712577548261,
+                  0.20286313485912283,
+                  0.2746643908914807,
+                  0.3758769642523295,
+                  0.4521034371700321
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "d3b6ff5185a5c7db23d8f9437bcca57ede6e34d0adcf0529d3f259d02c9ac73d",
+                "changed_pixels": 4612,
+                "iou": 0.8401655184957825,
+                "contour_px": 9.800562241346018,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11491029551641574,
+                  0.1914807339010976,
+                  0.25890165696693257,
+                  0.3195153116617584,
+                  0.3997386424599423
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "882cb9ebb501263fd6cbf9bbacd618f5a849774ab89cf123b57eed2d7b15a165",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "065037aafad6314c7a6bbf6797b9d21d03eb0e46a760db90ea60cde86d6a006f",
+                "changed_pixels": 443,
+                "iou": 0.8235884567126726,
+                "contour_px": 7.241554773043815,
+                "p95_px": 24.049657344818108,
+                "f1": [
+                  0.1148530270585945,
+                  0.18300680383638004,
+                  0.26167964811269745,
+                  0.30916557774874,
+                  0.45412418906394814
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "47be5e88368853d46dd4a3dfe22017d11a61a1ce98bf5ab149eb2ea17f324858",
+                "changed_pixels": 2269,
+                "iou": 0.8429644459162478,
+                "contour_px": 9.982038347202856,
+                "p95_px": 38.05785064697265,
+                "f1": [
+                  0.11339052802808099,
+                  0.19296392394052225,
+                  0.2605155105889255,
+                  0.31545263848506705,
+                  0.3999691305148901
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "f1168a7bea3638d859725343377c3188a2f795e3f88abf2bf821f17a50544140",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "b9cfd9d53a8aaeb32b908d74fd3c74cdd3c6399b7406c284f5d1f93723a12bb6",
+                "changed_pixels": 411,
+                "iou": 0.807221304305569,
+                "contour_px": 9.141075892303851,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.09876854537048713,
+                  0.13639462105719777,
+                  0.22492309434389568,
+                  0.2844189930804104,
+                  0.34738466437240517
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "bc55781ab11fac5ba33b5f92b745b908baf0d8b2359246e16afb2e2289049ee4",
+                "changed_pixels": 2246,
+                "iou": 0.8457840977368316,
+                "contour_px": 10.541131193247978,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.10874618048403806,
+                  0.16883060371668004,
+                  0.2504197305475261,
+                  0.3175697819776907,
+                  0.3932128776647742
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "d448d5a895b55d89d32049194095f7b1e75c35fc36e5f4dea5f9f3ecbe3f2c5b",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "041c7939db2a4336e18f8dfa951f0e4448def5224d765a0f751e003be66ffc07",
+                "changed_pixels": 799,
+                "iou": 0.7982006986648801,
+                "contour_px": 10.122329117618133,
+                "p95_px": 33.04910678863525,
+                "f1": [
+                  0.08868087202857493,
+                  0.17653192968517234,
+                  0.22710768559862723,
+                  0.25817526970395677,
+                  0.2928147758840754
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "84015ae7b75a32dcad077ac24be647ee174837d9c3e895793789f819d5938371",
+                "changed_pixels": 4383,
+                "iou": 0.8453503522293134,
+                "contour_px": 10.905686651552916,
+                "p95_px": 43.9749900817871,
+                "f1": [
+                  0.1089334125160085,
+                  0.17750593917757154,
+                  0.2476600910723635,
+                  0.30373516064383893,
+                  0.37905876166688574
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "fcbbb37cd0d5d43009f15698018470872d17e6a3a78fae431d02ab86e3137920"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "d618b63018cc7035ccc8ae7d3d7b4381c1c2c8adda88a8336d143fee4b251218",
+        "recipe": "c0b586be92a7b6ebed3fa185d2d31f5beccca556c9db4723f4ad6a093e2d5698",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "d9609684cd6a153bc11c4ab94a2aa66fdd688d2687087e8450d566baf1d59c6d",
+            "match": {
+              "mean_abs_rgb": 0.001293,
+              "fraction_over_12": 2e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "545bb35ca0c2258d5dcc2811e2cf0c38f5667ce5f4797805713f80723bf78216",
+            "match": {
+              "mean_abs_rgb": 0.001802,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "3a13c86513fb5e3f462d6035b2ead6c8a129ac40b71f69dcec671d966840c6e1",
+            "match": {
+              "mean_abs_rgb": 0.001381,
+              "fraction_over_12": 6.1e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "c525e8070bcab2eb305f0447360d6f1ff076643432e853500d6e94c79b489818",
+            "match": {
+              "mean_abs_rgb": 0.000873,
+              "fraction_over_12": 7e-06,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "af0cf133f23c9868ea4a7226da070f767dc4a3ad1ba1ce9333391482a640cbf5",
+            "match": {
+              "mean_abs_rgb": 0.001478,
+              "fraction_over_12": 3.4e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "ad2bab493e3bb3ec70ea8f98a386fd4f99f7ca56ec56667bc78ecd2723b7cf01",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "673950b58d18f64756a1bb751fa25ab5edfcd5001d35a11363bae26d818fbd25"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "5816da5644a7a11c0587ddf58b4e60d012ba159c6d867b01c2d14f93fc9c8e08"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "70ae3c284d35305575095ee2fed45f26540ce6adb4447af4d38a7b5161d653a1"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "9bb02ecb8974c7ed08348d15063db284733434c479cdc31a1409e34894c6dc50"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "749c09c9e9776c491c3aab814af5b043f993a9d4aa623668273b869d2f43de7f"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "9cee47f2b6012bf8fcace428ba294df702cff5c41b89212a19c2df92a2390b22"
+          }
+        },
+        "frames": {},
+        "reference": "7766f861514651665d50bf26e4ec5e928d0b1b5264cf5af0fd67a9ab8e547f19",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "iterated": {
+      "key": "Iterated",
+      "source": "rig-rounds",
+      "choice": "r2-quarter",
+      "rig": {
+        "file": "d772a87a007a6bc6f184b996efbd87ebfb8a8f8c52aaf1c7529f7e7bea0b7f9b",
+        "blender": "4.3.2",
+        "report": "fc1ce961d81d083c7751f31587a12bfd77a26c414e10ba08c8b83d63768272bf",
+        "recipe": "07918e108e8e24c576944fcee37de04b05ee5c5838dafbdaefda8b00647e27b4",
+        "choice": "r2-quarter",
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3",
+        "count": 146,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "d772a87a007a6bc6f184b996efbd87ebfb8a8f8c52aaf1c7529f7e7bea0b7f9b",
+        "name": "Lyra",
+        "recipe": "07918e108e8e24c576944fcee37de04b05ee5c5838dafbdaefda8b00647e27b4",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "da8064dc29754b8af9d1b9a7ff4ff79ad106d0b9dda82c4fe3d8cd8a67157d9c",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "bc70b45901f52a147f3896d94d911f81405b621c96284acc77c947891a521000",
+                "changed_pixels": 0,
+                "iou": 0.8253209913406987,
+                "contour_px": 7.963356135903039,
+                "p95_px": 26.939726638793942,
+                "f1": [
+                  0.10278688206659813,
+                  0.1537770734284205,
+                  0.23843458942151585,
+                  0.3025795069851714,
+                  0.41500926709277364
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "c99bd9e7884123f6cb63e48eb6c2380cd1dfe1853657ab93044593dde9c316b4",
+                "changed_pixels": 0,
+                "iou": 0.8463449307893752,
+                "contour_px": 10.192789616628094,
+                "p95_px": 40.06244354248046,
+                "f1": [
+                  0.10816607399497785,
+                  0.17167396468774182,
+                  0.2615067948031738,
+                  0.3196300854339634,
+                  0.3980511082324258
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "b77492a46208de867c7420eba6c3b577a19fa2050c3b45386ff99eba7c49e827",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "471655e21541fd5781de64b1d606a3181f896f23f96998af7251897db485210a",
+                "changed_pixels": 899,
+                "iou": 0.8426636452593088,
+                "contour_px": 6.26743041433694,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.10812970237698913,
+                  0.21139788671401352,
+                  0.32992327365728896,
+                  0.3988105071865191,
+                  0.5449426034221356
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "0bd05f1ff4cf2ddcbe5bae7c96687636028f1fbae93343ed60ce79d47b06d47f",
+                "changed_pixels": 4612,
+                "iou": 0.8419203302749508,
+                "contour_px": 9.723709375555451,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11559176235132042,
+                  0.19327409916168678,
+                  0.2705195392723667,
+                  0.32435090787029086,
+                  0.4188799959942144
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "a32b2c66c35f1f290112b83b551302ada1281b55e0899f7738812c3828a07b4b",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "cc3e6851220308b2b22a5c6dd2abbbdcd02be042008657c26ae852feaab8c920",
+                "changed_pixels": 438,
+                "iou": 0.834286581970947,
+                "contour_px": 7.132063632972102,
+                "p95_px": 25.026903629302975,
+                "f1": [
+                  0.10700389105058367,
+                  0.17356564199311952,
+                  0.24940755504637552,
+                  0.3747292493600439,
+                  0.47477890198192013
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "fefccba4b0f5d369b5851273b1a0cc5d7c097d741125365126b25cdd9e5c8105",
+                "changed_pixels": 2264,
+                "iou": 0.8445817633760362,
+                "contour_px": 9.962659000702224,
+                "p95_px": 38.20994567871094,
+                "f1": [
+                  0.11175645904265973,
+                  0.1909533941351622,
+                  0.25798035383181855,
+                  0.32889991965900534,
+                  0.4041152933317348
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "558b1dd43f3c1beecdcb2b33694cf050c5ee9d570ab07d77a2724e808a68acae",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "878564527c8d920a1705bdf83d2f830336f2b1755979570eeadd0321e0312344",
+                "changed_pixels": 416,
+                "iou": 0.815929896705341,
+                "contour_px": 8.775881462367128,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.11143489487274068,
+                  0.18465972563564056,
+                  0.22768312217853504,
+                  0.2701415203773877,
+                  0.34855890174656795
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "69cad03e76965fc71afd258cf7edc2cf3fa58d245456aa25ef6d6c1a9dcb6238",
+                "changed_pixels": 2251,
+                "iou": 0.8471483736818655,
+                "contour_px": 10.462494489377619,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11129976611627385,
+                  0.17860387272843783,
+                  0.2510054174435432,
+                  0.3146648331652474,
+                  0.39344473748251163
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "e9dfb64107b1d48b97a28bbf1fbc09b5ed138206414a3f77234f4f257a273bc8",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "2c283a12da48ec0d38372a9e690e8c68bff5a2653ccd2e994776d182847244f7",
+                "changed_pixels": 816,
+                "iou": 0.8057214409554999,
+                "contour_px": 9.885090754831648,
+                "p95_px": 34.03231086730957,
+                "f1": [
+                  0.1289512799339389,
+                  0.18170136823319452,
+                  0.20883883946162302,
+                  0.235544233271631,
+                  0.2858506180755409
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "3bebd333f33ebf038741e8744646ef04d568e83d826998e8feb436e0028f9869",
+                "changed_pixels": 4400,
+                "iou": 0.8465472015090336,
+                "contour_px": 10.855510761736483,
+                "p95_px": 44.04542922973633,
+                "f1": [
+                  0.11705138099581375,
+                  0.1785747693969362,
+                  0.24390278343094834,
+                  0.29917297472295434,
+                  0.37785479095227265
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "80b84d7e3ae9dcea36e5e646bd7c80803496bed5c0aa11a45754de1b94b67e67"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "d772a87a007a6bc6f184b996efbd87ebfb8a8f8c52aaf1c7529f7e7bea0b7f9b",
+        "recipe": "07918e108e8e24c576944fcee37de04b05ee5c5838dafbdaefda8b00647e27b4",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "8e0744718309fdcf0515dc0ac9f18901d919b626504710a028a01e8fa6824689",
+            "match": {
+              "mean_abs_rgb": 0.001266,
+              "fraction_over_12": 2e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "08b9e2c55e9c211984a23755ebd33b12b7594289e4b2763dd6f9cb0459f8a9a7",
+            "match": {
+              "mean_abs_rgb": 0.001756,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "6fc7f65ce73c0a881f422089d3768ec0084d5dce6de92677b60e5146a0eb51d8",
+            "match": {
+              "mean_abs_rgb": 0.001223,
+              "fraction_over_12": 5.4e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "9f087cc40ac01dfd7ebdad296abba3b0cbb4d2dd11321150b055cb1da80a4cf9",
+            "match": {
+              "mean_abs_rgb": 0.00144,
+              "fraction_over_12": 2e-05,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "58c907a067ae4f875bdb95f50e56a3317d126885e1344bfd5a652e7076fb268a",
+            "match": {
+              "mean_abs_rgb": 0.001684,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "de8b1bc1149396f50de647b00af6ce981d7e16b273e24abbdd70fbe2e644132b",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "24269b0679ec2084349cb49527c01e352901099bf9f21e0181497bf5c224b082"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "44e7adda525b1015d37a4b69d2301bb4feb270d2b05b9831f604b54f272f329f"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "6e936f5bf10229fc3bd82fbc5a9d2258a5c48d215753795c3e31f76791b0e6b2"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "fdc8214a5c781cb9c4202c8f6e6601b42bfdf1422ad8ea8cf48bbea17afc4e46"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "3cab6ea143a50827269ebdde9266dbfc1df33983fb930281bba99fedf27feb6c"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "f22967adf2acd40c312d0e3d16b915e64b6c7128a2ec7bd67be9cd5d2d18b4cb"
+          }
+        },
+        "frames": {},
+        "reference": "cc18520bae788118506beb038b58f06870379f58fcdb973e965fc5fe9cfdef54",
+        "audit": {},
+        "status": "pass"
+      }
+    },
+    "half": {
+      "key": "Half",
+      "source": "rig",
+      "choice": "r1-half",
+      "rig": {
+        "file": "38fd6e1826bb7e118ac86c2f5842a1fc29dc84713ed4a177ed4381798c4beb6f",
+        "blender": "4.3.2",
+        "report": "e11279311941293b28c62e0fd622bc0aede1023808cc032a9c3a1c28a674b19c",
+        "recipe": "fc27a28a27df8eb314e844b60af35fbd524e30ce4bca7966bc726066197f156a",
+        "choice": "r1-half",
+        "parents": "41da0d94a07817aa291fb208b40c1184b93246323d2a850182be0b24e998cd7d",
+        "count": 144,
+        "status": "pass"
+      },
+      "ink": {
+        "file": "38fd6e1826bb7e118ac86c2f5842a1fc29dc84713ed4a177ed4381798c4beb6f",
+        "name": "Lyra",
+        "recipe": "fc27a28a27df8eb314e844b60af35fbd524e30ce4bca7966bc726066197f156a",
+        "frame": 1,
+        "modifiers": 179,
+        "tolerances_px": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runs": [
+          {
+            "scale": 1.0,
+            "fit": "688eae215448fc023c98ff686e5310d082437d4d05c131089ffd5ec589124e94",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "c5f9b0e98efbf016ccd08c432d9d0415d776840648f9030f90befda2d3dce8b2",
+                "changed_pixels": 0,
+                "iou": 0.8284345526223863,
+                "contour_px": 7.859753832022035,
+                "p95_px": 26.939726638793942,
+                "f1": [
+                  0.10137242669993761,
+                  0.15599372734517594,
+                  0.24252356273552336,
+                  0.33232565666929276,
+                  0.4350941917037515
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "55b52adcac6fc94937ea9634a0c1c4481b8357e3b0f03ef0888683655407e039",
+                "changed_pixels": 0,
+                "iou": 0.8468206145439575,
+                "contour_px": 10.17003885781603,
+                "p95_px": 40.06244354248046,
+                "f1": [
+                  0.1078889619193002,
+                  0.17213914244509235,
+                  0.2623548849661157,
+                  0.32565781593335874,
+                  0.4022243111578912
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.0,
+            "fit": "637ea1b3b11b0cee53379a920b02221706d537cb07d499b5ed55427fdfb00798",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "d9e8b7287dc6da5f2b080850ced1a428132f261c6c33298be721fbd14ebdf82e",
+                "changed_pixels": 908,
+                "iou": 0.8463287345631169,
+                "contour_px": 6.120361363939578,
+                "p95_px": 22.032915592193604,
+                "f1": [
+                  0.12146649660368405,
+                  0.2407620896790243,
+                  0.35734542238846934,
+                  0.42120847921130106,
+                  0.5736593304401736
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "383c5cfb253431ca56d12b0c7091cc25afd07e17bc6add84650fafa187dc8b8d",
+                "changed_pixels": 4621,
+                "iou": 0.8424585247333055,
+                "contour_px": 9.692994998165926,
+                "p95_px": 36.81564331054683,
+                "f1": [
+                  0.11836948468188822,
+                  0.1993946443476318,
+                  0.276246375512083,
+                  0.3289810221394738,
+                  0.42477536839583085
+                ]
+              }
+            }
+          },
+          {
+            "scale": 0.5,
+            "fit": "42b0f30ed62c9ae3c652105e3af2b5b20bf6d452d1d471bf2f86ccd6c8b43fbd",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "5b38eb48d56a6852cfd5dabf737935c1569992d960799ae3f78799011250dfc4",
+                "changed_pixels": 445,
+                "iou": 0.8377760853008378,
+                "contour_px": 7.014316389626154,
+                "p95_px": 25.026903629302975,
+                "f1": [
+                  0.10022296965345225,
+                  0.1704465958070995,
+                  0.2857762594219403,
+                  0.4040119537508235,
+                  0.4776874464611854
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "d6cba48ea1d64c4bf5098409db06ad5adf86d8d9e929958a68244b6805a43264",
+                "changed_pixels": 2271,
+                "iou": 0.8451047211206442,
+                "contour_px": 9.936537474064043,
+                "p95_px": 38.20994567871094,
+                "f1": [
+                  0.11034198018060322,
+                  0.19029934685878347,
+                  0.2654462772072722,
+                  0.3349576883978424,
+                  0.40474873307516823
+                ]
+              }
+            }
+          },
+          {
+            "scale": 1.5,
+            "fit": "ebd7105620140e29434f1ed65b06845414cfa98d64ec159cb2c73c3e0d0b4118",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "9af05a76004c43828f830ea6b781740b9418d0f5a6d436c233a038b3128ece94",
+                "changed_pixels": 410,
+                "iou": 0.8184941592225385,
+                "contour_px": 8.700952443497222,
+                "p95_px": 29.05583534240722,
+                "f1": [
+                  0.1119054674766632,
+                  0.19352551984877128,
+                  0.22221389211680473,
+                  0.25944851680734005,
+                  0.3688221997569204
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "987167f336ce4a39fa053b5dadbce4115814080dc2a37536c7d205dda24929cd",
+                "changed_pixels": 2245,
+                "iou": 0.8475487901817884,
+                "contour_px": 10.44866738251946,
+                "p95_px": 41.68413391113273,
+                "f1": [
+                  0.11139194379130142,
+                  0.18039055899878137,
+                  0.2499421417714112,
+                  0.3125201905335938,
+                  0.397610814289709
+                ]
+              }
+            }
+          },
+          {
+            "scale": 2.0,
+            "fit": "718fdf2706bc528bd70283a83424f969e72b34d164caa821890b9a64f946d0e5",
+            "targets": {
+              "fringe": {
+                "mask_sha256": "bf29523afa872ce5c23eec9574c797fbb2fff48752566dd724b0585d0e65897e",
+                "changed_pixels": 804,
+                "iou": 0.8082773941179311,
+                "contour_px": 9.82179074495064,
+                "p95_px": 34.06976814270019,
+                "f1": [
+                  0.13183721538864168,
+                  0.1725663716814159,
+                  0.200698766240856,
+                  0.22676271219173055,
+                  0.2812548292381394
+                ]
+              },
+              "hairline": {
+                "mask_sha256": "3d58690359eba6b2dca393d08d29db66a40666d40815ef3a07f2909b3b6719b9",
+                "changed_pixels": 4388,
+                "iou": 0.8469544962000309,
+                "contour_px": 10.844480393186302,
+                "p95_px": 44.05677413940429,
+                "f1": [
+                  0.11761171523343476,
+                  0.1767356746783309,
+                  0.24232503822388998,
+                  0.29749109469691126,
+                  0.3769757451080065
+                ]
+              }
+            }
+          }
+        ],
+        "backend": {
+          "name": "opencv",
+          "numpy": "2.2.4",
+          "opencv": "5.1.0",
+          "worker_numpy": "2.3.5"
+        },
+        "blender": "4.3.2",
+        "id": "332ee05e402746127f5430d5c90877bb6c879e83ce67d35b354c13f5b8eabd6c"
+      },
+      "verified": {
+        "format": "astra-verify-1",
+        "file": "38fd6e1826bb7e118ac86c2f5842a1fc29dc84713ed4a177ed4381798c4beb6f",
+        "recipe": "fc27a28a27df8eb314e844b60af35fbd524e30ce4bca7966bc726066197f156a",
+        "stage": "reopened",
+        "meshes": 323,
+        "rig": true,
+        "motion": false,
+        "checks": {
+          "surface": "pass",
+          "assembly": "pass",
+          "iris_pair": "pass",
+          "eye_L": "pass",
+          "eye_R": "pass",
+          "gems": "pass",
+          "locks": "pass",
+          "nail_count": "pass",
+          "nails_L": "pass",
+          "nails_R": "pass",
+          "lining": "pass",
+          "order": "pass",
+          "hair_clear": "pass"
+        },
+        "mismatches": [],
+        "views": {
+          "front": {
+            "image": "front.png",
+            "sha256": "6e9a296fa9e94fb51dae3ccaf3566cd505a5d19564b8c8a68dc54c3f910d2bd7",
+            "match": {
+              "mean_abs_rgb": 0.001605,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          },
+          "left": {
+            "image": "left.png",
+            "sha256": "57cccee649505990c0544b0ac47709bde866fbe2af385630eb4d6fe02189b356",
+            "match": {
+              "mean_abs_rgb": 0.001743,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "right": {
+            "image": "right.png",
+            "sha256": "836da5ea31be152ea6f59b5635373357f1d10995a8c60434effe68e74ab1accb",
+            "match": {
+              "mean_abs_rgb": 0.001426,
+              "fraction_over_12": 6.1e-05,
+              "status": "pass"
+            }
+          },
+          "upper_l": {
+            "image": "upper_l.png",
+            "sha256": "e97642f03df0e64e1b8b57ee436e49b502a34d5e20f687157a59f435e142b438",
+            "match": {
+              "mean_abs_rgb": 0.000884,
+              "fraction_over_12": 7e-06,
+              "status": "pass"
+            }
+          },
+          "upper_r": {
+            "image": "upper_r.png",
+            "sha256": "5b797fdde6ba1b8498ae6977894e0141725f18b6711eb68074d99499d0744116",
+            "match": {
+              "mean_abs_rgb": 0.001614,
+              "fraction_over_12": 4.1e-05,
+              "status": "pass"
+            }
+          },
+          "bare": {
+            "image": "bare.png",
+            "sha256": "49651a7f6194de5ad6a08bccec722a350fde05594b70864ca8a0ef3e2a9d41ae",
+            "match": {
+              "mean_abs_rgb": 0.001135,
+              "fraction_over_12": 2.7e-05,
+              "status": "pass"
+            }
+          }
+        },
+        "expressions": {
+          "Blink": {
+            "active": 30,
+            "expected": 30,
+            "image": "Blink-front.png",
+            "sha256": "6edc1f9c2d2afed734d21085710ffe4597b539f0eb0eb91eb001195ea379c2c8"
+          },
+          "Bright": {
+            "active": 5,
+            "expected": 5,
+            "image": "Bright-front.png",
+            "sha256": "74e2f988af708689dbf441de070072f925c05938f5741854b8ecf09a850c2683"
+          },
+          "Worried": {
+            "active": 5,
+            "expected": 5,
+            "image": "Worried-front.png",
+            "sha256": "2883d104a35f75e655c96da03fa58e491948880b4534bdeb4b8fccbf84886ec2"
+          },
+          "Serious": {
+            "active": 5,
+            "expected": 5,
+            "image": "Serious-front.png",
+            "sha256": "23309f23b48c51e1ff994e710bf92084fba33bcec64c4895370d7dff04971e01"
+          },
+          "Look.L": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.L-front.png",
+            "sha256": "d8d9f06746760671b1fd97fe073e7535b9261907e1b6e4149edaeca119875755"
+          },
+          "Look.R": {
+            "active": 10,
+            "expected": 10,
+            "image": "Look.R-front.png",
+            "sha256": "e23ec17ad705f0686d9deceb316875fac0ca55b77722ee7d0d5d63626cf37695"
+          }
+        },
+        "frames": {},
+        "reference": "6ee25d254a319474c58a330123c94abb658581e3a147a7305ca988da44b4768e",
+        "audit": {},
+        "status": "pass"
+      }
+    }
+  },
+  "id": "f2dbacf90136e681ec2fbf88df4871d44b2f2ac27cbae486e43d38a0b39d04f8"
+}

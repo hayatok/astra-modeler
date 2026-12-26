@@ -50,8 +50,9 @@ def temporary(context):
             bpy.data.batch_remove(added)
 
 
-def inspect(context, row, pins, *, extra_angles=()):
-    world = World(context, Project(project(row)), paint=False)
+def inspect(context, row, pins, *, extra_angles=(), world=None):
+    if world is None:
+        world = World(context, Project(project(row)), paint=False)
     result = evaluate(world)
     checks = {k: v["status"] for k, v in result.items()}
     # Retain concrete evidence such as detached objects and occluders for failed checks.

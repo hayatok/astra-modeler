@@ -23,7 +23,7 @@ from ..motion import Changes, execute
 from ..observe import dump, fresh
 from ..projection import World
 from ..spec import Project, fingerprint
-from ..ui import choices, new_folder
+from ..ui import blend_path, choices, new_folder
 from .construct import COMPONENTS, KEY, collection_name, read_character
 from .hands import NAMES, POSES, hand_options
 from .materials import STYLES
@@ -43,7 +43,7 @@ class ASTRA_PG_Character(PropertyGroup):
         description="Check other calibrated views before planning face and hand references. No images are sent or generated",
         default=True,
     )
-    guide: StringProperty(name="Guide JSON", subtype="FILE_PATH")
+    guide: blend_path(name="Guide JSON", subtype="FILE_PATH")
     guarded: BoolProperty(
         name="Require character checks", description="Restore the scene if a check fails or is inconclusive"
     )
@@ -95,7 +95,7 @@ class ASTRA_PG_Character(PropertyGroup):
     gathers: IntProperty(name="Gather count", default=9, min=4, max=18)
     loaded: StringProperty(options={"HIDDEN"})
     status: StringProperty(options={"HIDDEN"})
-    last: StringProperty(name="Files", subtype="DIR_PATH")
+    last: blend_path(name="Files", subtype="DIR_PATH")
 
 
 # Settings and JSON defaults need not have the same floating point precision. Record a UI

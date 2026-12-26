@@ -1,0 +1,35 @@
+{
+  "report": "e11279311941293b28c62e0fd622bc0aede1023808cc032a9c3a1c28a674b19c",
+  "backend": "5.1.0",
+  "shift_px": 1,
+  "views": [
+    "face"
+  ],
+  "results": {
+    "r1-full": {
+      "nominal": false,
+      "passes": 0,
+      "total": 9,
+      "reasons": {
+        "visibility_loss:(-60, 0, 'L')": 9,
+        "visibility_loss:(28, 0, 'R')": 9,
+        "visibility_loss:(35, 0, 'R')": 9,
+        "rig_hierarchy_changed": 9
+      }
+    },
+    "r1-half": {
+      "nominal": false,
+      "passes": 0,
+      "total": 9,
+      "reasons": {
+        "rig_hierarchy_changed": 9
+      }
+    },
+    "r1-quarter": {
+      "nominal": true,
+      "passes": 9,
+      "total": 9,
+      "reasons": {}
+    }
+  }
+}
