@@ -40,7 +40,9 @@ Linux x86_64 の Blender 4.3.2、4.5.10 LTS、5.0.1、5.2.0 LTS で、拡張 ZIP
 3. 相対パスを持つコピーを日本語と空白を含む別フォルダーに移し、ガイド・プロジェクト・補正・プランのパスを再読込する。別のプロファイルに 0.6.0 を入れ直し、元の作例を確認する。
 4. 実行した ZIP は Blender 拡張と Codex スキルの両方を検査。外部ワーカーの設定先はユーザー固有の絶対パスとし、`.blend` の内容から実行先を選ばない。
 
-[GitHub Actions](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml) は Ubuntu、Windows、macOS で公式 Blender 4.5.10 LTS の圧縮ファイルを SHA-256 照合後に展開し、同じインストール試験と OpenCV 4.11 の検査を行う。成否は当該コミットの各ジョブを参照。Windows と macOS の対話式 GUI、物理 GPU ごとの見え方、利用者の制作時間と好みは未測定。ベンチマークは 1 台で実施し、独立した複数人による全画素アノテーションは行っていない。
+[GitHub Actions](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml) は Ubuntu、Windows、macOS で公式 Blender 4.5.10 LTS の圧縮ファイルを SHA-256 照合後に展開し、同じインストール試験と OpenCV 4.11 の検査を行う。PR では Intel Mac（`macos-15-intel`）を使う。Apple Silicon は「Run workflow」で同じコミットのタグまたはブランチを選び、`mac_arch` を `arm64` にして検査する。両方とも同じ ZIP と合格条件を使い、Blender 本体は各 CPU 用のハッシュと照合する。成否は当該コミットの各ジョブを参照。
+
+Windows と macOS の対話式 GUI、物理 GPU ごとの見え方、利用者の制作時間と好みは未測定。ベンチマークは 1 台で実施し、独立した複数人による全画素アノテーションは行っていない。
 
 ~~~bash
 # 専用の外部 Python 3.12 に NumPy と OpenCV を用意して実行

@@ -2,6 +2,15 @@ name: Verify Astra packages
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      mac_arch:
+        description: Mac architecture for the Blender installation and OpenCV tests
+        type: choice
+        options:
+          - arm64
+          - x86_64
+        default: arm64
+        required: true
 
 permissions:
   contents: read
@@ -32,7 +41,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15]
+        os:
+          - ubuntu-24.04
+          - windows-2025
+          # Use the Intel pool on pull requests. Manual checks default to Apple Silicon.
+          - ${{ inputs.mac_arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:
