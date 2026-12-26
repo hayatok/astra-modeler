@@ -4,6 +4,7 @@
 import hashlib
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -24,7 +25,7 @@ def test(archive):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td) / "夜明け 03"
         root.mkdir()
-        package = root / "ツール 0.3.1"
+        package = root / "ツール 日本語"
         with zipfile.ZipFile(archive) as z:
             assert not z.testzip()
             z.extractall(package)
@@ -32,8 +33,10 @@ def test(archive):
         home = agent.parent
         if "codex" in archive.name:
             skill = (home.parents[1] / "SKILL.md").read_text(encoding="utf8")
+            manifest = (home / "blender_manifest.toml").read_text(encoding="utf8")
+            version = re.search('^version = "([^"]+)"', manifest, re.M).group(1)
             assert all(
-                s in skill for s in ("# Astra Modeler 0.3.1", "SURFACE-ja.md", "reference blueprint")
+                s in skill for s in ("# Astra Modeler " + version, "SURFACE-ja.md", "reference blueprint")
             )
         assert (home / "SURFACE-ja.md").is_file()
         demo = home / "demo" / "surface"

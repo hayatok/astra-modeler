@@ -1,0 +1,89 @@
+{
+  "standard": {
+    "n": 22,
+    "adopted": 0,
+    "votes": {
+      "appeal": {
+        "tie": 12,
+        "order_sensitive": 3,
+        "uncertain": 5,
+        "alternative": 2
+      },
+      "part": {
+        "tie": 11,
+        "uncertain": 3,
+        "order_sensitive": 2,
+        "alternative": 6
+      },
+      "front": {
+        "tie": 12,
+        "uncertain": 7,
+        "order_sensitive": 1,
+        "alternative": 2
+      },
+      "whole": {
+        "tie": 21,
+        "uncertain": 1
+      },
+      "polish": {
+        "tie": 12,
+        "order_sensitive": 2,
+        "uncertain": 8
+      },
+      "identity": {
+        "uncertain": 5,
+        "tie": 11,
+        "alternative": 6
+      },
+      "match_part": {
+        "uncertain": 5,
+        "tie": 11,
+        "alternative": 6
+      }
+    }
+  },
+  "adjacent": {
+    "n": 22,
+    "adopted": 0,
+    "votes": {
+      "appeal": {
+        "tie": 11,
+        "uncertain": 5,
+        "order_sensitive": 3,
+        "alternative": 3
+      },
+      "part": {
+        "tie": 10,
+        "uncertain": 5,
+        "alternative": 6,
+        "original": 1
+      },
+      "front": {
+        "tie": 11,
+        "uncertain": 6,
+        "alternative": 5
+      },
+      "whole": {
+        "tie": 20,
+        "uncertain": 2
+      },
+      "polish": {
+        "tie": 11,
+        "uncertain": 6,
+        "alternative": 2,
+        "order_sensitive": 3
+      },
+      "identity": {
+        "tie": 11,
+        "uncertain": 3,
+        "order_sensitive": 2,
+        "alternative": 6
+      },
+      "match_part": {
+        "uncertain": 7,
+        "tie": 9,
+        "alternative": 6
+      }
+    }
+  }
+}

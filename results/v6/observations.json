@@ -1,0 +1,59 @@
+{
+  "study": "dadbccff026cf57b8a6c8c87f78aa422720215421a37e1f7fa39bed472bde8ea",
+  "observations": [
+    {
+      "candidate": "base",
+      "view": "upper_r",
+      "part": "hair",
+      "region_px": [
+        79,
+        177,
+        32,
+        50
+      ],
+      "symptom": "右45°・上35°で奥の虹彩が完全に隠れる。",
+      "severity": "構図によって再確認",
+      "evidence": "base/upper_r.png と high-base.json。髪なしで454画素、表示時0画素。水平では455/624画素。",
+      "possible_cause": "遮蔽した454画素の先頭交点はすべて Hair.Crest。眼球位置の問題を示す証拠はない。",
+      "proposed_fix": "Crest、Parting、Wispy の毛先だけを上げ、太さと奥行きを調整した別案を作る。",
+      "preserve": "眉と目の位置、顔の輪郭、生え際、頭の向き、カメラ、照明。",
+      "decision": "原画の目の間まで届く前髪を重視し、配布用の標準案として維持。"
+    },
+    {
+      "candidate": "lift",
+      "view": "steep_r",
+      "part": "hair",
+      "region_px": [
+        79,
+        178,
+        32,
+        51
+      ],
+      "symptom": "上35°では奥の目が見えるようになった。上45°ではまだ一部しか見えない。",
+      "severity": "効果は角度に依存",
+      "evidence": "lift/upper_r.png、lift/steep_r.png と high-lift.json。383/454画素と33/390画素。",
+      "possible_cause": "仰角を上げると、毛先と虹彩の重なりが再び大きくなる。",
+      "proposed_fix": "上45°を優先する場合は、3束をさらに短くした案も比較する。",
+      "preserve": "眉と目の位置、顔の輪郭、生え際、頭の向き、カメラ、照明。",
+      "decision": "上35°を重視する構図の選択肢として保存。"
+    },
+    {
+      "candidate": "short",
+      "view": "front",
+      "part": "hair",
+      "region_px": [
+        138,
+        110,
+        94,
+        104
+      ],
+      "symptom": "正面で前髪の先が原画より短く、眉間の肌が広く見える。",
+      "severity": "原画の特徴と構図の兼ね合い",
+      "evidence": "short/front.png、short/steep_r.png、high-short.json と原画の顔アップ。右45°・上45°で268/390画素。",
+      "possible_cause": "前髪を短くした結果、正面の輪郭も変わった。",
+      "proposed_fix": "原画への近さが優先なら base か lift に戻す。",
+      "preserve": "眉と目の位置、顔の輪郭、生え際、頭の向き、カメラ、照明。",
+      "decision": "高いカメラを使う場合の選択肢として保存。本人の投票は未取得。"
+    }
+  ]
+}
