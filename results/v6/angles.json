@@ -1,0 +1,563 @@
+[
+  {
+    "yaw": -60,
+    "side": "L",
+    "bare": 271,
+    "visible": 72,
+    "ratio": 0.26568,
+    "blocked": {
+      "Hair.Crest": 196,
+      "Hair.Wispy": 3
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -60,
+    "side": "R",
+    "bare": 2752,
+    "visible": 2752,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": -45,
+    "side": "L",
+    "bare": 725,
+    "visible": 569,
+    "ratio": 0.78483,
+    "blocked": {
+      "Hair.Crest": 99,
+      "Hair.Parting": 3,
+      "Hair.Wispy": 54
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": -45,
+    "side": "R",
+    "bare": 3010,
+    "visible": 3010,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": -35,
+    "side": "L",
+    "bare": 1137,
+    "visible": 1130,
+    "ratio": 0.99384,
+    "blocked": {
+      "Hair.Wispy": 7
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": -35,
+    "side": "R",
+    "bare": 3054,
+    "visible": 3054,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": -28,
+    "side": "L",
+    "bare": 1449,
+    "visible": 1449,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": -28,
+    "side": "R",
+    "bare": 3038,
+    "visible": 3038,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "side": "L",
+    "bare": 2479,
+    "visible": 2479,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "side": "R",
+    "bare": 2502,
+    "visible": 2501,
+    "ratio": 0.9996,
+    "blocked": {
+      "Hair.LeftArc": 1
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 28,
+    "side": "L",
+    "bare": 2936,
+    "visible": 2935,
+    "ratio": 0.99966,
+    "blocked": {
+      "Hair.RightArc": 1
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 28,
+    "side": "R",
+    "bare": 1411,
+    "visible": 1410,
+    "ratio": 0.99929,
+    "blocked": {
+      "Hair.LeftArc": 1
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 35,
+    "side": "L",
+    "bare": 2940,
+    "visible": 2939,
+    "ratio": 0.99966,
+    "blocked": {
+      "Hair.RightArc": 1
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 35,
+    "side": "R",
+    "bare": 1076,
+    "visible": 1076,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "side": "L",
+    "bare": 2875,
+    "visible": 2874,
+    "ratio": 0.99965,
+    "blocked": {
+      "Hair.RightArc": 1
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "side": "R",
+    "bare": 624,
+    "visible": 455,
+    "ratio": 0.72917,
+    "blocked": {
+      "Hair.Crest": 146,
+      "Hair.Parting": 23
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 60,
+    "side": "L",
+    "bare": 2601,
+    "visible": 2601,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 60,
+    "side": "R",
+    "bare": 223,
+    "visible": 70,
+    "ratio": 0.3139,
+    "blocked": {
+      "Hair.Crest": 70,
+      "Hair.Parting": 83
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -60,
+    "pitch": 35,
+    "side": "L",
+    "bare": 257,
+    "visible": 22,
+    "ratio": 0.0856,
+    "blocked": {
+      "Hair.Crest": 5,
+      "Hair.Parting": 230
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -60,
+    "pitch": 35,
+    "side": "R",
+    "bare": 2116,
+    "visible": 1004,
+    "ratio": 0.47448,
+    "blocked": {
+      "Hair.LeftArc": 16,
+      "Hair.R.Feather": 594,
+      "Hair.R.Lapel": 502
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -45,
+    "pitch": 35,
+    "side": "L",
+    "bare": 517,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Comma": 41,
+      "Hair.Crest": 460,
+      "Hair.Parting": 16
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -45,
+    "pitch": 35,
+    "side": "R",
+    "bare": 2323,
+    "visible": 1961,
+    "ratio": 0.84417,
+    "blocked": {
+      "Hair.LeftArc": 7,
+      "Hair.R.Feather": 355
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": 35,
+    "side": "L",
+    "bare": 1893,
+    "visible": 1876,
+    "ratio": 0.99102,
+    "blocked": {
+      "Hair.RightArc": 17
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": 35,
+    "side": "R",
+    "bare": 1900,
+    "visible": 1816,
+    "ratio": 0.95579,
+    "blocked": {
+      "Hair.LeftArc": 84
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "pitch": 35,
+    "side": "L",
+    "bare": 2231,
+    "visible": 1969,
+    "ratio": 0.88256,
+    "blocked": {
+      "Hair.L.Feather": 237,
+      "Hair.RightArc": 25
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "pitch": 35,
+    "side": "R",
+    "bare": 454,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Crest": 454
+    },
+    "status": "review"
+  },
+  {
+    "yaw": 60,
+    "pitch": 35,
+    "side": "L",
+    "bare": 2014,
+    "visible": 1133,
+    "ratio": 0.56256,
+    "blocked": {
+      "Hair.L.Feather": 577,
+      "Hair.L.Lapel": 304
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 60,
+    "pitch": 35,
+    "side": "R",
+    "bare": 191,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Crest": 191
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -60,
+    "pitch": 45,
+    "side": "L",
+    "bare": 235,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Parting": 235
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -60,
+    "pitch": 45,
+    "side": "R",
+    "bare": 1767,
+    "visible": 355,
+    "ratio": 0.20091,
+    "blocked": {
+      "Hair.LeftArc": 8,
+      "Hair.R.Feather": 478,
+      "Hair.R.Lapel": 711,
+      "Hair.Starlet": 215
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -45,
+    "pitch": 45,
+    "side": "L",
+    "bare": 448,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Crest": 388,
+      "Hair.Parting": 60
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -45,
+    "pitch": 45,
+    "side": "R",
+    "bare": 1940,
+    "visible": 1136,
+    "ratio": 0.58557,
+    "blocked": {
+      "Hair.LeftArc": 26,
+      "Hair.R.Feather": 584,
+      "Hair.R.Lapel": 194
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": -30,
+    "pitch": 45,
+    "side": "L",
+    "bare": 792,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Comma": 703,
+      "Hair.Crest": 89
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -30,
+    "pitch": 45,
+    "side": "R",
+    "bare": 1962,
+    "visible": 1679,
+    "ratio": 0.85576,
+    "blocked": {
+      "Hair.LeftArc": 57,
+      "Hair.R.Feather": 226
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": 45,
+    "side": "L",
+    "bare": 1576,
+    "visible": 1537,
+    "ratio": 0.97525,
+    "blocked": {
+      "Hair.RightArc": 39
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": 45,
+    "side": "R",
+    "bare": 1582,
+    "visible": 1381,
+    "ratio": 0.87295,
+    "blocked": {
+      "Hair.LeftArc": 201
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 30,
+    "pitch": 45,
+    "side": "L",
+    "bare": 1917,
+    "visible": 1728,
+    "ratio": 0.90141,
+    "blocked": {
+      "Hair.L.Feather": 137,
+      "Hair.RightArc": 52
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 30,
+    "pitch": 45,
+    "side": "R",
+    "bare": 747,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Comma": 312,
+      "Hair.Crest": 64,
+      "Hair.Parting": 371
+    },
+    "status": "review"
+  },
+  {
+    "yaw": 45,
+    "pitch": 45,
+    "side": "L",
+    "bare": 1867,
+    "visible": 1294,
+    "ratio": 0.69309,
+    "blocked": {
+      "Hair.L.Feather": 530,
+      "Hair.L.Lapel": 43
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "pitch": 45,
+    "side": "R",
+    "bare": 390,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Comma": 100,
+      "Hair.Crest": 290
+    },
+    "status": "review"
+  },
+  {
+    "yaw": 60,
+    "pitch": 45,
+    "side": "L",
+    "bare": 1672,
+    "visible": 395,
+    "ratio": 0.23624,
+    "blocked": {
+      "Hair.L.Feather": 631,
+      "Hair.L.Lapel": 646
+    },
+    "status": "review"
+  },
+  {
+    "yaw": 60,
+    "pitch": 45,
+    "side": "R",
+    "bare": 178,
+    "visible": 0,
+    "ratio": 0.0,
+    "blocked": {
+      "Hair.Crest": 178
+    },
+    "status": "review"
+  },
+  {
+    "yaw": -45,
+    "pitch": -25,
+    "side": "L",
+    "bare": 735,
+    "visible": 733,
+    "ratio": 0.99728,
+    "blocked": {
+      "Hair.Parting": 2
+    },
+    "status": "visible"
+  },
+  {
+    "yaw": -45,
+    "pitch": -25,
+    "side": "R",
+    "bare": 2793,
+    "visible": 2793,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": -25,
+    "side": "L",
+    "bare": 2312,
+    "visible": 2312,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 0,
+    "pitch": -25,
+    "side": "R",
+    "bare": 2345,
+    "visible": 2345,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "pitch": -25,
+    "side": "L",
+    "bare": 2654,
+    "visible": 2654,
+    "ratio": 1.0,
+    "blocked": {},
+    "status": "visible"
+  },
+  {
+    "yaw": 45,
+    "pitch": -25,
+    "side": "R",
+    "bare": 636,
+    "visible": 605,
+    "ratio": 0.95126,
+    "blocked": {
+      "Hair.Crest": 31
+    },
+    "status": "visible"
+  }
+]

@@ -15,3 +15,5 @@ __pycache__/
 /.agents/skills/astra-modeler/
 .DS_Store
 Thumbs.db
+
+/.env*

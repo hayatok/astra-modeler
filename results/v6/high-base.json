@@ -1,0 +1,540 @@
+{
+  "checks": {
+    "surface": "pass",
+    "assembly": "pass",
+    "iris_pair": "pass",
+    "eye_L": "pass",
+    "eye_R": "pass",
+    "gems": "pass",
+    "locks": "pass",
+    "nail_count": "pass",
+    "nails_L": "pass",
+    "nails_R": "pass",
+    "lining": "pass",
+    "underlayer": "pass",
+    "order": "pass",
+    "hair_clear": "pass"
+  },
+  "failures": {},
+  "visibility": [
+    {
+      "yaw": -60,
+      "side": "L",
+      "bare": 271,
+      "visible": 72,
+      "ratio": 0.26568,
+      "blocked": {
+        "Hair.Crest": 196,
+        "Hair.Wispy": 3
+      },
+      "status": "review"
+    },
+    {
+      "yaw": -60,
+      "side": "R",
+      "bare": 2752,
+      "visible": 2752,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": -45,
+      "side": "L",
+      "bare": 725,
+      "visible": 569,
+      "ratio": 0.78483,
+      "blocked": {
+        "Hair.Crest": 99,
+        "Hair.Parting": 3,
+        "Hair.Wispy": 54
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": -45,
+      "side": "R",
+      "bare": 3010,
+      "visible": 3010,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": -35,
+      "side": "L",
+      "bare": 1137,
+      "visible": 1130,
+      "ratio": 0.99384,
+      "blocked": {
+        "Hair.Wispy": 7
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": -35,
+      "side": "R",
+      "bare": 3054,
+      "visible": 3054,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": -28,
+      "side": "L",
+      "bare": 1449,
+      "visible": 1449,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": -28,
+      "side": "R",
+      "bare": 3038,
+      "visible": 3038,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": 0,
+      "side": "L",
+      "bare": 2479,
+      "visible": 2479,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": 0,
+      "side": "R",
+      "bare": 2502,
+      "visible": 2501,
+      "ratio": 0.9996,
+      "blocked": {
+        "Hair.LeftArc": 1
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 28,
+      "side": "L",
+      "bare": 2936,
+      "visible": 2935,
+      "ratio": 0.99966,
+      "blocked": {
+        "Hair.RightArc": 1
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 28,
+      "side": "R",
+      "bare": 1411,
+      "visible": 1410,
+      "ratio": 0.99929,
+      "blocked": {
+        "Hair.LeftArc": 1
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 35,
+      "side": "L",
+      "bare": 2940,
+      "visible": 2939,
+      "ratio": 0.99966,
+      "blocked": {
+        "Hair.RightArc": 1
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 35,
+      "side": "R",
+      "bare": 1076,
+      "visible": 1076,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "side": "L",
+      "bare": 2875,
+      "visible": 2874,
+      "ratio": 0.99965,
+      "blocked": {
+        "Hair.RightArc": 1
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "side": "R",
+      "bare": 624,
+      "visible": 455,
+      "ratio": 0.72917,
+      "blocked": {
+        "Hair.Crest": 146,
+        "Hair.Parting": 23
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 60,
+      "side": "L",
+      "bare": 2601,
+      "visible": 2601,
+      "ratio": 1.0,
+      "blocked": {},
+      "status": "visible"
+    },
+    {
+      "yaw": 60,
+      "side": "R",
+      "bare": 223,
+      "visible": 70,
+      "ratio": 0.3139,
+      "blocked": {
+        "Hair.Crest": 70,
+        "Hair.Parting": 83
+      },
+      "status": "review"
+    },
+    {
+      "yaw": -45,
+      "pitch": 35,
+      "side": "L",
+      "bare": 517,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Comma": 41,
+        "Hair.Crest": 460,
+        "Hair.Parting": 16
+      },
+      "status": "review"
+    },
+    {
+      "yaw": -45,
+      "pitch": 35,
+      "side": "R",
+      "bare": 2323,
+      "visible": 1961,
+      "ratio": 0.84417,
+      "blocked": {
+        "Hair.LeftArc": 7,
+        "Hair.R.Feather": 355
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "pitch": 35,
+      "side": "L",
+      "bare": 2231,
+      "visible": 1969,
+      "ratio": 0.88256,
+      "blocked": {
+        "Hair.L.Feather": 237,
+        "Hair.RightArc": 25
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "pitch": 35,
+      "side": "R",
+      "bare": 454,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Crest": 454
+      },
+      "status": "review"
+    },
+    {
+      "yaw": -45,
+      "pitch": 45,
+      "side": "L",
+      "bare": 448,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Crest": 388,
+        "Hair.Parting": 60
+      },
+      "status": "review"
+    },
+    {
+      "yaw": -45,
+      "pitch": 45,
+      "side": "R",
+      "bare": 1940,
+      "visible": 1136,
+      "ratio": 0.58557,
+      "blocked": {
+        "Hair.LeftArc": 26,
+        "Hair.R.Feather": 584,
+        "Hair.R.Lapel": 194
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "pitch": 45,
+      "side": "L",
+      "bare": 1867,
+      "visible": 1294,
+      "ratio": 0.69309,
+      "blocked": {
+        "Hair.L.Feather": 530,
+        "Hair.L.Lapel": 43
+      },
+      "status": "visible"
+    },
+    {
+      "yaw": 45,
+      "pitch": 45,
+      "side": "R",
+      "bare": 390,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Comma": 100,
+        "Hair.Crest": 290
+      },
+      "status": "review"
+    }
+  ],
+  "contours": {
+    "front": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 6.455,
+          "uv": [
+            0.39337,
+            0.7756
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 6.442,
+          "uv": [
+            0.61738,
+            0.7756
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.11245,
+        0.11245
+      ]
+    },
+    "left": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 8.509,
+          "uv": [
+            0.31702,
+            0.68721
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 9.696,
+          "uv": [
+            0.73459,
+            0.73632
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.1038,
+        0.02602
+      ]
+    },
+    "right": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 9.505,
+          "uv": [
+            0.27342,
+            0.73632
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 8.509,
+          "uv": [
+            0.69098,
+            0.68721
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.02603,
+        0.10382
+      ]
+    },
+    "high_l": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 4.185,
+          "uv": [
+            0.49104,
+            0.8045
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 7.223,
+          "uv": [
+            0.734,
+            0.74322
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.08172,
+        0.01847
+      ]
+    },
+    "high_r": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 7.095,
+          "uv": [
+            0.27388,
+            0.74562
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 4.186,
+          "uv": [
+            0.51733,
+            0.80673
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.01847,
+        0.08184
+      ]
+    },
+    "low_l": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 14.585,
+          "uv": [
+            0.45517,
+            0.73725
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 12.866,
+          "uv": [
+            0.73377,
+            0.71756
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.11134,
+        0.03013
+      ]
+    },
+    "low_r": {
+      "status": "observed",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 12.59,
+          "uv": [
+            0.27441,
+            0.71584
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 14.412,
+          "uv": [
+            0.55193,
+            0.73557
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.03013,
+        0.11134
+      ]
+    },
+    "profile_l": {
+      "status": "review",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 7.707,
+          "uv": [
+            0.30164,
+            0.68721
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 58.47,
+          "uv": [
+            0.79055,
+            0.6512
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.0296,
+        0.01049
+      ]
+    },
+    "profile": {
+      "status": "review",
+      "peaks": [
+        {
+          "edge": "left",
+          "turn_deg": 58.47,
+          "uv": [
+            0.21142,
+            0.6512
+          ]
+        },
+        {
+          "edge": "right",
+          "turn_deg": 7.707,
+          "uv": [
+            0.70032,
+            0.68721
+          ]
+        }
+      ],
+      "mouth_margin": [
+        0.01018,
+        0.02928
+      ]
+    }
+  }
+}

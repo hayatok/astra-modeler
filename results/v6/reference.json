@@ -1,0 +1,37 @@
+{
+  "conflicts": [],
+  "warnings": [],
+  "valid": [
+    "front",
+    "side",
+    "face"
+  ],
+  "pending": [],
+  "rejected": [],
+  "pairs": [
+    {
+      "a": "front",
+      "b": "face",
+      "anchors": [
+        "irisR",
+        "irisL"
+      ],
+      "scale_to_a": 0.26022,
+      "rotation_deg": -0.1695,
+      "relative_errors": {
+        "nose": 0.04842,
+        "lip": 0.02665,
+        "chin": 0.03375,
+        "mouthR": 0.03191,
+        "mouthL": 0.02879
+      },
+      "tolerance": 0.065,
+      "issues": [],
+      "status": "consistent",
+      "measurable": [
+        true,
+        true
+      ]
+    }
+  ]
+}

@@ -1,63 +1,69 @@
-# Astra Modeler
+# Astra Modeler 0.6.0
 
-Blender と Codex を使い、設定画から編集できる 3D キャラクターを作るためのツールです。原画と形を比べ、顔の法線画像や衣装の三面図を使って形状を調整できます。仕上げ用のシーンには、セル調の質感、表情、リグ、手を振る動きを追加できます。
+Blender と Codex で、イラストに合わせて編集できるキャラクターを作るツールです。顔、目、髪、体形、衣装、装飾、仕上げを部位ごとに調整し、同じ視点の画像を並べて比較できます。Blender 4.3 以降が対象です。制作、比較、投票、保存後の検査はオフラインで使えます。
 
-**v0.3.1**　Blender 4.3 以降に対応。作例の再生や造形の計算はローカルで完結します。
+<p><img src="dist/Astra-0.6.0-Lyra.png" width="360" alt="星の配達人ライラのセル調レンダー"></p>
 
-<p><img src="dist/Astra-0.3.1-Lyra.png" width="312" alt="星の配達人 Lyra のセル調レンダー"></p>
-
-[4 秒の実演動画](dist/Astra-0.3.1-Lyra.mp4) ・ [Blender 作例](results/v31/models/Lyra-Film.blend) ・ [動画入りの比較レポート](dist/Astra-0.3.1-Report-ja.html)
+[前髪3案を画像で比較](dist/Astra-0.6.0-Angles.jpg) ・ [250枚の比較レポート](dist/Astra-0.6.0-Review-ja.html) ・ [リグ付き .blend](results/v6/Lyra-Studio.blend)
 
 ## 手元で使う
 
-| 目的 | ファイル |
+| 用途 | ファイル |
 |---|---|
-| Blender に入れる | [Blender 拡張 ZIP](dist/astra_modeler-0.3.1.zip) |
-| Codex から使う | [Codex スキル ZIP](dist/astra-modeler-codex-0.3.1.zip) |
-| 初めての制作 | [基本操作](astra_modeler/QUICKSTART.md) ・ [法線・断面・リグの設定](astra_modeler/SURFACE-ja.md) |
+| Blender で使う | [拡張 ZIP](dist/astra_modeler-0.6.0.zip) |
+| Codex から使う | [Codex スキル ZIP](dist/astra-modeler-codex-0.6.0.zip) |
+| 一から作る | [基本操作](astra_modeler/QUICKSTART.md) ・ [造形](astra_modeler/CHARACTER-ja.md) ・ [補助図、表情、リグ](astra_modeler/SURFACE-ja.md) |
+| 部位を直す | [Astra Studio の使い方](astra_modeler/STUDIO-ja.md) ・ [作業指示の記入例](docs/v6/brief-ja.md) |
+| 好みを記録する | [手動投票、反復調整と任意の API 評価](astra_modeler/DECISIONS-ja.md) |
+| 結果を確かめる | [実験条件と限界](docs/v6/verification-ja.md) ・ [テスト集計](results/v6/validation.json) |
 
-GitHub 上でファイルを開いた場合は **Download raw file** で保存します。HTML のレポートは保存したファイルをブラウザで開きます。
+GitHub で開いたファイルは **Download raw file** から保存します。HTML は保存したファイルをローカルのブラウザで開きます。ブラウザ上で前髪の案を切り替え、レシピを保存できます。好みの記録は別タブで行い、投票履歴を手元にダウンロードできます。
 
 ### Blender
 
-1. 編集 → プリファレンス → アドオン → ディスクからインストールで、拡張 ZIP を展開せずに選択します。
-2. 空のシーンで 3D ビューにマウスを置き、N → Astra → Astra Character → **Create Lyra sample** を選びます。
-3. **Astra Surface** で **Load example inputs** → **Run study** を実行します。候補を確認して **Apply candidate** で反映します。
-4. **Pose controls** と **Greeting loop** をオンにして **Make stage** を押します。Space で再生し、F12 でレンダーできます。
+1. **編集 → プリファレンス → アドオン → ディスクからインストール** で、Blender 用の ZIP を展開せずに選びます。
+2. 空のシーンを開き、オブジェクトモードで 3D ビューの N → Astra → **Astra Studio • Parts** を開きます。Best recipe を空欄にして **Build Lyra Studio sample** を押し、Home で全体を表示します。
+3. 部位に Hair を選んで **Render comparison** を実行します。まず Quick、上から前髪を確認する場合は High angles を選びます。**Show review folder** から index.html を開き、採用する案を確認して **Apply checked choice** で反映します。元のファイルは残してください。
+4. 別の案を同時に持つ場合は、[毛先を上げた案](results/v6/Lyra-lift.json) または [短い案](results/v6/Lyra-short.json) を Best recipe に指定します。未使用のキャラクター名で **Build separate copy** を押します。作例は同じ位置に組み上がるので、見比べるときはコレクションを切り替えます。
+5. **Astra Surface** で **Pose controls** を有効にして **Make stage** を実行します。動きを付けるには **Greeting loop** も選びます。仕上げ用のシーンと編集用のシーンは独立しています。
 
-すぐに動きを見るには、同梱の `results/v31/models/Lyra-Film.blend` を開いてください。アドオンを入れる前でも再生できます。
+完成品から試す場合は [Lyra-Studio.blend](results/v6/Lyra-Studio.blend) を開きます。保存済みの静止リグには6つの表情と視線の操作があります。動画の例は [旧版の4秒のデモ](dist/Astra-0.3.1-Lyra.mp4) にあります。
 
 ### Codex
 
-スキル ZIP を展開して、作業するプロジェクトに `.agents/skills/astra-modeler/SKILL.md` と隣の `scripts` が揃うように置きます。新しいセッションで `$astra-modeler` を指定してください。
+Codex 用の ZIP を展開し、作業するプロジェクトに `.agents/skills/astra-modeler/SKILL.md` と隣の `scripts` が揃うように置きます。新しいセッションで次のように依頼できます。
 
-> $astra-modeler で同梱の Lyra の初稿を作ってください。原画と照らし合わせて横顔とスカートを調整し、候補を比較してから別名で保存してください。
+> $astra-modeler で同梱の Lyra Studio を開き、正面の前髪の長さを残しながら、右斜め45度、上35度で奥の目が見えやすくなる案を作ってください。髪なしの同角度でも確認し、元の形と比較してください。選んだ案は別名で保存し、開き直して表情と左右の見え方を点検してください。API は使わずに進めてください。
 
 ### ソースから使う
 
-Python 3 と Blender を使います。Blender にパスが通っていないときは、環境変数 `BLENDER` に実行ファイルのフルパスを指定します。macOS では通常 `/Applications/Blender.app/Contents/MacOS/Blender` です。Windows では実際にインストールしたバージョンの `blender.exe` を指定します。
+このリポジトリの 0.6.0 を含むブランチで、ルートから実行します。Python 3.11 以降を推奨します。Blender にパスが通っていない場合は環境変数 BLENDER に実行ファイルのフルパスを指定します。以下は Bash の例です。保存先と出力フォルダは毎回新しくします。
 
-~~~sh
-git clone https://github.com/hayatok/astra-modeler.git
-cd astra-modeler
-python astra_modeler/agent.py --help
-python astra_modeler/agent.py surface --project examples/v31/project.json --guide examples/v31/pleats.json -o study
+~~~bash
+AGENT=astra_modeler/agent.py
+python "$AGENT" studio --recipe astra_modeler/demo/studio/lyra.json --part hair --plan examples/studio/elevated.json --views front left right full upper_l upper_r steep_l steep_r --size 352 --samples 4 -o elevated
 ~~~
 
-`study/report.json` と画像を確認します。提案が作られ、必要な検査に合格している場合に次へ進みます。再実行の際は新しいフォルダ名と保存先を指定してください。
+elevated/index.html と各案の inspection.json を確認してください。毛先を上げた lift を選ぶ例です。
 
-~~~sh
-python astra_modeler/agent.py build --recipe study/recipe.json --project study/project.json --require-pass --save Lyra.blend -o build
-python astra_modeler/agent.py finish Lyra.blend --name Lyra --style cel --motion --save Greeting.blend --shots turn --height 960 --samples 12 -o stage
+~~~bash
+python "$AGENT" build --recipe elevated/lift/recipe.json --project elevated/lift/project.json --require-pass --save Lyra.blend -o built
+python "$AGENT" finish Lyra.blend --name Lyra --rig --shots portrait turn --save Stage.blend -o stage
+python "$AGENT" verify Stage.blend --study elevated --id lift --require-pass --expressions Blink Bright Look.L Look.R -o checked
 ~~~
 
-## 検証と仕様
+## 今回の検証
 
-配布物の照合には Python 3.11 以降を使います。クローン直後の状態で `python docs/v31/check_kit.py` を実行すると、同梱データのハッシュ、配布 ZIP とソースの一致、測定結果を確認できます。
+- 右斜め45度で髪に隠れずに見える奥の虹彩は、設定画に合わせた旧版の初期案で 0%、前髪3束の修正で 74%、複数部位を組み合わせた配布モデルで 73% でした。上からも比較すると別の隠れ方が分かります。
+- 同一キャラクターの22組を Decisions API で比較しました。魅力の判定で候補が両順序とも優勢だったのは2組です。仕上げや原画との一致など、すべての自動採用条件を満たした組はありません。配布モデルは画像を確認して手作業で組み合わせた作例です。人の好みとの一致率は未検証です。
+- 比較には Astra のレシピで生成したキャラクターを使います。手作業で変更したメッシュや任意の外部モデルをそのまま再生成する機能には対応していません。
 
-- [作例の案内](README-ja.md) ・ [キャラクター造形](astra_modeler/CHARACTER-ja.md) ・ [共通仕様](astra_modeler/MANUAL-ja.md)
-- [比較と再現の手引き](docs/v31/verification-ja.md) ・ [集計](results/v31/summary.json) ・ [テスト記録](results/v31/verification.json)
+任意の OpenAI Decisions API 評価にはシステム Python での明示的な `--live` が必要です。画像が外部に送信され API 料金が発生します。Blender のパネルと配布レポートは API を呼び出しません。API キー、個人の投票、未公開の原画はコミットしないでください。
 
-サンプルは ImageGen で制作したオリジナルの設定画と、確認済みの補助図を使っています。別の絵に合わせる場合は切り出す位置、縮尺、部位の対応を指定します。アドオンから画像生成サービスへの自動送信はありません。
+## 検証と過去の作例
 
-拡張のソースコードには [GPL-3.0-or-later](astra_modeler/LICENSE) が適用されます。
+配布物の検査は `python scripts/check_release.py`、2種類の ZIP の再作成は `python scripts/package.py` を使います。アーカイブの照合は再作成の前に行ってください。
+
+[共通仕様](astra_modeler/MANUAL-ja.md) ・ [v0.3.1 の導入と作例](README-ja.md) ・ [旧版の比較実験](docs/v31/verification-ja.md) ・ [旧版の動画入りレポート](dist/Astra-0.3.1-Report-ja.html)
+
+作例は ImageGen で制作したオリジナル設定画と確認済みの補助図を使用しています。拡張のソースには [GPL-3.0-or-later](astra_modeler/LICENSE) が適用されます。

@@ -1,0 +1,35 @@
+{
+  "blender": "4.3.2",
+  "version": "0.6.0",
+  "suites": {
+    "integration": 15,
+    "v2-suite": 73,
+    "v3-suite": 78,
+    "v31-suite": 40,
+    "studio-blender": 11,
+    "external": 13
+  },
+  "total": 230,
+  "blender_tests": 217,
+  "offline_python": 13,
+  "packages": {
+    "astra-modeler-codex-0.6.0.zip": {
+      "sha256": "88d0d2d5ffe0f9a5e4bab9f957e29d7e52801d0e3d9393f106b34a8ed211bdd6",
+      "surface": "pass",
+      "studio": "pass"
+    },
+    "astra_modeler-0.6.0.zip": {
+      "sha256": "4037c1df2c66f9068eda6cc353158c142d09808ce487d872c1c2c5f8c5260553",
+      "surface": "pass",
+      "studio": "pass"
+    }
+  },
+  "isolated_install": "pass",
+  "report_dom": "pass",
+  "synthetic_ballots": 22,
+  "human_ballots": 0,
+  "profile_modes": [
+    "holdout",
+    "personalization"
+  ]
+}

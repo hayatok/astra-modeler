@@ -6,6 +6,8 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import tomllib
+import zipfile
 from pathlib import Path
 
 from bundle import CODEX, EXT, FILM, REPORT, STILL, VIDEO, packages
@@ -25,7 +27,20 @@ def check_index():
 
 def check(blender=None):
     check_index()
-    packages()
+    # In a newer source checkout, the two archived 0.3.1 payloads must still match each
+    # other and the original recorded package hashes. Only compare like versions to source.
+    manifest = tomllib.loads((ROOT / "astra_modeler/blender_manifest.toml").read_text(encoding="utf8"))
+    if manifest["version"] == "0.3.1":
+        packages()
+    else:
+        prefix = "astra-modeler/scripts/astra_modeler/"
+        with zipfile.ZipFile(EXT) as ext, zipfile.ZipFile(CODEX) as skill:
+            assert not ext.testzip() and not skill.testzip()
+            assert tomllib.loads(ext.read("blender_manifest.toml").decode())["version"] == "0.3.1"
+            assert {n[len(prefix) :] for n in skill.namelist() if n.startswith(prefix)} == set(
+                ext.namelist()
+            )
+            assert all(skill.read(prefix + n) == ext.read(n) for n in ext.namelist())
     info = read(E.parent / "verification.json")
     assert info["total"] == 618
     for f in (EXT, CODEX):

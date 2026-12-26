@@ -89,7 +89,8 @@ def _make(name, color):
     return mat, Graph(mat.node_tree)
 
 
-def material(role, frame, group):
+def material(role, frame, group, art=None, portrait=False):
+    art = art or {}
     skin = role == "skin"
     hair = role in HAIR
     mat, g = _make(role, frame.color(role))
@@ -105,13 +106,33 @@ def material(role, frame, group):
     t = g.math("GREATER_THAN", "Terminator", -604, 167, d, 0.087 if skin else 0.195 if hair else 0.158)
     dark = (0.932, 0.612, 0.655) if skin else (0.51, 0.485, 0.68) if hair else (0.56, 0.56, 0.675)
     lit = (1.079, 1.224, 1.224) if skin else (1.54, 1.46, 1.46) if hair else (1.14, 1.12, 1.078)
+    if portrait:
+        # Preserve low-contrast color on the cheeks, even near the terminator.
+        dark = tuple(light + (d - light) * art.get("shade", 1) for d, light in zip(dark, lit))
+        width = art.get("softness", 0) * 0.49
+        if width:
+            ramp = g.node("MapRange", "Soft cheek shadow", -591, -121)
+            ramp.interpolation_type = "SMOOTHERSTEP"
+            ramp.clamp = True
+            g.feed(ramp, "Value", d)
+            g.feed(ramp, "From Min", 0.087 - width)
+            g.feed(ramp, "From Max", 0.087 + width)
+            t = ramp.outputs[0]
+    if art.get("gradient", 0):
+        from ..studio.light import gradient
+
+        t = gradient(g, t, d, art["gradient"], skin)
     if role in {"lace", "shirt"}:
         lit = (1.0, 0.981, 0.947)
         dark = (0.799, 0.694, 0.690)
     shade = g.mix("Shadow / Light", -350, 347, t, (*dark, 1.0), (*lit, 1.0))
     pigment = g.vec("MULTIPLY", "Two tones", -123, 370, paint, shade)
     if skin:
-        g.output(136, 382, pigment)
+        if portrait and art.get("contact", 0):
+            from ..studio.light import contact
+
+            pigment = contact(g, pigment, art["contact"])
+        g.output(720 if portrait else 136, 382, pigment)
         return mat
     if hair:
         # The authored band follows animated vertices, even if a lock bends.
@@ -119,7 +140,7 @@ def material(role, frame, group):
         attr.attribute_name = "Astra.sheen"
         m = g.math("GREATER_THAN", "Reflective facet", -606, -235, light.outputs["Gloss"], 0.50)
         highlight = g.math("MULTIPLY", "Band", -329, -173, attr.outputs["Fac"], m)
-        accent = (0.073, 0.068, 0.113)
+        accent = tuple(c * art.get("shine", 1) for c in (0.073, 0.068, 0.113))
     else:
         highlight = g.math(
             "GREATER_THAN",
@@ -204,19 +225,40 @@ def _band(obj, frame, row):
 def paint(objects, frame, row, light=(-0.49, -0.69, 0.54), stroke=1.0):
     group = lighting(frame, light)
     materials, inks = {}, {}
+    art = row.get("art", {})
+    if art.get("contact", 0):
+        from ..studio.light import fringe_shadow
+
+        fringe_shadow(objects, frame, row, light)
     count = 0
     for key, obj in objects.items():
         role = frame.pieces[key].role
-        if role not in materials:
-            materials[role] = material(role, frame, group)
+        portrait = (
+            role == "skin"
+            and key.startswith("Face.")
+            and bool({"shade", "softness", "contact"} & art.keys())
+        )
+        token = role, portrait
+        if token not in materials:
+            materials[token] = material(role, frame, group, art, portrait)
         obj.data.materials.clear()
-        obj.data.materials.append(materials[role])
+        obj.data.materials.append(materials[token])
         if role in HAIR:
             _band(obj, frame, row)
         choice = _line(key, role)
         if choice is None or not stroke:
             continue
         color, width = choice
+        region = (
+            "face_line"
+            if key.startswith("Face.")
+            else "hair_line"
+            if key.startswith("Hair.")
+            else "cloth_line"
+        )
+        width *= art.get(region, 1)
+        if not width:
+            continue
         if color not in inks:
             inks[color] = ink(color)
         obj.data.materials.append(inks[color])

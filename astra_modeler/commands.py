@@ -35,7 +35,124 @@ def _source(p, optional=False):
         p.add_argument("blend", type=Path, help="Local source .blend (read only)")
 
 
+def _decisions(p):
+    p.add_argument(
+        "--reference",
+        action="append",
+        type=Path,
+        default=[],
+        help="Original PNG to compare for identity (up to two). Never sent for the appeal questions.",
+    )
+    p.add_argument(
+        "--live", action="store_true", help="Send selected images to OpenAI Decisions. Uses API credit."
+    )
+    p.add_argument("--env-file", type=Path, help="Read OPENAI_API_KEY only from this file, never source it")
+    p.add_argument("--max-calls", type=int, default=8, help="Hard request limit")
+    p.add_argument("--threshold", type=float, default=0.55, help="Minimum confidence in both orders")
+
+
 def add_commands(commands):
+    proof = commands.add_parser(
+        "verify", help="Reopen a saved .blend and inspect the actual meshes and presentation"
+    )
+    _source(proof)
+    _output(proof)
+    proof.add_argument("--name", default="Lyra")
+    proof.add_argument(
+        "--study", type=Path, help="Compare neutral renders with the selected study candidate"
+    )
+    proof.add_argument("--id", default="base")
+    proof.add_argument("--stage", help="Specific saved stage name, when several stages exist")
+    proof.add_argument("--views", nargs="+")
+    proof.add_argument("--frames", type=int, nargs="+", help="Check saved motion at these frames")
+    proof.add_argument(
+        "--expressions",
+        choices=("Blink", "Bright", "Worried", "Serious", "Look.L", "Look.R"),
+        nargs="+",
+        help="Exercise a saved static rig",
+    )
+    proof.add_argument(
+        "--audit",
+        nargs="+",
+        choices=("face", "turn", "details", "blink"),
+        help="Extra local inspection sheets from the reopened file, outside the scored views",
+    )
+    proof.add_argument("--size", type=int, default=320)
+    proof.add_argument("--samples", type=int, default=4)
+    proof.add_argument(
+        "--require-pass",
+        action="store_true",
+        help="Return failure after writing evidence if any check needs review",
+    )
+    loop = commands.add_parser(
+        "refine", help="Make a sequence of reversible studies and save the best verified recipe"
+    )
+    _output(loop)
+    _save(loop)
+    _decisions(loop)
+    loop.set_defaults(max_calls=12)
+    loop.add_argument("--recipe", required=True, type=Path)
+    loop.add_argument("--profile", type=Path, help="Local profile.json of actual votes")
+    loop.add_argument(
+        "--parts",
+        nargs="+",
+        choices=("eyes", "face", "hair", "body", "costume", "detail", "finish"),
+        required=True,
+    )
+    loop.add_argument("--first-plan", type=Path, help="Use explicit candidates for the first step only")
+    loop.add_argument("--direction", choices=("auto", "plus", "minus", "both"), default="auto")
+    loop.add_argument("--rounds", type=int, default=1)
+    loop.add_argument("--strength", type=float, default=1.0)
+    loop.add_argument("--size", type=int, default=320)
+    loop.add_argument("--samples", type=int, default=4)
+    profile = commands.add_parser(
+        "profile", help="Inspect a local human feedback profile without sending it anywhere"
+    )
+    profile.add_argument("path", type=Path)
+    pref = commands.add_parser("prefer", help="Record one actual human vote and export the chosen recipe")
+    pref.add_argument("study", type=Path)
+    _output(pref)
+    pref.add_argument("--profile", type=Path, help="Earlier profile.json. Never edited in place")
+    pref.add_argument("--ballot", type=Path, help="Ballot downloaded from the local comparison page")
+    pref.add_argument("--id", help="Manually identify the alternative instead of passing a ballot")
+    pref.add_argument(
+        "--choice",
+        choices=("original", "alternative", "tie", "uncertain"),
+        help="Human label for base versus the chosen ID",
+    )
+    pref.add_argument("--evaluation", type=Path, help="Matching evaluation.json for agreement testing")
+    pref.add_argument(
+        "--holdout", action="store_true", help="Exclude this vote from personalization and selection"
+    )
+    judge = commands.add_parser("judge", help="Plan a blind comparison. No network without --live.")
+    judge.add_argument("study", type=Path)
+    _output(judge)
+    _decisions(judge)
+    judge.add_argument(
+        "--detail",
+        nargs=5,
+        metavar=("VIEW", "X", "Y", "W", "H"),
+        help="Review only one matched local region. No automatic acceptance.",
+    )
+    judge.add_argument("--ids", nargs="+", help="Specific alternatives to compare to base")
+    judge.add_argument("--views", nargs="+", help="Select presentation frames")
+    judge.add_argument("--expect", help="Optional plan ID to lock the submission to a dry run")
+    studio = commands.add_parser(
+        "studio", help="Compare localized variations with locked cameras and lighting"
+    )
+    _source(studio, optional=True)
+    _output(studio)
+    studio.add_argument("--recipe", type=Path, help="One complete character recipe instead of a .blend")
+    studio.add_argument("--name", default="Lyra")
+    studio.add_argument(
+        "--part", choices=("eyes", "face", "hair", "body", "costume", "detail", "finish"), required=True
+    )
+    studio.add_argument("--plan", type=Path, help="Explicit per-part alternatives (JSON)")
+    studio.add_argument("--strength", type=float, default=1)
+    studio.add_argument("--direction", choices=("both", "plus", "minus", "base"), default="both")
+    studio.add_argument("--views", nargs="+")
+    studio.add_argument("--size", type=int, default=384)
+    studio.add_argument("--samples", type=int, default=6)
     maker = commands.add_parser("character", help="Write an editable character recipe, checks and variants")
     _source(maker, optional=True)
     _output(maker)
@@ -142,10 +259,11 @@ def add_commands(commands):
     _project(draft, required=True)
     _output(draft)
     draft.add_argument("--part", help="One project part, e.g. face. Omit for the entire character")
+    draft.add_argument("--pair-view", type=_view_arg, help="face_pair yaw,pitch (default 45,0)")
     draft.add_argument("--ids", nargs="+", help="Source IDs. Choose one for a single map")
     draft.add_argument(
         "--kind",
-        choices=("normal", "normal_sheet", "turnaround", "without_accessory", "base_layer"),
+        choices=("normal", "normal_sheet", "face_pair", "turnaround", "without_accessory", "base_layer"),
         required=True,
     )
     regions = refs.add_parser(
@@ -157,6 +275,8 @@ def add_commands(commands):
         p = refs.add_parser(key)
         _output(p)
         _project(p, required=key != "init")
+        if key == "check":
+            p.add_argument("--pairs", type=Path, help="Check paired landmarks without approving a panel")
         if key == "pack":
             p.add_argument("--queue", type=Path, required=True, help="Path to requests.json")
             p.add_argument(
@@ -252,7 +372,7 @@ def _reference(args, project, world, out):
         from .surface.briefs import plan
 
         with fresh(out) as folder:
-            record = plan(project, folder, args.kind, args.part, args.ids)
+            record = plan(project, folder, args.kind, args.part, args.ids, args.pair_view)
         return dict(queue=str(out / "requests.json"), **record)
     if op == "regions":
         return regions(args.image.resolve(), out)
@@ -280,6 +400,10 @@ def _reference(args, project, world, out):
     if op == "check":
         with fresh(out) as folder:
             record = consistency(project)
+            if args.pairs:
+                from .studio.refs import assess
+
+                record["pairs"] = assess(project, read(args.pairs))
             dump(folder / "consistency.json", record)
         return record
     if op == "init" and args.subject:
@@ -333,6 +457,16 @@ def execute_command(context, args):
         raise ValueError("Blender did not load the requested source.")
     project = Project.load(getattr(args, "project", None))
     result = {"output": str(out)}
+    if name == "verify":
+        from .studio.verify import run as verify
+
+        result.update(verify(context, args, out))
+        return result
+    if name == "studio":
+        from .studio.session import run
+
+        result.update(run(context, args, out))
+        return result
     if name == "finish":
         from .surface.stage import run
 

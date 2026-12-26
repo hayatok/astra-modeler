@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Astra Studio • Lyra 造形比較</title>
+<style>
+:root{--ink:#172b34;--muted:#50616a;--line:#cbd6d8;--paper:#f6f8f7;--deep:#104a4c;--teal:#167479;--coral:#f2a565}*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;margin:0;font-size:15px;line-height:1.72;font-feature-settings:"palt"}[hidden]{display:none!important}header{background:var(--ink);color:white}header>div,main,footer{width:min(1180px,92%);margin:auto}header>div,.row,nav,.split{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header>div,.split{justify-content:space-between}header>div{min-height:72px;padding:8px 0}.logo{display:flex;align-items:center;gap:12px;letter-spacing:2px;font-weight:700}.logo em{font-style:normal;font-size:11px;letter-spacing:.12em;color:#c3d2d4}.logo svg{width:32px;height:32px}
+button,select,input{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:white;cursor:pointer;border-radius:8px;padding:.45em .88em;font-size:14px;line-height:1.65;font-weight:550;transition:.14s}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d89347;outline-offset:3px}button:disabled{opacity:.38;cursor:default}
+button:not(:disabled):hover{border-color:var(--teal);color:var(--teal)}button[aria-pressed=true],.primary,.primary:not(:disabled):hover,button[aria-pressed=true]:hover{background:var(--deep);border-color:var(--deep);color:white}nav button{border-color:transparent;background:transparent;color:#cfe2e5}nav button[aria-pressed=true],nav button:not(:disabled):hover{background:#334851;border:1px solid #607880;color:white}
+main{padding:24px 0 14px}h1{font-size:clamp(26px,3.7vw,40px);line-height:1.32;letter-spacing:.015em;margin:5px 0 8px;font-weight:700}h2{font-size:21px;line-height:1.4;margin:14px 0 8px}p{margin:7px 0 15px}small,.note{font-size:13px;color:var(--muted);line-height:1.7}.kicker{font-size:11px;color:var(--teal);font-weight:750;letter-spacing:.19em;text-transform:uppercase}#compare .split{margin-bottom:16px}
+figure{margin:0;position:relative;background:#eef2f2;border-radius:14px;overflow:hidden}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}figcaption{position:absolute;left:15px;top:15px;font-size:13px;background:rgba(15,36,49,.90);color:white;padding:4px 11px;font-weight:600;border-radius:7px}figcaption.after{background:#176868}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 15px}.stage{position:relative}.stage.slide{max-width:660px;margin:8px auto}.slide .panes{display:block}.slide .panes figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}.slide .after{left:auto;right:15px}.slide .panes:after{content:'';position:absolute;top:0;bottom:0;width:2px;left:var(--pos);background:white;box-shadow:0 1px 6px #244d56}.stage input{display:none;width:100%;accent-color:var(--teal);margin:0}.stage.slide input{display:block}.views{gap:6px}.views button{padding:6px 12px}.views .ops{margin-left:auto}
+aside{margin:12px 0;padding:16px 21px;border-radius:12px;background:#e7f0ee}aside p{margin:0}.muted{color:var(--muted)}#reference{width:100%;margin:10px 0;max-height:76vh;object-fit:contain;background:white;border-radius:15px}.expression{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.expression span{text-align:center;display:block;font-size:13px;margin-bottom:8px}.expression img{width:100%;display:block}
+#voteBox{background:white;border-radius:14px;padding:16px;border:1px solid var(--line)}#voteBox button{padding:.7em 1.3em}.progress{height:5px;background:#dce5e5;border-radius:8px;overflow:hidden;margin:12px 0 20px}.progress i{display:block;height:100%;background:var(--teal)}.choices{justify-content:center}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.stats div,article{background:white;padding:20px;border:1px solid #dee6e6;border-radius:14px}.stats b{font-size:30px;display:block;font-weight:650;color:var(--deep)}article{margin:16px 0}article p{max-width:77ch}article h2{margin-top:0}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;margin:9px 0 15px;text-align:right}th,td{padding:12px 9px;border-bottom:1px solid #dbe4e3}th{font-size:13px;color:var(--muted)}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:600;color:var(--deep)}footer{padding:20px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;margin-top:22px}summary{cursor:pointer;color:var(--deep);padding:9px 0;font-weight:600}#next{min-width:90px}#resultLine{padding:12px 0}.form{margin:14px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.form label{font-size:13px}input{accent-color:var(--teal)}.form button{margin-left:auto}.count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--deep);font-weight:650}
+@media(min-width:1024px){.panes{max-width:min(1160px,134vh);margin:15px auto}.vote .panes{max-width:min(1000px,110vh)}}
+@media(max-width:720px){header>div{padding:14px 0;gap:12px}nav,.row{gap:5px}nav button,button,.views button,select{font-size:13px;padding:.39em .6em}h1{margin-top:7px}main{padding-top:17px}.panes{gap:6px}.stats{gap:4px}.stats div{padding:11px}.stats b{font-size:21px}.stats small{font-size:11.5px}article{padding:14px}th,td{padding:9px 3px;font-size:12px}.expression{grid-template-columns:repeat(3,1fr)}#voteBox{padding:12px 6px}#voteBox button{padding:.52em .65em}.views .ops{margin-left:0}figcaption{top:4px;left:4px;padding:2px 6px;font-size:11px}.slide .after{right:4px}aside{padding:13px 15px}}
+#inspection .views{margin:17px 0 15px}.inspector{display:grid;grid-template-columns:minmax(300px,1fr) minmax(275px,.91fr);gap:20px;align-items:start}.inspector figure img{max-height:62vh}.inspector h2{margin-top:4px}.inspector input{width:100%;margin:10px 0}.inspector .progressing{padding:10px 0}.miniGrid{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0}.miniGrid button{padding:1px;border:2px solid transparent;transition:0s;overflow:hidden}.miniGrid button[aria-pressed=true]{border-color:var(--teal);background:#fff}.miniGrid img{display:block;width:100%;height:auto;border-radius:5px}#caption{font-size:18px;font-weight:650}#visible{letter-spacing:.015em;font-size:14px;min-height:22px}.inspector figure{background:#f1f3f2}#auditHelp{font-size:14px}@media(max-width:730px){.inspector{grid-template-columns:1fr;gap:12px}.miniGrid{gap:3px}.inspector figure img{max-height:48vh}#tabs{gap:2px}#tabs button{font-size:12px;padding:.43em .52em}}
+.locks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px auto}.locks figure{background:white;border-radius:12px}.locks figure span{display:block;font-size:14px;line-height:1.55;margin:9px 10px 12px;color:var(--muted)}.locks figcaption{font-size:12px}.locks img{aspect-ratio:1}#hairStudy{margin:24px 0 29px;padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#hairStudy p{max-width:78ch}#recipeLinks button{font-size:13px}#locksNote{margin-top:12px}@media(max-width:720px){.locks{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.locks figcaption{position:static;display:block;text-align:center;border-radius:0;font-size:11px;padding:3px}.locks figure span{font-size:12px;text-align:center;margin:6px 4px}}
+</style></head>
+<body><header><div>
+<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 1L22 13L35 17L22 21L17 35L13 21L1 17L13 13Z" fill="#fbb770"/><path d="M30 2L31 5L35 6L31 7L30 11L29 7L25 6L29 5Z" fill="#fff"/></svg>ASTRA STUDIO <em>v0.6.0</em></div>
+<nav id="tabs"><button data-page="compare" aria-pressed="true">作例の比較</button><button data-page="inspection" aria-pressed="false">保存後の点検</button><button data-page="blind" aria-pressed="false">好みを記録</button><button data-page="evidence" aria-pressed="false">検証結果</button></nav>
+</div></header><main>
+<section id="compare">
+<div class="split"><div><div class="kicker">01 &nbsp; / &nbsp; LYRA &nbsp;·&nbsp; CHARACTER STUDY</div><h1>星の配達人、ライラ</h1><span class="muted">同じ設定画、同じポーズ、同じカメラで、前髪と表情、光の当たり方を比較します。</span></div><div class="row"><button id="showArt" aria-pressed="false">設定画を表示</button><button id="toggle" aria-pressed="false">重ねて比較</button></div></div>
+<img hidden id="reference" alt="原画の全身図と顔の拡大図">
+<div id="viewList" class="row views"></div>
+<div class="stage" id="stage" style="--pos:50%"><div class="panes">
+<figure><img id="original" alt="初期形状のレンダー"><figcaption>初期案　v0.3.1</figcaption></figure>
+<figure><img id="refined" alt="部位調整したレンダー"><figcaption class="after">調整案　v0.6</figcaption></figure></div>
+<input aria-label="画像の境界" id="position" type="range" min="0" max="100" value="50"></div>
+<aside><p id="cue"></p></aside>
+<div id="hairStudy">
+<h2>前髪の長さを変えて、上から見比べる</h2>
+<p class="muted">調整案の中央の毛束3本に絞り、毛先の奥行き、高さ、細さを変えました。正面の印象と、斜め上で奥の目がどう見えるかを比べてください。</p>
+<div id="hairViews" class="row views"></div>
+<div class="locks" id="lockGrid"></div>
+<p class="note">表示する割合は、顔自体で隠れる部分を除いた虹彩のうち、髪で隠れなかった割合です。短い案は目がよく見えます。原画では前髪が左右の目の間まで伸びているので、配布モデルには長めの案を残しました。</p>
+<div class="row" id="recipeLinks"></div>
+<div id="locksNote" class="note">各案のレシピを保存できます。Blender の Astra Studio • Parts で新しい名前と Best recipe を指定し、Build separate copy で読み込みます。</div>
+</div>
+<h2>保存後の表情テスト</h2><p class="note">保存した .blend を開き直して、実際のリグで動作を確認しました。</p><div class="expression" id="faces"></div>
+<p class="note">調整案はエージェントが各部位を選んで組み合わせた作例です。API による自動採用とは分けて評価しています。</p>
+</section>
+<section id="inspection" hidden>
+<div class="kicker">02 &nbsp; / &nbsp; SAVED MODEL</div>
+<h1>別の角度、動きの途中で見る</h1>
+<p class="muted">保存したモデルを開き直して撮影した48枚と、モーション版の5フレームです。サムネイルやスライダーで切り替えられます。</p>
+<div class="row views" id="auditGroups"></div>
+<div class="inspector">
+<div><figure><img id="detailView" alt="選択した視点"></figure>
+<div class="split progressing"><button id="prevImage">前へ</button><div id="caption" aria-live="polite"></div><button id="nextImage">次へ</button></div>
+<input type="range" min="1" max="18" value="1" aria-label="視点を切り替える" id="auditPos"></div>
+<div><div class="split"><h2 id="groupTitle"></h2><div id="index" class="count"></div></div>
+<aside><p id="auditHelp"></p></aside>
+<p id="visible"></p><div id="thumbs" class="miniGrid"></div>
+<p class="note" id="contextNote"></p></div></div></section>
+<section id="blind" class="vote" hidden>
+<div class="kicker">03 &nbsp; / &nbsp; BLIND REVIEW</div><div class="split"><h1>どちらがより魅力的？</h1><span class="count" id="progress"></span></div>
+<div class="muted">原画なしで、キャラクターとしての印象を選んでください。候補の順番は毎回ランダムです。</div>
+<div class="progress"><i id="meter"></i></div><div class="split"><div class="row"><select id="pair" aria-label="比較する組"></select><select id="angle" aria-label="カメラの角度"></select></div><div class="row"><button id="prev">前へ</button><button id="next">次へ</button></div></div>
+<div class="panes"><figure><img id="left" alt="候補 A"><figcaption>A</figcaption></figure><figure><img id="right" alt="候補 B"><figcaption>B</figcaption></figure></div>
+<div id="voteBox"><div class="row choices"><button data-choice="A">A が好き</button><button data-choice="tie">同じくらい</button><button data-choice="uncertain">判断を保留</button><button data-choice="B">B が好き</button></div></div>
+<div class="form"><label><input type="checkbox" id="learn">この投票を次の候補作りに使う</label><button class="primary" id="download" disabled>投票履歴を保存</button></div>
+<div class="note" id="saveNote" role="status">既定では人と API の一致率を確認するためだけに保存します。ページを閉じる前に JSON を保存してください。</div>
+<details id="agreement"><summary>記録済みの投票と API の一致を確認</summary><div id="resultLine"></div></details>
+<p class="note">画像・投票の外部送信はありません。保存した profile.json は Astra の prefer と refine に読み込めます。回答の変更はこのページを閉じるまで可能です。</p></section>
+<section id="evidence" hidden>
+<div class="kicker">04 &nbsp; / &nbsp; EVIDENCE</div>
+<h1>見えるようになった点と、まだ分からない点</h1>
+<div class="stats"><div><small>比較した組</small><b id="trialCount"></b></div><div><small>魅力で候補が優勢</small><b id="appealWin"></b></div><div><small>全条件で自動採用</small><b id="adopted"></b></div></div>
+<article><h2>斜めから見たとき、奥の目を隠していた前髪を調整</h2>
+<p>髪を一時的に外した状態を基準に、虹彩のうち髪に隠れずに見える割合を計測しました。顔自体による隠れは基準に含みます。右斜めの改善が大きい一方、60°ではまだ髪がかかります。</p>
+<table><thead><tr><th>視点と虹彩</th><th>初期案</th><th>髪のみ調整</th><th>複数部位を調整</th></tr></thead><tbody id="iris"></tbody></table>
+<p class="note">同一の正投影、視点ごとの変形なし。輪郭や目の可視性は形状の診断に使えます。虹彩の露出を最大にしても、表情のよさを保証できるわけではありません。</p>
+<button id="seeRight">右斜めで確かめる</button></article>
+<article><h2>候補の比較で判断はどのくらい安定したか</h2>
+<p>同じキャラクターで、通常の変更13組と変化を強めた9組を比較。A と B の順序を入れ替えて2回評価し、原画なしで魅力、原画ありで似ているかを別々に聞いています。信頼度不足と順序で変わる判定は保留です。</p>
+<table><thead><tr><th>比較条件</th><th>候補</th><th>初期</th><th>同点</th><th>保留</th><th>順序依存</th></tr></thead><tbody id="outcomes"></tbody></table>
+<p class="note">「まとめて」は候補ごとに全視点を並べ、「隣接」は同じ視点の A と B を交互に並べて、同じ22組を再試行しました。2回の試行を別のサンプルとして足していません。</p>
+<p>顔や全身、仕上げなどの条件が揃わない場合は元の形を残します。実際の反復テストでも、一次判定を通った案が追加視点の仕上げ評価で保留となり、元に戻りました。</p></article>
+<article><h2>調整を組み合わせた作例の印象</h2>
+<p>「作例の比較」のモデルを別途、6視点で比較した結果です。各項目は0〜4の5段階に対する確率から求めた期待値で、表示順を入れ替えた2回の平均です。</p>
+<table><thead><tr><th>評価項目</th><th>初期案</th><th>調整案</th><th>直接比較</th></tr></thead><tbody id="scores"></tbody></table>
+<p>仕上げと原画らしさのスコアは上がりました。魅力の差は小さく、直接比較ではいずれも優劣が確定していません。作例は1人分で、他のキャラクターへの一般化や人の好みとの一致は未検証です。</p>
+<p class="note" id="usage"></p></article>
+</section></main>
+<footer>ASTRA MODELER &nbsp; / &nbsp; LYRA &nbsp; · &nbsp; 0.6.0　　オフラインの比較用に画像を縮小・圧縮しています。計測は保存前の元の PNG で行いました。</footer>
+<script>
+'use strict';
+const data=/*ASTRA_DATA*/;
+const get=id=>document.getElementById(id);
+function add(parent,kind,label){
+  const node=document.createElement(kind);
+  if(label!==undefined)node.textContent=label;
+  parent.appendChild(node);
+  return node;
+}
+const press=(el,active)=>el.setAttribute('aria-pressed',String(active));
+const buttons=id=>Array.from(get(id).querySelectorAll('button'));
+function show(id){
+  for(const button of buttons('tabs')){
+    const selected=button.dataset.page===id;
+    press(button,selected);
+    get(button.dataset.page).hidden=!selected;
+  }
+  window.scrollTo(0,0);
+}
+for(const b of buttons('tabs'))b.onclick=()=>show(b.dataset.page);
+const shots={front:'正面',left:'左 45°',right:'右 45°',profile:'横顔',full:'全身',high_r:'斜め上',low_l:'斜め下',bare_r:'髪なし',turn:'全身・斜め',back:'背面',eyes:'目元',torso:'上半身',hem:'スカート'};
+const notes={
+  front:'正面の印象を保ちながら、まぶた、虹彩のハイライト、口角、前髪の影を調整しました。',
+  left:'片側の前髪を直したとき、反対側からの見え方に無理が出ていないかを確認します。',
+  right:'右 45°で、奥の虹彩が髪に隠れずに見える割合は 0% から約73% に変わりました。近い側の目や鼻の位置も見比べてください。',
+  profile:'鼻先から口元、顎にかけて輪郭が滑らかか、顔のパーツが浮いていないかを見ます。',
+  full:'髪や目の印象が全身の大きさでも伝わるか、衣装の明暗と重なりも見比べます。',
+  high_r:'上から見たときの前髪の流れと、目にかかる影を確認します。',
+  low_l:'下から見たときの顎の厚みと鼻、左右の目の高さを確認します。',
+  bare_r:'髪を一時的に外し、髪型に隠れていた頭部の丸みと頬のつながりを確認します。'
+};
+function compare(id){
+  for(const b of buttons('viewList'))press(b,b.dataset.view===id);
+  get('original').src=data.images[data.before[id]];
+  get('refined').src=data.images[data.after[id]];
+  get('cue').textContent=notes[id];
+}
+for(const id of Object.keys(data.before)){
+  const b=add(get('viewList'),'button',shots[id]);
+  b.dataset.view=id;
+  b.onclick=()=>compare(id);
+}
+compare('front');
+get('seeRight').onclick=()=>{compare('right');show('compare');};
+get('toggle').onclick=()=>{
+  const on=get('stage').classList.toggle('slide');
+  press(get('toggle'),on);
+  get('toggle').textContent=on?'並べて比較':'重ねて比較';
+};
+get('position').oninput=e=>get('stage').style.setProperty('--pos',e.target.value+'%');
+get('reference').src=data.images[data.original];
+get('showArt').onclick=()=>{
+  const on=get('reference').hidden;
+  get('reference').hidden=!on;
+  press(get('showArt'),on);
+  get('showArt').textContent=on?'設定画を閉じる':'設定画を表示';
+};
+const expression={Blink:'まばたき',Bright:'笑顔',Worried:'困り顔',Serious:'真剣', 'Look.L':'視線 L','Look.R':'視線 R'};
+for(const [name,title] of Object.entries(expression)){
+  const f=add(get('faces'),'figure');
+  const img=add(f,'img');
+  img.src=data.images[data.expressions[name]]; img.alt=title;
+  add(f,'span',title);
+}
+const lockNames={base:'長め・配布版',lift:'少し上げる',short:'短くする'};
+const lockAngles={front:'正面',left:'左 45°',right:'右 45°',upper_l:'左上 35°',upper_r:'右上 35°',steep_l:'左上 45°',steep_r:'右上 45°',full:'全身'};
+function viewHair(angle){
+  for(const b of buttons('hairViews'))press(b,b.dataset.shot===angle);
+  get('lockGrid').replaceChildren();
+  for(const [id,caption] of Object.entries(lockNames)){
+    const f=add(get('lockGrid'),'figure'),row=data.hairStudy[id].views[angle];
+    const img=add(f,'img');
+    img.src=data.images[row.key];img.alt=caption+'・'+lockAngles[angle];
+    add(f,'figcaption',caption);
+    if(row.ratio!==null)add(f,'span','奥の虹彩　'+(row.ratio*100).toFixed(1)+'%');
+  }
+}
+for(const [key,name] of Object.entries(lockAngles)){
+  const b=add(get('hairViews'),'button',name);
+  b.dataset.shot=key;b.onclick=()=>viewHair(key);
+}
+function downloadJson(obj,file){
+  const a=add(document.body,'a');
+  a.download=file;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+'\n'],{type:'application/json'}));
+  a.href=url;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+for(const [id,caption] of Object.entries(lockNames)){
+  add(get('recipeLinks'),'button',caption+' を保存').onclick=()=>downloadJson(data.hairStudy[id].recipe,'Lyra-'+id+'.json');
+}
+viewHair('upper_r');
+const groups={
+ face:['顔の上下','上から見た頬と口角、前髪で隠れる目を確認します。後半には髪を外した同角度の画像と、下から撮った3枚があります。','L と R はキャラクターの左右。髪がない状態に対する虹彩の可視率を示します。自然に片目が隠れる角度もあるため、この数値は合否には使いません。'],
+ turn:['横顔と後頭部','正面から左右90°までは15°刻み、その先は両側の135°と背面を収録しました。','隣り合う画像を順に見て、鼻から口元の形、髪の束のつながりや襟足を確認します。'],
+ details:['部品の拡大','まつ毛やハイライト、口元、星飾り、襟とリボン、ベルト、手や靴の接続を見ます。','部品の位置と範囲を使ってカメラを寄せています。周囲に重なるパーツも表示した状態です。'],
+ blink:['まばたき','目のハイライトがまぶたからはみ出していないか、左右のまつ毛が自然に重なるかを点検します。','静止リグの Blink を25%ずつ動かし、シェイプキーの反映と画像を確認しました。'],
+ motion:['手を振る動き','手を上げるときの指や袖、体の重心、まばたきを確認します。','別ファイルに保存した4秒のモーションから5フレームを抜き出しています。これだけでは全フレームの干渉は判定できません。']
+};
+let auditRows=[],slot=0;
+function auditShow(n){
+  const row=auditRows[n];if(!row)return;
+  slot=n;
+  get('detailView').src=data.images[row.key];
+  get('detailView').alt=row.title;
+  get('caption').textContent=row.title;
+  get('index').textContent=(n+1)+' / '+auditRows.length;
+  get('prevImage').disabled=n===0;
+  get('nextImage').disabled=n===auditRows.length-1;
+  get('auditPos').value=String(n+1);
+  buttons('thumbs').forEach((b,i)=>press(b,i===n));
+  get('visible').textContent=Object.entries(row.iris).map(([side,info])=>{
+    if(info.status==='too_small')return side+'　基準不足';
+    return side+'　'+(info.ratio*100).toFixed(1)+'%'+(info.status==='review'&&info.occluder?' （'+info.occluder+'）':'');
+  }).join('　　');
+}
+function inspect(group){
+  auditRows=data.inspection[group];
+  for(const b of buttons('auditGroups'))press(b,b.dataset.group===group);
+  get('auditPos').max=String(auditRows.length);
+  get('thumbs').replaceChildren();
+  get('groupTitle').textContent=groups[group][0];
+  get('auditHelp').textContent=groups[group][1];
+  get('contextNote').textContent=groups[group][2];
+  auditRows.forEach((row,i)=>{
+    const b=add(get('thumbs'),'button'),image=add(b,'img');
+    image.alt=row.title;image.src=data.images[row.key];b.title=row.title;
+    b.onclick=()=>auditShow(i);
+  });
+  auditShow(0);
+}
+for(const [key,fields] of Object.entries(groups)){
+  const b=add(get('auditGroups'),'button',fields[0]);
+  b.dataset.group=key;b.onclick=()=>inspect(key);
+}
+get('auditPos').oninput=e=>auditShow(Number(e.target.value)-1);
+get('prevImage').onclick=()=>auditShow(slot-1);
+get('nextImage').onclick=()=>auditShow(slot+1);
+inspect('face');
+const list=data.pairs.map(p=>({...p,flip:Math.random()<0.5}));
+for(let i=list.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [list[i],list[j]]=[list[j],list[i]];
+}
+const events=new Map();
+let current=0;
+function fromWord(p,word){
+  if(word!=='A'&&word!=='B')return word;
+  return (word==='B')===p.flip?'original':'alternative';
+}
+function angle(){
+  const p=list[current],images=p.views[get('angle').value];
+  get('left').src=data.images[images[+p.flip]];
+  get('right').src=data.images[images[1-p.flip]];
+}
+function refresh(){
+  list.forEach((p,i)=>{
+    get('pair').options[i].textContent='比較 '+String(i+1).padStart(2,'0')+(events.has(p.pair)?'　✓':'');
+  });
+  get('progress').textContent=events.size+' / '+list.length+' 組を記録';
+  get('meter').style.width=events.size/list.length*100+'%';
+  get('download').disabled=!events.size;
+  get('agreement').hidden=!events.size;
+  for(const b of buttons('voteBox'))press(b,events.get(list[current].pair)===fromWord(list[current],b.dataset.choice));
+  const captured=list.filter(p=>events.has(p.pair)&&events.get(p.pair)!=='uncertain');
+  const valid=captured.filter(p=>['original','alternative','tie'].includes(p.api));
+  const decisive=valid.filter(p=>p.api!=='tie'&&events.get(p.pair)!=='tie');
+  const fraction=arr=>arr.length?arr.filter(p=>events.get(p.pair)===p.api).length+' / '+arr.length+' 組':'対象なし';
+  get('resultLine').textContent='同点を含む一致　'+fraction(valid)+'　｜　双方がどちらかを選んだときの一致　'+fraction(decisive)+'　｜　API の保留　'+(captured.length-valid.length)+' 組。あなたが保留した組を除きます。'+(get('learn').checked?' 好みの反映を選んだため、独立した一致率の検証には使用しません。':'');
+}
+function visit(i){
+  if(!list[i])return;
+  current=i;
+  const p=list[i];
+  get('pair').value=String(i);
+  get('prev').disabled=i===0;
+  get('next').disabled=i===list.length-1;
+  get('angle').replaceChildren();
+  const focus={hair:'right',face:'front',eyes:'eyes',body:'full',costume:'hem',detail:'torso',finish:'front'}[p.part];
+  for(const k of Object.keys(p.views))add(get('angle'),'option',shots[k]||k).value=k;
+  get('angle').value=focus in p.views?focus:Object.keys(p.views)[0];
+  angle();refresh();
+}
+list.forEach((p,i)=>add(get('pair'),'option').value=String(i));
+get('pair').onchange=e=>visit(Number(e.target.value));
+get('angle').onchange=angle;
+get('next').onclick=()=>visit(current+1);
+get('prev').onclick=()=>visit(current-1);
+for(const button of buttons('voteBox'))button.onclick=()=>{
+  const p=list[current];
+  events.set(p.pair,fromWord(p,button.dataset.choice));
+  refresh();
+  get('saveNote').textContent=events.size===list.length?'全組の記録が完了しました。JSON を保存してください。':'この組を記録しました。別の角度で見直すか「次へ」で進みます。';
+};
+get('learn').onchange=refresh;
+visit(0);
+const stable=v=>Array.isArray(v)?'['+v.map(stable).join(', ')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+': '+stable(v[k])).join(', ')+'}':JSON.stringify(v);
+async function exportVotes(){
+  const rows=list.filter(p=>events.has(p.pair)).map(p=>({
+    pair:p.pair,study:p.study,part:p.part,direction:p.direction,human:events.get(p.pair),
+    api:p.api,holdout:!get('learn').checked
+  }));
+  if(!rows.length)return;
+  try{
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(stable(rows)));
+    const id=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+    const profile={format:'astra-preferences-1',id,events:rows};
+    downloadJson(profile,'profile.json');
+    get('saveNote').textContent='保存するファイルに '+rows.length+' 件を記録しました。回答を変更したときは再保存してください。';
+  }catch(err){
+    get('saveNote').textContent='保存できませんでした。ファイルをダウンロードし、最新のブラウザで直接開いてください。';
+  }
+}
+get('download').onclick=exportVotes;
+function row(table,...values){
+  const tr=add(get(table),'tr');
+  values.forEach(value=>add(tr,'td',value));
+}
+const first=data.counts.standard;
+get('trialCount').textContent=first.n+' 組';
+get('appealWin').textContent=(first.votes.appeal.alternative||0)+' 組';
+get('adopted').textContent=first.adopted+' 組';
+for(const [key,name] of [['standard','まとめて'],['adjacent','隣接']]){
+  for(const [axis,title] of [['appeal','魅力'],['identity','原画']]){
+    const v=data.counts[key].votes[axis];
+    row('outcomes',title+'・'+name,v.alternative||0,v.original||0,v.tie||0,(v.uncertain||0)+(v.refused||0),v.order_sensitive||0);
+  }
+}
+for(const [angle,side,...values] of data.visibility){
+  row('iris',(angle>0?'+':'')+angle+'° ・ '+side,...values.map(x=>(100*x).toFixed(1)+'%'));
+}
+const verdict={original:'初期案',alternative:'調整案',uncertain:'保留',tie:'同点',order_sensitive:'順序依存'};
+for(const [axis,title,vote] of [['charm','魅力','appeal'],['finish','仕上げ','polish'],['likeness','原画らしさ','identity']]){
+  const s=data.combined.scores[axis];
+  const number=x=>(Math.round(100*x)/100).toFixed(2);
+  row('scores',title,number(s.base),number(s.combined),verdict[data.combined.votes[vote]]||'保留');
+}
+get('usage').textContent='比較モデル　'+data.model+'　｜　開発全体の記録　'+data.usage.calls+' 回のリクエスト、入力 '+data.usage.input_tokens.toLocaleString('ja-JP')+' トークン。追加実験と接続テストを含みます。このページでは API を呼び出しません。';
+</script></body></html>

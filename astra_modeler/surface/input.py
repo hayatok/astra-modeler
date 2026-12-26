@@ -20,9 +20,9 @@ def load(project, config, normal=False):
     source = ref.get("kind", "")
     if normal and generated and source not in NORMALS:
         raise ValueError("Choose a camera-space normal reply for " + key)
-    if normal and source in ("turnaround", "without_accessory", "base_layer"):
+    if normal and source in ("face_pair", "turnaround", "without_accessory", "base_layer"):
         raise ValueError("Choose a normal image rather than a color drawing")
-    if source in ("normal_sheet", "turnaround", "without_accessory", "base_layer") and not (
+    if source in ("normal_sheet", "face_pair", "turnaround", "without_accessory", "base_layer") and not (
         config.get("crop") or ref.get("crop")
     ):
         raise ValueError("Select one map panel using crop")

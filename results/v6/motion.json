@@ -1,0 +1,61 @@
+{
+  "format": "astra-verify-1",
+  "file": "5818c726480bb7ab13ad4690925ea23ab413ebfe10b9da102fe79fb5b32d52a5",
+  "recipe": "c5fb8a8a07910ff07c33c84f9ced6669537f4e96f5389d7e7df292fe5f182e83",
+  "stage": "reopened",
+  "meshes": 323,
+  "rig": true,
+  "motion": true,
+  "checks": {
+    "surface": "pass",
+    "assembly": "pass",
+    "iris_pair": "pass",
+    "eye_L": "pass",
+    "eye_R": "pass",
+    "gems": "pass",
+    "locks": "pass",
+    "nail_count": "pass",
+    "nails_L": "pass",
+    "nails_R": "pass",
+    "lining": "pass",
+    "underlayer": "pass",
+    "order": "pass",
+    "hair_clear": "pass"
+  },
+  "mismatches": [],
+  "views": {
+    "front": {
+      "image": "front.png",
+      "sha256": "4c007a65885d0f7ed05eaea01d7be4038339ac1245a2dc6bdf811b05d6f9377d"
+    },
+    "full": {
+      "image": "full.png",
+      "sha256": "6bd23d84130c6c65aff158c23eb85d1d9a815021160615358ed257f050371603"
+    }
+  },
+  "expressions": {},
+  "frames": {
+    "1": {
+      "image": "frame-1-full.png",
+      "blink": 0.0
+    },
+    "12": {
+      "image": "frame-12-full.png",
+      "blink": 1.0
+    },
+    "43": {
+      "image": "frame-43-full.png",
+      "blink": 0.0
+    },
+    "60": {
+      "image": "frame-60-full.png",
+      "blink": 1.0
+    },
+    "96": {
+      "image": "frame-96-full.png",
+      "blink": 0.0
+    }
+  },
+  "reference": null,
+  "status": "pass"
+}

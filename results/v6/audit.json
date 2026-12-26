@@ -1,0 +1,580 @@
+{
+  "format": "astra-verify-1",
+  "file": "12fe2acec5e40657c94417539d7959b148ebdb36178b2571993990b0c8b0aa9a",
+  "recipe": "c5fb8a8a07910ff07c33c84f9ced6669537f4e96f5389d7e7df292fe5f182e83",
+  "stage": "reopened",
+  "meshes": 323,
+  "rig": true,
+  "motion": false,
+  "checks": {
+    "surface": "pass",
+    "assembly": "pass",
+    "iris_pair": "pass",
+    "eye_L": "pass",
+    "eye_R": "pass",
+    "gems": "pass",
+    "locks": "pass",
+    "nail_count": "pass",
+    "nails_L": "pass",
+    "nails_R": "pass",
+    "lining": "pass",
+    "underlayer": "pass",
+    "order": "pass",
+    "hair_clear": "pass"
+  },
+  "mismatches": [],
+  "views": {
+    "front": {
+      "image": "front.png",
+      "sha256": "6ea4c154a3105bf811d954345da33379825f3fdebaa8a33bdaf95d67e26b07b9"
+    },
+    "full": {
+      "image": "full.png",
+      "sha256": "3639e130d94df6f7e37e736b54750ba465b57c214d449950972668c07e5d62ea"
+    }
+  },
+  "expressions": {},
+  "frames": {},
+  "reference": null,
+  "audit": {
+    "face": {
+      "01": {
+        "title": "横 -60°　縦 +35°",
+        "image": "audit-face-01-front.png",
+        "sha256": "53b94c13278c2b155c6301eda35911373bc6321c5e3a68fdfb8e18245f388dee",
+        "yaw": -60,
+        "pitch": 35,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.0856,
+            "status": "review",
+            "occluder": "Hair.Parting"
+          },
+          "R": {
+            "ratio": 0.47448,
+            "status": "review",
+            "occluder": "Hair.R.Feather"
+          }
+        }
+      },
+      "02": {
+        "title": "横 -45°　縦 +35°",
+        "image": "audit-face-02-front.png",
+        "sha256": "52d59e61f2f15b38390e24347a5f4a18812904b0a834a690349bc67c66a8502e",
+        "yaw": -45,
+        "pitch": 35,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          },
+          "R": {
+            "ratio": 0.84417,
+            "status": "visible",
+            "occluder": "Hair.R.Feather"
+          }
+        }
+      },
+      "03": {
+        "title": "横 +0°　縦 +35°",
+        "image": "audit-face-03-front.png",
+        "sha256": "a2e687913b9edcb4e58e432e983bc16bcca8ad02928842660f1aeebd2ac594dd",
+        "yaw": 0,
+        "pitch": 35,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.99102,
+            "status": "visible",
+            "occluder": "Hair.RightArc"
+          },
+          "R": {
+            "ratio": 0.95579,
+            "status": "visible",
+            "occluder": "Hair.LeftArc"
+          }
+        }
+      },
+      "04": {
+        "title": "横 +45°　縦 +35°",
+        "image": "audit-face-04-front.png",
+        "sha256": "ed0a8e9e45170bb16fd6443709fbf595ff355132d2352093515bad4cc02e4360",
+        "yaw": 45,
+        "pitch": 35,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.88256,
+            "status": "visible",
+            "occluder": "Hair.L.Feather"
+          },
+          "R": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          }
+        }
+      },
+      "05": {
+        "title": "横 +60°　縦 +35°",
+        "image": "audit-face-05-front.png",
+        "sha256": "3e7cf8162ef0e21328e9f4d54adf76dd6bb1ebbbff78a344968a4bd5c3591c74",
+        "yaw": 60,
+        "pitch": 35,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.56256,
+            "status": "visible",
+            "occluder": "Hair.L.Feather"
+          },
+          "R": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          }
+        }
+      },
+      "06": {
+        "title": "横 -60°　縦 +45°",
+        "image": "audit-face-06-front.png",
+        "sha256": "0b54e0f5c0ebf927bb5cfb74b89f107668f6d0c33018b159ab5da582c5e87ad7",
+        "yaw": -60,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Parting"
+          },
+          "R": {
+            "ratio": 0.20091,
+            "status": "review",
+            "occluder": "Hair.R.Lapel"
+          }
+        }
+      },
+      "07": {
+        "title": "横 -45°　縦 +45°",
+        "image": "audit-face-07-front.png",
+        "sha256": "7ac8d5f288279a3c53a85e60baa99425bc496b3a44274b96d6378f33a213bbe2",
+        "yaw": -45,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          },
+          "R": {
+            "ratio": 0.58557,
+            "status": "visible",
+            "occluder": "Hair.R.Feather"
+          }
+        }
+      },
+      "08": {
+        "title": "横 -30°　縦 +45°",
+        "image": "audit-face-08-front.png",
+        "sha256": "9fb6aac65083e2c2e1a8ac276dbd2f85f2d3835d5ad3c1e97697b89ca9c9e95f",
+        "yaw": -30,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Comma"
+          },
+          "R": {
+            "ratio": 0.85576,
+            "status": "visible",
+            "occluder": "Hair.R.Feather"
+          }
+        }
+      },
+      "09": {
+        "title": "横 +0°　縦 +45°",
+        "image": "audit-face-09-front.png",
+        "sha256": "b9e489cc2c7826b3eaeebbc20b73ca3f7703ad0df57dd180f1c18ad9e9482277",
+        "yaw": 0,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.97525,
+            "status": "visible",
+            "occluder": "Hair.RightArc"
+          },
+          "R": {
+            "ratio": 0.87295,
+            "status": "visible",
+            "occluder": "Hair.LeftArc"
+          }
+        }
+      },
+      "10": {
+        "title": "横 +30°　縦 +45°",
+        "image": "audit-face-10-front.png",
+        "sha256": "beedbaaf7ff2b1d4c400c437ff9d5cc2908b55f18a56d04d740b470dea4e5f1c",
+        "yaw": 30,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.90141,
+            "status": "visible",
+            "occluder": "Hair.L.Feather"
+          },
+          "R": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Parting"
+          }
+        }
+      },
+      "11": {
+        "title": "横 +45°　縦 +45°",
+        "image": "audit-face-11-front.png",
+        "sha256": "07e7e2b96fe143e8b88a5dc7d9acba3a2ad390c689f624455537da8c94bcd791",
+        "yaw": 45,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.69309,
+            "status": "visible",
+            "occluder": "Hair.L.Feather"
+          },
+          "R": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          }
+        }
+      },
+      "12": {
+        "title": "横 +60°　縦 +45°",
+        "image": "audit-face-12-front.png",
+        "sha256": "b27e566e986bcc1c82bdb9cb8dfdc42b87e5a8120b64f1837355f5c09c8e5193",
+        "yaw": 60,
+        "pitch": 45,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.23624,
+            "status": "review",
+            "occluder": "Hair.L.Lapel"
+          },
+          "R": {
+            "ratio": 0.0,
+            "status": "review",
+            "occluder": "Hair.Crest"
+          }
+        }
+      },
+      "13": {
+        "title": "横 -45°　縦 +35°　髪なし",
+        "image": "audit-face-13-front.png",
+        "sha256": "666e196c4817b34116aa73804f272ea3da3f0ee5b1ea5de798c8494893ae8d69",
+        "yaw": -45,
+        "pitch": 35,
+        "hair_hidden": true
+      },
+      "14": {
+        "title": "横 +0°　縦 +35°　髪なし",
+        "image": "audit-face-14-front.png",
+        "sha256": "0ccab8b9bb99e4e06c510b8d0db59211a9b0ad4f4a0202c28140437f06782e79",
+        "yaw": 0,
+        "pitch": 35,
+        "hair_hidden": true
+      },
+      "15": {
+        "title": "横 +45°　縦 +35°　髪なし",
+        "image": "audit-face-15-front.png",
+        "sha256": "2e950345215e3790f88627006607d06b2d042ded6a0df4084d107dba178a87ae",
+        "yaw": 45,
+        "pitch": 35,
+        "hair_hidden": true
+      },
+      "16": {
+        "title": "横 -45°　縦 -25°",
+        "image": "audit-face-16-front.png",
+        "sha256": "8a623f03652cdd457900902dedbafeb6f8fcb1aedbd52e0f2dd7ef99e8bf4cad",
+        "yaw": -45,
+        "pitch": -25,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 0.99728,
+            "status": "visible",
+            "occluder": "Hair.Parting"
+          },
+          "R": {
+            "ratio": 1.0,
+            "status": "visible",
+            "occluder": null
+          }
+        }
+      },
+      "17": {
+        "title": "横 +0°　縦 -25°",
+        "image": "audit-face-17-front.png",
+        "sha256": "cdb661e70960f824198f4cbbd3db0e7db60fce2a26ec577518397e9a22478d7c",
+        "yaw": 0,
+        "pitch": -25,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 1.0,
+            "status": "visible",
+            "occluder": null
+          },
+          "R": {
+            "ratio": 1.0,
+            "status": "visible",
+            "occluder": null
+          }
+        }
+      },
+      "18": {
+        "title": "横 +45°　縦 -25°",
+        "image": "audit-face-18-front.png",
+        "sha256": "21362c13cfe55581aeb69bd7061c8e0486ac24e801e67d66dbe03cefd55d44d8",
+        "yaw": 45,
+        "pitch": -25,
+        "hair_hidden": false,
+        "iris": {
+          "L": {
+            "ratio": 1.0,
+            "status": "visible",
+            "occluder": null
+          },
+          "R": {
+            "ratio": 0.95126,
+            "status": "visible",
+            "occluder": "Hair.Crest"
+          }
+        }
+      }
+    },
+    "turn": {
+      "01": {
+        "title": "横 -135°　縦 +0°",
+        "image": "audit-turn-01-front.png",
+        "sha256": "ee17d5e61785532e44bdda168e97d79bf0a577de0075c1feae4f307c0127eef1",
+        "yaw": -135,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "02": {
+        "title": "横 -90°　縦 +0°",
+        "image": "audit-turn-02-front.png",
+        "sha256": "a1debfcc06a29fe19e48b3be36e7d337490bae5aec3863be0cdbfb02dc2b4332",
+        "yaw": -90,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "03": {
+        "title": "横 -75°　縦 +0°",
+        "image": "audit-turn-03-front.png",
+        "sha256": "26dd63defb16ff0c6c99c0086fad343a228a1fce2350d3ea4e8fc3f36cb8dccf",
+        "yaw": -75,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "04": {
+        "title": "横 -60°　縦 +0°",
+        "image": "audit-turn-04-front.png",
+        "sha256": "b889c39d910903ed704ae2db1bc166acd5d4a3c26a8f36ebb64e5ef67f843221",
+        "yaw": -60,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "05": {
+        "title": "横 -45°　縦 +0°",
+        "image": "audit-turn-05-front.png",
+        "sha256": "d18adac34e616036f01fa042acb7ed75aacef68669bd58b4f40d394577b44e39",
+        "yaw": -45,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "06": {
+        "title": "横 -30°　縦 +0°",
+        "image": "audit-turn-06-front.png",
+        "sha256": "84128e81c6941792ff68ef88072f33f2ac8b59785d06ee380eedc8df017c3af8",
+        "yaw": -30,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "07": {
+        "title": "横 -15°　縦 +0°",
+        "image": "audit-turn-07-front.png",
+        "sha256": "3d3853efe94109bd1d1a1802ce73782eca5226a5dcabd8ebdb95d0ef9bebd5b2",
+        "yaw": -15,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "08": {
+        "title": "横 +0°　縦 +0°",
+        "image": "audit-turn-08-front.png",
+        "sha256": "139b4411d0fed403a0ef766f72158a084e3afc2e376bc43b26bcb0ac6a85f014",
+        "yaw": 0,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "09": {
+        "title": "横 +15°　縦 +0°",
+        "image": "audit-turn-09-front.png",
+        "sha256": "81ab28f056e11bcc3d8ed23b734db7c36bda002929a6b7ed20d1c19844712fca",
+        "yaw": 15,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "10": {
+        "title": "横 +30°　縦 +0°",
+        "image": "audit-turn-10-front.png",
+        "sha256": "44a24930ee938d3caad202baacae4c9173f8bb0b2863bc81c9ff50accd0f92ec",
+        "yaw": 30,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "11": {
+        "title": "横 +45°　縦 +0°",
+        "image": "audit-turn-11-front.png",
+        "sha256": "8d2fbf6d99001922d4013fe96f6d9960589d44a09097db0608c0c6e3836dfd73",
+        "yaw": 45,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "12": {
+        "title": "横 +60°　縦 +0°",
+        "image": "audit-turn-12-front.png",
+        "sha256": "e509b837f342496df40fad80a40c9253fb7d93d8f14464b10ae680ae63bdb28d",
+        "yaw": 60,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "13": {
+        "title": "横 +75°　縦 +0°",
+        "image": "audit-turn-13-front.png",
+        "sha256": "93962a7d6830d35acdd018ce5929fe9ed52d66e952794ee911925bfe83ca3a03",
+        "yaw": 75,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "14": {
+        "title": "横 +90°　縦 +0°",
+        "image": "audit-turn-14-front.png",
+        "sha256": "d5e560d422926b3537120e20cf9acc9f2b9bf8a61df312db20fa83873cb56f3d",
+        "yaw": 90,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "15": {
+        "title": "横 +135°　縦 +0°",
+        "image": "audit-turn-15-front.png",
+        "sha256": "1504c25cb118903317c507242f920dbc6ca17ec1e7ee6ce56c3d6c1e6e335cb7",
+        "yaw": 135,
+        "pitch": 0,
+        "hair_hidden": false
+      },
+      "16": {
+        "title": "横 +180°　縦 +0°",
+        "image": "audit-turn-16-front.png",
+        "sha256": "eb1449d4be5146c79d9980919f22b11a3c14e06dee31077a818e6b2923ab814b",
+        "yaw": 180,
+        "pitch": 0,
+        "hair_hidden": false
+      }
+    },
+    "details": {
+      "eye-L": {
+        "title": "目元 L",
+        "image": "audit-details-eye-L-front.png",
+        "sha256": "9e1efb13c98fb542cfcb8fe1eba1111ab04e316913dedd0f164043c64e1f8c38"
+      },
+      "eye-R": {
+        "title": "目元 R",
+        "image": "audit-details-eye-R-front.png",
+        "sha256": "771df8fc651f844ae5c357b6fbea91b6f1f56b93afce0958f5dd89daeba5789c"
+      },
+      "mouth": {
+        "title": "口元",
+        "image": "audit-details-mouth-front.png",
+        "sha256": "9372146ad3b801ec6cba51d66b0a1e24e3acc8cbe9a651bbc7601968c00a0f06"
+      },
+      "star": {
+        "title": "髪飾り",
+        "image": "audit-details-star-front.png",
+        "sha256": "34eaa18444b2a04e89d875893d8b4b22937e7a13c86bd6b4591367d61d756f61"
+      },
+      "collar": {
+        "title": "襟",
+        "image": "audit-details-collar-front.png",
+        "sha256": "0d95988d736491a9549c1b347af4de233bfca3e1d52d47da46cb0cf21b4e2aa3"
+      },
+      "ribbon": {
+        "title": "リボン",
+        "image": "audit-details-ribbon-front.png",
+        "sha256": "fa8d796e8ac515802fca3a8d8fb1f8c57b6c129d936e3432fe089980b9cd242f"
+      },
+      "belt": {
+        "title": "ベルト",
+        "image": "audit-details-belt-front.png",
+        "sha256": "f0a8ebfbc6297973a4d67852a2c6202301c77800c5ca41875be8c5a4c587f0b7"
+      },
+      "hand-L": {
+        "title": "手 L",
+        "image": "audit-details-hand-L-front.png",
+        "sha256": "8d40a2cb259ccd4fe5b538161e892bf03525a57e02519d8b1d27b54445cd9591"
+      },
+      "hand-R": {
+        "title": "手 R",
+        "image": "audit-details-hand-R-front.png",
+        "sha256": "e82dd3510f077129e825463b4dcdc71c85c3aac28c4b64cfb3ab7ef67498585c"
+      },
+      "boots": {
+        "title": "足元",
+        "image": "audit-details-boots-front.png",
+        "sha256": "2909c5a0ffe8d43b38a9f9b88ae17d248d98eca8b3255468ea42418234584f40"
+      }
+    },
+    "blink": {
+      "25": {
+        "title": "閉眼 25%",
+        "image": "audit-blink-25-front.png",
+        "sha256": "2e48055d4e6e06754fb7128070aa7a842977d7687a8f7f6e55d6eec3f730047f",
+        "active": 30,
+        "expected": 30
+      },
+      "50": {
+        "title": "閉眼 50%",
+        "image": "audit-blink-50-front.png",
+        "sha256": "8831818bc315bb9ddb976704c281294feb5bfb05f94186d2f7c46f9dff849fe6",
+        "active": 30,
+        "expected": 30
+      },
+      "75": {
+        "title": "閉眼 75%",
+        "image": "audit-blink-75-front.png",
+        "sha256": "7f27c1241ea82eac3e4c6f366400af926a418cf6bc3cb7283faf489e2936e4d4",
+        "active": 30,
+        "expected": 30
+      },
+      "100": {
+        "title": "閉眼 100%",
+        "image": "audit-blink-100-front.png",
+        "sha256": "7a015adcf1049ed8968eade731dbeb1b51278ca05c6a75ead7c2d3286208d447",
+        "active": 30,
+        "expected": 30
+      }
+    }
+  },
+  "status": "pass"
+}

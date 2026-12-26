@@ -1,0 +1,3374 @@
+{
+  "eyes": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "9df679db6d738aebfb488665046f82ef1c33c3ab8102f63ed7e1d2c7789d798a",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "06e7a33f8a696d8f639928871180d91357712cd92920899bdbb505706c88cb03",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "eyes"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.98,
+              "plus": 2.995
+            },
+            "finish": {
+              "base": 3.03,
+              "plus": 3.05
+            },
+            "likeness": {
+              "base": 3.15,
+              "plus": 3.02
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.01,
+              "plus": 0.005
+            },
+            "light": {
+              "base": 0.04,
+              "plus": 0.01
+            },
+            "break": {
+              "base": 0.0,
+              "plus": 0.01
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "uncertain",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.995,
+              "minus": 3.005
+            },
+            "finish": {
+              "base": 3.04,
+              "minus": 3.01
+            },
+            "likeness": {
+              "base": 3.165,
+              "minus": 3.19
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.02,
+              "minus": 0.025
+            },
+            "light": {
+              "base": 0.015,
+              "minus": 0.035
+            },
+            "break": {
+              "base": 0.025,
+              "minus": 0.025
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 29792,
+        "cached_tokens": 0,
+        "cache_write_tokens": 16904
+      },
+      "call_fingerprints": [
+        "2b23cd83738afd62768695309f69e7bd1f5beafb23d8b5320b16f8f961c53ecf",
+        "26fd78f4d4c9a0b959130e3ac8e326c574d7574cc8945deeca9154d580cc8fb9",
+        "1b3a2fae476d7fb191a4558eb7f266f08d8b3b5140527f65e825a7b8c3f3d44c",
+        "88967f1f821efacd485ed9c0eb233d6f77e835ac45ff15839c73136c7f8c307f",
+        "72c75d4e9722531d80cadf81ad8912c0ae3f3a68581176a56ce51b48cf856826",
+        "40133734bfa856ec3d5f37a6d0c63a766b2eb54f62d7f04b387a01ff61586e14",
+        "5b1de732c4e9848f866d0e91acd610d57771639577019c3fcbc58815ca657f81",
+        "33c8fae465b8602e27ab40981c651930e2bb05b15d0ea5391085432591b4133f"
+      ],
+      "id": "2cfa926c7000521aede60278b7ff1450d2291e9a208f874b931f907f725b75f3"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "9df679db6d738aebfb488665046f82ef1c33c3ab8102f63ed7e1d2c7789d798a",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "4672db88cb1794858261b3efb117200c2b433a2e1368af195f3a69ace4a50c66",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "eyes"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.98,
+              "plus": 2.985
+            },
+            "finish": {
+              "base": 3.035,
+              "plus": 3.045
+            },
+            "likeness": {
+              "base": 3.27,
+              "plus": 3.17
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.055,
+              "plus": 0.045
+            },
+            "light": {
+              "base": 0.015,
+              "plus": 0.025
+            },
+            "break": {
+              "base": 0.04,
+              "plus": 0.02
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "uncertain",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "minus": 2.965
+            },
+            "finish": {
+              "base": 3.01,
+              "minus": 3.005
+            },
+            "likeness": {
+              "base": 2.995,
+              "minus": 3.225
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.055,
+              "minus": 0.055
+            },
+            "light": {
+              "base": 0.095,
+              "minus": 0.055
+            },
+            "break": {
+              "base": 0.05,
+              "minus": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "part_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 29792,
+        "cached_tokens": 0,
+        "cache_write_tokens": 16904
+      },
+      "call_fingerprints": [
+        "7c733ae4b471f4bca0604759c7ca17831fa3f9ec9fa4217e38f549f0d488086b",
+        "6142651ca97c34965cf5c28c583ec3a88efefc55b7a6b5c6ab8e7f414a75ed03",
+        "f147e4123a8859ad47c60eef804fdaaae9a9e8fd3ad83be01d27520584170a9a",
+        "516af8a48aad3dd0c40678ffa156850a56628cff20030eac57ab2f3b588f6ad0",
+        "8101a8b9e337921010999054f8dfb8c6a13274e8f203d9b28a8959d25bc08976",
+        "1a0aea6b9d4e505264e701d0c80769e65ed5b29e91ffa3ce58541053a53ffaae",
+        "25a7f7173bcddd110afdc912b011730bcdaae8ba7e81d18e8905fc761bcc2602",
+        "834b3922933c119aa392fab283f941e31f2511c1ce0e8be703341729b9d566ac"
+      ],
+      "id": "15356f2d77a4b7421ae1ed91c86d6acb95574367553087ff4dca2e59b13bfcc8"
+    }
+  },
+  "hair": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "64b5eb1d8431283871c9abb8e15b73bbff89f24a066c22ba109ad1b097425c0f",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "72314e5790980f1048cd67b8aa76cb62b80706ac04b0677d1c4b368db8d19ce8",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "high_r",
+        "low_l"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.03,
+              "plus": 3.005
+            },
+            "finish": {
+              "base": 2.985,
+              "plus": 2.965
+            },
+            "likeness": {
+              "base": 3.13,
+              "plus": 2.96
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.045,
+              "plus": 0.05
+            },
+            "light": {
+              "base": 0.01,
+              "plus": 0.005
+            },
+            "break": {
+              "base": 0.045,
+              "plus": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {
+        "minus": "checks_failed"
+      },
+      "usage": {
+        "calls": 4,
+        "input_tokens": 19516,
+        "cached_tokens": 0,
+        "cache_write_tokens": 13068
+      },
+      "call_fingerprints": [
+        "44381a88e6ed1ea6ee4d65d26ba3eb4425793cbcedea6e84b9619b6b9e6fbc5e",
+        "5d68502542ddbaa86e4ac7f125ccb6a1841c21e6ae7ba7bdea42e04efd52ded1",
+        "89234e55afb65faf876a14eeb90d25e8bcdde48b22b06b577e301a873cc3e966",
+        "4c11fea50ea5997d884d23009cd8a23abe55bdde8af8ed5263e29b0c84601ecd"
+      ],
+      "id": "7dbadc92283267c9401921987692357d855e3a99f3f5be37a3f7e0caf65479a7"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "64b5eb1d8431283871c9abb8e15b73bbff89f24a066c22ba109ad1b097425c0f",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "02c3f0df6876a7c7d66f9010a734aa17598efb487749b7b28161b593f2fec9b4",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "high_r",
+        "low_l"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.01,
+              "plus": 3.005
+            },
+            "finish": {
+              "base": 2.965,
+              "plus": 2.965
+            },
+            "likeness": {
+              "base": 2.965,
+              "plus": 2.955
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.065,
+              "plus": 0.065
+            },
+            "light": {
+              "base": 0.05,
+              "plus": 0.005
+            },
+            "break": {
+              "base": 0.05,
+              "plus": 0.06
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {
+        "minus": "checks_failed"
+      },
+      "usage": {
+        "calls": 4,
+        "input_tokens": 19516,
+        "cached_tokens": 0,
+        "cache_write_tokens": 13068
+      },
+      "call_fingerprints": [
+        "0a84f919dc7e9394ed4238f23e79cdfb369ed4bf44ce7d06a747869a1a1536d3",
+        "8b22642c90d0afb8208e88f5fe27c0720fe920e7e2f98e51da19f9f65246bbcd",
+        "3695cee0f46b75c857e5ebbf7e1991aa72501409150c93a7b13e8f05a2624815",
+        "4b7f7edefd1b0439b3d64486ad56a209f4303f58d807103374be1d035d60b2b6"
+      ],
+      "id": "06496aae983951101433f5207fb21f68b5f29a1bba407b3f5d56cb90e761f1f9"
+    }
+  },
+  "face": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "754e91173e5a63ec0a1a4e4ffa9a5c8cdebb5042a9878437bc17f6d751e1911f",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "c8dc4c38458cd65057a6329073c0a7f8eb8887bd83df4ea2107b2b3a26dc76c4",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "profile",
+        "high_r"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "plus": 2.985
+            },
+            "finish": {
+              "base": 3.035,
+              "plus": 3.015
+            },
+            "likeness": {
+              "base": 2.98,
+              "plus": 3.045
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.005,
+              "plus": 0.01
+            },
+            "light": {
+              "base": 0.005,
+              "plus": 0.0
+            },
+            "break": {
+              "base": 0.015,
+              "plus": 0.0
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.995,
+              "minus": 2.99
+            },
+            "finish": {
+              "base": 3.04,
+              "minus": 2.99
+            },
+            "likeness": {
+              "base": 3.235,
+              "minus": 3.13
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.01,
+              "minus": 0.0
+            },
+            "light": {
+              "base": 0.005,
+              "minus": 0.01
+            },
+            "break": {
+              "base": 0.0,
+              "minus": 0.015
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31800,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18936
+      },
+      "call_fingerprints": [
+        "727c86163c62239668d66db2c97367083a4270c6cb5325db94480d109a7a0e5b",
+        "80441a1d28053d86f7f7ff64e97aca6daa7f6353c28f0bc7bedfac4bdd108fd0",
+        "0e0c7382a0b1970c9feac10f061cf53a1672373fb64f326900b3c2cace012fc7",
+        "aaeb48d3c0fbe3f552254fa7c8477a682d722650d8212855b215fdd06c7f52e8",
+        "94a1388562ca5b6812f9a65a912f2b6b3339284be1dbb09925c788dd317d0de9",
+        "9ffe56fe6bf0a668cc0ea83f9ea148e60e1d6ad91542c0a5a2f805d6ca401b91",
+        "6604d1485ba4318483f944f69ad508d61b6a23dd1074d071d1e741b797030dca",
+        "1ef3b544a4fe6b47985c4c61feabcde161aef9597157b482cd6f882438b99545"
+      ],
+      "id": "0a69e9dedd969e6518ed4b48736093e035cc920a37b95375b19b0e23da643b64"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "754e91173e5a63ec0a1a4e4ffa9a5c8cdebb5042a9878437bc17f6d751e1911f",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "2a36bdef7bc6f34ed1f7ce738fc5a87d4d4d84b51f98b17e1def956a747a9a92",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "profile",
+        "high_r"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.99,
+              "plus": 2.975
+            },
+            "finish": {
+              "base": 2.98,
+              "plus": 3.005
+            },
+            "likeness": {
+              "base": 2.965,
+              "plus": 3.185
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.05,
+              "plus": 0.05
+            },
+            "light": {
+              "base": 0.035,
+              "plus": 0.045
+            },
+            "break": {
+              "base": 0.045,
+              "plus": 0.045
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.98,
+              "minus": 2.995
+            },
+            "finish": {
+              "base": 3.0,
+              "minus": 3.0
+            },
+            "likeness": {
+              "base": 3.27,
+              "minus": 3.37
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.04,
+              "minus": 0.05
+            },
+            "light": {
+              "base": 0.035,
+              "minus": 0.025
+            },
+            "break": {
+              "base": 0.035,
+              "minus": 0.045
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31800,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18936
+      },
+      "call_fingerprints": [
+        "92dff95951719a6c52ebe9c3352bd90fa6e50353921211ef48e9a1b48c92b542",
+        "e3e70ff8c0e985b9be722954765ad59ab64c7c3a4323164bdbf6fd6d33dd4bdf",
+        "5b4d4a8b398a1bda37eb58147f9f4af13af06d09ce79c6b249982d5634d65fa6",
+        "e93b009b31ba3e574b1763815b66b308302734676ec335e8ed7b386e0ea49ea9",
+        "ea5e8c9ea9a1c396f47f75ba679535282080776207acf8e38560d2bb2b785781",
+        "6932db3ef555ffb9a360c48be43ca28ac77fad1b70459b38d24a2fe28c5a32e8",
+        "a88b0febab08b0b4473b71380b9b89a7c4ab0c133b9dd3aa500d3a0598e19b41",
+        "4d367e0635e8d1fedfbef491e2d59ff1d60f8a8dd683f9d84c83bd3785926ad3"
+      ],
+      "id": "11f97cfae258c40153abf37fd900f93063ec1a3fbe32915f405e3e46849ff3ed"
+    }
+  },
+  "body": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "793bd52fad27ca84229508e32c3094680549b66ea05b339b7a60f2e1f7803425",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "80e3f6eb9005fa513cbb4cee5f21062415f4d195d7dced6560ae2833664c4fa2",
+      "views": [
+        "front",
+        "full",
+        "turn",
+        "back",
+        "torso",
+        "hem"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.01,
+              "plus": 3.035
+            },
+            "finish": {
+              "base": 2.99,
+              "plus": 2.985
+            },
+            "likeness": {
+              "base": 2.82,
+              "plus": 2.945
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.0,
+              "plus": 0.005
+            },
+            "light": {
+              "base": 0.005,
+              "plus": 0.03
+            },
+            "break": {
+              "base": 0.02,
+              "plus": 0.01
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.015,
+              "minus": 3.05
+            },
+            "finish": {
+              "base": 3.03,
+              "minus": 2.995
+            },
+            "likeness": {
+              "base": 2.95,
+              "minus": 2.855
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.03,
+              "minus": 0.015
+            },
+            "light": {
+              "base": 0.015,
+              "minus": 0.02
+            },
+            "break": {
+              "base": 0.03,
+              "minus": 0.02
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31728,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18872
+      },
+      "call_fingerprints": [
+        "25e25ad038a7bd725919471860f8ff31130a55afc0cfed99d31506bb797c5cf9",
+        "af575978318c6345a59aa956c4a7e27324e2cf0f11e64c305580e3eab1c4ee00",
+        "b12b88ebb86620b5d55983858ae0d347add2eb2d1ad28be9789970793af087ef",
+        "1ce10265b7f0f30606607a881332c176f515f35082938625352364601bf73cae",
+        "da9de55a0d89a91edbfa001088f797bf35637203554a11af9723eb75a53c25f2",
+        "e635b04c2925533d660901c64754de88f9c3a21b98f51efafd820a5b8455a2db",
+        "572799ed006afe5590944927ed946d6efb66b796323832849a5eb5231a834e7f",
+        "0ab0c47c693f642c1e161c4ca99440265e8c0a1f8b859f89e2c0e563d5746edd"
+      ],
+      "id": "64ca2c77fab1956dec032eb370469b7f4f5c0177f38da75adb9df19b1c3bfa89"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "793bd52fad27ca84229508e32c3094680549b66ea05b339b7a60f2e1f7803425",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "dddfd3078ce5abb4ce29f3b7bc04fd6d9aa22d40509ac1e533888aa7c4b7ce47",
+      "views": [
+        "front",
+        "full",
+        "turn",
+        "back",
+        "torso",
+        "hem"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "plus": 3.0
+            },
+            "finish": {
+              "base": 2.99,
+              "plus": 2.99
+            },
+            "likeness": {
+              "base": 3.25,
+              "plus": 3.145
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.04,
+              "plus": 0.03
+            },
+            "light": {
+              "base": 0.03,
+              "plus": 0.04
+            },
+            "break": {
+              "base": 0.04,
+              "plus": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "minus": 2.995
+            },
+            "finish": {
+              "base": 2.99,
+              "minus": 3.0
+            },
+            "likeness": {
+              "base": 2.945,
+              "minus": 2.85
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.04,
+              "minus": 0.04
+            },
+            "light": {
+              "base": 0.045,
+              "minus": 0.05
+            },
+            "break": {
+              "base": 0.05,
+              "minus": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31728,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18872
+      },
+      "call_fingerprints": [
+        "cef401757a5192411c8870f56d954eda4a39e6813848ed22ef90d8b149a4c97a",
+        "11b163ad346a8837aab20c2c76b139d7b059376182761cd1ae104c356294b4f5",
+        "c4570a9f446dda997418b01d87e6a12d55b81a29f12d40285be671570ef6e3ad",
+        "13f728e6d273f20cae881b5c409bf2ee681b9e8113d47eee79be45dd799c6b35",
+        "e7263f7cb31ad30bbd8334bcc09d9769fdb72154c728e0e0c54f59fa20aba82c",
+        "1c92e3a4db1cf332aa91d7d06a8a55717949799600167bc2d7a2b48f616f10be",
+        "256c18d1b81b54d09538b171bc1b54475605498530946b6c4a619dbb256e029b",
+        "9fac39018e3b7a58dda7ca00f0e2dba84720c05441a340cf5340147d281295c6"
+      ],
+      "id": "045609a314b344d35c4622ad3fc72b751f49ccaf67a7fcd9da819e3bf0fe7c47"
+    }
+  },
+  "costume": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "2830e2e9713dca8a4a13dac1a1627b585cdf1962c3b348b1e7760d4f773000dc",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "801bf8de49b4a27bbe016173d024451ef657ce36cf13dd32d933ffda4cbf20b2",
+      "views": [
+        "front",
+        "full",
+        "turn",
+        "back",
+        "torso",
+        "hem"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "plus": 3.03
+            },
+            "finish": {
+              "base": 3.025,
+              "plus": 2.96
+            },
+            "likeness": {
+              "base": 3.01,
+              "plus": 2.935
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.0,
+              "plus": 0.0
+            },
+            "light": {
+              "base": 0.015,
+              "plus": 0.015
+            },
+            "break": {
+              "base": 0.005,
+              "plus": 0.0
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.025,
+              "minus": 3.03
+            },
+            "finish": {
+              "base": 2.97,
+              "minus": 2.97
+            },
+            "likeness": {
+              "base": 3.01,
+              "minus": 3.345
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.0,
+              "minus": 0.0
+            },
+            "light": {
+              "base": 0.0,
+              "minus": 0.005
+            },
+            "break": {
+              "base": 0.0,
+              "minus": 0.0
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31720,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18872
+      },
+      "call_fingerprints": [
+        "e8eb8150c8d9e040bba62c02b1b67a892d42eaf6c04115bfc97d6612d5e12625",
+        "e2c42406244eaa7160bf4fb3306626a46c52ffd464df4becb90218c7a5e89b4e",
+        "995f8222e50f74019a74b410b0fa8585012c246c620d2273d26963ccdee66315",
+        "d4aa4ebe24c09c7b3755e818efebddf58398cca07f6d5ecdb6907788fa426427",
+        "ad77df02a2e2eb9881efe65ff61c87ff77f44e48420797e91066cbff4eeae0ec",
+        "93955021ddf050cf275a7d70f19f53ebfc1f392265a7de5cd7d109bd2c65aae2",
+        "c7b36382c1a78e219996305df28b30db587de908b32ac6dabee9184e2076b4a7",
+        "1eb54c4700cc3d73ba0977792b526b7795b7381c487946a1f6937eae3fb40f8f"
+      ],
+      "id": "78ec88aa90767450caefc8b0e89fe288fdb7f10f8c831e691cde1bbb7691ef91"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "2830e2e9713dca8a4a13dac1a1627b585cdf1962c3b348b1e7760d4f773000dc",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "3d9b1252d92e338db583e89779d671d41de5577acf3b526df4accb63353af0ca",
+      "views": [
+        "front",
+        "full",
+        "turn",
+        "back",
+        "torso",
+        "hem"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.99,
+              "plus": 2.99
+            },
+            "finish": {
+              "base": 3.03,
+              "plus": 2.89
+            },
+            "likeness": {
+              "base": 3.535,
+              "plus": 3.145
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.035,
+              "plus": 0.02
+            },
+            "light": {
+              "base": 0.04,
+              "plus": 0.04
+            },
+            "break": {
+              "base": 0.015,
+              "plus": 0.03
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win",
+            "likeness_regressed"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "minus": 3.01
+            },
+            "finish": {
+              "base": 3.035,
+              "minus": 2.97
+            },
+            "likeness": {
+              "base": 3.15,
+              "minus": 3.08
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.045,
+              "minus": 0.045
+            },
+            "light": {
+              "base": 0.045,
+              "minus": 0.04
+            },
+            "break": {
+              "base": 0.025,
+              "minus": 0.04
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31720,
+        "cached_tokens": 0,
+        "cache_write_tokens": 18872
+      },
+      "call_fingerprints": [
+        "3fc3c434a9bb1ce0a6a4238404e47529a59273c615e21600640d49bbbfce2bbd",
+        "ac3c29a163278b2ebf24ea0b0bc5dc9e212212ada092dda9da4d1e01abad3a35",
+        "1b66d7ca575ae3b24f86870414952e5588c98ca5e2f25f453e64a14d76bae842",
+        "b020dbeb39969f7b58685dce2376c5f175656ddcbab981c0afed5f0b5a2bd8de",
+        "6ad97d1f48bcb74216ef774f9bae3712b325dce840ff9fd1a4c4e9309300ff4b",
+        "81ddde70f1f392f20f0a60bbf54a8f2f36541176658b52dac252ccf8304fefce",
+        "8f88ce1b07de958e762ceb6e94a385db370a0d3747946f479fb7c9e560ab84e3",
+        "6c57ae8f6bd943af6df7f7d7fdd7d9e0398df391a0e34c20d4b5d47dbcc3b389"
+      ],
+      "id": "5305fadf09332eee76f059f935c58dc6420dbe455e50060ecd8f859718bbe957"
+    }
+  },
+  "detail": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "856c280c381218aeb7c46edddbd598fd72b0c5bebe0a5d0ac518b744880700a3",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "e03770e412abfdb416235159a592f67381eb65208ba215961a5d964b6961e41b",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "torso"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "plus": 2.98
+            },
+            "finish": {
+              "base": 3.025,
+              "plus": 2.995
+            },
+            "likeness": {
+              "base": 3.38,
+              "plus": 3.32
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.005,
+              "plus": 0.005
+            },
+            "light": {
+              "base": 0.015,
+              "plus": 0.01
+            },
+            "break": {
+              "base": 0.005,
+              "plus": 0.02
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.015,
+              "minus": 2.99
+            },
+            "finish": {
+              "base": 3.03,
+              "minus": 2.995
+            },
+            "likeness": {
+              "base": 3.345,
+              "minus": 3.13
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.0,
+              "minus": 0.005
+            },
+            "light": {
+              "base": 0.03,
+              "minus": 0.015
+            },
+            "break": {
+              "base": 0.005,
+              "minus": 0.015
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 29728,
+        "cached_tokens": 0,
+        "cache_write_tokens": 16872
+      },
+      "call_fingerprints": [
+        "ddf99b68b339192916405e377f6cc3da67a12a363a27c3b8af80df5564efe85c",
+        "690871ff39eefc95a1b1c751b78988bc68a355614f67d05362490ca1e577df37",
+        "588625ac8aae2d8583c198689c64bb2557edae80511e987de4ff1f424d6b77a8",
+        "538a9372a6549543bdac6e4307cec7194b865736406907f147f667c7fbe907e4",
+        "ddbb5399075b77a00154be95713b6ee81ccbb9a755befb58867d6bbc415c5df8",
+        "5af00419e8a0320c25a15795d789813516de83d436efa822a8e50114dfb13370",
+        "c6acfb8ac02ce16546dff0cd3227d9ac50230d8426b3d41b3579961707ae0354",
+        "e0ffc7e90c12f101994bc103a2e2be88b0d00fe624a1b975f56ca9ec3101d0ce"
+      ],
+      "id": "830c5be261dea7a39749f672dabd3b9bc3396210cfd281c81f9675c932a02849"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "856c280c381218aeb7c46edddbd598fd72b0c5bebe0a5d0ac518b744880700a3",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "62b22dae3fb46523bccf8cdef031a54a1451f96803073c368ee7f8d43de66f94",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full",
+        "torso"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "plus": 2.995
+            },
+            "finish": {
+              "base": 3.025,
+              "plus": 3.035
+            },
+            "likeness": {
+              "base": 3.36,
+              "plus": 3.45
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.045,
+              "plus": 0.045
+            },
+            "light": {
+              "base": 0.05,
+              "plus": 0.045
+            },
+            "break": {
+              "base": 0.025,
+              "plus": 0.025
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.99,
+              "minus": 3.005
+            },
+            "finish": {
+              "base": 3.075,
+              "minus": 3.01
+            },
+            "likeness": {
+              "base": 3.29,
+              "minus": 3.575
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.04,
+              "minus": 0.035
+            },
+            "light": {
+              "base": 0.05,
+              "minus": 0.05
+            },
+            "break": {
+              "base": 0.035,
+              "minus": 0.025
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 29728,
+        "cached_tokens": 0,
+        "cache_write_tokens": 16872
+      },
+      "call_fingerprints": [
+        "56635489b864417c7a7ddd1ff1fad55c74d1826d1958253fe867a58079715d07",
+        "b8393ea83cadeac5a06cad1efd0ceb6812e8b53d459828fcc13dff1e359e5781",
+        "5c052c53d35b0ddf7c9d2264dd9f0c1d8a6d54c9adea196c8fc053802f2b1452",
+        "7bf92b0a3e404a3948a8456ee627bd9fe107435077193933824a1262cb73b7b3",
+        "32a70e34af4609ad09d70be9d8e403f3227bbb91a57681e83c020502cee70805",
+        "ee80e3a30bea851f20f5c45de7bb24d5220fc172481882d913f295d042f67f53",
+        "75c7973f137820f49828b21552f7d849dabf497a6153683839a504a6bb75915a",
+        "a04f32b5aa7a1e9f9bc85da60bc3d68c652f91a64e56df3861f78cbe591fa4ff"
+      ],
+      "id": "401bcb3336f8c01aba78f67c2fddcc97aa39b2fd595a5f35eea2f8e5b4fa2295"
+    }
+  },
+  "finish": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "ad331fd12827a2eea49ebcbf93164d20efa949a43d3689380dc9a3f088201cb7",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "ae28a02e779925fa307ab1bb1c9d9615f08d81885b76a9a8f8298611597d7c85",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "order_sensitive",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "order_sensitive",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "plus": 3.0
+            },
+            "finish": {
+              "base": 2.77,
+              "plus": 2.97
+            },
+            "likeness": {
+              "base": 3.025,
+              "plus": 3.125
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.155,
+              "plus": 0.065
+            },
+            "light": {
+              "base": 0.51,
+              "plus": 0.05
+            },
+            "break": {
+              "base": 0.445,
+              "plus": 0.04
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "part_order_sensitive",
+            "front_uncertain",
+            "polish_order_sensitive",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.025,
+              "minus": 2.98
+            },
+            "finish": {
+              "base": 2.965,
+              "minus": 2.97
+            },
+            "likeness": {
+              "base": 2.78,
+              "minus": 3.03
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.0,
+              "minus": 0.0
+            },
+            "light": {
+              "base": 0.0,
+              "minus": 0.015
+            },
+            "break": {
+              "base": 0.0,
+              "minus": 0.0
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 27696,
+        "cached_tokens": 0,
+        "cache_write_tokens": 14840
+      },
+      "call_fingerprints": [
+        "df05c083877ebf1a5408dd066895ef657e4ebde55071a5fa2addea8e4b4a8f4b",
+        "917ac2c4876cac8ab042b0a6f3f02d8058b21cf1159b5cda8ff2580859b7a9a4",
+        "3bc1b5f15921e86e02b6ac8470762cf7a6d52f12a95c12912efa11aae86a0db9",
+        "8dc9a4b0ac4120c0b2760f95a580e8922b0d74c087b850d342b683ef361eef97",
+        "5ff7598193ceae18b8108de2f47155bf9784b76e34754ce9ea5c886114727a79",
+        "8a472b19a58068ccfbbe325a8d1bf4ef5ffc063af2d6c23f2a8e58a994221060",
+        "5a5f4f6776117cf4d8bfdf43efda7c07831eefb66988250e1d518ab8abcdb22d",
+        "37bb3712022dd7154fc74726e94efd3092c849d99461df1f386859b3a129ccd4"
+      ],
+      "id": "22b562e17300bb1e8bf8f95e2f317327772dc338a38dd6e804f973beacd869d3"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "ad331fd12827a2eea49ebcbf93164d20efa949a43d3689380dc9a3f088201cb7",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "1bb008281466564746e1700ce7c8706ec618ea2e263e0310264aab5b8f5716ca",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "plus": {
+          "candidate": "plus",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "order_sensitive",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.985,
+              "plus": 2.97
+            },
+            "finish": {
+              "base": 2.965,
+              "plus": 2.965
+            },
+            "likeness": {
+              "base": 2.995,
+              "plus": 3.385
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.09,
+              "plus": 0.065
+            },
+            "light": {
+              "base": 0.52,
+              "plus": 0.065
+            },
+            "break": {
+              "base": 0.175,
+              "plus": 0.055
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "identity_order_sensitive",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "minus": {
+          "candidate": "minus",
+          "votes": {
+            "appeal": "tie",
+            "part": "tie",
+            "front": "tie",
+            "whole": "tie",
+            "polish": "tie",
+            "identity": "tie",
+            "match_part": "tie"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.97,
+              "minus": 2.985
+            },
+            "finish": {
+              "base": 3.0,
+              "minus": 2.995
+            },
+            "likeness": {
+              "base": 3.255,
+              "minus": 3.15
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.04,
+              "minus": 0.045
+            },
+            "light": {
+              "base": 0.04,
+              "minus": 0.02
+            },
+            "break": {
+              "base": 0.045,
+              "minus": 0.045
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 8,
+        "input_tokens": 27696,
+        "cached_tokens": 0,
+        "cache_write_tokens": 14840
+      },
+      "call_fingerprints": [
+        "d5a684425b6e4a841ff8f304ccd74032b5e095681561bd0fd11192dbb9f6c6d1",
+        "2ee0fd3f64b9b5b4d6290517c927a450386b98c200dd457cdfd481c399a8c171",
+        "9590bb5905a0f45d9ae07df5633bf948ef166d5dc247556e24da1679a86f40b0",
+        "9e903749d2aa8b57d71cdae3912a72c6ba405f3cd82f06189c0a57305c8ef29f",
+        "aebaec1c529485959a9a78ed594c763096247bd94a6770ca2b9c58c7473244c7",
+        "819c519580099fcd1f3474628e6c2c9b41c520c279036c6e6359c6b8d151ca21",
+        "91ad6b23cbc12bca79fdfa3849016a24d995085e4f562d3cac5f7c6abfb31e32",
+        "d9f4521e7ae1e5ccd49479f44eb5d046f8d78a63db0f3dc4c53b0fc993343db9"
+      ],
+      "id": "4ab9d3dbdc438c8bcc10403ca1320a8f7feec7d13003483f8bbdf6398221303f"
+    }
+  },
+  "large-eyes": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "e4e01ce34e6824646109e19f22d18961a5e32c2e897f2725c97f011d185d20f5",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "a6f75cab9001c8d9d977756c69a7bfef1cbffebfc1c73ac99c6a727a60fcf1f7",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "restored": {
+          "candidate": "restored",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "alternative",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.915,
+              "restored": 3.005
+            },
+            "finish": {
+              "base": 2.865,
+              "restored": 2.905
+            },
+            "likeness": {
+              "base": 2.235,
+              "restored": 2.67
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.41,
+              "restored": 0.11
+            },
+            "light": {
+              "base": 0.09,
+              "restored": 0.06
+            },
+            "break": {
+              "base": 0.065,
+              "restored": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "bright": {
+          "candidate": "bright",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "alternative",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.875,
+              "bright": 3.005
+            },
+            "finish": {
+              "base": 2.89,
+              "bright": 2.945
+            },
+            "likeness": {
+              "base": 2.17,
+              "bright": 2.465
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.375,
+              "bright": 0.1
+            },
+            "light": {
+              "base": 0.085,
+              "bright": 0.065
+            },
+            "break": {
+              "base": 0.08,
+              "bright": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "front_uncertain",
+            "polish_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "wide": {
+          "candidate": "wide",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "alternative",
+            "front": "order_sensitive",
+            "whole": "tie",
+            "polish": "order_sensitive",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.865,
+              "wide": 3.0
+            },
+            "finish": {
+              "base": 2.885,
+              "wide": 2.975
+            },
+            "likeness": {
+              "base": 2.375,
+              "wide": 2.6
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.41,
+              "wide": 0.1
+            },
+            "light": {
+              "base": 0.085,
+              "wide": 0.06
+            },
+            "break": {
+              "base": 0.065,
+              "wide": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "front_order_sensitive",
+            "polish_order_sensitive",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41592,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "8727bb8787f1fc8dbc5012a76f84ef82eb37fdb00139cfe0eeeca5c9bb8bf258",
+        "eb6d0e942543e0cf20b3e2f49b0b1e90fb0fbfd18333b0b2649ffa4f6d2cfe30",
+        "80010c9ef01c9d949e46dda1b61b2a76576ee37e7bda62d10b357b1ed1e20449",
+        "2e35d7e61a948983327612cafd40875b2e0af12eaeca6548c9bdc206478a8e5b",
+        "f4d24cfa6d59d7d45219b13c0052a4412d19fe13e04175403441245cc63ed1e1",
+        "9f31da53d9dd7075f1345a35ce7bb88ed9a63268d4c9d9c6c47880e7a74b326c",
+        "58146aaf18d6582cc2973ec2f65256a79f2b8c65b9007b4e828eb71989e3dbe0",
+        "2697cf7604ab268c916b16ea491a884beb030d17e37d66b7d5ff3db7bad007dc",
+        "d451e0665df264d40f6b07df120c829a768583180ec8351bd7738902b49b0152",
+        "7ecab28075e6e0b32f716b5ce91992c9dafe1b773f271fb1f13be958516cbf12",
+        "2d6f8f7ac07b72057c19caad6d29a6c7451701624934bda6d0182a91368bc151",
+        "af47e9a25a7cf91529473627c1b4dd17ed486a9038fb73d20fd12f228378ecb6"
+      ],
+      "id": "8b2a3661066e05c735ec14f73b5f359223ce95c8b4cb0b654d6cb0c466316898"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "e4e01ce34e6824646109e19f22d18961a5e32c2e897f2725c97f011d185d20f5",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "5ddb5f94b096cea81afddbdc52bd2dac388d68fb85f7e7990ed4f68c82439875",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "restored": {
+          "candidate": "restored",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "alternative",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.96,
+              "restored": 3.03
+            },
+            "finish": {
+              "base": 2.825,
+              "restored": 2.995
+            },
+            "likeness": {
+              "base": 2.71,
+              "restored": 3.055
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.145,
+              "restored": 0.09
+            },
+            "light": {
+              "base": 0.08,
+              "restored": 0.06
+            },
+            "break": {
+              "base": 0.05,
+              "restored": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "bright": {
+          "candidate": "bright",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "alternative",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.925,
+              "bright": 3.015
+            },
+            "finish": {
+              "base": 2.84,
+              "bright": 2.955
+            },
+            "likeness": {
+              "base": 2.505,
+              "bright": 3.17
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.14,
+              "bright": 0.085
+            },
+            "light": {
+              "base": 0.095,
+              "bright": 0.055
+            },
+            "break": {
+              "base": 0.05,
+              "bright": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "wide": {
+          "candidate": "wide",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.925,
+              "wide": 3.04
+            },
+            "finish": {
+              "base": 2.785,
+              "wide": 2.97
+            },
+            "likeness": {
+              "base": 2.595,
+              "wide": 2.995
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.13,
+              "wide": 0.1
+            },
+            "light": {
+              "base": 0.11,
+              "wide": 0.06
+            },
+            "break": {
+              "base": 0.05,
+              "wide": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "polish_uncertain",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41592,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "7131113963822cd096f83be3c48ba5d366fd413c9dbcb61744b0c71922e8812f",
+        "abc42da0bf6744b675f5536d7733007a849481395659735234e063b153dcc132",
+        "ca6f60b44c09ece4f35baf9daf5944254ffb208828cdb3aeafbd30c11da96a98",
+        "e22b399c3f30faa3fef9397739baa221f420f0286c451fbbd17f90aa8831adab",
+        "c0c5759492473b7fc2d7f613bdb8afd2bc6c80cfa7c9f88ae816d6670bb8fc4b",
+        "0383be68483af33a9914aa3c1c031cd6c289b7e080b9a93a02b06b6eb841f6c7",
+        "40fea53c13b64b722ad210fc06f25a9a6bbf1a407bbfb3b58cac3ebd4b26ce72",
+        "310e73e144df159aa2f72487386bb022bd3767ef423b0fd80942c928c9b5109e",
+        "7bbbfe30a92d1401768da6dc91e766915547c8c7c1abcdc1e7cf8f930c28f5ab",
+        "782a5d9685de86dd9e7eff709cbe3ab96c39e6bb1850729f9122ce9792f6557d",
+        "4aa7cfd39bfc691c4e59628935d42cfe6577d796994a065ec84cd38a54ea0fe1",
+        "cd041b2e3838a3f94d91bad8575d6a310b6849d074374f0b2ce0240c5439c919"
+      ],
+      "id": "51564f8950079365a2128498a194885f10a06e4775df8910507448822e681d23"
+    }
+  },
+  "large-face": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "6d9038caf036680d91027efa8fdf0104059302c473c036bf0fc3b946a1771d9e",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "0112450dac19d9527e5a407b5adce2dcb132e4255c027365f544dac0206cfed3",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "restored": {
+          "candidate": "restored",
+          "votes": {
+            "appeal": "alternative",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 1.24,
+              "restored": 3.0
+            },
+            "finish": {
+              "base": 2.91,
+              "restored": 2.98
+            },
+            "likeness": {
+              "base": 2.39,
+              "restored": 2.39
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.065,
+              "restored": 0.05
+            },
+            "light": {
+              "base": 0.055,
+              "restored": 0.05
+            },
+            "break": {
+              "base": 0.05,
+              "restored": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "polish_uncertain"
+          ]
+        },
+        "calm": {
+          "candidate": "calm",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "alternative",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 1.28,
+              "calm": 2.955
+            },
+            "finish": {
+              "base": 2.825,
+              "calm": 2.95
+            },
+            "likeness": {
+              "base": 2.225,
+              "calm": 2.5
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.085,
+              "calm": 0.05
+            },
+            "light": {
+              "base": 0.07,
+              "calm": 0.055
+            },
+            "break": {
+              "base": 0.05,
+              "calm": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "bright": {
+          "candidate": "bright",
+          "votes": {
+            "appeal": "alternative",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 1.2,
+              "bright": 3.0
+            },
+            "finish": {
+              "base": 2.85,
+              "bright": 2.94
+            },
+            "likeness": {
+              "base": 2.235,
+              "bright": 2.655
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.06,
+              "bright": 0.05
+            },
+            "light": {
+              "base": 0.095,
+              "bright": 0.05
+            },
+            "break": {
+              "base": 0.05,
+              "bright": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "polish_uncertain"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41556,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "d412db65eb2f204835ea1c492e5d4055e8dfe0179bbb47e12e5f82f52cfb30a3",
+        "cf389390d928fd2de502dd712d5d1a44079e25235818791073593e0515b93087",
+        "ba7e69d30f1b0dfe7d60c3a32bdd47dc1a3605074db2ad3a1162b3bc4a6c90c8",
+        "2eefb8a080518fc02369ca33b6c3269e17143cef99a0347f1212e6f0b196f0e0",
+        "c2a4703dcadb24f358ea0668e04013cd0996501ed6450e0405409739ef0a84a0",
+        "5b39e0c58e7bf5ff682850ee4d81ce8c8a109bd4a3d9fcc2de16b400e5acb124",
+        "fb9429eb9d51f70582cbe7adcef9166fa6ed686ff98505b145e82525cb2e7836",
+        "d94f8300e1fdbeb4e20272294c3c69754d1285ef5a65fbadd32a714b135fb814",
+        "5a02ca3450ffd986431d6ae8234d3af83ef5178bf22047bd34dbc482566c8482",
+        "0e29a333bb07cbf06c968a5fbda13cc97ca943019afe81348f80e454cf4b6519",
+        "e777781a3229855b30d36034d06b78063cbd43fbf65ff68edbf8bcfdb2c391d5",
+        "38bc613241a6f8151f24f0a9cf0605836cd107184fcc64c96617773ea66d6149"
+      ],
+      "id": "aded37a6739cf6077c3f53aa05830e0a4610f49003f08e49c21a4acf9a5c3a1c"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "6d9038caf036680d91027efa8fdf0104059302c473c036bf0fc3b946a1771d9e",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "59da0b23f9ff5041a8678a02756830a9166b079f37d3925374231ae0a6b83f32",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "restored": {
+          "candidate": "restored",
+          "votes": {
+            "appeal": "alternative",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "order_sensitive",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 1.39,
+              "restored": 3.05
+            },
+            "finish": {
+              "base": 2.865,
+              "restored": 2.985
+            },
+            "likeness": {
+              "base": 2.455,
+              "restored": 3.045
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.055,
+              "restored": 0.05
+            },
+            "light": {
+              "base": 0.06,
+              "restored": 0.05
+            },
+            "break": {
+              "base": 0.045,
+              "restored": 0.04
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "polish_order_sensitive"
+          ]
+        },
+        "calm": {
+          "candidate": "calm",
+          "votes": {
+            "appeal": "alternative",
+            "part": "alternative",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "order_sensitive",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 2.16,
+              "calm": 2.945
+            },
+            "finish": {
+              "base": 2.72,
+              "calm": 2.965
+            },
+            "likeness": {
+              "base": 2.08,
+              "calm": 3.025
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.07,
+              "calm": 0.055
+            },
+            "light": {
+              "base": 0.115,
+              "calm": 0.05
+            },
+            "break": {
+              "base": 0.05,
+              "calm": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "front_uncertain",
+            "polish_order_sensitive"
+          ]
+        },
+        "bright": {
+          "candidate": "bright",
+          "votes": {
+            "appeal": "alternative",
+            "part": "alternative",
+            "front": "alternative",
+            "whole": "tie",
+            "polish": "order_sensitive",
+            "identity": "alternative",
+            "match_part": "alternative"
+          },
+          "scores": {
+            "charm": {
+              "base": 1.745,
+              "bright": 2.995
+            },
+            "finish": {
+              "base": 2.8,
+              "bright": 2.985
+            },
+            "likeness": {
+              "base": 2.385,
+              "bright": 3.055
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.06,
+              "bright": 0.05
+            },
+            "light": {
+              "base": 0.1,
+              "bright": 0.05
+            },
+            "break": {
+              "base": 0.05,
+              "bright": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "polish_order_sensitive"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41556,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "18e58032488f75c3c728828199c7024074c36f0e45dd47562c6f916dcde6942f",
+        "36dabbc151661133b0b5b2bf584201a0439d31c95bd3486b67ae2b66cb276b27",
+        "ad7411a674b37755b104337be5e03d41a322957633881f4f0b4fe040f0e527b8",
+        "54ad9d3422fceb817fce37bd8bc34da2a018ebfc39eec80cd9c3f422f4eaad57",
+        "243aca99c4bca69878016402b4c56348cd432fc78c433eb785cb00541d0e642e",
+        "b60dc81a88dd95529cee4089ff06d322bd6a207c2d7d40b005a51bbcbf0b76ff",
+        "4547160dbddf412953caaaa12bef14d4c8e133854a61214fd4c3eb2ff9e99610",
+        "ca9e1e3758a6ebfc0bb628888ef8f32dbf64ce65a6c46c8b1dc05cd31defe8f3",
+        "18b94f6b137769b62ead758b831af7942653f06f0dcad43861704ce20da65291",
+        "7d1b0ac85e22d77a86d25d4ee1f1e2c7cca4f4fc47c069a1a39c1988d712c73f",
+        "3ddb614daae846dd78d902da000ab2a7c79bd94df8a435af6fbeb12393f31109",
+        "2c412be7efa8edb496b7bc5d4c7527685631692433b5e1ddc12c5867a9a14a4f"
+      ],
+      "id": "569574e860fbe06fe3a38423d654ffe0225ae78d33a8b24559e675e380ca0387"
+    }
+  },
+  "large-finish": {
+    "standard": {
+      "format": "astra-evaluation-1",
+      "study": "cb12178697d507531b462db65a098e73193f82e3782a43c9062eb9844d8ef501",
+      "model": "gpt-6-luna",
+      "rubric": "astra-character-review-1",
+      "plan_id": "e4176c42ec1e1a872c7955bcb6a71e7a055db81a39a5164cc23a31551cc7b2d6",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "soft": {
+          "candidate": "soft",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "soft": 3.01
+            },
+            "finish": {
+              "base": 2.95,
+              "soft": 2.995
+            },
+            "likeness": {
+              "base": 2.565,
+              "soft": 2.43
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.09,
+              "soft": 0.09
+            },
+            "light": {
+              "base": 0.5,
+              "soft": 0.08
+            },
+            "break": {
+              "base": 0.325,
+              "soft": 0.09
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "graphic": {
+          "candidate": "graphic",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "order_sensitive",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "graphic": 2.995
+            },
+            "finish": {
+              "base": 2.95,
+              "graphic": 2.915
+            },
+            "likeness": {
+              "base": 2.495,
+              "graphic": 2.515
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.07,
+              "graphic": 0.06
+            },
+            "light": {
+              "base": 0.075,
+              "graphic": 0.07
+            },
+            "break": {
+              "base": 0.055,
+              "graphic": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_order_sensitive",
+            "front_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "flat": {
+          "candidate": "flat",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "uncertain",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "flat": 2.985
+            },
+            "finish": {
+              "base": 2.91,
+              "flat": 2.97
+            },
+            "likeness": {
+              "base": 2.655,
+              "flat": 2.345
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.105,
+              "flat": 0.1
+            },
+            "light": {
+              "base": 0.52,
+              "flat": 0.08
+            },
+            "break": {
+              "base": 0.17,
+              "flat": 0.09
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_uncertain",
+            "front_uncertain",
+            "whole_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win",
+            "likeness_regressed"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41544,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "33c2fc92f2bac30cfb8fd6391354b55f7fa068125606c10762ebc554a705ac4f",
+        "c058c77ee745ff7635cb5287858e79a781d88ee0f7419edea038ca6e925d0720",
+        "2d599d78d94c40314d1be13a58bb43190710a200154a7687066002f30a4c7283",
+        "c96ba08240017d0ed8b175500d54ce2a254aebc277ced427f72c82ebe02aa912",
+        "74c3506b8ef4deb67d7702d63bc8e00634b13f69bdc0f268d89cee57f4fcfbe3",
+        "5573bac7ea74e79ff24c6e1c365ad7841a73226b51f3c5208610e614094d3919",
+        "ccec8208c431c41a9a72ceb6ee0d6f1471ecedde534251e6620f0f06c434bd45",
+        "f41b3f46bbd9fedc5f72b695c67e2731b8a5032eea21cb94c83a43d7be7835b5",
+        "83bc6b5f41a0df1a715a06eb01b45539512c2d9eeaa7d5f73ffb9102f30dda73",
+        "68e31d2497c27bd21ea270b533e9683d100acbcdf25df2d6449d5fb8a9dde137",
+        "86743890103b637322938c5fa936ae86a175f4a4cfb1983d12f9461991cfa77b",
+        "9fcbe74444f40815166cbb6ddaa9f4c2eb9c68d6404a2970f59027c1fa91f1fe"
+      ],
+      "id": "332ba790279b98351b55e04dc48eff83433a2a38c566f23b0a2f335d875fdae6"
+    },
+    "adjacent": {
+      "format": "astra-evaluation-1",
+      "study": "cb12178697d507531b462db65a098e73193f82e3782a43c9062eb9844d8ef501",
+      "model": "gpt-6-luna",
+      "rubric": "astra-order-experiment-1",
+      "plan_id": "1952012d375a3d363d64fdbff302e972af11e10250bf8d3be399c05af43968f8",
+      "views": [
+        "front",
+        "left",
+        "right",
+        "full"
+      ],
+      "scale": "0–4",
+      "threshold": 0.55,
+      "results": {
+        "soft": {
+          "candidate": "soft",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "uncertain",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "soft": 2.985
+            },
+            "finish": {
+              "base": 2.965,
+              "soft": 2.95
+            },
+            "likeness": {
+              "base": 2.17,
+              "soft": 2.175
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.095,
+              "soft": 0.09
+            },
+            "light": {
+              "base": 0.53,
+              "soft": 0.28
+            },
+            "break": {
+              "base": 0.075,
+              "soft": 0.075
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "part_uncertain",
+            "front_uncertain",
+            "whole_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "graphic": {
+          "candidate": "graphic",
+          "votes": {
+            "appeal": "uncertain",
+            "part": "uncertain",
+            "front": "uncertain",
+            "whole": "tie",
+            "polish": "uncertain",
+            "identity": "uncertain",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.005,
+              "graphic": 2.995
+            },
+            "finish": {
+              "base": 2.98,
+              "graphic": 2.985
+            },
+            "likeness": {
+              "base": 2.665,
+              "graphic": 2.56
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.085,
+              "graphic": 0.08
+            },
+            "light": {
+              "base": 0.1,
+              "graphic": 0.095
+            },
+            "break": {
+              "base": 0.055,
+              "graphic": 0.05
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_uncertain",
+            "part_uncertain",
+            "front_uncertain",
+            "polish_uncertain",
+            "identity_uncertain",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        },
+        "flat": {
+          "candidate": "flat",
+          "votes": {
+            "appeal": "order_sensitive",
+            "part": "original",
+            "front": "uncertain",
+            "whole": "uncertain",
+            "polish": "uncertain",
+            "identity": "order_sensitive",
+            "match_part": "uncertain"
+          },
+          "scores": {
+            "charm": {
+              "base": 3.0,
+              "flat": 2.98
+            },
+            "finish": {
+              "base": 2.97,
+              "flat": 2.935
+            },
+            "likeness": {
+              "base": 2.765,
+              "flat": 2.65
+            }
+          },
+          "issue_probabilities": {
+            "eye": {
+              "base": 0.1,
+              "flat": 0.09
+            },
+            "light": {
+              "base": 0.56,
+              "flat": 0.135
+            },
+            "break": {
+              "base": 0.125,
+              "flat": 0.1
+            }
+          },
+          "adopt": false,
+          "blocked": [
+            "appeal_order_sensitive",
+            "part_original",
+            "front_uncertain",
+            "whole_uncertain",
+            "polish_uncertain",
+            "identity_order_sensitive",
+            "match_part_uncertain",
+            "no_stable_appeal_win"
+          ]
+        }
+      },
+      "skip": {},
+      "usage": {
+        "calls": 12,
+        "input_tokens": 41544,
+        "cached_tokens": 0,
+        "cache_write_tokens": 22260
+      },
+      "call_fingerprints": [
+        "a768fb9c4647fd0990030e5df199fa583d62288501cc197bf456d6c39cf9bbcd",
+        "e28fe7254fd619e05d1e21fe906c155f9f4e90c23f3883858dc91794697836b2",
+        "6aff7c9d4d1aeea0cd5fa01c6cac9b1d9c060de95f54204e965b113cb88eae6e",
+        "638e4cae44a0f40974480bfc487e66670e67e791e4694ea0227a688c61276cd4",
+        "89d005cbeb7f4a80dc848a55b4beb75ac717eee647aade03f1c01cd2840b5c24",
+        "7f623351d44063aa42b3ba89922aec0d05539d1603da7da2fa60ffa9f886665d",
+        "a81c10c3f7bec67f32e024177067e90d91f10797cc2ffd8d38418b3a0a386e45",
+        "782ff716373bcf873a33e809fdcd04069889a5dd95129b50724a47774d56ab09",
+        "38ba6b192cdd6343f1d6ea803e796b5cdc52771094b7be36e593cc86adeec38f",
+        "8f93673558c2dd7a50107acb199726fb20469d5c17a8e4ab83ef6db600dbe548",
+        "225395f810b06ff625d2c216792e1b2a143a3ae3bfa7dbd03b64fbe4eeb4dd1e",
+        "8d67fb6275b3cbe0253c5fafadfaf146958677b6f47146302930ce898714ae3a"
+      ],
+      "id": "c12334d92449d2af18c1785bfddb17fbd971988a34a1705fcd9e2309e033becf"
+    }
+  },
+  "region-hair": {
+    "format": "astra-evaluation-1",
+    "study": "64b5eb1d8431283871c9abb8e15b73bbff89f24a066c22ba109ad1b097425c0f",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "11475856052dce55814a84b68709401b4534cfc2a5f7157ea6d9f6025691c05c",
+    "views": [
+      "right"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "plus": {
+        "candidate": "plus",
+        "votes": {
+          "detail": "order_sensitive",
+          "clarity": "uncertain",
+          "craft": "uncertain",
+          "iris_visible": "order_sensitive"
+        },
+        "adopt": false,
+        "blocked": [
+          "detail_only"
+        ]
+      }
+    },
+    "skip": {
+      "minus": "checks_failed"
+    },
+    "usage": {
+      "calls": 2,
+      "input_tokens": 1600,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "call_fingerprints": [
+      "60b4475b0b78de8740f8dc42f7696e725312a5353c5415d13ec5339495523b10",
+      "15021bc8b425a1cc2b868eeec9a1ea0f7232b6e0d7a91813fa1e064e957f72cc"
+    ],
+    "id": "10527b10149c5512f69e435a051f08ab180b7890e528086d16b7e086685dd0ac"
+  },
+  "region-eyes": {
+    "format": "astra-evaluation-1",
+    "study": "9df679db6d738aebfb488665046f82ef1c33c3ab8102f63ed7e1d2c7789d798a",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "d42a6ab7f17740803b723cae995caef5ddd519d56461b5176d33ebc8bdc0f17b",
+    "views": [
+      "eyes"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "plus": {
+        "candidate": "plus",
+        "votes": {
+          "detail": "tie",
+          "clarity": "tie",
+          "craft": "tie",
+          "iris_visible": "tie"
+        },
+        "adopt": false,
+        "blocked": [
+          "detail_only"
+        ]
+      },
+      "minus": {
+        "candidate": "minus",
+        "votes": {
+          "detail": "tie",
+          "clarity": "tie",
+          "craft": "uncertain",
+          "iris_visible": "uncertain"
+        },
+        "adopt": false,
+        "blocked": [
+          "detail_only"
+        ]
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 4,
+      "input_tokens": 3468,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "call_fingerprints": [
+      "57e557bcb708f6b7a7e90b1844d97299b557bc05fd36fca10a40f648988ab774",
+      "0e757eb1ed0575be5294b86d365d56d7c67a1f85dd71b2944195723191bf0727",
+      "429d9f4fe04c9495ec55630b3314caff4a95c92855148c60158c2528be00bcc8",
+      "a6b58b93b10a742ca5ed1066c78b74f1363103198e553e16be8e8aa14ad18f89"
+    ],
+    "id": "98591cf1e8fb25559b44b1aa7e21aaa63c7cab0082228b1ff659bfb8ef8fb9dd"
+  },
+  "region-face": {
+    "format": "astra-evaluation-1",
+    "study": "754e91173e5a63ec0a1a4e4ffa9a5c8cdebb5042a9878437bc17f6d751e1911f",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "fab40dcb4a8f22aeb3cc65afa06ab79a6e662d9215042830edeffac907844b7b",
+    "views": [
+      "front"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "plus": {
+        "candidate": "plus",
+        "votes": {
+          "detail": "uncertain",
+          "clarity": "tie",
+          "craft": "tie"
+        },
+        "adopt": false,
+        "blocked": [
+          "detail_only"
+        ]
+      },
+      "minus": {
+        "candidate": "minus",
+        "votes": {
+          "detail": "uncertain",
+          "clarity": "uncertain",
+          "craft": "uncertain"
+        },
+        "adopt": false,
+        "blocked": [
+          "detail_only"
+        ]
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 4,
+      "input_tokens": 2364,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "call_fingerprints": [
+      "fa0fc0c63ddb58a1390e24258c79e70e4bc286cdf1e325c2e4e6ed3b0c908d7f",
+      "ee2620829be60d2936ec36bb32aa51be91705eeda2f2b9adbc7547b3f80e7747",
+      "37df4e2b0dbfb6f2fc0e1436e5e4764bc43d0da6b336fa4a147043ec4ee54612",
+      "2adf8a7b4c089a361e5a7ac61bece45b9b53df0de4d8b789cef9be1b845365e9"
+    ],
+    "id": "de8c32fcd72d0b4fd0b7ae504ba9ded37dfd606c908b9ab4fe57344b7c18a45c"
+  },
+  "01-face-guard": {
+    "format": "astra-evaluation-1",
+    "study": "4bb4223b35aeee4d5061bbcafd720f169572464bebdb4e0f31175fcfe494b9c7",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "48d22e79e31f4bc43e05dbf78bc65c86d69cc7e699de9981d4ec8923c40edfe6",
+    "views": [
+      "front",
+      "left",
+      "right",
+      "full",
+      "high_r",
+      "low_l"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "bright": {
+        "candidate": "bright",
+        "votes": {
+          "appeal": "alternative",
+          "part": "alternative",
+          "front": "alternative",
+          "whole": "tie",
+          "polish": "uncertain",
+          "identity": "alternative",
+          "match_part": "alternative"
+        },
+        "scores": {
+          "charm": {
+            "base": 1.25,
+            "bright": 2.99
+          },
+          "finish": {
+            "base": 2.79,
+            "bright": 2.985
+          },
+          "likeness": {
+            "base": 2.635,
+            "bright": 2.765
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.07,
+            "bright": 0.05
+          },
+          "light": {
+            "base": 0.12,
+            "bright": 0.05
+          },
+          "break": {
+            "base": 0.045,
+            "bright": 0.05
+          }
+        },
+        "adopt": false,
+        "blocked": [
+          "polish_uncertain"
+        ]
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 4,
+      "input_tokens": 15900,
+      "cached_tokens": 0,
+      "cache_write_tokens": 9468
+    },
+    "call_fingerprints": [
+      "c5375d3dcec829f839e506a40fd2662f3b41bd537a6992682b97a4ce88eaae16",
+      "dfba022e005ea84e48cc04ef45fd7fff80c8fbbfec9794727fdcd80dcae2de22",
+      "ea34f1f224d28fdbc39402b2c92e98ccdf5fe3f7422d03f1922b3b69e2395d27",
+      "b542fb24443d347b09789b52a1ac91afe99240c2b65d487fcaa718315a4d3246"
+    ],
+    "id": "b6382efc32522a7f0feac674fe980fb0c5a6fc7697e63f1c40516c77f40597e7"
+  },
+  "01-face-review": {
+    "format": "astra-evaluation-1",
+    "study": "3513c912239e49cbdc91ed68aecfc59f204958264db094bdea4af315aebbfd3d",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "0d4634133bc98c7f8ee8d86e27e35c00a236239f9953b3fbff4c4712478fd606",
+    "views": [
+      "front",
+      "left",
+      "right",
+      "profile",
+      "full"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "restored": {
+        "candidate": "restored",
+        "votes": {
+          "appeal": "alternative",
+          "part": "alternative",
+          "front": "alternative",
+          "whole": "tie",
+          "polish": "order_sensitive",
+          "identity": "alternative",
+          "match_part": "alternative"
+        },
+        "scores": {
+          "charm": {
+            "base": 1.24,
+            "restored": 2.995
+          },
+          "finish": {
+            "base": 2.83,
+            "restored": 2.935
+          },
+          "likeness": {
+            "base": 2.49,
+            "restored": 2.505
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.055,
+            "restored": 0.05
+          },
+          "light": {
+            "base": 0.065,
+            "restored": 0.05
+          },
+          "break": {
+            "base": 0.05,
+            "restored": 0.05
+          }
+        },
+        "adopt": false,
+        "blocked": [
+          "polish_order_sensitive"
+        ]
+      },
+      "calm": {
+        "candidate": "calm",
+        "votes": {
+          "appeal": "alternative",
+          "part": "alternative",
+          "front": "alternative",
+          "whole": "tie",
+          "polish": "uncertain",
+          "identity": "alternative",
+          "match_part": "alternative"
+        },
+        "scores": {
+          "charm": {
+            "base": 1.455,
+            "calm": 2.88
+          },
+          "finish": {
+            "base": 2.95,
+            "calm": 2.965
+          },
+          "likeness": {
+            "base": 2.24,
+            "calm": 2.805
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.08,
+            "calm": 0.055
+          },
+          "light": {
+            "base": 0.125,
+            "calm": 0.05
+          },
+          "break": {
+            "base": 0.05,
+            "calm": 0.05
+          }
+        },
+        "adopt": false,
+        "blocked": [
+          "polish_uncertain"
+        ]
+      },
+      "bright": {
+        "candidate": "bright",
+        "votes": {
+          "appeal": "alternative",
+          "part": "alternative",
+          "front": "alternative",
+          "whole": "tie",
+          "polish": "tie",
+          "identity": "alternative",
+          "match_part": "alternative"
+        },
+        "scores": {
+          "charm": {
+            "base": 1.645,
+            "bright": 2.965
+          },
+          "finish": {
+            "base": 2.91,
+            "bright": 2.935
+          },
+          "likeness": {
+            "base": 2.325,
+            "bright": 2.37
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.075,
+            "bright": 0.05
+          },
+          "light": {
+            "base": 0.1,
+            "bright": 0.05
+          },
+          "break": {
+            "base": 0.05,
+            "bright": 0.05
+          }
+        },
+        "adopt": true,
+        "blocked": []
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 12,
+      "input_tokens": 44628,
+      "cached_tokens": 0,
+      "cache_write_tokens": 25332
+    },
+    "call_fingerprints": [
+      "9d05fefc2acb540433b31133b9cfcd42e72a37ef01378476e1d624d6dc03d9a9",
+      "5e8342c00070aba212003b3f6b4e88e858146c6948f154e37d023e2814d62aa8",
+      "cfee77f253ba4c40baf638d7974a19fe7c1e86153bf6919b1768b23dba50b3e8",
+      "22a00d7f2f32521d51c463806207e060c9dc80a303c79d4eccedddea1ad477fa",
+      "fabdff915ae7a0480422ed36cd6d8cc07beaf40fe68f3876cb2db61e252b33ff",
+      "83c7c8730bff3890d80fc3a63efbc819de3e062c153515fbaa6520502172dee6",
+      "1cd8895844e086e7d8c5d6c6bc68fe85c611ade7707299958b7fe8f55048a885",
+      "f793d5b47f1ffc2a2f11f9c18d2cfe22a05be6b4ee8fed8c0700d28a17bf9300",
+      "0dce451994b25bf88cbc6c0da633378a83b321fe529f72bd5e63acd3b4615179",
+      "08d184a09f4274e306b6b7dc64b383705a6bb811430409c00f9908c8ee5732fd",
+      "b99c13a1d3382616e8862fc1df22ba3bed2511c03d5532d007a37dbfdfb95b8a",
+      "e6a300d92f4f555c2a9185f0aeada104681350b4482b91db8bd1c78ce7bd6722"
+    ],
+    "id": "194b852b7af019308708d8edcf9c31318b6f0a0572f78e5cc3c88056bd3a5f40"
+  },
+  "02-eyes-review": {
+    "format": "astra-evaluation-1",
+    "study": "2553daa33f46576f6303ce3c356979cc921c08b35579fadff6d12b645d89661f",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "494c543bb74186ae6a1895bece16afc72b91a72dd24d9dc1c44007a735322681",
+    "views": [
+      "front",
+      "left",
+      "right",
+      "eyes",
+      "full"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "plus": {
+        "candidate": "plus",
+        "votes": {
+          "appeal": "tie",
+          "part": "tie",
+          "front": "tie",
+          "whole": "tie",
+          "polish": "tie",
+          "identity": "tie",
+          "match_part": "tie"
+        },
+        "scores": {
+          "charm": {
+            "base": 1.915,
+            "plus": 1.77
+          },
+          "finish": {
+            "base": 2.96,
+            "plus": 2.93
+          },
+          "likeness": {
+            "base": 2.03,
+            "plus": 2.315
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.02,
+            "plus": 0.0
+          },
+          "light": {
+            "base": 0.02,
+            "plus": 0.025
+          },
+          "break": {
+            "base": 0.005,
+            "plus": 0.005
+          }
+        },
+        "adopt": false,
+        "blocked": [
+          "no_stable_appeal_win"
+        ]
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 4,
+      "input_tokens": 14896,
+      "cached_tokens": 0,
+      "cache_write_tokens": 8452
+    },
+    "call_fingerprints": [
+      "f30b1fb0244e12fac7e18ff1490104d3f98d279af13eabd35dbc65838d519b1e",
+      "919cd528d4531964d613e7397af480f5d8b28ebd57db8c0a663a050d78ab4e53",
+      "226fd6ab24f0231abb31fee4640a6a81d8b150f00b6fca6f4caeba9eb0fdbdf7",
+      "5f4ed57ad26a4c8da0ad7c6a67c7c3e3e9898242857bc0cb38609e28d160b62b"
+    ],
+    "id": "d5935af8e8475f418c7f5ccf568e89488056d1a61179f012caa5587ecd8ee185"
+  },
+  "combined": {
+    "format": "astra-evaluation-1",
+    "study": "c39f57136003d72471f50a2b32301d4e09b0b5f7a2c9243e5e9a52f7589976c5",
+    "model": "gpt-6-luna",
+    "rubric": "astra-character-review-1",
+    "plan_id": "6202789e1337ba51ee3e5419712145ca98c8e5f05c6ac96a7548be0190a1145e",
+    "views": [
+      "front",
+      "left",
+      "right",
+      "full",
+      "profile",
+      "high_r"
+    ],
+    "scale": "0–4",
+    "threshold": 0.55,
+    "results": {
+      "combined": {
+        "candidate": "combined",
+        "votes": {
+          "appeal": "uncertain",
+          "part": "uncertain",
+          "front": "uncertain",
+          "whole": "tie",
+          "polish": "uncertain",
+          "identity": "uncertain",
+          "match_part": "uncertain"
+        },
+        "scores": {
+          "charm": {
+            "base": 2.96,
+            "combined": 2.985
+          },
+          "finish": {
+            "base": 2.59,
+            "combined": 2.93
+          },
+          "likeness": {
+            "base": 2.465,
+            "combined": 2.86
+          }
+        },
+        "issue_probabilities": {
+          "eye": {
+            "base": 0.25,
+            "combined": 0.09
+          },
+          "light": {
+            "base": 0.565,
+            "combined": 0.045
+          },
+          "break": {
+            "base": 0.51,
+            "combined": 0.03
+          }
+        },
+        "adopt": false,
+        "blocked": [
+          "appeal_uncertain",
+          "part_uncertain",
+          "front_uncertain",
+          "polish_uncertain",
+          "identity_uncertain",
+          "match_part_uncertain",
+          "no_stable_appeal_win"
+        ]
+      }
+    },
+    "skip": {},
+    "usage": {
+      "calls": 4,
+      "input_tokens": 19496,
+      "cached_tokens": 0,
+      "cache_write_tokens": 13068
+    },
+    "call_fingerprints": [
+      "99ffd071802e0eb4a708104a39d8f448e0f4d9808ba90d9527544ff63feda556",
+      "b7d5b27380b64716f9d7a5f04559a2dd10a11e1527f72fd98e3d2ab1619a7271",
+      "297c2dccbe2abc4f1659f82cd5eb2191ea7e24557cbef979d4dedd61e6899c45",
+      "d4cdf0e50e1959821a121e8b9563f1b83156097841623db90ebeb13665b11292"
+    ],
+    "id": "73f23fa59a67fc3b5b1ffb58c856a33a0140a540809076725280863e2153cc4c"
+  },
+  "usage": {
+    "input_tokens": 760329,
+    "cached_tokens": 0,
+    "cache_write_tokens": 428696,
+    "calls": 211
+  },
+  "loop": {
+    "format": "astra-refine-1",
+    "live": true,
+    "usage": {
+      "calls": 20,
+      "input_tokens": 75424,
+      "cached_tokens": 0,
+      "cache_write_tokens": 43252
+    },
+    "steps": [
+      {
+        "part": "face",
+        "step": 1,
+        "study": "3513c912239e49cbdc91ed68aecfc59f204958264db094bdea4af315aebbfd3d",
+        "selection": "bright",
+        "action": "rollback",
+        "retained": "base",
+        "recipe_id": "5d25eed08981f37c7374f7181add52780824b49ae76a66769f42f46f700191fb",
+        "report": "01-face/study/index.html"
+      },
+      {
+        "part": "eyes",
+        "step": 2,
+        "study": "2553daa33f46576f6303ce3c356979cc921c08b35579fadff6d12b645d89661f",
+        "selection": null,
+        "action": "keep",
+        "retained": "base",
+        "recipe_id": "5d25eed08981f37c7374f7181add52780824b49ae76a66769f42f46f700191fb",
+        "report": "02-eyes/study/index.html"
+      }
+    ],
+    "champions": {},
+    "initial": "5d25eed08981f37c7374f7181add52780824b49ae76a66769f42f46f700191fb",
+    "final": "5d25eed08981f37c7374f7181add52780824b49ae76a66769f42f46f700191fb"
+  }
+}

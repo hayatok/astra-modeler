@@ -218,6 +218,10 @@ def make(
         _world(scene, style == "studio", frame, row, shots)
         cameras = _cameras(scene, shots, row, frame, objects)
         _set(scene, cameras["turn"], height)
+        if any(row.get("art", {}).get(k, 0) for k in ("far_eye", "chin")):
+            from ..studio.optics import bind_camera
+
+            info["correction"] = bind_camera(scene, objects, row)
         info["cameras"] = {k: o.name for k, o in cameras.items()}
         if motion:
             from .greeting import keyframes
