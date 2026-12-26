@@ -36,6 +36,22 @@ def _source(p, optional=False):
 
 
 def add_commands(commands):
+    studio = commands.add_parser(
+        "studio", help="Compare localized variations with locked cameras and lighting"
+    )
+    _source(studio, optional=True)
+    _output(studio)
+    studio.add_argument("--recipe", type=Path, help="One complete character recipe instead of a .blend")
+    studio.add_argument("--name", default="Lyra")
+    studio.add_argument(
+        "--part", choices=("eyes", "face", "hair", "body", "costume", "detail", "finish"), required=True
+    )
+    studio.add_argument("--plan", type=Path, help="Explicit per-part alternatives (JSON)")
+    studio.add_argument("--strength", type=float, default=1)
+    studio.add_argument("--direction", choices=("both", "plus", "minus", "base"), default="both")
+    studio.add_argument("--views", nargs="+")
+    studio.add_argument("--size", type=int, default=384)
+    studio.add_argument("--samples", type=int, default=6)
     maker = commands.add_parser("character", help="Write an editable character recipe, checks and variants")
     _source(maker, optional=True)
     _output(maker)
@@ -142,10 +158,11 @@ def add_commands(commands):
     _project(draft, required=True)
     _output(draft)
     draft.add_argument("--part", help="One project part, e.g. face. Omit for the entire character")
+    draft.add_argument("--pair-view", type=_view_arg, help="face_pair yaw,pitch (default 45,0)")
     draft.add_argument("--ids", nargs="+", help="Source IDs. Choose one for a single map")
     draft.add_argument(
         "--kind",
-        choices=("normal", "normal_sheet", "turnaround", "without_accessory", "base_layer"),
+        choices=("normal", "normal_sheet", "face_pair", "turnaround", "without_accessory", "base_layer"),
         required=True,
     )
     regions = refs.add_parser(
@@ -157,6 +174,8 @@ def add_commands(commands):
         p = refs.add_parser(key)
         _output(p)
         _project(p, required=key != "init")
+        if key == "check":
+            p.add_argument("--pairs", type=Path, help="Check paired landmarks without approving a panel")
         if key == "pack":
             p.add_argument("--queue", type=Path, required=True, help="Path to requests.json")
             p.add_argument(
@@ -252,7 +271,7 @@ def _reference(args, project, world, out):
         from .surface.briefs import plan
 
         with fresh(out) as folder:
-            record = plan(project, folder, args.kind, args.part, args.ids)
+            record = plan(project, folder, args.kind, args.part, args.ids, args.pair_view)
         return dict(queue=str(out / "requests.json"), **record)
     if op == "regions":
         return regions(args.image.resolve(), out)
@@ -280,6 +299,10 @@ def _reference(args, project, world, out):
     if op == "check":
         with fresh(out) as folder:
             record = consistency(project)
+            if args.pairs:
+                from .studio.refs import assess
+
+                record["pairs"] = assess(project, read(args.pairs))
             dump(folder / "consistency.json", record)
         return record
     if op == "init" and args.subject:
@@ -333,6 +356,11 @@ def execute_command(context, args):
         raise ValueError("Blender did not load the requested source.")
     project = Project.load(getattr(args, "project", None))
     result = {"output": str(out)}
+    if name == "studio":
+        from .studio.session import run
+
+        result.update(run(context, args, out))
+        return result
     if name == "finish":
         from .surface.stage import run
 

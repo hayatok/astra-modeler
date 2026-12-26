@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra • Studio</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:2vw 3vw 5vw;background:#f4f5f7;color:#1a2433;font:15px/1.55 system-ui,sans-serif}header,nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}header{justify-content:space-between}b{font-size:18px}small,a{color:#365963}h1{font:600 clamp(23px,3vw,32px)/1.25 system-ui;margin:6px 0 12px}
+button,select{border:1px solid #cdd7d9;border-radius:9px;padding:.55em .88em;background:white;color:inherit;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:#10817c}button[aria-pressed="true"],.main{background:#125154;color:white;border-color:#125154}nav{padding:12px 0}figure{margin:0;position:relative;min-width:0}main{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;margin-bottom:15px}img{width:100%;aspect-ratio:1;display:block;object-fit:contain;border-radius:13px}figcaption{position:absolute;top:10px;left:10px;background:#162936;color:white;padding:4px 11px;border-radius:7px}
+.over{display:block;max-width:720px;margin-inline:auto;position:relative}.over figure+figure{position:absolute;inset:0}.over figcaption{display:none}
+footer{margin:18px 0;border-top:1px solid #cad3da;padding-top:18px}input{accent-color:#125154;flex:1}#msg{font-weight:600;color:#125154}
+@media(max-width:560px){button,select{font-size:13px}main{gap:5px}figcaption{padding:1px 5px;top:4px;left:4px}}
+</style>
+<header><b>✦ &nbsp;ASTRA &nbsp;/&nbsp; STUDIO</b><span id="title"></span></header>
+<h1>どちらの印象がより魅力的ですか？</h1>
+<div class="row"><select id="pair" aria-label="比較の組"></select><select id="mode" aria-label="表示">
+<option value="side">並べて比較</option><option value="split">スライド</option><option value="fade">重ね合わせ</option><option value="diff">差分</option><option value="blink">交互に表示</option></select><input id="ratio" aria-label="境界と不透明度" type="range" value="50"></div>
+<nav id="angles"></nav>
+<main id="stage"><figure><img id="a" alt="候補 A"><figcaption>A</figcaption></figure><figure id="topLayer"><img id="b" alt="候補 B"><figcaption>B</figcaption></figure></main>
+<div id="vote" class="row"><button data-v="A" class="main">A が好き</button><button data-v="B" class="main">B が好き</button><button data-v="tie">同じくらい</button><button data-v="uncertain">判断を保留</button><button id="reveal">案名を確認</button></div>
+<p id="msg" aria-live="polite"></p>
+<footer><a href="next.md">確認すべき箇所</a><a href="review-template.json" download>レビュー記入用 JSON</a><small>判断は手元の JSON に保存されます。通信や自動適用は行いません。</small></footer>
+<script>
+const review=/*STUDY*/;
+const get=id=>document.getElementById(id), select=get('pair'), stage=get('stage'),layer=get('topLayer'),mode=get('mode'),slider=get('ratio'),msg=get('msg');
+let order,view=review.views[0],loop,flip=false;
+const label={front:'正面',left:'左斜め',right:'右斜め',profile:'横顔',profile_l:'横顔 左',three_l:'−30°',three_r:'+30°',high_l:'左上',high_r:'右上',low_l:'左下',low_r:'右下',eyes:'目元',bare:'髪なし',bare_l:'髪なし 左',bare_r:'髪なし 右',full:'全景',turn:'全景 斜め',back:'背面',torso:'胸元',hem:'裾'};
+get('title').textContent=review.part+'　 /　'+review.study.slice(0,8);
+function render(){
+ for(let i=0;i<2;i++)get(['a','b'][i]).src=(order[i]||order[0])+'/'+view+'.png';
+ for(const btn of get('angles').children)btn.setAttribute('aria-pressed',btn.value===view);
+ clearInterval(loop);const t=mode.value,r=Number(slider.value);
+ slider.disabled=!['fade','split'].includes(t);stage.className=t==='side'&&order.length>1?'':'over';
+ layer.style.cssText='';layer.hidden=order.length===1;
+ if(t==='split')layer.style.clipPath='inset(0 0 0 '+r+'%)';
+ if(t==='fade')layer.style.opacity=r/100;
+ if(t==='diff')layer.style.mixBlendMode='difference';
+ if(t==='blink')loop=setInterval(()=>{flip=!flip;layer.style.opacity=flip?1:0},750);
+}
+function choose(){
+ order=review.ids.length===1?[review.ids[0]]:[review.ids[0],review.ids[Number(select.value)]];
+ if(crypto.getRandomValues(new Uint8Array(1))[0]%2)order.reverse();
+ msg.textContent='';render();
+}
+for (let i=1;i<review.ids.length;i++)select.add(new Option('比較 '+i,i));
+for (const shot of review.views){const btn=document.createElement('button');btn.textContent=label[shot]||shot;btn.value=shot;btn.onclick=()=>{view=shot;render()};get('angles').append(btn)}
+if(review.ids.length===1){get('vote').style.display='none';select.style.display='none';mode.style.display='none';document.querySelector('h1').textContent='部位を多視点で確認';slider.style.display='none'}
+select.onchange=choose;mode.onchange=render;slider.oninput=render;
+get('reveal').onclick=()=>{msg.textContent='A ＝ '+order[0]+'　 B ＝ '+order[1]};
+for(const btn of get('vote').querySelectorAll('[data-v]'))btn.onclick=()=>{
+ const vote={format:'astra-ballot-1',study:review.study,a:order[0],b:order[1],choice:btn.dataset.v};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(vote)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='vote-'+review.study.slice(0,8)+'-'+select.value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);msg.textContent=btn.textContent+'　·　判断をダウンロードしました';
+};
+choose();
+</script>

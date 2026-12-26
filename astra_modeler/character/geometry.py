@@ -121,6 +121,7 @@ class Frame:
     pins: dict = field(default_factory=dict)
     owners: dict = field(default_factory=dict)
     shifts: dict = field(default_factory=dict)
+    lock_edits: dict = field(default_factory=dict)
 
     def child(self, name="", at=(0, 0, 0), rotate=(0, 0, 0), scale=1, basis=None):
         transform = rotation(rotate) if basis is None else np.asarray(basis)
@@ -134,6 +135,7 @@ class Frame:
             self.pins,
             self.owners,
             self.shifts,
+            self.lock_edits,
         )
 
     def world(self, xyz):

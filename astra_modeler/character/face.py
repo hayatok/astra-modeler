@@ -40,6 +40,11 @@ class Sculpt:
         keys(
             params,
             (
+                "iris",
+                "pupil",
+                "glint",
+                "lash",
+                "nose_tint",
                 "jaw",
                 "nose",
                 "eyes",
@@ -67,6 +72,11 @@ class Sculpt:
             from ..surface.field import field
 
             self.normal_fit = field(params["normal_fit"])
+        self.iris = param(params, "iris", 1, 0.78, 1.15)
+        self.pupil = param(params, "pupil", 1, 0.72, 1.21)
+        self.glint = param(params, "glint", 1, 0.44, 1.44)
+        self.lash = param(params, "lash", 1, 0.60, 1.36)
+        self.nose_tint = param(params, "nose_tint", 1, 0, 1.2)
         self.jaw = param(params, "jaw", 1, 0.82, 1.14)
         self.width = param(params, "width", 1, 0.90, 1.12)
         self.nose = param(params, "nose", 1, 0.5, 1.5)
@@ -146,7 +156,7 @@ class Sculpt:
             * (
                 0.58 * bell(u, z, 0.207, -0.095, 0.095, 0.062)
                 + 0.17 * bell(u, z, 0.192, -0.067, 0.107, 0.093)
-                + 0.51 * bell(x, z, 0, -0.153, 0.039, 0.042)
+                + 0.51 * self.nose_tint * bell(x, z, 0, -0.153, 0.039, 0.042)
                 + 0.13 * bell(u, z, 0, -0.171, 0.053, 0.014)
             ),
         )
@@ -157,7 +167,7 @@ class Sculpt:
             * (
                 0.21 * bell(u, z, self.ex, 0.07, 0.106, 0.066)
                 + 0.24 * bell(u, z, 0.265, 0.046, 0.073, 0.069)
-                + 0.25 * bell(x, z, 0, -0.172, 0.033, 0.016)
+                + 0.25 * self.nose_tint * bell(x, z, 0, -0.172, 0.033, 0.016)
             ),
         )
         lip = z - self.height(x)
@@ -335,7 +345,7 @@ class Sculpt:
         white = mix(white, g.color("brow"), shade)
         self.lens(g, "Sclera", "sclera", x, z, 0, white)
         cx, cz = self.iris_center(side)
-        radius = 0.0595 * self.size
+        radius = 0.0595 * self.size * self.iris
         a = angles(g.q(72, 144))[None, :]
         r = np.linspace(1, 0, g.q(26, 43))[:, None]
         u = r * np.cos(a)
@@ -356,7 +366,7 @@ class Sculpt:
         )
         color = mix(color, g.color("pupil"), 0.91 * np.clip((r - 0.82) / 0.155, 0, 1) ** 1.35)
         pupil = np.sqrt((u * 1.31) ** 2 + (v - 0.095) ** 2)
-        color = mix(color, g.color("pupil"), np.clip((0.577 - pupil) * 16, 0, 1))
+        color = mix(color, g.color("pupil"), np.clip((0.577 * self.pupil - pupil) * 16, 0, 1))
         if self.look == "star":
             color = mix(
                 color,
@@ -388,7 +398,7 @@ class Sculpt:
             pz = cz + dz * radius
             # Keep highlights under the upper eyelid when the eye is narrowed.
             low, top = self.bounds((px - self.ex) / self.rx)
-            rr = radius * size * min(1.0, self.openness + 0.2)
+            rr = radius * size * self.glint * min(1.0, self.openness + 0.2)
             pz = np.clip(pz, low + rr * 1.3, top - rr * 1.25)
             py = self.dome(px, pz) - 0.003
             g.oval("Light" + str(i + 1), "glint", [px, py, pz], [rr * 0.95, rr * 0.77, rr * 1.12], n=14)
@@ -402,6 +412,7 @@ class Sculpt:
         w = (0.0071 + 0.0103 * (u + 1) / 2) * np.minimum(1, np.sin(a) ** 0.6 * 2.8)
         w[0] = 0.0003
         w[-1] = 0.003
+        w *= self.lash
         self.line(g, "Upper", "ink", x, upper + 0.34 * w, w, w * 0.90, offset=0.0028)
         self.line(
             g,
@@ -420,7 +431,7 @@ class Sculpt:
             x0 = self.ex + u0 * self.rx
             x = x0 + dx * t * (self.size * self.width)
             zz = z + 0.004 + dz * t**2 + 0.002 * np.sin(4 * t)
-            w = s * (1 - t**1.65) * (0.95 + 0.04 * np.sin(4 * t))
+            w = self.lash * s * (1 - t**1.65) * (0.95 + 0.04 * np.sin(4 * t))
             self.line(g, "Lash" + str(i + 1), "ink", x, zz, w, 0.72 * w, offset=0.003)
         for i, u0 in enumerate((0.39, 0.60, 0.76)):
             z, _ = self.bounds(u0)

@@ -211,6 +211,8 @@ class Project:
     @classmethod
     def measurable(cls, ref):
         """Use the same gate for marker consistency and image-to-mesh comparisons."""
+        if ref.get("kind") == "face_pair" and not ref.get("crop"):
+            return False
         if ref.get("kind") in ("normal", "normal_sheet"):
             return False
         if cls.status(ref) != "accepted":

@@ -45,6 +45,7 @@ def layout(spec):
             "palette",
             "style",
             "profiles",
+            "art",
             *COMPONENTS[kind],
         ),
         ("name",),
@@ -85,6 +86,10 @@ def layout(spec):
         from .profiles import apply
 
         apply(g, spec["profiles"])
+    if "art" in spec:
+        from ..studio.design import sculpt
+
+        sculpt(g, spec)
     if kind in ("portrait", "figure"):
         from .drape import clear
         from .pose import pose
@@ -230,7 +235,9 @@ def _revision(row, context):
     spec = stored["recipe"].copy()
     # Only shape controls are unlocked. The origin, palette and assembly type are invariant.
     fields = COMPONENTS[spec.get("part", "head")]
-    keys(row, ("name", "update", "profiles", *fields), ("name",), "character revision")
+    keys(row, ("name", "update", "profiles", "art", *fields), ("name",), "character revision")
+    if "art" in row:
+        spec["art"] = row["art"]
     if "profiles" in row:
         spec["profiles"] = row["profiles"]
     for k in fields:

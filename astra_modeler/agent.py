@@ -166,7 +166,12 @@ def main(argv):
     ]
     try:
         proc = subprocess.run(
-            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace"
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            errors="replace",
+            env={k: v for k, v in os.environ.items() if not k.upper().startswith("OPENAI_")},
         )
     except FileNotFoundError:
         raise SystemExit("Blender not found. Set BLENDER to its executable path.")

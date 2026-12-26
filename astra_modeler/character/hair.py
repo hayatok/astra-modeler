@@ -24,6 +24,26 @@ def lock(
     fit=True,
 ):
     rows = np.array(rows, dtype=float)
+    key = (g.prefix + name).removeprefix("Hair.")
+    edit = g.lock_edits.get(key, {})
+    if edit:
+        from ..studio.design import style_lock
+
+        rows, twist, fork = style_lock(rows, twist, edit)
+        if fork is not None:
+            lock(
+                g,
+                name + "Fork",
+                fork,
+                axis=axis,
+                depth=depth,
+                grooves=3,
+                shine=shine,
+                tint=tint * 1.08,
+                accent=True,
+                role=role,
+                fit=fit,
+            )
     n = g.q(14, 26) if accent else g.q(28, 56)
     n = max(n, grooves * 4)
     steps = g.q(4, 7)
@@ -493,7 +513,21 @@ def fall(g, length, wave, shine, style):
 def hair(g, spec):
     keys(
         spec,
-        ("style", "length", "wave", "part", "bangs", "sweep", "shine", "tuft", "stars", "width", "guides"),
+        (
+            "style",
+            "length",
+            "wave",
+            "part",
+            "bangs",
+            "sweep",
+            "shine",
+            "tuft",
+            "stars",
+            "width",
+            "guides",
+            "locks",
+            "star_size",
+        ),
         location="hair",
     )
     boolean_flags(spec, "stars", "tuft")
@@ -505,6 +539,14 @@ def hair(g, spec):
     wave = param(spec, "wave", 0.68 if short else 1, 0.0, 1.40)
     shine = param(spec, "shine", 0.68, 0, 1)
     g = g.child(scale=[param(spec, "width", 1, 0.91, 1.12), 1, 1])
+    edits = spec.get("locks", {})
+    if (
+        not isinstance(edits, dict)
+        or len(edits) > 64
+        or any(not isinstance(v, dict) or not v or k.endswith("Fork") for k, v in edits.items())
+    ):
+        raise ValueError("Use up to 64 named lock edits")
+    g.lock_edits.update(edits)
     cap(g)
     fall(g, length, wave, shine, style)
     for i, s in enumerate(np.linspace(-1, 1, 7)):
@@ -556,9 +598,10 @@ def hair(g, spec):
             grooves=3,
             accent=True,
         )
+    size = param(spec, "star_size", 1, 0.64, 1.45)
     if spec.get("stars", True):
-        star(g, "Star", [-0.377, -0.474, 0.439], 0.081, -7, basis=rotation([-11, 0, -30]))
-        star(g, "Starlet", [-0.443, -0.413, 0.323], 0.051, 29, basis=rotation([-10, 0, -33]))
+        star(g, "Star", [-0.377, -0.474, 0.439], 0.081 * size, -7, basis=rotation([-11, 0, -30]))
+        star(g, "Starlet", [-0.443, -0.413, 0.323], 0.051 * size, 29, basis=rotation([-10, 0, -33]))
         g.cord("Pin", "gold", [[-0.377, -0.474, 0.439], [-0.351, -0.310, 0.436]], 0.015)
         g.cord("Pinlet", "gold", [[-0.443, -0.413, 0.323], [-0.401, -0.237, 0.326]], 0.011)
     extra = spec.get("guides", [])
@@ -566,3 +609,6 @@ def hair(g, spec):
         raise ValueError("Use an array of at most 32 custom locks")
     for i, h in enumerate(extra):
         guide(g.child(f"Custom{i + 1:02d}"), h)
+    for key in edits:
+        if g.prefix + key + ".Root" not in g.pins:
+            raise ValueError("Unknown hair lock: " + key)

@@ -4,12 +4,14 @@
 from ..projection import angles
 from ..spec import integer
 
-KINDS = ("turnaround", "without_accessory", "base_layer", "normal", "normal_sheet")
+KINDS = ("turnaround", "without_accessory", "base_layer", "normal", "normal_sheet", "face_pair")
 NORMALS = ("normal", "normal_sheet")
 
 
 def isolated(kind, part):
-    return kind in ("isolated", "construction") or (kind in ("turnaround", *NORMALS) and bool(part))
+    return kind in ("isolated", "construction") or (
+        kind in ("turnaround", "face_pair", *NORMALS) and bool(part)
+    )
 
 
 def prompt(project, part, kind, view, origin):
@@ -19,6 +21,19 @@ def prompt(project, part, kind, view, origin):
     label = project.label(part) if part else name
     en = project.data.get("language") == "en"
     lead = f"Use the attached design of {name}. " if en else f"添付した「{name}」の設定画を基準にする。"
+    if kind == "face_pair":
+        yaw, pitch, _ = angles(view)
+        if part != "face":
+            raise ValueError("Use --part face for a matched face pair")
+        return lead + (
+            f"Draw two aligned orthographic head close-ups in equal side-by-side panels at yaw {yaw:g} degrees (camera right positive), elevation {pitch:g}. "
+            "Use the original close-up for facial features. On the left show the complete head. On the right hide only the hair and head ornaments to reveal the cheek, lids and ears. "
+            "Keep the pupils, mouth corners, chin, lighting, head scale and expression fixed. Include the whole head with a plain white margin. No text or guides."
+            if en
+            else f"正投影で方位{yaw:g}度（正はカメラが右）、仰角{pitch:g}度。頭部の拡大図を同じ幅で左右に2枚並べる。目と表情は元の顔のアップを優先。"
+            "左は髪と飾り込みの完成像。右は髪と頭飾りだけを隠して頬、まぶた、耳を見せる。両方で瞳、口角、あご先の位置、光、縮尺、表情を一致させる。"
+            "頭全体を収めて白い余白を残し、注釈や補助線を入れない。"
+        )
     if kind == "base_layer":
         layer = (
             "Show a simplified, fully clothed construction mannequin in a plain opaque fitted long-sleeved exercise suit covering neck to ankles, with a smooth cap. Match the original height, pose, arms, wrists, knees and feet. "
@@ -86,7 +101,7 @@ def prompt(project, part, kind, view, origin):
     return lead + layer + camera + manner + end
 
 
-def plan(project, out, kind, part=None, ids=None):
+def plan(project, out, kind, part=None, ids=None, pair_view=None):
     from .. import requests
 
     if kind not in KINDS or (part and part not in project.parts):
@@ -102,7 +117,11 @@ def plan(project, out, kind, part=None, ids=None):
     refs = [r for r in project.refs if r["id"] in selected]
     if any(project.scope(r) and part not in project.scope(r) for r in refs):
         raise ValueError("The selected panel is scoped to another component")
-    if kind == "normal":
+    if pair_view is not None and kind != "face_pair":
+        raise ValueError("--pair-view is only for face_pair")
+    if kind == "face_pair":
+        view = pair_view if pair_view is not None else dict(yaw=45, pitch=0)
+    elif kind == "normal":
         view = refs[0].get("view", "front")
     else:
         view = "front"
@@ -123,6 +142,12 @@ def plan(project, out, kind, part=None, ids=None):
             else "同じ高さの幅と奥行きを対応させます。先に3方向の姿勢の一致を確認してください。"
         )
     )
+    if kind == "face_pair":
+        reason = (
+            "Compare corresponding face markers before using either panel."
+            if en
+            else "顔の対応点を照合し、前髪に隠れる形を確認します。"
+        )
     item = requests.request(project, part, kind, view, reason, priority, origin)
     pending = {r.get("request") for r in project.refs if project.status(r) == "pending"}
     same = [r for r in project.data["requests"] if r.get("kind") == kind and r.get("part") == part]

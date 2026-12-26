@@ -65,6 +65,10 @@ def _draw(row, frame, expression):
         names = [n for n in names if any(fnmatchcase(k, n) for k in g.pieces)]
         if names:
             profiles.apply(g, [dict(rule, match=names)])
+    if "art" in row:
+        from ..studio.design import sculpt
+
+        sculpt(g, row, face_only=True)
     pose.pose(g, row)
     return g.pieces
 
