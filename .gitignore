@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.blend[0-9]*
+*.blend@
+/work/
+/frames/
+/build/
+/study/
+/stage/
+/AstraViews/
+/dist/*-Kit.zip
+/.agents/skills/astra-modeler/
+.DS_Store
+Thumbs.db
