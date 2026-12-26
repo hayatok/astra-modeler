@@ -39,7 +39,7 @@ def png(path, expected=None, size=None):
     w, h = [int.from_bytes(data[i : i + 4], "big") for i in (16, 20)]
     if not (1 <= w <= 8192 and 1 <= h <= 8192 and w * h <= 24000000) or (size and (w != size or h != size)):
         raise ValueError("Unexpected image dimensions")
-    if expected and hashlib.sha256(data).hexdigest() != expected:
+    if expected is not None and hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("Image changed")
     return data
 

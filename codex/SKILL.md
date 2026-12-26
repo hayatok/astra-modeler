@@ -3,7 +3,7 @@ name: astra-modeler
 description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, original and supplemental drawings, request briefs, fit checks, cel materials, expressions and rigged pose tests. Use for Astra projects and Astra image briefs.
 ---
 
-# Astra Modeler 0.4.0
+# Astra Modeler 0.5.0
 
 Set AGENT to the absolute path of `scripts/astra_modeler/agent.py` next to this skill. The JSON recipes in the sibling `demo` directory and the illustrated workflow in `QUICKSTART.md` and `MANUAL-ja.md` use the same CLI. Use normal Python 3 with Blender 4.3+ on PATH or set BLENDER to its executable. The CLI runs a separate local Blender with automatic script execution disabled. The user's open session and unsaved state are separate.
 
@@ -14,6 +14,8 @@ Keep the source, references and previous results intact. Use trusted files, a ne
 Read `scripts/astra_modeler/STUDIO-ja.md`. Prioritize a face close-up for eyelids, eyes, expression and cheek contours. Use full views for proportions, attachments and palette. Keep generated sheets secondary. Check proposed matching panels with `reference check --pairs` and request a `face_pair` when hair hides the form. First review the bare sculpt and both obliques. Preserve the best frontal view separately. Disable optional view-dependent corrections for validation.
 
 Run `studio --recipe recipe.json --part hair --views front left right full high_r low_l bare_r -o study` or use the saved editable .blend and --name. Keep pose, lighting and camera fixed. Review index.html blind before inspecting next.md. Record observed angle, actual evidence, symptom, cause hypothesis, proposed local fix and protected area in a copy of review-template.json. Check character appeal first and original likeness separately. Preserve the original on a tie or doubt. Never equate geometric visibility or a model preference with a human vote. After selecting a passing recipe, build a copy with --require-pass and re-open it in Blender. Check held-out views and any expressions on the saved file.
+
+For optional image judgments read `scripts/astra_modeler/DECISIONS-ja.md`. Run `judge study --reference original.png -o plan` first. Use --live only within authorized image sharing and API spending scope, with a small --max-calls and the reported --expect plan ID. Keep credentials out of command arguments, reports, Blender and version control. Inspect both orders in evaluation.json and keep the unsigned recommendation separate from actual human preferences. If comparison is inconclusive, use a matched --detail crop when useful. A crop win alone cannot select a candidate.
 
 ## Surface fitting and presentation
 

@@ -148,8 +148,32 @@ def run(args):
     return result
 
 
+def external(args):
+    # The API client only runs in system Python. No bpy imports or API key in a Blender process.
+    root = Path(__file__).resolve().parent
+    spec = importlib.util.spec_from_file_location("_astra_client", root / "__init__.py")
+    package = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = package
+    spec.loader.exec_module(package)
+    from _astra_client.studio import judge
+
+    return judge.run(args)
+
+
 def main(argv):
     args = arguments(argv)
+    if args.command in ("judge",):
+        try:
+            print(json.dumps(external(args), ensure_ascii=False, indent=2, allow_nan=False))
+            return 0
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError, IndexError) as exc:
+            message = (
+                str(exc)
+                if isinstance(exc, (OSError, RuntimeError, ValueError))
+                else "Inconsistent review data"
+            )
+            print("Astra: " + message, file=sys.stderr)
+            return 1
     cmd = [os.environ.get("BLENDER", "blender"), "--background", "--factory-startup", "--disable-autoexec"]
     if getattr(args, "blend", None) is not None:
         if not args.blend.is_file():

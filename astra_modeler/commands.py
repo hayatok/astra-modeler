@@ -35,7 +35,36 @@ def _source(p, optional=False):
         p.add_argument("blend", type=Path, help="Local source .blend (read only)")
 
 
+def _decisions(p):
+    p.add_argument(
+        "--reference",
+        action="append",
+        type=Path,
+        default=[],
+        help="Original PNG to compare for identity (up to two). Never sent for the appeal questions.",
+    )
+    p.add_argument(
+        "--live", action="store_true", help="Send selected images to OpenAI Decisions. Uses API credit."
+    )
+    p.add_argument("--env-file", type=Path, help="Read OPENAI_API_KEY only from this file, never source it")
+    p.add_argument("--max-calls", type=int, default=8, help="Hard request limit")
+    p.add_argument("--threshold", type=float, default=0.55, help="Minimum confidence in both orders")
+
+
 def add_commands(commands):
+    judge = commands.add_parser("judge", help="Plan a blind comparison. No network without --live.")
+    judge.add_argument("study", type=Path)
+    _output(judge)
+    _decisions(judge)
+    judge.add_argument(
+        "--detail",
+        nargs=5,
+        metavar=("VIEW", "X", "Y", "W", "H"),
+        help="Review only one matched local region. No automatic acceptance.",
+    )
+    judge.add_argument("--ids", nargs="+", help="Specific alternatives to compare to base")
+    judge.add_argument("--views", nargs="+", help="Select presentation frames")
+    judge.add_argument("--expect", help="Optional plan ID to lock the submission to a dry run")
     studio = commands.add_parser(
         "studio", help="Compare localized variations with locked cameras and lighting"
     )

@@ -199,6 +199,9 @@ class Sculpt:
         g.rings("Head", "skin", grid, colors=self.tint)
         points, faces = _join_rings(grid[(z[:, 0] >= -0.20) & (z[:, 0] <= 0)], False, False)
         self.cheeks = BVHTree.FromPolygons(points.tolist(), faces)
+        if g.quality == "draft":
+            points, faces = _join_rings(grid[(z[:, 0] >= -0.36) & (z[:, 0] <= -0.16)], False, False)
+            self.lower_face = BVHTree.FromPolygons(points.tolist(), faces)
 
     def line(self, g, name, role, x, z, width, depth=None, offset=0.002, y=None):
         x, z = np.broadcast_arrays(x, z)
@@ -237,14 +240,14 @@ class Sculpt:
         z = self.height(x)
         w = 0.0038 * (1 - 0.27 * t * t) * np.minimum(1, np.sqrt(np.maximum(0, (1 - abs(t)) * 18)))
         self.line(g, "Mouth", "mouth", x, z, w, offset=0.0017)
+        # Sample the actual low-poly skin. The analytic lip can sit above a draft triangle.
+        lx = 0.019 + t * 0.013
+        lz = self.lip_z - 0.019 + t * 0.001
+        surface = None
+        if g.quality == "draft":
+            surface = [self.lower_face.ray_cast((a, -1.0, b), (0, 1, 0))[0][1] for a, b in zip(lx, lz)]
         self.line(
-            g,
-            "LipLight",
-            "glint",
-            0.019 + t * 0.013,
-            self.lip_z - 0.019 + t * 0.001,
-            0.00185 * (1 - t**2),
-            offset=0.0011,
+            g, "LipLight", "glint", lx, lz, 0.00185 * (1 - t**2), offset=g.q(0.00057, 0.0011), y=surface
         )
         self.line(
             g,
@@ -401,7 +404,10 @@ class Sculpt:
             rr = radius * size * self.glint * min(1.0, self.openness + 0.2)
             pz = np.clip(pz, low + rr * 1.3, top - rr * 1.25)
             py = self.dome(px, pz) - 0.003
-            g.oval("Light" + str(i + 1), "glint", [px, py, pz], [rr * 0.95, rr * 0.77, rr * 1.12], n=14)
+            # Keep the front highlight fixed while extending tiny glints into the iris.
+            depth = max(0.0013, rr * 0.77)
+            py += depth - rr * 0.77
+            g.oval("Light" + str(i + 1), "glint", [px, py, pz], [rr * 0.95, depth, rr * 1.12], n=14)
         self.lids(g)
 
     def lids(self, g):

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare new construction recipes in temporary scenes and publish an immutable review set."""
 
+import json
 from contextlib import contextmanager
 from uuid import uuid4
 
@@ -45,9 +46,13 @@ def temporary(context):
 
 def inspect(context, row, pins):
     world = World(context, Project(project(row)), paint=False)
-    checks = {k: v["status"] for k, v in evaluate(world).items()}
+    result = evaluate(world)
+    checks = {k: v["status"] for k, v in result.items()}
+    # Retain concrete evidence such as detached objects and occluders for failed checks.
+    failures = {k: v for k, v in result.items() if v["status"] != "pass"}
     return dict(
         checks=checks,
+        failures=failures,
         visibility=optics.visibility(world, row, size=768),
         contours=contours.inspect(world, row, pins),
     )
@@ -87,6 +92,12 @@ def build_one(context, choice, folder, views, size, samples):
             _, records = construct(context, txn, [row])
             txn.commit()
         assessment = inspect(context, row, records[0]["pins"])
+        if assessment["failures"]:
+            assessment["failures"] = json.loads(
+                json.dumps(assessment["failures"], allow_nan=False).replace(
+                    row["name"] + ".", recipe["name"] + "."
+                )
+            )
         frames, correction = images(context, row, views, size, samples, folder)
     dump(folder / "inspection.json", assessment)
     passed = bool(assessment["checks"]) and set(assessment["checks"].values()) == {"pass"}

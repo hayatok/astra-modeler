@@ -34,6 +34,10 @@ def write_guide(folder, study):
             if bad
             else f"- 形状検査は{len(report['checks'])}項目すべて合格。"
         ]
+        contact = report.get("failures", {}).get("assembly", {})
+        for island in contact.get("details", [])[1:6]:
+            names = [name.split(".", 1)[-1] for name in island["objects"][:5]]
+            lines.append("- 主な形状から離れているグループを確認する。対象は " + "、".join(names) + "。")
         for v in report["visibility"]:
             if v["status"] == "review":
                 block = max(v["blocked"], key=v["blocked"].get, default="未特定")

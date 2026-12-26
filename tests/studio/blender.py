@@ -174,6 +174,28 @@ class Native(unittest.TestCase):
         with self.assertRaises(ValueError):
             records.Study(self.out)
 
+    def test_small_paint_stays_connected(self):
+        full = read(ROOT / "examples/studio/lyra.json")["character"][0]
+        row = {k: full[k] for k in ("name", "style", "face", "hair")}
+        row.update(part="head", quality="draft")
+        row["face"].update(
+            eyes=0.82,
+            openness=0.62,
+            iris=0.84,
+            pupil=0.77,
+            glint=0.45,
+            lash=1.29,
+            gaze=[0.65, -0.75],
+            brow=-0.92,
+        )
+        build(row)
+        _, stored = session.read_character(C, row["name"])
+        result = session.inspect(C, row, stored["pins"])
+        self.assertEqual(result["checks"]["assembly"], "pass")
+        # Narrowing the lid too far is still caught by the independent iris gate.
+        self.assertEqual(result["checks"]["eye_R"], "fail")
+        self.assertIn("eye_R", result["failures"])
+
     def test_blender_guards(self):
         row = recipe(part="face", quality="draft")
         build(row)
