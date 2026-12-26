@@ -229,7 +229,11 @@ class Dependencies(unittest.TestCase):
             optional[key] = self.root / (key + ".json")
             atomic(optional[key], {})
         paths = watch.sources(self.project, guide=self.guide, **optional)
-        self.assertEqual(set(paths), {self.root / n for n in expected} | set(optional.values()))
+        # An OS may expose the temp root as /var or a Windows 8.3 alias.
+        # Project.asset resolves its inputs, while explicit plan paths retain that alias.
+        files = {self.root / n for n in expected} | set(optional.values())
+        self.assertEqual(len(paths), len(files))
+        self.assertEqual({p.resolve(strict=True) for p in paths}, {p.resolve(strict=True) for p in files})
         inputs = watch.Inputs(paths)
         (self.root / "unused.png").unlink()
         self.assertFalse(inputs.difference(verify=True))
