@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "hands": "*integrated fingers and palm",
+    "nails": "*nail plate"
+  },
+  "checks": [
+    {
+      "id": "sides",
+      "kind": "pairs",
+      "target": "@nails",
+      "count": 5,
+      "tolerance": 0.005
+    },
+    {
+      "id": "attachment",
+      "kind": "mounts",
+      "target": "@nails",
+      "supports": "@hands",
+      "count": 5
+    }
+  ]
+}

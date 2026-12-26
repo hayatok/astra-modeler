@@ -1,0 +1,50 @@
+{
+  "front": {
+    "blend": "1c7f393c43b69287ca53f3707aef204b816a7e26d1745bf5b7e4be6582dcfc2d",
+    "camera": "eab3fff32b880c5ea5f2837bf98bd79de88a72279fb2c6962465d433d8dd76eb",
+    "height": 1024,
+    "samples": 12,
+    "seed": 124,
+    "bpy": "5.2.6 LTS",
+    "view": [
+      0,
+      0,
+      10.24,
+      4.9,
+      400
+    ],
+    "png": "2ff6b295635be440f826a44d289fc07627618de0b9fac7624e73d6beefd95c3b"
+  },
+  "side": {
+    "blend": "1c7f393c43b69287ca53f3707aef204b816a7e26d1745bf5b7e4be6582dcfc2d",
+    "camera": "eab3fff32b880c5ea5f2837bf98bd79de88a72279fb2c6962465d433d8dd76eb",
+    "height": 1024,
+    "samples": 12,
+    "seed": 124,
+    "bpy": "5.2.6 LTS",
+    "view": [
+      90,
+      0,
+      10.24,
+      4.9,
+      400
+    ],
+    "png": "f6731e0f027decf4d99a54fd2e4f2a33d6baca6b621a1336e0d6a9513bab111a"
+  },
+  "portrait": {
+    "blend": "1c7f393c43b69287ca53f3707aef204b816a7e26d1745bf5b7e4be6582dcfc2d",
+    "camera": "eab3fff32b880c5ea5f2837bf98bd79de88a72279fb2c6962465d433d8dd76eb",
+    "height": 1024,
+    "samples": 12,
+    "seed": 124,
+    "bpy": "5.2.6 LTS",
+    "view": [
+      0,
+      0,
+      2.6947368421052635,
+      8.63,
+      792
+    ],
+    "png": "4d25d0361308a31dc5ddaeaa87746526423c7310a706eb88ee74857426bdd516"
+  }
+}

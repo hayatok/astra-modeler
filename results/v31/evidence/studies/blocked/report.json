@@ -1,0 +1,117 @@
+{
+  "format": "astra-study-1",
+  "name": "Lyra",
+  "existing": false,
+  "guide": "d44684a495eb6a1a3a500d50e29e8ac1fd6d0b2d1740aec67038c0deb7782e7a",
+  "sections": {
+    "skirt": {
+      "id": "skirt",
+      "part": "skirt",
+      "views": {
+        "front": {
+          "id": "aux-normal_sheet",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "a956c7825bae75b71ca7f1a7fd850a7063f5c3aa8c3b291f9b4431ff90ae4878",
+          "dimensions": [
+            610,
+            887
+          ],
+          "crop": [
+            0,
+            0,
+            610,
+            887
+          ],
+          "axis": 386.0,
+          "baseline": 866.0,
+          "scale": 86.2,
+          "vertical_scale": 86.2,
+          "bridge": 4
+        },
+        "side": {
+          "id": "aux-normal_sheet",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "a956c7825bae75b71ca7f1a7fd850a7063f5c3aa8c3b291f9b4431ff90ae4878",
+          "dimensions": [
+            530,
+            887
+          ],
+          "crop": [
+            610,
+            0,
+            530,
+            887
+          ],
+          "axis": 275.0,
+          "baseline": 866.0,
+          "scale": 86.2,
+          "vertical_scale": 86.2,
+          "bridge": 4
+        },
+        "back": {
+          "id": "aux-normal_sheet",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "a956c7825bae75b71ca7f1a7fd850a7063f5c3aa8c3b291f9b4431ff90ae4878",
+          "dimensions": [
+            634,
+            887
+          ],
+          "crop": [
+            1140,
+            0,
+            634,
+            887
+          ],
+          "axis": 248.0,
+          "baseline": 866.0,
+          "scale": 86.2,
+          "vertical_scale": 86.2,
+          "bridge": 4
+        }
+      },
+      "total": 202,
+      "measured": 183,
+      "rejected": 19,
+      "jump_rows": 15,
+      "disagreement_rows": 10,
+      "missing": [
+        [
+          5.817865429234338,
+          5.852668213457076
+        ],
+        [
+          6.189095127610209,
+          6.2122969837587005
+        ],
+        [
+          6.3631090487238975,
+          6.421113689095128
+        ],
+        [
+          6.571925754060325,
+          6.629930394431554
+        ]
+      ],
+      "blocked": true,
+      "status": "check_occlusion",
+      "fit_lining": false,
+      "median_rear_error": 0.004762012744053114,
+      "request": {
+        "kind": "normal_sheet",
+        "part": "skirt",
+        "reason": "A long missing band, an edge jump or inconsistent views. Isolate the component and review the crops."
+      }
+    }
+  },
+  "proposed": false,
+  "blocked": true,
+  "next": {
+    "status": "suggested",
+    "suggestions": [
+      "ref-d4d1f9a3bfb055"
+    ]
+  }
+}

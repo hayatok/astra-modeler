@@ -1,0 +1,26 @@
+{
+  "file": "Astra-0.3.1-Lyra.mp4",
+  "bytes": 1553683,
+  "sha256": "077985f02a54b67bc13a7fafeb1824890c1f10042f31bb1a0c237acfba6215df",
+  "frames": 96,
+  "silent": true,
+  "duration_s": 4.0,
+  "width": 720,
+  "height": 1080,
+  "fps": "24/1",
+  "pixel_format": "yuv420p",
+  "colorspace": "bt709",
+  "transfer": "iec61966-2-1",
+  "color_range": "tv",
+  "codec": "h264",
+  "unique_thumbnails": 96,
+  "luma_change": {
+    "seam": 0.43258101851851855,
+    "median": 1.0473251028806585,
+    "largest": 2.103877314814815
+  },
+  "ssim_vs_png": {
+    "average": 0.9967698958333333,
+    "minimum": 0.996159
+  }
+}

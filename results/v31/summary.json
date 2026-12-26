@@ -1,0 +1,384 @@
+{
+  "format": "astra-surface-study-1",
+  "reference": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+  "post": {
+    "post": "https://x.com/gamemangaanime/status/2135703201211146331",
+    "author": "@gamemangaanime",
+    "published": "2026-12-23T11:44:57Z",
+    "duration": 55.5,
+    "fps": 60,
+    "frames": 3330,
+    "size": [
+      1080,
+      1440
+    ],
+    "bytes": 30207819,
+    "sha256": "cb4da78df45921315273d51eed10b086885535822f8474504d25c2c0b44c5b47"
+  },
+  "conditions": {
+    "start": {
+      "body_iou": 0.8174968322461101,
+      "front_iou": 0.859317684743486,
+      "side_iou": 0.7756759797487343,
+      "head_iou": 0.8390380292442032,
+      "portrait_f1_8px": 0.8565954790424348,
+      "non_anchor_rows": {
+        "head": {
+          "rows": 22,
+          "samples": 22,
+          "rms_px": 3.7617432472770154
+        },
+        "skirt": {
+          "rows": 135,
+          "samples": 540,
+          "rms_px": 8.39585143652727
+        }
+      }
+    },
+    "maps": {
+      "body_iou": 0.8277446047883942,
+      "front_iou": 0.8746468384580839,
+      "side_iou": 0.7808423711187045,
+      "head_iou": 0.8384694129851759,
+      "portrait_f1_8px": 0.8577094397231009,
+      "non_anchor_rows": {
+        "head": {
+          "rows": 22,
+          "samples": 22,
+          "rms_px": 3.949315643761678
+        },
+        "skirt": {
+          "rows": 135,
+          "samples": 540,
+          "rms_px": 5.413499181791113
+        }
+      }
+    },
+    "edges": {
+      "body_iou": 0.8331888967531347,
+      "front_iou": 0.8765972774102809,
+      "side_iou": 0.7897805160959884,
+      "head_iou": 0.8403968352252391,
+      "portrait_f1_8px": 0.8577476573636356,
+      "non_anchor_rows": {
+        "head": {
+          "rows": 22,
+          "samples": 22,
+          "rms_px": 2.730519728489123
+        },
+        "skirt": {
+          "rows": 135,
+          "samples": 540,
+          "rms_px": 0.9267136748344448
+        }
+      }
+    },
+    "both": {
+      "body_iou": 0.8340401643153763,
+      "front_iou": 0.8787951518060723,
+      "side_iou": 0.7892851768246802,
+      "head_iou": 0.839942657213679,
+      "portrait_f1_8px": 0.8598513443408883,
+      "non_anchor_rows": {
+        "head": {
+          "rows": 22,
+          "samples": 22,
+          "rms_px": 2.5498761988247822
+        },
+        "skirt": {
+          "rows": 135,
+          "samples": 540,
+          "rms_px": 0.7580408855605797
+        }
+      }
+    },
+    "tailored": {
+      "body_iou": 0.9139720334649248,
+      "front_iou": 0.9246212961773397,
+      "side_iou": 0.9033227707525099,
+      "head_iou": 0.8962888880593307,
+      "portrait_f1_8px": 0.8622347006313066
+    },
+    "final": {
+      "body_iou": 0.9146381039312845,
+      "front_iou": 0.9243036024786734,
+      "side_iou": 0.9049726053838958,
+      "head_iou": 0.8958037745262089,
+      "portrait_f1_8px": 0.8618357218186179
+    }
+  },
+  "deltas": {
+    "maps_over_edges": {
+      "body_iou_pp": 0.0851267562241631,
+      "front_iou_pp": 0.21978743957913327,
+      "side_iou_pp": -0.04953392713081817,
+      "head_iou_pp": -0.04541780115601135,
+      "portrait_f1_8px_pp": 0.21036869772527167,
+      "head_rms_relative_reduction": 0.06615719629474937,
+      "skirt_rms_relative_reduction": 0.18201176248316187
+    },
+    "over_starter": {
+      "body_iou_pp": 1.654333206926617,
+      "front_iou_pp": 1.947746706258624,
+      "side_iou_pp": 1.360919707594599,
+      "head_iou_pp": 0.09046279694757686,
+      "portrait_f1_8px_pp": 0.3255865298453453,
+      "head_rms_relative_reduction": 0.3221557051586278,
+      "skirt_rms_relative_reduction": 0.909712446522979
+    },
+    "over_tailored": {
+      "body_iou_pp": 0.06660704663596917,
+      "front_iou_pp": -0.031769369866629926,
+      "side_iou_pp": 0.16498346313859047,
+      "head_iou_pp": -0.048511353312186145,
+      "portrait_f1_8px_pp": -0.03989788126886884
+    }
+  },
+  "synthetic": {
+    "views": {
+      "low": {
+        "35": {
+          "rays": 10024,
+          "reduction": 0.4597127642338342,
+          "before_rms": 0.003654586991099149,
+          "after_rms": 0.001974526703287948,
+          "before_silhouette_errors": 0,
+          "after_silhouette_errors": 2
+        },
+        "65": {
+          "rays": 10620,
+          "reduction": 0.35543729154662707,
+          "before_rms": 0.007608983228067044,
+          "after_rms": 0.0049044668380591825,
+          "before_silhouette_errors": 25,
+          "after_silhouette_errors": 14
+        },
+        "85": {
+          "rays": 10912,
+          "reduction": 0.11765489687688302,
+          "before_rms": 0.001377117695147049,
+          "after_rms": 0.0012150930547371922,
+          "before_silhouette_errors": 105,
+          "after_silhouette_errors": 61
+        }
+      },
+      "high": {
+        "35": {
+          "rays": 10024,
+          "reduction": 0.2203429037724951,
+          "before_rms": 0.005608340320550755,
+          "after_rms": 0.004372582328976236,
+          "before_silhouette_errors": 0,
+          "after_silhouette_errors": 0
+        },
+        "65": {
+          "rays": 10643,
+          "reduction": 0.435639062131998,
+          "before_rms": 0.006460313843606436,
+          "after_rms": 0.003645948779699365,
+          "before_silhouette_errors": 64,
+          "after_silhouette_errors": 43
+        },
+        "85": {
+          "rays": 11015,
+          "reduction": 0.27499928400854545,
+          "before_rms": 0.0013411456316168736,
+          "after_rms": 0.0009723315431710449,
+          "before_silhouette_errors": 107,
+          "after_silhouette_errors": 58
+        }
+      },
+      "mixed": {
+        "35": {
+          "rays": 10024,
+          "reduction": 0.4943724318363175,
+          "before_rms": 0.0029263052764130974,
+          "after_rms": 0.0014796206206173072,
+          "before_silhouette_errors": 0,
+          "after_silhouette_errors": 0
+        },
+        "65": {
+          "rays": 10625,
+          "reduction": 0.40464987481018966,
+          "before_rms": 0.006486211076002781,
+          "after_rms": 0.00386156657610579,
+          "before_silhouette_errors": 20,
+          "after_silhouette_errors": 12
+        },
+        "85": {
+          "rays": 10936,
+          "reduction": 0.24826857586009987,
+          "before_rms": 0.001235748535402195,
+          "after_rms": 0.0009289510063966879,
+          "before_silhouette_errors": 85,
+          "after_silhouette_errors": 46
+        }
+      }
+    },
+    "median": 0.35543729154662707,
+    "minimum": 0.11765489687688302,
+    "maximum": 0.4943724318363175,
+    "improved": 9
+  },
+  "studies": {
+    "turnaround": {
+      "total": 234,
+      "measured": 207,
+      "rejected": 27,
+      "jump_rows": 27,
+      "blocked": true
+    },
+    "blocked": {
+      "total": 202,
+      "measured": 183,
+      "rejected": 19,
+      "jump_rows": 15,
+      "blocked": true
+    },
+    "maps": {
+      "total": 310,
+      "measured": 310,
+      "rejected": 0,
+      "jump_rows": 0,
+      "blocked": false,
+      "normal_angle_deg": [
+        18.516700605677073,
+        16.907788221591893
+      ],
+      "size_rms": [
+        0.23370896483322157,
+        0.024929975104553456
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      }
+    },
+    "both": {
+      "total": 310,
+      "measured": 310,
+      "rejected": 0,
+      "jump_rows": 0,
+      "blocked": false,
+      "normal_angle_deg": [
+        18.516700605677073,
+        17.41134164766025
+      ],
+      "size_rms": [
+        0.14943831319041223,
+        0.00608311706766905
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      }
+    },
+    "isolated": {
+      "total": 310,
+      "measured": 310,
+      "rejected": 0,
+      "jump_rows": 0,
+      "blocked": false,
+      "normal_angle_deg": [
+        18.516700605677073,
+        17.41134164766025
+      ],
+      "size_rms": [
+        0.1546872058786763,
+        0.00628224009563229
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "underlayer": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "creases": {
+        "measured": 12,
+        "mirrored": 2
+      }
+    },
+    "final": {
+      "total": 310,
+      "measured": 310,
+      "rejected": 0,
+      "jump_rows": 0,
+      "blocked": false,
+      "normal_angle_deg": [
+        18.590936894631525,
+        17.00930147926996
+      ],
+      "size_rms": [
+        0.025510882788629487,
+        0.0012497919576820219
+      ],
+      "checks": {
+        "surface": "pass",
+        "assembly": "pass",
+        "iris_pair": "pass",
+        "eye_L": "pass",
+        "eye_R": "pass",
+        "gems": "pass",
+        "locks": "pass",
+        "nail_count": "pass",
+        "nails_L": "pass",
+        "nails_R": "pass",
+        "lining": "pass",
+        "underlayer": "pass",
+        "order": "pass",
+        "hair_clear": "pass"
+      },
+      "creases": {
+        "measured": 12,
+        "mirrored": 2
+      }
+    }
+  },
+  "pose": {
+    "frames": 97,
+    "pairs_per_frame": 13789,
+    "max_hits": 0,
+    "before_frame_43": 11,
+    "spot_frame_count": 21,
+    "final_frame_43": 0,
+    "max_loop_delta": 0.0,
+    "bones": 146,
+    "vertices": 550769,
+    "max_weight_error": 0.0,
+    "max_links": 4,
+    "animated": 94,
+    "film_max_frame_ratio": 0.9153824062989389
+  }
+}

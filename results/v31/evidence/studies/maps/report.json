@@ -1,0 +1,2954 @@
+{
+  "format": "astra-study-1",
+  "name": "Lyra",
+  "existing": true,
+  "guide": "842a5073ead5a1ab09602ff06e862b3992c95bbab375b8ab7b7c56dc16fed6d7",
+  "sections": {
+    "skirt": {
+      "id": "skirt",
+      "part": "skirt",
+      "views": {
+        "front": {
+          "id": "aux-skirt",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "0e9475bf754e5906a53d12edb4c7360e64f50343268b37568f31a3bc371f3316",
+          "dimensions": [
+            767,
+            724
+          ],
+          "crop": [
+            0,
+            0,
+            767,
+            724
+          ],
+          "axis": 386.0,
+          "baseline": 1298.0,
+          "scale": 219.0,
+          "vertical_scale": 174.0,
+          "bridge": 1
+        },
+        "side": {
+          "id": "aux-skirt",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "0e9475bf754e5906a53d12edb4c7360e64f50343268b37568f31a3bc371f3316",
+          "dimensions": [
+            628,
+            724
+          ],
+          "crop": [
+            767,
+            0,
+            628,
+            724
+          ],
+          "axis": 322.0,
+          "baseline": 1298.0,
+          "scale": 200.0,
+          "vertical_scale": 174.0,
+          "bridge": 1
+        },
+        "back": {
+          "id": "aux-skirt",
+          "kind": "normal_sheet",
+          "trust": "generated",
+          "sha256": "0e9475bf754e5906a53d12edb4c7360e64f50343268b37568f31a3bc371f3316",
+          "dimensions": [
+            777,
+            724
+          ],
+          "crop": [
+            1395,
+            0,
+            777,
+            724
+          ],
+          "axis": 390.0,
+          "baseline": 1298.0,
+          "scale": 219.0,
+          "vertical_scale": 174.0,
+          "bridge": 1
+        }
+      },
+      "total": 310,
+      "measured": 310,
+      "rejected": 0,
+      "jump_rows": 0,
+      "disagreement_rows": 0,
+      "missing": [],
+      "blocked": false,
+      "status": "ready",
+      "fit_lining": false,
+      "median_rear_error": 0.0037037037037037485,
+      "path": [
+        [
+          0.0002524408972497394,
+          -0.0017706649374120698,
+          4.301724137931035,
+          1.4743702652207622,
+          1.205772943010015
+        ],
+        [
+          0.0012628693910150535,
+          -0.00023770355631735907,
+          4.479310344827587,
+          1.422258917972444,
+          1.1720444413563826
+        ],
+        [
+          0.0015792155191423074,
+          0.0,
+          4.656896551724138,
+          1.3745884875818903,
+          1.1333698101523795
+        ],
+        [
+          0.0021053875964954782,
+          -0.0005101351953514799,
+          4.834482758620689,
+          1.3240358786876691,
+          1.0917404916423288
+        ],
+        [
+          0.002149966049155849,
+          -0.0009315695125015067,
+          5.0120689655172415,
+          1.2725082445836544,
+          1.0460136797544428
+        ],
+        [
+          0.0024472305472363898,
+          -0.001042015633831328,
+          5.189655172413794,
+          1.219560965703535,
+          0.998135014147652
+        ],
+        [
+          0.003005331493920904,
+          -0.0008416238251868768,
+          5.367241379310345,
+          1.1650630944534037,
+          0.9468291880874067
+        ],
+        [
+          0.003765692204313331,
+          -0.00018043807737289086,
+          5.544827586206896,
+          1.1103412854471788,
+          0.8943257797915176
+        ],
+        [
+          0.005504803348176934,
+          4.1767138295234485e-05,
+          5.722413793103448,
+          1.0534930392374093,
+          0.8417511746946607
+        ],
+        [
+          0.006438137456061976,
+          0.0011558702254490516,
+          5.9,
+          0.9959903275582396,
+          0.787731192679943
+        ],
+        [
+          0.007041702592951948,
+          0.001777863359403331,
+          6.077586206896552,
+          0.9386765134256956,
+          0.7350482583843347
+        ]
+      ],
+      "band": [
+        4.301724137931035,
+        6.077586206896552
+      ],
+      "fit": {
+        "target": "Skirt.Shell",
+        "clamped_scales": 1,
+        "before_rms": 0.07414058059535585,
+        "before_size_rms": 0.23370896483322157,
+        "before": [
+          [
+            -0.011318436757592032,
+            -0.003686077920029951,
+            4.301724137931035,
+            1.3655722731058761,
+            1.1765699190192396
+          ],
+          [
+            -0.01117038277916782,
+            -0.0036721141835959203,
+            4.479310344827587,
+            1.3125120595830504,
+            1.1288054354733816
+          ],
+          [
+            -0.010949002707413169,
+            -0.003600699043131206,
+            4.656896551724138,
+            1.2573999739960775,
+            1.0794141310161858
+          ],
+          [
+            -0.010660459766923425,
+            -0.003475657038947033,
+            4.834482758620689,
+            1.2002415632916783,
+            1.0284113411384168
+          ],
+          [
+            -0.010382039246712993,
+            -0.0033016431191407736,
+            5.0120689655172415,
+            1.1411134250411505,
+            0.9758127178423359
+          ],
+          [
+            -0.010027082781580487,
+            -0.0030501172700206913,
+            5.189655172413794,
+            1.0799286202667817,
+            0.9216681204003716
+          ],
+          [
+            -0.009595847734744867,
+            -0.002721500260348897,
+            5.367241379310345,
+            1.016688302836934,
+            0.8659993938299962
+          ],
+          [
+            -0.00908895948764643,
+            -0.0023606909776348606,
+            5.544827586206896,
+            0.9513961165633428,
+            0.8087848492394938
+          ],
+          [
+            -0.008505397625413913,
+            -0.0019802759135538195,
+            5.722413793103448,
+            0.8840570921444509,
+            0.7500361283077555
+          ],
+          [
+            -0.007847329854119622,
+            -0.0015869484392875832,
+            5.9,
+            0.8146830294317976,
+            0.6897601453746103
+          ],
+          [
+            -0.006922148774463899,
+            -0.0011994657157584632,
+            6.077586206896552,
+            0.7434738124378819,
+            0.6279776738842215
+          ]
+        ],
+        "sample_z": [
+          4.301724137931035,
+          4.479310344827587,
+          4.656896551724138,
+          4.834482758620689,
+          5.0120689655172415,
+          5.189655172413794,
+          5.367241379310345,
+          5.544827586206896,
+          5.722413793103448,
+          5.9,
+          6.077586206896552
+        ],
+        "after": [
+          [
+            -0.011315043669523295,
+            -0.003549720118140254,
+            4.301724137931035,
+            1.4638493772446248,
+            1.2039210341404
+          ],
+          [
+            -0.011156234462617598,
+            -0.0036763612613235352,
+            4.479310344827587,
+            1.4114143937712704,
+            1.1676630711469016
+          ],
+          [
+            -0.0109542183791973,
+            -0.0036008852172318973,
+            4.656896551724138,
+            1.3628023969464835,
+            1.1279740534995195
+          ],
+          [
+            -0.010656105220063217,
+            -0.003477180394465429,
+            4.834482758620689,
+            1.3116791494738802,
+            1.0853635936575228
+          ],
+          [
+            -0.010379037846407813,
+            -0.0033015357110811605,
+            5.0120689655172415,
+            1.2593752195763455,
+            1.0390025045192068
+          ],
+          [
+            -0.010026881482390726,
+            -0.0030567331197046133,
+            5.189655172413794,
+            1.2055999537094817,
+            0.9904549334057524
+          ],
+          [
+            -0.00957593113775046,
+            -0.002722453494923338,
+            5.367241379310345,
+            1.1502497446910036,
+            0.9387556960892025
+          ],
+          [
+            -0.009095847298625115,
+            -0.002348252015768215,
+            5.544827586206896,
+            1.0944391398019213,
+            0.8857916890296422
+          ],
+          [
+            -0.008476928387988525,
+            -0.0019884945660187947,
+            5.722413793103448,
+            1.0366057522403231,
+            0.8325713713436218
+          ],
+          [
+            -0.00783932459828729,
+            -0.001485816991567579,
+            5.9,
+            0.9779665808820405,
+            0.7781445961780781
+          ],
+          [
+            -0.007028147149289621,
+            -0.0013524107002395036,
+            6.077586206896552,
+            0.9102020356021479,
+            0.7239524810727368
+          ]
+        ],
+        "after_rms": 0.009849233297519525,
+        "after_size_rms": 0.024929975104553456
+      }
+    }
+  },
+  "proposed": true,
+  "blocked": false,
+  "face": {
+    "pixels": 507781,
+    "usable": 486378,
+    "length_outliers": 0.045937126438366144,
+    "median_length": 0.9800077677822226,
+    "facing_away": 0.0031135469818681675,
+    "green": "up",
+    "closure": {
+      "cells": 476128,
+      "median": 0.005403618937453475,
+      "p90": 0.021201355035941487
+    },
+    "axis_contrast": {
+      "right_minus_left": 0.6755372434776015,
+      "upper_minus_lower": 0.7430240763356043
+    },
+    "source": {
+      "id": "aux-face",
+      "kind": "normal",
+      "trust": "generated",
+      "sha256": "567aadfec958626e79a131454e38c3c2448f1ca12ee4ab1355f33a19809c7987",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "crop": null
+    },
+    "registration": {
+      "axis": 766.0,
+      "scale": 944.0,
+      "rows": [
+        [
+          -0.432,
+          925.0
+        ],
+        [
+          -0.257,
+          766.0
+        ],
+        [
+          -0.148,
+          665.0
+        ],
+        [
+          0.018,
+          514.0
+        ],
+        [
+          0.616,
+          31.0
+        ]
+      ],
+      "widths": []
+    },
+    "before": {
+      "count": 13778,
+      "mean": 18.516700605677073,
+      "median": 17.357020068966776,
+      "p90": 29.22875321177794
+    },
+    "after": {
+      "count": 13778,
+      "mean": 16.907788221591893,
+      "median": 16.095019561104003,
+      "p90": 26.01772559809038
+    },
+    "step": 0.00625,
+    "solver": [
+      {
+        "iterations": 143,
+        "relative_residual": 9.450869983901007e-07
+      },
+      {
+        "iterations": 115,
+        "relative_residual": 9.410020504566228e-07
+      },
+      {
+        "iterations": 94,
+        "relative_residual": 9.796463212567246e-07
+      }
+    ],
+    "parameters": {
+      "radius": 0.046,
+      "smooth": 0.1,
+      "robust": 0.38,
+      "amount": 0.82,
+      "limit": 0.032
+    },
+    "max_displacement": 0.01831223999999998,
+    "rms_displacement": 0.0032520715495012063,
+    "fraction_used": 0.9043705153294195,
+    "symmetric": true
+  },
+  "created": 0,
+  "updated": [
+    "Lyra.Face.Head",
+    "Lyra.Face.Mouth",
+    "Lyra.Face.LipLight",
+    "Lyra.Face.Nose",
+    "Lyra.Face.NoseLight",
+    "Lyra.Face.L.Blush1",
+    "Lyra.Face.L.Blush2",
+    "Lyra.Face.L.Blush3",
+    "Lyra.Face.L.Blush4",
+    "Lyra.Face.L.Blush5",
+    "Lyra.Face.L.Dew",
+    "Lyra.Face.L.Eye.Sclera",
+    "Lyra.Face.L.Eye.Iris",
+    "Lyra.Face.L.Eye.Light1",
+    "Lyra.Face.L.Eye.Light2",
+    "Lyra.Face.L.Eye.Light3",
+    "Lyra.Face.L.Eye.Light4",
+    "Lyra.Face.L.Eye.Upper",
+    "Lyra.Face.L.Eye.Lower",
+    "Lyra.Face.L.Eye.Lash1",
+    "Lyra.Face.L.Eye.Lash2",
+    "Lyra.Face.L.Eye.Lash3",
+    "Lyra.Face.L.Eye.Tip1",
+    "Lyra.Face.L.Eye.Tip2",
+    "Lyra.Face.L.Eye.Tip3",
+    "Lyra.Face.L.Eye.Fold",
+    "Lyra.Face.L.Eye.Brow",
+    "Lyra.Face.R.Blush1",
+    "Lyra.Face.R.Blush2",
+    "Lyra.Face.R.Blush3",
+    "Lyra.Face.R.Blush4",
+    "Lyra.Face.R.Blush5",
+    "Lyra.Face.R.Dew",
+    "Lyra.Face.R.Eye.Sclera",
+    "Lyra.Face.R.Eye.Iris",
+    "Lyra.Face.R.Eye.Light1",
+    "Lyra.Face.R.Eye.Light2",
+    "Lyra.Face.R.Eye.Light3",
+    "Lyra.Face.R.Eye.Light4",
+    "Lyra.Face.R.Eye.Upper",
+    "Lyra.Face.R.Eye.Lower",
+    "Lyra.Face.R.Eye.Lash1",
+    "Lyra.Face.R.Eye.Lash2",
+    "Lyra.Face.R.Eye.Lash3",
+    "Lyra.Face.R.Eye.Tip1",
+    "Lyra.Face.R.Eye.Tip2",
+    "Lyra.Face.R.Eye.Tip3",
+    "Lyra.Face.R.Eye.Fold",
+    "Lyra.Face.R.Eye.Brow",
+    "Lyra.Hair.Curl1-04",
+    "Lyra.Hair.Curl1-05",
+    "Lyra.Hair.Curl1-06",
+    "Lyra.Hair.Curl1-08",
+    "Lyra.Hair.R.Loop1",
+    "Lyra.Hair.L.Loop1",
+    "Lyra.Skirt.Shell",
+    "Lyra.Skirt.Stripe1",
+    "Lyra.Skirt.Stripe2",
+    "Lyra.Skirt.Lining",
+    "Lyra.Skirt.Scallop",
+    "Lyra.Skirt.Embroidery"
+  ],
+  "proposed_checks": {
+    "surface": {
+      "kind": "self",
+      "status": "pass",
+      "tested": 323,
+      "intersections": 0,
+      "details": [],
+      "skipped": [],
+      "note": "Pairs sharing a vertex are excluded. Only explicitly selected meshes were checked."
+    },
+    "assembly": {
+      "kind": "assembly",
+      "status": "pass",
+      "total_islands": 502,
+      "groups": 1,
+      "count": 1,
+      "details": [
+        {
+          "objects": [
+            "Lyra.Bag.Case",
+            "Lyra.Bag.Clasp",
+            "Lyra.Bag.Edge",
+            "Lyra.Bag.Flap",
+            "Lyra.Bag.Loop0",
+            "Lyra.Bag.Loop1",
+            "Lyra.Bag.Seam",
+            "Lyra.Bag.Tongue",
+            "Lyra.Bag.Welt0",
+            "Lyra.Bag.Welt1",
+            "Lyra.Belt.Corset",
+            "Lyra.Belt.Eyelet1",
+            "Lyra.Belt.Eyelet2",
+            "Lyra.Belt.Eyelet3",
+            "Lyra.Belt.Frame",
+            "Lyra.Belt.L.Keeper",
+            "Lyra.Belt.L.Rivet0",
+            "Lyra.Belt.L.Rivet1",
+            "Lyra.Belt.Mount.L",
+            "Lyra.Belt.Mount.R",
+            "Lyra.Belt.Prong",
+            "Lyra.Belt.R.Keeper",
+            "Lyra.Belt.R.Rivet0",
+            "Lyra.Belt.R.Rivet1",
+            "Lyra.Belt.Strap",
+            "Lyra.Belt.TrimBottom",
+            "Lyra.Belt.TrimTop",
+            "Lyra.Boot.L.Aglet.L",
+            "Lyra.Boot.L.Aglet.R",
+            "Lyra.Boot.L.Brogue.L",
+            "Lyra.Boot.L.Brogue.R",
+            "Lyra.Boot.L.Grommet.L1",
+            "Lyra.Boot.L.Grommet.L2",
+            "Lyra.Boot.L.Grommet.L3",
+            "Lyra.Boot.L.Grommet.L4",
+            "Lyra.Boot.L.Grommet.L5",
+            "Lyra.Boot.L.Grommet.L6",
+            "Lyra.Boot.L.Grommet.L7",
+            "Lyra.Boot.L.Grommet.R1",
+            "Lyra.Boot.L.Grommet.R2",
+            "Lyra.Boot.L.Grommet.R3",
+            "Lyra.Boot.L.Grommet.R4",
+            "Lyra.Boot.L.Grommet.R5",
+            "Lyra.Boot.L.Grommet.R6",
+            "Lyra.Boot.L.Grommet.R7",
+            "Lyra.Boot.L.Guard.L",
+            "Lyra.Boot.L.Guard.R",
+            "Lyra.Boot.L.Heel",
+            "Lyra.Boot.L.Knot",
+            "Lyra.Boot.L.Lace.L1",
+            "Lyra.Boot.L.Lace.L2",
+            "Lyra.Boot.L.Lace.L3",
+            "Lyra.Boot.L.Lace.L4",
+            "Lyra.Boot.L.Lace.L5",
+            "Lyra.Boot.L.Lace.L6",
+            "Lyra.Boot.L.Lace.R1",
+            "Lyra.Boot.L.Lace.R2",
+            "Lyra.Boot.L.Lace.R3",
+            "Lyra.Boot.L.Lace.R4",
+            "Lyra.Boot.L.Lace.R5",
+            "Lyra.Boot.L.Lace.R6",
+            "Lyra.Boot.L.Outsole",
+            "Lyra.Boot.L.Seam",
+            "Lyra.Boot.L.Stitch",
+            "Lyra.Boot.L.Tail.L",
+            "Lyra.Boot.L.Tail.R",
+            "Lyra.Boot.L.Tie.L",
+            "Lyra.Boot.L.Tie.R",
+            "Lyra.Boot.L.Turnover",
+            "Lyra.Boot.L.Upper",
+            "Lyra.Boot.L.Welt",
+            "Lyra.Boot.R.Aglet.L",
+            "Lyra.Boot.R.Aglet.R",
+            "Lyra.Boot.R.Brogue.L",
+            "Lyra.Boot.R.Brogue.R",
+            "Lyra.Boot.R.Grommet.L1",
+            "Lyra.Boot.R.Grommet.L2",
+            "Lyra.Boot.R.Grommet.L3",
+            "Lyra.Boot.R.Grommet.L4",
+            "Lyra.Boot.R.Grommet.L5",
+            "Lyra.Boot.R.Grommet.L6",
+            "Lyra.Boot.R.Grommet.L7",
+            "Lyra.Boot.R.Grommet.R1",
+            "Lyra.Boot.R.Grommet.R2",
+            "Lyra.Boot.R.Grommet.R3",
+            "Lyra.Boot.R.Grommet.R4",
+            "Lyra.Boot.R.Grommet.R5",
+            "Lyra.Boot.R.Grommet.R6",
+            "Lyra.Boot.R.Grommet.R7",
+            "Lyra.Boot.R.Guard.L",
+            "Lyra.Boot.R.Guard.R",
+            "Lyra.Boot.R.Heel",
+            "Lyra.Boot.R.Knot",
+            "Lyra.Boot.R.Lace.L1",
+            "Lyra.Boot.R.Lace.L2",
+            "Lyra.Boot.R.Lace.L3",
+            "Lyra.Boot.R.Lace.L4",
+            "Lyra.Boot.R.Lace.L5",
+            "Lyra.Boot.R.Lace.L6",
+            "Lyra.Boot.R.Lace.R1",
+            "Lyra.Boot.R.Lace.R2",
+            "Lyra.Boot.R.Lace.R3",
+            "Lyra.Boot.R.Lace.R4",
+            "Lyra.Boot.R.Lace.R5",
+            "Lyra.Boot.R.Lace.R6",
+            "Lyra.Boot.R.Outsole",
+            "Lyra.Boot.R.Seam",
+            "Lyra.Boot.R.Stitch",
+            "Lyra.Boot.R.Tail.L",
+            "Lyra.Boot.R.Tail.R",
+            "Lyra.Boot.R.Tie.L",
+            "Lyra.Boot.R.Tie.R",
+            "Lyra.Boot.R.Turnover",
+            "Lyra.Boot.R.Upper",
+            "Lyra.Boot.R.Welt",
+            "Lyra.Face.Head",
+            "Lyra.Face.L.Blush1",
+            "Lyra.Face.L.Blush2",
+            "Lyra.Face.L.Blush3",
+            "Lyra.Face.L.Blush4",
+            "Lyra.Face.L.Blush5",
+            "Lyra.Face.L.Dew",
+            "Lyra.Face.L.Ear.Drop.Bead",
+            "Lyra.Face.L.Ear.Drop.Hoop",
+            "Lyra.Face.L.Ear.Drop.Jewel",
+            "Lyra.Face.L.Ear.Drop.Rim",
+            "Lyra.Face.L.Ear.Drop.Spark",
+            "Lyra.Face.L.Ear.Helix",
+            "Lyra.Face.L.Ear.Shell",
+            "Lyra.Face.L.Eye.Brow",
+            "Lyra.Face.L.Eye.Fold",
+            "Lyra.Face.L.Eye.Iris",
+            "Lyra.Face.L.Eye.Lash1",
+            "Lyra.Face.L.Eye.Lash2",
+            "Lyra.Face.L.Eye.Lash3",
+            "Lyra.Face.L.Eye.Light1",
+            "Lyra.Face.L.Eye.Light2",
+            "Lyra.Face.L.Eye.Light3",
+            "Lyra.Face.L.Eye.Light4",
+            "Lyra.Face.L.Eye.Lower",
+            "Lyra.Face.L.Eye.Sclera",
+            "Lyra.Face.L.Eye.Tip1",
+            "Lyra.Face.L.Eye.Tip2",
+            "Lyra.Face.L.Eye.Tip3",
+            "Lyra.Face.L.Eye.Upper",
+            "Lyra.Face.LipLight",
+            "Lyra.Face.Mouth",
+            "Lyra.Face.Nose",
+            "Lyra.Face.NoseLight",
+            "Lyra.Face.R.Blush1",
+            "Lyra.Face.R.Blush2",
+            "Lyra.Face.R.Blush3",
+            "Lyra.Face.R.Blush4",
+            "Lyra.Face.R.Blush5",
+            "Lyra.Face.R.Dew",
+            "Lyra.Face.R.Ear.Drop.Bead",
+            "Lyra.Face.R.Ear.Drop.Hoop",
+            "Lyra.Face.R.Ear.Drop.Jewel",
+            "Lyra.Face.R.Ear.Drop.Rim",
+            "Lyra.Face.R.Ear.Drop.Spark",
+            "Lyra.Face.R.Ear.Helix",
+            "Lyra.Face.R.Ear.Shell",
+            "Lyra.Face.R.Eye.Brow",
+            "Lyra.Face.R.Eye.Fold",
+            "Lyra.Face.R.Eye.Iris",
+            "Lyra.Face.R.Eye.Lash1",
+            "Lyra.Face.R.Eye.Lash2",
+            "Lyra.Face.R.Eye.Lash3",
+            "Lyra.Face.R.Eye.Light1",
+            "Lyra.Face.R.Eye.Light2",
+            "Lyra.Face.R.Eye.Light3",
+            "Lyra.Face.R.Eye.Light4",
+            "Lyra.Face.R.Eye.Lower",
+            "Lyra.Face.R.Eye.Sclera",
+            "Lyra.Face.R.Eye.Tip1",
+            "Lyra.Face.R.Eye.Tip2",
+            "Lyra.Face.R.Eye.Tip3",
+            "Lyra.Face.R.Eye.Upper",
+            "Lyra.Hair.Antenna",
+            "Lyra.Hair.Back1",
+            "Lyra.Hair.Back2",
+            "Lyra.Hair.Back3",
+            "Lyra.Hair.Back4",
+            "Lyra.Hair.Back5",
+            "Lyra.Hair.Back6",
+            "Lyra.Hair.Back7",
+            "Lyra.Hair.Cap",
+            "Lyra.Hair.Comma",
+            "Lyra.Hair.Crest",
+            "Lyra.Hair.Curl1-01",
+            "Lyra.Hair.Curl1-02",
+            "Lyra.Hair.Curl1-03",
+            "Lyra.Hair.Curl1-04",
+            "Lyra.Hair.Curl1-05",
+            "Lyra.Hair.Curl1-06",
+            "Lyra.Hair.Curl1-07",
+            "Lyra.Hair.Curl1-08",
+            "Lyra.Hair.Curl2-01",
+            "Lyra.Hair.Curl2-02",
+            "Lyra.Hair.Curl2-03",
+            "Lyra.Hair.Curl2-04",
+            "Lyra.Hair.Curl2-05",
+            "Lyra.Hair.Curl2-06",
+            "Lyra.Hair.Curl2-07",
+            "Lyra.Hair.L.BehindEar",
+            "Lyra.Hair.L.Cheek",
+            "Lyra.Hair.L.CheekTip",
+            "Lyra.Hair.L.Feather",
+            "Lyra.Hair.L.Flyaway",
+            "Lyra.Hair.L.Lapel",
+            "Lyra.Hair.L.Loop1",
+            "Lyra.Hair.L.Loop2",
+            "Lyra.Hair.L.Loop3",
+            "Lyra.Hair.L.Roll1",
+            "Lyra.Hair.L.Roll2",
+            "Lyra.Hair.L.Roll3",
+            "Lyra.Hair.L.Roll4",
+            "Lyra.Hair.L.Roll5",
+            "Lyra.Hair.L.Silk",
+            "Lyra.Hair.L.Sweep",
+            "Lyra.Hair.L.Tendril",
+            "Lyra.Hair.L.Twine1",
+            "Lyra.Hair.L.Twine2",
+            "Lyra.Hair.L.Twine3",
+            "Lyra.Hair.L.Wave",
+            "Lyra.Hair.LeftArc",
+            "Lyra.Hair.Parting",
+            "Lyra.Hair.Pin",
+            "Lyra.Hair.Pinlet",
+            "Lyra.Hair.R.BehindEar",
+            "Lyra.Hair.R.Cheek",
+            "Lyra.Hair.R.CheekTip",
+            "Lyra.Hair.R.Feather",
+            "Lyra.Hair.R.Flyaway",
+            "Lyra.Hair.R.Lapel",
+            "Lyra.Hair.R.Loop1",
+            "Lyra.Hair.R.Loop2",
+            "Lyra.Hair.R.Loop3",
+            "Lyra.Hair.R.Roll1",
+            "Lyra.Hair.R.Roll2",
+            "Lyra.Hair.R.Roll3",
+            "Lyra.Hair.R.Roll4",
+            "Lyra.Hair.R.Roll5",
+            "Lyra.Hair.R.Silk",
+            "Lyra.Hair.R.Sweep",
+            "Lyra.Hair.R.Tendril",
+            "Lyra.Hair.R.Twine1",
+            "Lyra.Hair.R.Twine2",
+            "Lyra.Hair.R.Twine3",
+            "Lyra.Hair.R.Wave",
+            "Lyra.Hair.RightArc",
+            "Lyra.Hair.Star",
+            "Lyra.Hair.Starlet",
+            "Lyra.Hair.Wispy",
+            "Lyra.Hand.L.Nail.Index",
+            "Lyra.Hand.L.Nail.Little",
+            "Lyra.Hand.L.Nail.Middle",
+            "Lyra.Hand.L.Nail.Ring",
+            "Lyra.Hand.L.Nail.Thumb",
+            "Lyra.Hand.L.Skin",
+            "Lyra.Hand.R.Nail.Index",
+            "Lyra.Hand.R.Nail.Little",
+            "Lyra.Hand.R.Nail.Middle",
+            "Lyra.Hand.R.Nail.Ring",
+            "Lyra.Hand.R.Nail.Thumb",
+            "Lyra.Hand.R.Skin",
+            "Lyra.Jacket.Bolero",
+            "Lyra.Jacket.Hem",
+            "Lyra.Jacket.L.Border",
+            "Lyra.Jacket.L.Braid",
+            "Lyra.Jacket.L.Revers",
+            "Lyra.Jacket.L.Seam",
+            "Lyra.Jacket.L.Stud",
+            "Lyra.Jacket.R.Border",
+            "Lyra.Jacket.R.Braid",
+            "Lyra.Jacket.R.Revers",
+            "Lyra.Jacket.R.Seam",
+            "Lyra.Jacket.R.Stud",
+            "Lyra.Jacket.Upper",
+            "Lyra.Ribbon.Knot",
+            "Lyra.Ribbon.L.Loop",
+            "Lyra.Ribbon.L.Tail",
+            "Lyra.Ribbon.L.Turn",
+            "Lyra.Ribbon.Pin",
+            "Lyra.Ribbon.R.Loop",
+            "Lyra.Ribbon.R.Tail",
+            "Lyra.Ribbon.R.Turn",
+            "Lyra.Ribbon.Tie",
+            "Lyra.Shirt.Blouse",
+            "Lyra.Shirt.Collar.Piping",
+            "Lyra.Shirt.Collar.Ribbon",
+            "Lyra.Shirt.Collar.Split.L",
+            "Lyra.Shirt.Collar.Split.R",
+            "Lyra.Shirt.Collar.Stand",
+            "Lyra.Shirt.Neck",
+            "Lyra.Shirt.Pearl1",
+            "Lyra.Shirt.Pearl2",
+            "Lyra.Shirt.Pearl3",
+            "Lyra.Shirt.Pearl4",
+            "Lyra.Shirt.Placket.L",
+            "Lyra.Shirt.Placket.R",
+            "Lyra.Skirt.Embroidery",
+            "Lyra.Skirt.Facing",
+            "Lyra.Skirt.Lining",
+            "Lyra.Skirt.Scallop",
+            "Lyra.Skirt.Shell",
+            "Lyra.Skirt.Stripe1",
+            "Lyra.Skirt.Stripe2",
+            "Lyra.Sleeve.L.Cloth",
+            "Lyra.Sleeve.L.Cuff",
+            "Lyra.Sleeve.L.Edging1",
+            "Lyra.Sleeve.L.Edging2",
+            "Lyra.Sleeve.L.Stud1",
+            "Lyra.Sleeve.L.Stud2",
+            "Lyra.Sleeve.R.Cloth",
+            "Lyra.Sleeve.R.Cuff",
+            "Lyra.Sleeve.R.Edging1",
+            "Lyra.Sleeve.R.Edging2",
+            "Lyra.Sleeve.R.Stud1",
+            "Lyra.Sleeve.R.Stud2",
+            "Lyra.Tights.Hip",
+            "Lyra.Tights.L",
+            "Lyra.Tights.R"
+          ],
+          "islands": {
+            "Lyra.Bag.Case": [
+              1
+            ],
+            "Lyra.Bag.Clasp": [
+              1
+            ],
+            "Lyra.Bag.Edge": [
+              1
+            ],
+            "Lyra.Bag.Flap": [
+              1
+            ],
+            "Lyra.Bag.Loop0": [
+              1
+            ],
+            "Lyra.Bag.Loop1": [
+              1
+            ],
+            "Lyra.Bag.Seam": [
+              1
+            ],
+            "Lyra.Bag.Tongue": [
+              1
+            ],
+            "Lyra.Bag.Welt0": [
+              1
+            ],
+            "Lyra.Bag.Welt1": [
+              1
+            ],
+            "Lyra.Belt.Corset": [
+              1
+            ],
+            "Lyra.Belt.Eyelet1": [
+              1
+            ],
+            "Lyra.Belt.Eyelet2": [
+              1
+            ],
+            "Lyra.Belt.Eyelet3": [
+              1
+            ],
+            "Lyra.Belt.Frame": [
+              1
+            ],
+            "Lyra.Belt.L.Keeper": [
+              1
+            ],
+            "Lyra.Belt.L.Rivet0": [
+              1
+            ],
+            "Lyra.Belt.L.Rivet1": [
+              1
+            ],
+            "Lyra.Belt.Mount.L": [
+              1
+            ],
+            "Lyra.Belt.Mount.R": [
+              1
+            ],
+            "Lyra.Belt.Prong": [
+              1
+            ],
+            "Lyra.Belt.R.Keeper": [
+              1
+            ],
+            "Lyra.Belt.R.Rivet0": [
+              1
+            ],
+            "Lyra.Belt.R.Rivet1": [
+              1
+            ],
+            "Lyra.Belt.Strap": [
+              1
+            ],
+            "Lyra.Belt.TrimBottom": [
+              1
+            ],
+            "Lyra.Belt.TrimTop": [
+              1
+            ],
+            "Lyra.Boot.L.Aglet.L": [
+              1
+            ],
+            "Lyra.Boot.L.Aglet.R": [
+              1
+            ],
+            "Lyra.Boot.L.Brogue.L": [
+              1
+            ],
+            "Lyra.Boot.L.Brogue.R": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L1": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L2": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L3": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L4": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L5": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L6": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.L7": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R1": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R2": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R3": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R4": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R5": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R6": [
+              1
+            ],
+            "Lyra.Boot.L.Grommet.R7": [
+              1
+            ],
+            "Lyra.Boot.L.Guard.L": [
+              1
+            ],
+            "Lyra.Boot.L.Guard.R": [
+              1
+            ],
+            "Lyra.Boot.L.Heel": [
+              1
+            ],
+            "Lyra.Boot.L.Knot": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L1": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L2": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L3": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L4": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L5": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.L6": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R1": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R2": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R3": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R4": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R5": [
+              1
+            ],
+            "Lyra.Boot.L.Lace.R6": [
+              1
+            ],
+            "Lyra.Boot.L.Outsole": [
+              1
+            ],
+            "Lyra.Boot.L.Seam": [
+              1
+            ],
+            "Lyra.Boot.L.Stitch": [
+              1
+            ],
+            "Lyra.Boot.L.Tail.L": [
+              1
+            ],
+            "Lyra.Boot.L.Tail.R": [
+              1
+            ],
+            "Lyra.Boot.L.Tie.L": [
+              1
+            ],
+            "Lyra.Boot.L.Tie.R": [
+              1
+            ],
+            "Lyra.Boot.L.Turnover": [
+              1
+            ],
+            "Lyra.Boot.L.Upper": [
+              1
+            ],
+            "Lyra.Boot.L.Welt": [
+              1
+            ],
+            "Lyra.Boot.R.Aglet.L": [
+              1
+            ],
+            "Lyra.Boot.R.Aglet.R": [
+              1
+            ],
+            "Lyra.Boot.R.Brogue.L": [
+              1
+            ],
+            "Lyra.Boot.R.Brogue.R": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L1": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L2": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L3": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L4": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L5": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L6": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.L7": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R1": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R2": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R3": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R4": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R5": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R6": [
+              1
+            ],
+            "Lyra.Boot.R.Grommet.R7": [
+              1
+            ],
+            "Lyra.Boot.R.Guard.L": [
+              1
+            ],
+            "Lyra.Boot.R.Guard.R": [
+              1
+            ],
+            "Lyra.Boot.R.Heel": [
+              1
+            ],
+            "Lyra.Boot.R.Knot": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L1": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L2": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L3": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L4": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L5": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.L6": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R1": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R2": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R3": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R4": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R5": [
+              1
+            ],
+            "Lyra.Boot.R.Lace.R6": [
+              1
+            ],
+            "Lyra.Boot.R.Outsole": [
+              1
+            ],
+            "Lyra.Boot.R.Seam": [
+              1
+            ],
+            "Lyra.Boot.R.Stitch": [
+              1
+            ],
+            "Lyra.Boot.R.Tail.L": [
+              1
+            ],
+            "Lyra.Boot.R.Tail.R": [
+              1
+            ],
+            "Lyra.Boot.R.Tie.L": [
+              1
+            ],
+            "Lyra.Boot.R.Tie.R": [
+              1
+            ],
+            "Lyra.Boot.R.Turnover": [
+              1
+            ],
+            "Lyra.Boot.R.Upper": [
+              1
+            ],
+            "Lyra.Boot.R.Welt": [
+              1
+            ],
+            "Lyra.Face.Head": [
+              1
+            ],
+            "Lyra.Face.L.Blush1": [
+              1
+            ],
+            "Lyra.Face.L.Blush2": [
+              1
+            ],
+            "Lyra.Face.L.Blush3": [
+              1
+            ],
+            "Lyra.Face.L.Blush4": [
+              1
+            ],
+            "Lyra.Face.L.Blush5": [
+              1
+            ],
+            "Lyra.Face.L.Dew": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Drop.Bead": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Drop.Hoop": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Drop.Jewel": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Drop.Rim": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Drop.Spark": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Helix": [
+              1
+            ],
+            "Lyra.Face.L.Ear.Shell": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Brow": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Fold": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Iris": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Lash1": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Lash2": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Lash3": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Light1": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Light2": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Light3": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Light4": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Lower": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Sclera": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Tip1": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Tip2": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Tip3": [
+              1
+            ],
+            "Lyra.Face.L.Eye.Upper": [
+              1
+            ],
+            "Lyra.Face.LipLight": [
+              1
+            ],
+            "Lyra.Face.Mouth": [
+              1
+            ],
+            "Lyra.Face.Nose": [
+              1
+            ],
+            "Lyra.Face.NoseLight": [
+              1
+            ],
+            "Lyra.Face.R.Blush1": [
+              1
+            ],
+            "Lyra.Face.R.Blush2": [
+              1
+            ],
+            "Lyra.Face.R.Blush3": [
+              1
+            ],
+            "Lyra.Face.R.Blush4": [
+              1
+            ],
+            "Lyra.Face.R.Blush5": [
+              1
+            ],
+            "Lyra.Face.R.Dew": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Drop.Bead": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Drop.Hoop": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Drop.Jewel": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Drop.Rim": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Drop.Spark": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Helix": [
+              1
+            ],
+            "Lyra.Face.R.Ear.Shell": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Brow": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Fold": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Iris": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Lash1": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Lash2": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Lash3": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Light1": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Light2": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Light3": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Light4": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Lower": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Sclera": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Tip1": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Tip2": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Tip3": [
+              1
+            ],
+            "Lyra.Face.R.Eye.Upper": [
+              1
+            ],
+            "Lyra.Hair.Antenna": [
+              1
+            ],
+            "Lyra.Hair.Back1": [
+              1
+            ],
+            "Lyra.Hair.Back2": [
+              1
+            ],
+            "Lyra.Hair.Back3": [
+              1
+            ],
+            "Lyra.Hair.Back4": [
+              1
+            ],
+            "Lyra.Hair.Back5": [
+              1
+            ],
+            "Lyra.Hair.Back6": [
+              1
+            ],
+            "Lyra.Hair.Back7": [
+              1
+            ],
+            "Lyra.Hair.Cap": [
+              1
+            ],
+            "Lyra.Hair.Comma": [
+              1
+            ],
+            "Lyra.Hair.Crest": [
+              1
+            ],
+            "Lyra.Hair.Curl1-01": [
+              1
+            ],
+            "Lyra.Hair.Curl1-02": [
+              1
+            ],
+            "Lyra.Hair.Curl1-03": [
+              1
+            ],
+            "Lyra.Hair.Curl1-04": [
+              1
+            ],
+            "Lyra.Hair.Curl1-05": [
+              1
+            ],
+            "Lyra.Hair.Curl1-06": [
+              1
+            ],
+            "Lyra.Hair.Curl1-07": [
+              1
+            ],
+            "Lyra.Hair.Curl1-08": [
+              1
+            ],
+            "Lyra.Hair.Curl2-01": [
+              1
+            ],
+            "Lyra.Hair.Curl2-02": [
+              1
+            ],
+            "Lyra.Hair.Curl2-03": [
+              1
+            ],
+            "Lyra.Hair.Curl2-04": [
+              1
+            ],
+            "Lyra.Hair.Curl2-05": [
+              1
+            ],
+            "Lyra.Hair.Curl2-06": [
+              1
+            ],
+            "Lyra.Hair.Curl2-07": [
+              1
+            ],
+            "Lyra.Hair.L.BehindEar": [
+              1
+            ],
+            "Lyra.Hair.L.Cheek": [
+              1
+            ],
+            "Lyra.Hair.L.CheekTip": [
+              1
+            ],
+            "Lyra.Hair.L.Feather": [
+              1
+            ],
+            "Lyra.Hair.L.Flyaway": [
+              1
+            ],
+            "Lyra.Hair.L.Lapel": [
+              1
+            ],
+            "Lyra.Hair.L.Loop1": [
+              1
+            ],
+            "Lyra.Hair.L.Loop2": [
+              1
+            ],
+            "Lyra.Hair.L.Loop3": [
+              1
+            ],
+            "Lyra.Hair.L.Roll1": [
+              1
+            ],
+            "Lyra.Hair.L.Roll2": [
+              1
+            ],
+            "Lyra.Hair.L.Roll3": [
+              1
+            ],
+            "Lyra.Hair.L.Roll4": [
+              1
+            ],
+            "Lyra.Hair.L.Roll5": [
+              1
+            ],
+            "Lyra.Hair.L.Silk": [
+              1
+            ],
+            "Lyra.Hair.L.Sweep": [
+              1
+            ],
+            "Lyra.Hair.L.Tendril": [
+              1
+            ],
+            "Lyra.Hair.L.Twine1": [
+              1
+            ],
+            "Lyra.Hair.L.Twine2": [
+              1
+            ],
+            "Lyra.Hair.L.Twine3": [
+              1
+            ],
+            "Lyra.Hair.L.Wave": [
+              1
+            ],
+            "Lyra.Hair.LeftArc": [
+              1
+            ],
+            "Lyra.Hair.Parting": [
+              1
+            ],
+            "Lyra.Hair.Pin": [
+              1
+            ],
+            "Lyra.Hair.Pinlet": [
+              1
+            ],
+            "Lyra.Hair.R.BehindEar": [
+              1
+            ],
+            "Lyra.Hair.R.Cheek": [
+              1
+            ],
+            "Lyra.Hair.R.CheekTip": [
+              1
+            ],
+            "Lyra.Hair.R.Feather": [
+              1
+            ],
+            "Lyra.Hair.R.Flyaway": [
+              1
+            ],
+            "Lyra.Hair.R.Lapel": [
+              1
+            ],
+            "Lyra.Hair.R.Loop1": [
+              1
+            ],
+            "Lyra.Hair.R.Loop2": [
+              1
+            ],
+            "Lyra.Hair.R.Loop3": [
+              1
+            ],
+            "Lyra.Hair.R.Roll1": [
+              1
+            ],
+            "Lyra.Hair.R.Roll2": [
+              1
+            ],
+            "Lyra.Hair.R.Roll3": [
+              1
+            ],
+            "Lyra.Hair.R.Roll4": [
+              1
+            ],
+            "Lyra.Hair.R.Roll5": [
+              1
+            ],
+            "Lyra.Hair.R.Silk": [
+              1
+            ],
+            "Lyra.Hair.R.Sweep": [
+              1
+            ],
+            "Lyra.Hair.R.Tendril": [
+              1
+            ],
+            "Lyra.Hair.R.Twine1": [
+              1
+            ],
+            "Lyra.Hair.R.Twine2": [
+              1
+            ],
+            "Lyra.Hair.R.Twine3": [
+              1
+            ],
+            "Lyra.Hair.R.Wave": [
+              1
+            ],
+            "Lyra.Hair.RightArc": [
+              1
+            ],
+            "Lyra.Hair.Star": [
+              1
+            ],
+            "Lyra.Hair.Starlet": [
+              1
+            ],
+            "Lyra.Hair.Wispy": [
+              1
+            ],
+            "Lyra.Hand.L.Nail.Index": [
+              1
+            ],
+            "Lyra.Hand.L.Nail.Little": [
+              1
+            ],
+            "Lyra.Hand.L.Nail.Middle": [
+              1
+            ],
+            "Lyra.Hand.L.Nail.Ring": [
+              1
+            ],
+            "Lyra.Hand.L.Nail.Thumb": [
+              1
+            ],
+            "Lyra.Hand.L.Skin": [
+              1
+            ],
+            "Lyra.Hand.R.Nail.Index": [
+              1
+            ],
+            "Lyra.Hand.R.Nail.Little": [
+              1
+            ],
+            "Lyra.Hand.R.Nail.Middle": [
+              1
+            ],
+            "Lyra.Hand.R.Nail.Ring": [
+              1
+            ],
+            "Lyra.Hand.R.Nail.Thumb": [
+              1
+            ],
+            "Lyra.Hand.R.Skin": [
+              1
+            ],
+            "Lyra.Jacket.Bolero": [
+              1
+            ],
+            "Lyra.Jacket.Hem": [
+              1
+            ],
+            "Lyra.Jacket.L.Border": [
+              1
+            ],
+            "Lyra.Jacket.L.Braid": [
+              1
+            ],
+            "Lyra.Jacket.L.Revers": [
+              1
+            ],
+            "Lyra.Jacket.L.Seam": [
+              1
+            ],
+            "Lyra.Jacket.L.Stud": [
+              1
+            ],
+            "Lyra.Jacket.R.Border": [
+              1
+            ],
+            "Lyra.Jacket.R.Braid": [
+              1
+            ],
+            "Lyra.Jacket.R.Revers": [
+              1
+            ],
+            "Lyra.Jacket.R.Seam": [
+              1
+            ],
+            "Lyra.Jacket.R.Stud": [
+              1
+            ],
+            "Lyra.Jacket.Upper": [
+              1
+            ],
+            "Lyra.Ribbon.Knot": [
+              1
+            ],
+            "Lyra.Ribbon.L.Loop": [
+              1
+            ],
+            "Lyra.Ribbon.L.Tail": [
+              1
+            ],
+            "Lyra.Ribbon.L.Turn": [
+              1
+            ],
+            "Lyra.Ribbon.Pin": [
+              1
+            ],
+            "Lyra.Ribbon.R.Loop": [
+              1
+            ],
+            "Lyra.Ribbon.R.Tail": [
+              1
+            ],
+            "Lyra.Ribbon.R.Turn": [
+              1
+            ],
+            "Lyra.Ribbon.Tie": [
+              1
+            ],
+            "Lyra.Shirt.Blouse": [
+              1
+            ],
+            "Lyra.Shirt.Collar.Piping": [
+              1
+            ],
+            "Lyra.Shirt.Collar.Ribbon": [
+              1
+            ],
+            "Lyra.Shirt.Collar.Split.L": [
+              1
+            ],
+            "Lyra.Shirt.Collar.Split.R": [
+              1
+            ],
+            "Lyra.Shirt.Collar.Stand": [
+              1
+            ],
+            "Lyra.Shirt.Neck": [
+              1
+            ],
+            "Lyra.Shirt.Pearl1": [
+              1
+            ],
+            "Lyra.Shirt.Pearl2": [
+              1
+            ],
+            "Lyra.Shirt.Pearl3": [
+              1
+            ],
+            "Lyra.Shirt.Pearl4": [
+              1
+            ],
+            "Lyra.Shirt.Placket.L": [
+              1
+            ],
+            "Lyra.Shirt.Placket.R": [
+              1
+            ],
+            "Lyra.Skirt.Embroidery": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180
+            ],
+            "Lyra.Skirt.Facing": [
+              1
+            ],
+            "Lyra.Skirt.Lining": [
+              1
+            ],
+            "Lyra.Skirt.Scallop": [
+              1
+            ],
+            "Lyra.Skirt.Shell": [
+              1
+            ],
+            "Lyra.Skirt.Stripe1": [
+              1
+            ],
+            "Lyra.Skirt.Stripe2": [
+              1
+            ],
+            "Lyra.Sleeve.L.Cloth": [
+              1
+            ],
+            "Lyra.Sleeve.L.Cuff": [
+              1
+            ],
+            "Lyra.Sleeve.L.Edging1": [
+              1
+            ],
+            "Lyra.Sleeve.L.Edging2": [
+              1
+            ],
+            "Lyra.Sleeve.L.Stud1": [
+              1
+            ],
+            "Lyra.Sleeve.L.Stud2": [
+              1
+            ],
+            "Lyra.Sleeve.R.Cloth": [
+              1
+            ],
+            "Lyra.Sleeve.R.Cuff": [
+              1
+            ],
+            "Lyra.Sleeve.R.Edging1": [
+              1
+            ],
+            "Lyra.Sleeve.R.Edging2": [
+              1
+            ],
+            "Lyra.Sleeve.R.Stud1": [
+              1
+            ],
+            "Lyra.Sleeve.R.Stud2": [
+              1
+            ],
+            "Lyra.Tights.Hip": [
+              1
+            ],
+            "Lyra.Tights.L": [
+              1
+            ],
+            "Lyra.Tights.R": [
+              1
+            ]
+          },
+          "size": 502
+        }
+      ],
+      "pairs_checked": 3076,
+      "complete": true,
+      "note": "Triangle intersections or shared mesh vertices link islands. This does not imply welded, printable or physically supported geometry."
+    },
+    "iris_pair": {
+      "kind": "pairs",
+      "status": "pass",
+      "objects": [
+        "Lyra.Face.L.Eye.Iris",
+        "Lyra.Face.R.Eye.Iris"
+      ],
+      "axis": "x",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "plane": 0.0,
+      "count": 1,
+      "negative": 1,
+      "positive": 1,
+      "by_side": {
+        "-": [
+          "Lyra.Face.R.Eye.Iris"
+        ],
+        "+": [
+          "Lyra.Face.L.Eye.Iris"
+        ]
+      },
+      "on_plane": [],
+      "tolerance": null,
+      "maximum": 0.0,
+      "details": [
+        {
+          "a": "Lyra.Face.R.Eye.Iris",
+          "b": "Lyra.Face.L.Eye.Iris",
+          "distance": 0.0
+        }
+      ],
+      "note": "Counts separate objects. Distances compare reflected bounds centers, not shape."
+    },
+    "eye_L": {
+      "kind": "angles",
+      "status": "pass",
+      "minimum": 0.52,
+      "floor": 0.25,
+      "fraction": 0.7490020611024603,
+      "worst": 0.644474034620506,
+      "details": [
+        {
+          "objects": [
+            "Lyra.Face.L.Eye.Iris"
+          ],
+          "projected": 10964,
+          "visible": 9366,
+          "fraction": 0.8542502736227654,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Face.L.Eye.Upper",
+              "pixels": 1123,
+              "fraction": 0.1024261218533382
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light1",
+              "pixels": 303,
+              "fraction": 0.027635899306822326
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Lower",
+              "pixels": 80,
+              "fraction": 0.0072966070777088655
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light2",
+              "pixels": 48,
+              "fraction": 0.004377964246625319
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light3",
+              "pixels": 21,
+              "fraction": 0.0019153593578985773
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light4",
+              "pixels": 18,
+              "fraction": 0.0016417365924844946
+            },
+            {
+              "object": "Lyra.Hair.RightArc",
+              "pixels": 5,
+              "fraction": 0.0004560379423568041
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": "front",
+            "center": [
+              0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 961.6522811307775,
+            "width": 156,
+            "height": 156,
+            "distance": 19.973568625896277
+          }
+        },
+        {
+          "objects": [
+            "Lyra.Face.L.Eye.Iris"
+          ],
+          "projected": 9749,
+          "visible": 7295,
+          "fraction": 0.7482818750641091,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Face.L.Eye.Sclera",
+              "pixels": 1011,
+              "fraction": 0.10370294389168119
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Upper",
+              "pixels": 950,
+              "fraction": 0.09744589188634732
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light1",
+              "pixels": 206,
+              "fraction": 0.02113037234588163
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Lower",
+              "pixels": 186,
+              "fraction": 0.01907887988511642
+            },
+            {
+              "object": "Lyra.Face.Head",
+              "pixels": 35,
+              "fraction": 0.003590111806339112
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light2",
+              "pixels": 31,
+              "fraction": 0.0031798133141860705
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light3",
+              "pixels": 16,
+              "fraction": 0.0016411939686121653
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light4",
+              "pixels": 12,
+              "fraction": 0.001230895476459124
+            },
+            {
+              "object": "Lyra.Hair.RightArc",
+              "pixels": 7,
+              "fraction": 0.0007180223612678223
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": {
+              "yaw": 28
+            },
+            "center": [
+              0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 787.8429406529898,
+            "width": 156,
+            "height": 156,
+            "distance": 19.973568625896277
+          }
+        },
+        {
+          "objects": [
+            "Lyra.Face.L.Eye.Iris"
+          ],
+          "projected": 9012,
+          "visible": 5808,
+          "fraction": 0.644474034620506,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Face.L.Eye.Upper",
+              "pixels": 1343,
+              "fraction": 0.14902352418996892
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Sclera",
+              "pixels": 1131,
+              "fraction": 0.12549933422103862
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light1",
+              "pixels": 248,
+              "fraction": 0.027518863737239236
+            },
+            {
+              "object": "Lyra.Face.Head",
+              "pixels": 225,
+              "fraction": 0.024966711051930757
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Lower",
+              "pixels": 98,
+              "fraction": 0.01087438970261873
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Fold",
+              "pixels": 78,
+              "fraction": 0.008655126498002663
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light2",
+              "pixels": 46,
+              "fraction": 0.0051043053706169555
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light3",
+              "pixels": 20,
+              "fraction": 0.0022192632046160675
+            },
+            {
+              "object": "Lyra.Face.L.Eye.Light4",
+              "pixels": 15,
+              "fraction": 0.0016644474034620505
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": {
+              "yaw": -28
+            },
+            "center": [
+              0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 961.6522811307775,
+            "width": 156,
+            "height": 156,
+            "distance": 19.973568625896277
+          }
+        }
+      ]
+    },
+    "eye_R": {
+      "kind": "angles",
+      "status": "pass",
+      "minimum": 0.52,
+      "floor": 0.25,
+      "fraction": 0.6684007644552173,
+      "worst": 0.40324012427873945,
+      "details": [
+        {
+          "objects": [
+            "Lyra.Face.R.Eye.Iris"
+          ],
+          "projected": 10964,
+          "visible": 9362,
+          "fraction": 0.8538854432688799,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Face.R.Eye.Upper",
+              "pixels": 1128,
+              "fraction": 0.102882159795695
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light1",
+              "pixels": 310,
+              "fraction": 0.028274352426121852
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Lower",
+              "pixels": 80,
+              "fraction": 0.0072966070777088655
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light2",
+              "pixels": 42,
+              "fraction": 0.0038307187157971545
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light3",
+              "pixels": 25,
+              "fraction": 0.0022801897117840204
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light4",
+              "pixels": 17,
+              "fraction": 0.001550529004013134
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": "front",
+            "center": [
+              -0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 961.6522811307775,
+            "width": 156,
+            "height": 156,
+            "distance": 19.972982513756946
+          }
+        },
+        {
+          "objects": [
+            "Lyra.Face.R.Eye.Iris"
+          ],
+          "projected": 9012,
+          "visible": 3634,
+          "fraction": 0.40324012427873945,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Hair.Crest",
+              "pixels": 5054,
+              "fraction": 0.5608078118064802
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Upper",
+              "pixels": 186,
+              "fraction": 0.020639147802929428
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Lower",
+              "pixels": 46,
+              "fraction": 0.0051043053706169555
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light1",
+              "pixels": 41,
+              "fraction": 0.004549489569462938
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light2",
+              "pixels": 37,
+              "fraction": 0.0041056369285397245
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light4",
+              "pixels": 13,
+              "fraction": 0.0014425210830004438
+            },
+            {
+              "object": "Lyra.Hair.Parting",
+              "pixels": 1,
+              "fraction": 0.00011096316023080337
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": {
+              "yaw": 28
+            },
+            "center": [
+              -0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 961.6522811307775,
+            "width": 156,
+            "height": 156,
+            "distance": 19.972982513756946
+          }
+        },
+        {
+          "objects": [
+            "Lyra.Face.R.Eye.Iris"
+          ],
+          "projected": 9749,
+          "visible": 7293,
+          "fraction": 0.7480767258180326,
+          "blocking_layers": null,
+          "occluders": [
+            {
+              "object": "Lyra.Face.R.Eye.Sclera",
+              "pixels": 1011,
+              "fraction": 0.10370294389168119
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Upper",
+              "pixels": 944,
+              "fraction": 0.09683044414811776
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light1",
+              "pixels": 209,
+              "fraction": 0.02143809621499641
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Lower",
+              "pixels": 186,
+              "fraction": 0.01907887988511642
+            },
+            {
+              "object": "Lyra.Face.Head",
+              "pixels": 35,
+              "fraction": 0.003590111806339112
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light2",
+              "pixels": 31,
+              "fraction": 0.0031798133141860705
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light3",
+              "pixels": 16,
+              "fraction": 0.0016411939686121653
+            },
+            {
+              "object": "Lyra.Hair.LeftArc",
+              "pixels": 13,
+              "fraction": 0.0013334700994973843
+            },
+            {
+              "object": "Lyra.Face.R.Eye.Light4",
+              "pixels": 11,
+              "fraction": 0.0011283208534208636
+            }
+          ],
+          "clipped": false,
+          "camera": {
+            "view": {
+              "yaw": -28
+            },
+            "center": [
+              -0.18800000101327896,
+              -0.3224624693393707,
+              8.92200000025332
+            ],
+            "scale": 787.8429406529898,
+            "width": 156,
+            "height": 156,
+            "distance": 19.972982513756946
+          }
+        }
+      ]
+    },
+    "gems": {
+      "kind": "pairs",
+      "status": "pass",
+      "objects": [
+        "Lyra.Face.L.Ear.Drop.Jewel",
+        "Lyra.Face.R.Ear.Drop.Jewel"
+      ],
+      "axis": "x",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "plane": 0.0,
+      "count": 1,
+      "negative": 1,
+      "positive": 1,
+      "by_side": {
+        "-": [
+          "Lyra.Face.R.Ear.Drop.Jewel"
+        ],
+        "+": [
+          "Lyra.Face.L.Ear.Drop.Jewel"
+        ]
+      },
+      "on_plane": [],
+      "tolerance": null,
+      "maximum": 0.0,
+      "details": [
+        {
+          "a": "Lyra.Face.R.Ear.Drop.Jewel",
+          "b": "Lyra.Face.L.Ear.Drop.Jewel",
+          "distance": 0.0
+        }
+      ],
+      "note": "Counts separate objects. Distances compare reflected bounds centers, not shape."
+    },
+    "locks": {
+      "kind": "pairs",
+      "status": "pass",
+      "objects": [
+        "Lyra.Hair.L.Tendril",
+        "Lyra.Hair.R.Tendril"
+      ],
+      "axis": "x",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "plane": 0.0,
+      "count": 1,
+      "negative": 1,
+      "positive": 1,
+      "by_side": {
+        "-": [
+          "Lyra.Hair.R.Tendril"
+        ],
+        "+": [
+          "Lyra.Hair.L.Tendril"
+        ]
+      },
+      "on_plane": [],
+      "tolerance": null,
+      "maximum": 0.024472324747022135,
+      "details": [
+        {
+          "a": "Lyra.Hair.R.Tendril",
+          "b": "Lyra.Hair.L.Tendril",
+          "distance": 0.024472324747022135
+        }
+      ],
+      "note": "Counts separate objects. Distances compare reflected bounds centers, not shape."
+    },
+    "nail_count": {
+      "kind": "pairs",
+      "status": "pass",
+      "objects": [
+        "Lyra.Hand.L.Nail.Index",
+        "Lyra.Hand.L.Nail.Little",
+        "Lyra.Hand.L.Nail.Middle",
+        "Lyra.Hand.L.Nail.Ring",
+        "Lyra.Hand.L.Nail.Thumb",
+        "Lyra.Hand.R.Nail.Index",
+        "Lyra.Hand.R.Nail.Little",
+        "Lyra.Hand.R.Nail.Middle",
+        "Lyra.Hand.R.Nail.Ring",
+        "Lyra.Hand.R.Nail.Thumb"
+      ],
+      "axis": "x",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "plane": 0.0,
+      "count": 5,
+      "negative": 5,
+      "positive": 5,
+      "by_side": {
+        "-": [
+          "Lyra.Hand.R.Nail.Index",
+          "Lyra.Hand.R.Nail.Little",
+          "Lyra.Hand.R.Nail.Middle",
+          "Lyra.Hand.R.Nail.Ring",
+          "Lyra.Hand.R.Nail.Thumb"
+        ],
+        "+": [
+          "Lyra.Hand.L.Nail.Index",
+          "Lyra.Hand.L.Nail.Little",
+          "Lyra.Hand.L.Nail.Middle",
+          "Lyra.Hand.L.Nail.Ring",
+          "Lyra.Hand.L.Nail.Thumb"
+        ]
+      },
+      "on_plane": [],
+      "tolerance": null,
+      "maximum": 0.0,
+      "details": [
+        {
+          "a": "Lyra.Hand.R.Nail.Index",
+          "b": "Lyra.Hand.L.Nail.Index",
+          "distance": 0.0
+        },
+        {
+          "a": "Lyra.Hand.R.Nail.Little",
+          "b": "Lyra.Hand.L.Nail.Little",
+          "distance": 0.0
+        },
+        {
+          "a": "Lyra.Hand.R.Nail.Middle",
+          "b": "Lyra.Hand.L.Nail.Middle",
+          "distance": 0.0
+        },
+        {
+          "a": "Lyra.Hand.R.Nail.Ring",
+          "b": "Lyra.Hand.L.Nail.Ring",
+          "distance": 0.0
+        },
+        {
+          "a": "Lyra.Hand.R.Nail.Thumb",
+          "b": "Lyra.Hand.L.Nail.Thumb",
+          "distance": 0.0
+        }
+      ],
+      "note": "Counts separate objects. Distances compare reflected bounds centers, not shape."
+    },
+    "nails_L": {
+      "kind": "mounts",
+      "status": "pass",
+      "objects": [
+        "Lyra.Hand.L.Nail.Index",
+        "Lyra.Hand.L.Nail.Little",
+        "Lyra.Hand.L.Nail.Middle",
+        "Lyra.Hand.L.Nail.Ring",
+        "Lyra.Hand.L.Nail.Thumb",
+        "Lyra.Hand.L.Skin"
+      ],
+      "by_object": {
+        "Lyra.Hand.L.Nail.Index": "pass",
+        "Lyra.Hand.L.Nail.Little": "pass",
+        "Lyra.Hand.L.Nail.Middle": "pass",
+        "Lyra.Hand.L.Nail.Ring": "pass",
+        "Lyra.Hand.L.Nail.Thumb": "pass"
+      },
+      "tolerance": 0.0,
+      "count": 5,
+      "by_support": {
+        "Lyra.Hand.L.Skin": [
+          "Lyra.Hand.L.Nail.Index",
+          "Lyra.Hand.L.Nail.Little",
+          "Lyra.Hand.L.Nail.Middle",
+          "Lyra.Hand.L.Nail.Ring",
+          "Lyra.Hand.L.Nail.Thumb"
+        ]
+      },
+      "details": [
+        {
+          "objects": [
+            "Lyra.Hand.L.Nail.Index",
+            "Lyra.Hand.L.Skin"
+          ],
+          "target": "Lyra.Hand.L.Nail.Index",
+          "confirmed": [
+            "Lyra.Hand.L.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.L.Nail.Little",
+            "Lyra.Hand.L.Skin"
+          ],
+          "target": "Lyra.Hand.L.Nail.Little",
+          "confirmed": [
+            "Lyra.Hand.L.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.L.Nail.Middle",
+            "Lyra.Hand.L.Skin"
+          ],
+          "target": "Lyra.Hand.L.Nail.Middle",
+          "confirmed": [
+            "Lyra.Hand.L.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.L.Nail.Ring",
+            "Lyra.Hand.L.Skin"
+          ],
+          "target": "Lyra.Hand.L.Nail.Ring",
+          "confirmed": [
+            "Lyra.Hand.L.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.L.Nail.Thumb",
+            "Lyra.Hand.L.Skin"
+          ],
+          "target": "Lyra.Hand.L.Nail.Thumb",
+          "confirmed": [
+            "Lyra.Hand.L.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        }
+      ],
+      "attached": 5,
+      "note": "A surface crossing or proven gap within tolerance counts as contact, not a weld."
+    },
+    "nails_R": {
+      "kind": "mounts",
+      "status": "pass",
+      "objects": [
+        "Lyra.Hand.R.Nail.Index",
+        "Lyra.Hand.R.Nail.Little",
+        "Lyra.Hand.R.Nail.Middle",
+        "Lyra.Hand.R.Nail.Ring",
+        "Lyra.Hand.R.Nail.Thumb",
+        "Lyra.Hand.R.Skin"
+      ],
+      "by_object": {
+        "Lyra.Hand.R.Nail.Index": "pass",
+        "Lyra.Hand.R.Nail.Little": "pass",
+        "Lyra.Hand.R.Nail.Middle": "pass",
+        "Lyra.Hand.R.Nail.Ring": "pass",
+        "Lyra.Hand.R.Nail.Thumb": "pass"
+      },
+      "tolerance": 0.0,
+      "count": 5,
+      "by_support": {
+        "Lyra.Hand.R.Skin": [
+          "Lyra.Hand.R.Nail.Index",
+          "Lyra.Hand.R.Nail.Little",
+          "Lyra.Hand.R.Nail.Middle",
+          "Lyra.Hand.R.Nail.Ring",
+          "Lyra.Hand.R.Nail.Thumb"
+        ]
+      },
+      "details": [
+        {
+          "objects": [
+            "Lyra.Hand.R.Nail.Index",
+            "Lyra.Hand.R.Skin"
+          ],
+          "target": "Lyra.Hand.R.Nail.Index",
+          "confirmed": [
+            "Lyra.Hand.R.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.R.Nail.Little",
+            "Lyra.Hand.R.Skin"
+          ],
+          "target": "Lyra.Hand.R.Nail.Little",
+          "confirmed": [
+            "Lyra.Hand.R.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.R.Nail.Middle",
+            "Lyra.Hand.R.Skin"
+          ],
+          "target": "Lyra.Hand.R.Nail.Middle",
+          "confirmed": [
+            "Lyra.Hand.R.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.R.Nail.Ring",
+            "Lyra.Hand.R.Skin"
+          ],
+          "target": "Lyra.Hand.R.Nail.Ring",
+          "confirmed": [
+            "Lyra.Hand.R.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        },
+        {
+          "objects": [
+            "Lyra.Hand.R.Nail.Thumb",
+            "Lyra.Hand.R.Skin"
+          ],
+          "target": "Lyra.Hand.R.Nail.Thumb",
+          "confirmed": [
+            "Lyra.Hand.R.Skin"
+          ],
+          "uncertain": [],
+          "status": "pass"
+        }
+      ],
+      "attached": 5,
+      "note": "A surface crossing or proven gap within tolerance counts as contact, not a weld."
+    },
+    "lining": {
+      "kind": "apart",
+      "status": "pass",
+      "pairs_checked": 1,
+      "intersections": 0,
+      "tolerance": 0.0,
+      "by_object": {
+        "Lyra.Skirt.Lining": "pass"
+      },
+      "details": []
+    },
+    "order": {
+      "kind": "layers",
+      "status": "pass",
+      "objects": [
+        "Lyra.Skirt.Lining",
+        "Lyra.Skirt.Shell"
+      ],
+      "minimum": 0.018,
+      "maximum": null,
+      "rays_per_level": 240,
+      "coverage": 1.0,
+      "misses": 0,
+      "hits": 1920,
+      "violations": 0,
+      "slices": [
+        {
+          "level": 6.5175,
+          "hits": 240,
+          "minimum": 0.052518924698233604,
+          "maximum": 0.06370085291564465
+        },
+        {
+          "level": 6.27,
+          "hits": 240,
+          "minimum": 0.05625132843852043,
+          "maximum": 0.07025767862796783
+        },
+        {
+          "level": 5.9399999999999995,
+          "hits": 240,
+          "minimum": 0.05649719387292862,
+          "maximum": 0.07202214002609253
+        },
+        {
+          "level": 5.4725,
+          "hits": 240,
+          "minimum": 0.05348017252981663,
+          "maximum": 0.06842631101608276
+        },
+        {
+          "level": 5.17,
+          "hits": 240,
+          "minimum": 0.052280010655522346,
+          "maximum": 0.06787247769534588
+        },
+        {
+          "level": 4.8125,
+          "hits": 240,
+          "minimum": 0.0510371383279562,
+          "maximum": 0.06643582507967949
+        },
+        {
+          "level": 4.55125,
+          "hits": 240,
+          "minimum": 0.05029918812215328,
+          "maximum": 0.06586457043886185
+        },
+        {
+          "level": 4.234999999999999,
+          "hits": 240,
+          "minimum": 0.049633728340268135,
+          "maximum": 0.06519769318401814
+        }
+      ],
+      "smallest": 0.049633728340268135,
+      "largest": 0.07202214002609253,
+      "details": [],
+      "note": "Signed radial clearances at specified slices only. Use a common interior axis."
+    },
+    "hair_clear": {
+      "kind": "apart",
+      "status": "pass",
+      "pairs_checked": 12768,
+      "intersections": 0,
+      "tolerance": 0.0,
+      "by_object": {
+        "Lyra.Hair.Antenna": "pass",
+        "Lyra.Hair.Back1": "pass",
+        "Lyra.Hair.Back2": "pass",
+        "Lyra.Hair.Back3": "pass",
+        "Lyra.Hair.Back4": "pass",
+        "Lyra.Hair.Back5": "pass",
+        "Lyra.Hair.Back6": "pass",
+        "Lyra.Hair.Back7": "pass",
+        "Lyra.Hair.Cap": "pass",
+        "Lyra.Hair.Comma": "pass",
+        "Lyra.Hair.Crest": "pass",
+        "Lyra.Hair.Curl1-01": "pass",
+        "Lyra.Hair.Curl1-02": "pass",
+        "Lyra.Hair.Curl1-03": "pass",
+        "Lyra.Hair.Curl1-04": "pass",
+        "Lyra.Hair.Curl1-05": "pass",
+        "Lyra.Hair.Curl1-06": "pass",
+        "Lyra.Hair.Curl1-07": "pass",
+        "Lyra.Hair.Curl1-08": "pass",
+        "Lyra.Hair.Curl2-01": "pass",
+        "Lyra.Hair.Curl2-02": "pass",
+        "Lyra.Hair.Curl2-03": "pass",
+        "Lyra.Hair.Curl2-04": "pass",
+        "Lyra.Hair.Curl2-05": "pass",
+        "Lyra.Hair.Curl2-06": "pass",
+        "Lyra.Hair.Curl2-07": "pass",
+        "Lyra.Hair.L.BehindEar": "pass",
+        "Lyra.Hair.L.Cheek": "pass",
+        "Lyra.Hair.L.CheekTip": "pass",
+        "Lyra.Hair.L.Feather": "pass",
+        "Lyra.Hair.L.Flyaway": "pass",
+        "Lyra.Hair.L.Lapel": "pass",
+        "Lyra.Hair.L.Loop1": "pass",
+        "Lyra.Hair.L.Loop2": "pass",
+        "Lyra.Hair.L.Loop3": "pass",
+        "Lyra.Hair.L.Roll1": "pass",
+        "Lyra.Hair.L.Roll2": "pass",
+        "Lyra.Hair.L.Roll3": "pass",
+        "Lyra.Hair.L.Roll4": "pass",
+        "Lyra.Hair.L.Roll5": "pass",
+        "Lyra.Hair.L.Silk": "pass",
+        "Lyra.Hair.L.Sweep": "pass",
+        "Lyra.Hair.L.Tendril": "pass",
+        "Lyra.Hair.L.Twine1": "pass",
+        "Lyra.Hair.L.Twine2": "pass",
+        "Lyra.Hair.L.Twine3": "pass",
+        "Lyra.Hair.L.Wave": "pass",
+        "Lyra.Hair.LeftArc": "pass",
+        "Lyra.Hair.Parting": "pass",
+        "Lyra.Hair.Pin": "pass",
+        "Lyra.Hair.Pinlet": "pass",
+        "Lyra.Hair.R.BehindEar": "pass",
+        "Lyra.Hair.R.Cheek": "pass",
+        "Lyra.Hair.R.CheekTip": "pass",
+        "Lyra.Hair.R.Feather": "pass",
+        "Lyra.Hair.R.Flyaway": "pass",
+        "Lyra.Hair.R.Lapel": "pass",
+        "Lyra.Hair.R.Loop1": "pass",
+        "Lyra.Hair.R.Loop2": "pass",
+        "Lyra.Hair.R.Loop3": "pass",
+        "Lyra.Hair.R.Roll1": "pass",
+        "Lyra.Hair.R.Roll2": "pass",
+        "Lyra.Hair.R.Roll3": "pass",
+        "Lyra.Hair.R.Roll4": "pass",
+        "Lyra.Hair.R.Roll5": "pass",
+        "Lyra.Hair.R.Silk": "pass",
+        "Lyra.Hair.R.Sweep": "pass",
+        "Lyra.Hair.R.Tendril": "pass",
+        "Lyra.Hair.R.Twine1": "pass",
+        "Lyra.Hair.R.Twine2": "pass",
+        "Lyra.Hair.R.Twine3": "pass",
+        "Lyra.Hair.R.Wave": "pass",
+        "Lyra.Hair.RightArc": "pass",
+        "Lyra.Hair.Star": "pass",
+        "Lyra.Hair.Starlet": "pass",
+        "Lyra.Hair.Wispy": "pass"
+      },
+      "details": []
+    }
+  }
+}

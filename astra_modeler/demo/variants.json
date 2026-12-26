@@ -1,0 +1,80 @@
+{
+ "focus": "@ornament",
+ "views": [
+  "front",
+  "iso",
+  {
+   "yaw": -135,
+   "pitch": -15
+  }
+ ],
+ "padding": 1.15,
+ "variants": [
+  {
+   "id": "slim",
+   "steps": [
+    {
+     "targets": "Skirt",
+     "pivot": [
+      0,
+      0,
+      2.26
+     ],
+     "scale": [
+      0.78,
+      0.79,
+      1.03
+     ],
+     "region": {
+      "bounds": [
+       [
+        -3,
+        -3,
+        -2
+       ],
+       [
+        3,
+        3,
+        1.5
+       ]
+      ],
+      "feather": 0.72
+     }
+    }
+   ]
+  },
+  {
+   "id": "flare",
+   "steps": [
+    {
+     "targets": "Skirt",
+     "pivot": [
+      0,
+      0,
+      2.26
+     ],
+     "scale": [
+      1.16,
+      1.1,
+      0.94
+     ],
+     "region": {
+      "bounds": [
+       [
+        -3,
+        -3,
+        -2
+       ],
+       [
+        3,
+        3,
+        1.5
+       ]
+      ],
+      "feather": 0.72
+     }
+    }
+   ]
+  }
+ ]
+}

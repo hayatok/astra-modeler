@@ -1,0 +1,22 @@
+{
+  "format": "astra-surface-1",
+  "name": "Lyra",
+  "face": {
+    "id": "aux-face",
+    "allow_generated": true,
+    "axis": 766.0,
+    "scale": 944,
+    "rows": [
+      [-0.432, 925],
+      [-0.257, 766],
+      [-0.148, 665],
+      [0.018, 514],
+      [0.616, 31]
+    ],
+    "radius": 0.046,
+    "amount": 0.82,
+    "limit": 0.032,
+    "resolution": 8,
+    "green": "up"
+  }
+}

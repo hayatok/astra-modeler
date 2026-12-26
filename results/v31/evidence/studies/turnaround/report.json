@@ -1,0 +1,108 @@
+{
+  "id": "skirt",
+  "part": "skirt",
+  "views": {
+    "front": {
+      "id": "aux-turnaround",
+      "kind": "turnaround",
+      "trust": "generated",
+      "sha256": "024c193588821a47acd2d58a13fea37c37e60dfad5c45035a492bfe9fb56d002",
+      "dimensions": [
+        532,
+        1024
+      ],
+      "crop": [
+        0,
+        0,
+        532,
+        1024
+      ],
+      "axis": 329.0,
+      "baseline": 1002.0,
+      "scale": 100.0,
+      "vertical_scale": 100.0,
+      "bridge": 8
+    },
+    "side": {
+      "id": "aux-turnaround",
+      "kind": "turnaround",
+      "trust": "generated",
+      "sha256": "024c193588821a47acd2d58a13fea37c37e60dfad5c45035a492bfe9fb56d002",
+      "dimensions": [
+        465,
+        1024
+      ],
+      "crop": [
+        532,
+        0,
+        465,
+        1024
+      ],
+      "axis": 223.0,
+      "baseline": 1002.0,
+      "scale": 100.0,
+      "vertical_scale": 100.0,
+      "bridge": 8
+    },
+    "back": {
+      "id": "aux-turnaround",
+      "kind": "turnaround",
+      "trust": "generated",
+      "sha256": "024c193588821a47acd2d58a13fea37c37e60dfad5c45035a492bfe9fb56d002",
+      "dimensions": [
+        539,
+        1024
+      ],
+      "crop": [
+        997,
+        0,
+        539,
+        1024
+      ],
+      "axis": 210.0,
+      "baseline": 1002.0,
+      "scale": 100.0,
+      "vertical_scale": 100.0,
+      "bridge": 8
+    }
+  },
+  "total": 234,
+  "measured": 207,
+  "rejected": 27,
+  "jump_rows": 27,
+  "disagreement_rows": 7,
+  "missing": [
+    [
+      5.805,
+      5.915
+    ],
+    [
+      6.035,
+      6.095
+    ],
+    [
+      6.115,
+      6.125
+    ],
+    [
+      6.305,
+      6.315
+    ],
+    [
+      6.495,
+      6.505
+    ],
+    [
+      6.555,
+      6.565
+    ]
+  ],
+  "blocked": true,
+  "status": "check_occlusion",
+  "median_rear_error": 0.0039370078740157514,
+  "request": {
+    "kind": "normal_sheet",
+    "part": "skirt",
+    "reason": "A long missing band, an edge jump or inconsistent views. Isolate the component and review the crops."
+  }
+}

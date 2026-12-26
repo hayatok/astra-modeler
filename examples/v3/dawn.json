@@ -1,0 +1,49 @@
+{
+  "character": [
+    {
+      "name": "Ori",
+      "part": "figure",
+      "style": "dawn",
+      "face": {
+        "jaw": 1.07,
+        "eyes": 0.93,
+        "smile": -0.17,
+        "brow": -0.44,
+        "gaze": [0.38, -0.02],
+        "nose": 1.11,
+        "blush": 0.53,
+        "tilt": 0.019
+      },
+      "hair": {
+        "style": "bob",
+        "bangs": 0.81,
+        "sweep": -0.019,
+        "tuft": false,
+        "stars": false
+      },
+      "hands": {
+        "L": {
+          "pose": "grace"
+        },
+        "R": {
+          "pose": "cup"
+        }
+      },
+      "sleeve": {
+        "style": "fitted",
+        "gathers": 7
+      },
+      "skirt": {
+        "style": "box",
+        "folds": 12,
+        "twist": -7,
+        "length": 2.41,
+        "hem": 1.35
+      },
+      "outfit": {
+        "bag": false,
+        "head_turn": [-4, -8, -21]
+      }
+    }
+  ]
+}

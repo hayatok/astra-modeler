@@ -1,0 +1,22 @@
+{
+  "parts": {
+    "hands": "Hand*one-piece sculpt ?",
+    "nails": "Fingernail *"
+  },
+  "checks": [
+    {
+      "id": "sides",
+      "kind": "pairs",
+      "target": "@nails",
+      "count": 5,
+      "tolerance": 0.005
+    },
+    {
+      "id": "attachment",
+      "kind": "mounts",
+      "target": "@nails",
+      "supports": "@hands",
+      "count": 5
+    }
+  ]
+}

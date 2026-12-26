@@ -1,0 +1,63 @@
+{
+  "format": "astra-surface-1",
+  "name": "Lyra",
+  "sections": [
+    {
+      "id": "skirt",
+      "part": "skirt",
+      "span": [
+        4.3,
+        6.63
+      ],
+      "count": 11,
+      "smooth": 6,
+      "front": {
+        "id": "aux-normal_sheet",
+        "allow_generated": true,
+        "crop": [
+          0,
+          0,
+          610,
+          887
+        ],
+        "axis": 386,
+        "baseline": 866,
+        "scale": 86.2,
+        "bridge": 4
+      },
+      "side": {
+        "id": "aux-normal_sheet",
+        "allow_generated": true,
+        "crop": [
+          610,
+          0,
+          530,
+          887
+        ],
+        "axis": 275,
+        "baseline": 866,
+        "scale": 86.2,
+        "bridge": 4
+      },
+      "back": {
+        "id": "aux-normal_sheet",
+        "allow_generated": true,
+        "crop": [
+          1140,
+          0,
+          634,
+          887
+        ],
+        "axis": 248,
+        "baseline": 866,
+        "scale": 86.2,
+        "bridge": 4
+      },
+      "diagnostic": true
+    }
+  ],
+  "request_ids": [
+    "front",
+    "side"
+  ]
+}

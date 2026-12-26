@@ -1,0 +1,143 @@
+{
+ "subject": "北極星の房飾り",
+ "description": "濃い青緑の房と金色の八芒星。石は青緑色のカボション。",
+ "parts": {
+  "ornament": {
+   "label": "飾り金具と房",
+   "objects": "#Astra • North Star",
+   "coverage": false
+  },
+  "pin": {
+   "label": "金色の星と中心の石",
+   "objects": [
+    "Compass",
+    "Cabochon",
+    "Lens rim"
+   ],
+   "views": [
+    "front",
+    "right",
+    "back"
+   ],
+   "isolate": true
+  },
+  "cloth": {
+   "label": "細いプリーツと金線",
+   "objects": [
+    "Skirt",
+    "Binding",
+    "Fine binding",
+    "Strand *",
+    "Accent *",
+    "Gold thread *"
+   ],
+   "views": [
+    "front",
+    "right",
+    {
+     "yaw": 157,
+     "pitch": -32
+    }
+   ]
+  }
+ },
+ "links": [
+  {
+   "source": "Skirt",
+   "targets": [
+    "Binding",
+    "Fine binding",
+    "Strand *",
+    "Accent *",
+    "Gold thread *"
+   ],
+   "mode": "field"
+  }
+ ],
+ "checks": [
+  {
+   "id": "eye",
+   "kind": "visible",
+   "target": "Cabochon",
+   "view": "front",
+   "size": 112,
+   "minimum": 0.85
+  },
+  {
+   "id": "seat",
+   "kind": "touch",
+   "a": "Lens rim",
+   "b": "Cabochon"
+  },
+  {
+   "id": "center",
+   "kind": "center",
+   "a": "Mount",
+   "b": "Cabochon",
+   "axes": "xz",
+   "tolerance": 0.002
+  },
+  {
+   "id": "cloth",
+   "kind": "apart",
+   "a": "@cloth",
+   "b": "Mount"
+  },
+  {
+   "id": "wall",
+   "kind": "self",
+   "target": [
+    "Skirt",
+    "Binding",
+    "Fine binding"
+   ]
+  }
+ ],
+ "review": [
+  {
+   "id": "ornament",
+   "objects": "@ornament",
+   "views": [
+    "front",
+    "iso",
+    "back"
+   ],
+   "modes": [
+    "assembly",
+    "clay",
+    "normals"
+   ]
+  },
+  {
+   "id": "pin",
+   "objects": "@pin",
+   "views": [
+    "front",
+    "iso",
+    "right"
+   ],
+   "modes": [
+    "assembly",
+    "isolate",
+    "visibility"
+   ]
+  },
+  {
+   "id": "cloth",
+   "objects": "@cloth",
+   "views": [
+    "front",
+    "iso",
+    {
+     "yaw": -163,
+     "pitch": -24
+    }
+   ],
+   "modes": [
+    "assembly",
+    "clay",
+    "normals"
+   ]
+  }
+ ]
+}

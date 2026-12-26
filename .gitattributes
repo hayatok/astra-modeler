@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.blend binary
+*.mp4 binary
+*.png binary
+*.zip binary
+# Retain the original line endings in the CSV measurement records.
+*.csv -text
+dist/*.html -diff linguist-generated=true
+results/v31/evidence/** linguist-generated=true

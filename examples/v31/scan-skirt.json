@@ -1,0 +1,65 @@
+{
+  "format": "astra-surface-1",
+  "name": "Lyra",
+  "sections": [
+    {
+      "id": "skirt",
+      "part": "skirt",
+      "span": [
+        4.3,
+        6.08
+      ],
+      "count": 11,
+      "smooth": 6,
+      "front": {
+        "id": "aux-skirt",
+        "allow_generated": true,
+        "crop": [
+          0,
+          0,
+          767,
+          724
+        ],
+        "axis": 386,
+        "baseline": 1298,
+        "scale": 219,
+        "vertical_scale": 174
+      },
+      "side": {
+        "id": "aux-skirt",
+        "allow_generated": true,
+        "crop": [
+          767,
+          0,
+          628,
+          724
+        ],
+        "axis": 322,
+        "baseline": 1298,
+        "scale": 200,
+        "vertical_scale": 174
+      },
+      "back": {
+        "id": "aux-skirt",
+        "allow_generated": true,
+        "crop": [
+          1395,
+          0,
+          777,
+          724
+        ],
+        "axis": 390,
+        "baseline": 1298,
+        "scale": 219,
+        "vertical_scale": 174
+      },
+      "fit": {
+        "target": "Skirt.Shell",
+        "match": "Skirt.*",
+        "pin_above": 6.698,
+        "strength": 0.9,
+        "center": false
+      }
+    }
+  ]
+}

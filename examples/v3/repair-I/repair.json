@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "label": "Reflect the five misplaced plates",
+      "targets": "R*nail plate",
+      "reflect": {
+        "axis": "x"
+      }
+    },
+    {
+      "label": "Seat plates on the nearest finger within a bounded distance",
+      "targets": "R*nail plate",
+      "seat": {"supports": "@hands", "embed": 0.00055, "max_distance": 0.003}
+    }
+  ]
+}

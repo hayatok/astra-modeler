@@ -1,0 +1,68 @@
+{
+  "blender": "4.3.2",
+  "studies": {
+    "both": {
+      "status": "reproduced",
+      "checks": 13,
+      "files": {
+        "confidence.png": "39c64d44cb45e7cd1116922cd40f471ca0abd0d51157de1fdc23997c93a03738",
+        "guide.json": "64e4a1e5a13dc157dbb29953400fa4ef837c99fb304307843566cda1e7b7e07a",
+        "normals.png": "7d3e24d0758b53586c74dfb6748b6cf9d496a576d69cdd80470f9edc98bdd645",
+        "project.json": "e2f87acb33cdf319dc9a85856a5b12211c283f59dd311c7c1b29a2c3e1afc0d3",
+        "rebuild.json": "e05ab7c6ab170f7a56aaaf8466ffc5959db36f07cb807cac0d9af6fc00681f0a",
+        "recipe.json": "c763f0ec464311077f30131a29f595e317ade800fa0c8095fb23f9146195032c",
+        "report.json": "62d2deea5094546f02f714243765759ab321ded22631df86c0211351f8b2a29f",
+        "skirt-scan.png": "f2d9d8d763e159d6357e8694e173303b776a632872f3517fe84f2b9e32f3c3a8",
+        "skirt.csv": "4921f9e4a2a6f0b9fe417cecafa48aa4518af4c5bafae82a83c8f71dfbbe90ae",
+        "variants.json": "9c63a7df2be63dd66256517a639a598f9ad6a7e86ff9bc7974b58f95975ffea1"
+      }
+    },
+    "maps": {
+      "status": "reproduced",
+      "checks": 13,
+      "files": {
+        "confidence.png": "39c64d44cb45e7cd1116922cd40f471ca0abd0d51157de1fdc23997c93a03738",
+        "guide.json": "50be13ea344338e5fb65ef32d4a9db876ae0438ba2e1972232741a8456a3ef0b",
+        "normals.png": "3c300fdd4f2c528178b051b444a982407c13b09c039c1ebfa008f6394a55b751",
+        "project.json": "2b5834f64b145bbcf8f0b32caa198bbf1bd169bb57edde5f75a9d2d5e0d63df3",
+        "rebuild.json": "6ef66ea646689019a6caac7024a25f3f1806e0768791f0e2cd4a7dd1f9fc1a4f",
+        "recipe.json": "c2941037afa71fb363a2738911fd6ab4d70d6884bfa2db7b4e57e4eb6f1f4115",
+        "report.json": "a404d09837e60a5520a738954b29d2745451a380aa0f78a9d074960f5d6299e9",
+        "skirt-scan.png": "f2d9d8d763e159d6357e8694e173303b776a632872f3517fe84f2b9e32f3c3a8",
+        "skirt.csv": "4921f9e4a2a6f0b9fe417cecafa48aa4518af4c5bafae82a83c8f71dfbbe90ae",
+        "variants.json": "ecb9cabd22c7a57b653f2a9bcce87c5e50ad69984111648d8ea1673f2624de09"
+      }
+    },
+    "final": {
+      "status": "reproduced",
+      "checks": 14,
+      "files": {
+        "confidence.png": "e1812383f502a86dd832fb124b9c20dc2aae981437d3363488c94d459bfe1511",
+        "guide.json": "a7aaa0239446cfa4895ad52ba119c5a1e1e2292ae98bc5288feb6272ad303750",
+        "normals.png": "b9d9d51bfd8f0f505ba34853dfc6ca49aced5d44d46b572dcb27de8aa486292a",
+        "project.json": "bc9e8925eb0afd7c632d7f4f8a31b02b72eedd36dcc421770428fa1a33f6047d",
+        "rebuild.json": "2610508044cbdc12b8580a282cab32c6afd8c17a295c02995c1189fa82543ab1",
+        "recipe.json": "dc0536a994c051695a093225cb078118157c030169ff832654414bfa75f7e39b",
+        "report.json": "95509bcdd87b5b8b09a1540a7b192e81be5b44edc6147ed9185b83692fbf81cc",
+        "skirt-creases.png": "6426215c3ebd67a7e13b660bb7df8f08532afff8020dc5430d33d1084c8a2717",
+        "skirt-scan.png": "f2d9d8d763e159d6357e8694e173303b776a632872f3517fe84f2b9e32f3c3a8",
+        "skirt.csv": "4921f9e4a2a6f0b9fe417cecafa48aa4518af4c5bafae82a83c8f71dfbbe90ae",
+        "variants.json": "685a9ef6e57e72fa3cf0e6e3dc14118ab8a1de1efaeaa536aa36bee38c60c9f5"
+      }
+    }
+  },
+  "measurements": {
+    "profiles.json": {
+      "values_equal": true,
+      "sha256": "68795f4c8b98767fda79fb51cc78ced4cd9492197b3172fb21a0dd2298941740"
+    },
+    "known/summary.json": {
+      "values_equal": true,
+      "sha256": "3b36f093b1c13bdd1c5a97e309965b5118133ef39625cd39a46bd0c4a449a812"
+    },
+    "studies/edges/recipe.json": {
+      "values_equal": true,
+      "sha256": "f3b5c40c41568de37d7449582e19d956460a9e098cf249bb6f047d3004809c64"
+    }
+  }
+}

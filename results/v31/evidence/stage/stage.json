@@ -1,0 +1,137 @@
+{
+  "format": "astra-stage-1",
+  "name": "Lyra",
+  "style": "cel",
+  "scene": "Astra • Lyra • Cel",
+  "source_scene": "Scene",
+  "meshes": 323,
+  "rig": {
+    "object": "Astra • Pose",
+    "bones": 146,
+    "groups": {
+      "Body": 6,
+      "Arms": 8,
+      "Fingers.L": 15,
+      "Legs": 6,
+      "Fingers.R": 15,
+      "Skirt": 16,
+      "Hair": 78,
+      "Accessories": 2
+    },
+    "vertices": 550769,
+    "meshes": 323,
+    "max_influences": 4,
+    "weight_step": 0.00048828125,
+    "expressions": {
+      "Blink": [
+        "Face.L.Eye.Sclera",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.Light1",
+        "Face.L.Eye.Light2",
+        "Face.L.Eye.Light3",
+        "Face.L.Eye.Light4",
+        "Face.L.Eye.Upper",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Lash1",
+        "Face.L.Eye.Lash2",
+        "Face.L.Eye.Lash3",
+        "Face.L.Eye.Tip1",
+        "Face.L.Eye.Tip2",
+        "Face.L.Eye.Tip3",
+        "Face.L.Eye.Fold",
+        "Face.R.Eye.Sclera",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.Light1",
+        "Face.R.Eye.Light2",
+        "Face.R.Eye.Light3",
+        "Face.R.Eye.Light4",
+        "Face.R.Eye.Upper",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Lash1",
+        "Face.R.Eye.Lash2",
+        "Face.R.Eye.Lash3",
+        "Face.R.Eye.Tip1",
+        "Face.R.Eye.Tip2",
+        "Face.R.Eye.Tip3",
+        "Face.R.Eye.Fold"
+      ],
+      "Bright": [
+        "Face.Head",
+        "Face.Mouth",
+        "Face.LipLight",
+        "Face.L.Eye.Brow",
+        "Face.R.Eye.Brow"
+      ],
+      "Worried": [
+        "Face.Head",
+        "Face.Mouth",
+        "Face.LipLight",
+        "Face.L.Eye.Brow",
+        "Face.R.Eye.Brow"
+      ],
+      "Serious": [
+        "Face.Head",
+        "Face.Mouth",
+        "Face.LipLight",
+        "Face.L.Eye.Brow",
+        "Face.R.Eye.Brow"
+      ],
+      "Look.L": [
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.Light1",
+        "Face.L.Eye.Light2",
+        "Face.L.Eye.Light3",
+        "Face.L.Eye.Light4",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.Light1",
+        "Face.R.Eye.Light2",
+        "Face.R.Eye.Light3",
+        "Face.R.Eye.Light4"
+      ],
+      "Look.R": [
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.Light1",
+        "Face.L.Eye.Light2",
+        "Face.L.Eye.Light3",
+        "Face.L.Eye.Light4",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.Light1",
+        "Face.R.Eye.Light2",
+        "Face.R.Eye.Light3",
+        "Face.R.Eye.Light4"
+      ]
+    }
+  },
+  "cel": {
+    "materials": 27,
+    "outlines": 179,
+    "stroke": 1.0,
+    "light": [
+      -0.49,
+      -0.69,
+      0.54
+    ],
+    "light_group": "Astra • Cel key"
+  },
+  "cameras": {
+    "front": "Astra • front",
+    "turn": "Astra • turn",
+    "side": "Astra • side",
+    "back": "Astra • back",
+    "portrait": "Astra • portrait",
+    "profile": "Astra • profile"
+  },
+  "motion": {
+    "action": "Astra • A small hello",
+    "start": 1,
+    "end": 96,
+    "repeat": 97,
+    "fps": 24,
+    "keys": 28,
+    "animated_bones": 94
+  },
+  "renders": [
+    "turn.png",
+    "portrait.png"
+  ]
+}

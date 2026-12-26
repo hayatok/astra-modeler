@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>顔の法線と衣装の断面を試す ｜ Astra Modeler 0.3.1</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <a href="#top" class="wordmark" aria-label="先頭へ"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 0C18 13 20 14 32 16 19 18 18 20 16 32 14 20 13 18 0 16 13 14 14 13 16 0" fill="currentColor"/></svg>Astra <span>Modeler</span></a>
+ <nav><a href="#compare">比較</a><a href="#video">動画の分析</a><a href="#process">造形</a><a href="#motion">動き</a></nav>
+ <small>0.3.1</small>
+</header>
+<main id="top">
+ <div class="hero">
+  <div class="copy">
+   <div class="eyebrow">BLENDER STUDY　/　星の配達人</div>
+   <h1>横顔を、<br>面の向きから<br>つくる。</h1>
+   <p>生成した法線画像と三面図を、Blender の造形にどこまで使えるか。ひとつの初稿から条件を変え、原画とのずれを測りました。</p>
+   <p class="lead"><strong>一番効いたのは原画の輪郭でした。</strong><br>その上で補助図を加えると、横顔とスカートの形がもう少し近づきました。</p>
+   <a class="action" href="#compare">同じ画角で見比べる <span>↓</span></a>
+  </div>
+  <figure class="film">
+   @@FILM@@
+   <figcaption><b>LYRA</b><span>Blender で制作したオリジナル作例　/　4 秒・無音</span></figcaption>
+  </figure>
+ </div>
+ <aside class="keyfigures">
+  <div><span>全身の輪郭一致率</span><strong>+0.085<small> pt</small></strong><p>正面と側面の平均 IoU</p></div>
+  <div><span>横顔の誤差</span><strong>−6.6<small> %</small></strong><p>合わせに使わなかった 22 行</p></div>
+  <div><span>スカートの輪郭誤差</span><strong>−18.2<small> %</small></strong><p>同じく 135 行、前後左右の端</p></div>
+  <p>3 つとも「原画の輪郭のみ」に「生成した補助図」を足したときの差です。横顔と衣装は二乗平均平方根誤差（RMS）の相対変化です。</p>
+ </aside>
+
+ <section id="compare">
+  <div class="kicker">01　/　FIXED CAMERAS</div>
+  <h2>形の違いを見比べる</h2>
+  <p>絵に近づいたのはどの部分か。まずセル調の線や演出用の照明を外し、同じカメラで比べます。左右で条件を選び、境界を動かしてください。</p>
+  <div class="viewer">
+   <div id="modes" class="switch" aria-label="表示する範囲">
+    <button data-shot="front">正面</button><button data-shot="side">側面</button><button data-shot="portrait">顔</button><button data-shot="hem">スカート</button>
+   </div>
+   <div class="pair">
+    <label>左<select id="left" aria-label="左の条件"></select></label>
+    <button id="swap" class="swap" title="左右を入れ替える" aria-label="左右を入れ替える">⇄</button>
+    <label>右<select id="right" aria-label="右の条件"></select></label>
+   </div>
+   <div class="comparebody">
+    <div class="imaging">
+     <div class="frame" id="frame">
+       <div id="imgRight" class="layer"><img alt="右側のレンダー"></div>
+       <div id="imgLeft" class="layer"><img alt="左側のレンダー"></div>
+       <div class="divider"><i>‹　›</i></div>
+       <input type="range" id="cut" min="0" max="100" value="50" aria-label="境界線の位置">
+     </div>
+     <div class="balance"><span id="hereL"></span><span id="hereR"></span></div>
+    </div>
+    <div class="comparison-info">
+     <div class="eyebrow">正面・側面の平均 IoU</div>
+     <div class="big-number" id="delta" aria-live="polite"></div>
+     <div id="readings"></div>
+     <h3>よく見る組み合わせ</h3>
+     <button class="preset" data-preset="start,both,hem">初稿と、原画＋補助図 <span>↗</span></button>
+     <button class="preset" data-preset="edges,both,side">補助図を足した分だけ <span>↗</span></button>
+     <button class="preset" data-preset="tailored,final,portrait">調整済みの顔に適用 <span>↗</span></button>
+     <button class="preset" data-preset="drawing,final,front">原画と最終形 <span>↗</span></button>
+     <p class="note">正面と側面の原画は固定カメラの比較範囲で表示します。顔の拡大図は表情と絵柄も違うので、完全な位置合わせにはなりません。</p>
+    </div>
+   </div>
+  </div>
+  <h3>初稿からの 4 条件</h3>
+  <p>上の 2 行は原画の輪郭補正なし、下の 2 行は横顔 7 か所とスカート 5 段の原画の輪郭を使った結果です。生成した補助図は、顔の法線画像とスカート単体の法線三面図です。</p>
+  <div class="table"><table>
+   <thead><tr><th>同じ初稿から</th><th>全身 IoU ↑</th><th>横顔 RMS ↓</th><th>スカート RMS ↓</th></tr></thead>
+   <tbody>@@ROWS@@</tbody>
+  </table></div>
+  <p class="note">↑ は高いほど、↓ は低いほど原画に近い値です。横顔では補助図だけを使うと誤差が増えました。原画の側面で大まかな奥行きを拘束すると、鼻からあごにかけてのずれが減りました。</p>
+  <div class="plotbox">
+   <div class="plothead">
+    <div><h3>原画からどこがずれたか</h3><p>使わなかった行も含めた、全行の誤差です。</p></div>
+    <div class="switch" id="chartmode"><button data-part="head">横顔</button><button data-part="skirt">スカート</button></div>
+   </div>
+   <div class="legend" id="legend"></div>
+   <svg role="img" aria-label="行ごとのピクセル誤差" id="chart" viewBox="0 0 740 294"></svg>
+   <div class="axistext"><span id="axisL">鼻</span><span>原画上の行番号　／　縦の破線は原画合わせに使った行</span><span id="axisR">あご</span></div>
+   <p class="note" id="axisNote"></p>
+  </div>
+  <details open><summary>調整済みの 0.3.0 モデルにも効いたか</summary>
+   <p>完成に近いモデルに、顔の法線、原画で補正したスカート断面、ひだ、裏地の調整を追加しました。こちらは顔が傾いているため、正面を前提にした横顔の輪郭補正は外しています。</p>
+   <div class="table"><table><thead><tr><th>追加の実験</th><th>正面 IoU</th><th>側面 IoU</th><th>平均 IoU</th><th>顔の境界 F1</th></tr></thead><tbody>@@FINALROWS@@</tbody></table></div>
+   <p>平均は 0.067 ポイント上昇しました。正面と、目・口周辺の境界 F1 はわずかに低下しています。調整済みの形を置き換えるかは、好みや用途に応じて決めるのがよさそうです。</p>
+  </details>
+  <details><summary>測定条件と、この実験から言える範囲</summary>
+   <p>ImageGen で制作した同じ設定画と Astra の全身ひな型を使用しました。元のデザインを見ながら選んだ設定です。別のエージェント同士の対決や、アドオン全体の有無を比べた実験ではありません。</p>
+   <p>全身の IoU は、シルエットの共通面積を和集合の面積で割った値です。正面・側面とも 400 × 1024 px の正投影で撮り、原画は白背景から前景を抽出しました。Blender 5.2.6 LTS、Cycles 12 サンプル、シード 124 で統一しています。顔の境界 F1 は原画の目・口の領域に対する 8 px 許容の輪郭指標です。</p>
+   <p>横顔は原画側面の 126〜154 行のうち 7 行を、衣装は 430〜569 行のうち 5 行を補正に使いました。評価ではこれらを除外し、実際のメッシュを水平に切った端と原画の端の差を測りました。隣接する行同士には強い相関があります。1 つの絵の中での比較であり、別デザインへの効果や美しさは判定できません。</p>
+  </details>
+ </section>
+
+ <section id="video">
+  <div class="kicker">02　/　SOURCE NOTES</div>
+  <h2>投稿の映像から読み取った手順</h2>
+  <p><a href="https://x.com/gamemangaanime/status/2135703201211146331" target="_blank" rel="noopener noreferrer">ち～ぽんさんの X 投稿 ↗</a> の動画を取得し、全編を時間順に確認しました。元の制作環境は Three.js です。以下は画面・字幕と、Astra で対応させた工程です。</p>
+  <ol class="time">
+   <li><time>00–08 s</time><div><b>複数の図を用意</b><p>正面、側面、背面に加え、装飾品を外した図や体格を確認できる図を用意。Astra ではエージェントに必要な図を依頼できます。</p></div></li>
+   <li><time>08–17 s</time><div><b>同じ高さの幅と奥行きをつなぐ</b><p>正面と側面の輪郭から水平断面を積み、体や衣装を構成。Astra では背面の整合性も調べ、隠れた部分の補完を止めます。</p></div></li>
+   <li><time>17–24 s</time><div><b>法線の RGB から顔の立体へ</b><p>面の向きを矢印で示し、鼻や口の凹凸がある顔を表示。投稿文には全身の法線三面図もあります。映像で凹凸を作る過程が明瞭なのは顔です。</p></div></li>
+   <li><time>24–30 s</time><div><b>光を二段階に分け、輪郭を描く</b><p>肌と衣装の明暗、髪のハイライト、輪郭線を調整。Blender のノードと輪郭用の外殻で実装しました。</p></div></li>
+   <li><time>30–38 s</time><div><b>骨と表情を設定</b><p>映像では 119 本と表示。Astra の作例は髪、指、衣装の構成が異なり、独自に 146 本と 6 個の表情コントロールを設定しました。</p></div></li>
+   <li><time>38–55.5 s</time><div><b>動かして確認</b><p>走る、跳ぶ、回るなどの動作例。Astra では挨拶するひとつのループを作り、髪と袖やスカートの重なりを検査しました。</p></div></li>
+  </ol>
+  <details><summary>解析した動画の識別情報</summary>
+   <p>2026 年 12 月 23 日公開、1080 × 1440 px、60 fps、3330 フレーム、55.5 秒。投稿の動画は含めていません。映像から確認できない復元アルゴリズムは独自に設計しました。元の制作時間や使用量は未検証です。</p>
+   <code>SHA-256　@@POSTHASH@@</code>
+  </details>
+ </section>
+
+ <section id="process">
+  <div class="kicker">03　/　SURFACE</div>
+  <h2>補助図をどう使ったか</h2>
+  <p>設定画を見ながら、アドオンが作った依頼文を使い、ImageGen で 4 枚の補助図を生成しました。各図の向きと範囲を確認してから、構造を推定する用途に限って取り込みました。</p>
+  <div class="library">
+   <div class="switch" id="sheets">
+    <button data-sheet="drawing">設定画</button><button data-sheet="turnaround">三面図</button><button data-sheet="normal_sheet">全身法線</button><button data-sheet="face">顔の法線</button><button data-sheet="skirt">衣装の法線</button>
+   </div>
+   <img id="sheet" alt="設定画または使用した補助図">
+   <p class="note" id="sheetNote"></p>
+  </div>
+  <h3>袖が重なったら、スカートだけを依頼する</h3>
+  <p>全身のカラー三面図で 234 行中 207 行、全身の法線三面図で 202 行中 183 行が使えました。それでも袖などがつながる場所で輪郭が急に飛ぶため、両方とも適用を保留しました。</p>
+  <figure class="board">@@BLOCKED@@<figcaption>全身の法線三面図を診断。重なりのある範囲を無理に埋めず、部品単独の図をリクエスト。</figcaption></figure>
+  <details><summary>アドオンが用意した追加図の依頼文を読む</summary><p>@@REQUEST@@</p></details>
+  <p>ポーチとレースを避けて単体図を測ると、310 行すべてが使えました。11 段の断面から正面の幅と側面の奥行きを決め、裏地と縁飾りを追従させます。ひだは 14 本と指定し、12 本を図から推定、2 本を左右反転で補いました。</p>
+  <figure class="board">@@CREASES@@<figcaption>ひだを測る 3 段の位置。黄色い点は法線の変化から読んだ谷の候補。</figcaption></figure>
+  <h3>顔では、傾きから奥行きを求める</h3>
+  <p>赤は画面の右、緑は上、青はカメラの方向を表します。色を −1〜1 の数値に戻して面の傾きを求め、元の顔の形と合うよう重み付きで積分しました。向きが不自然な画素や輪郭付近の急斜面は影響を弱めています。</p>
+  <figure class="board">@@NORMALS@@<figcaption>左から入力の対応領域、初稿、補正後、変位。変位の暖色は手前、寒色は奥です。</figcaption></figure>
+  <p>補助図だけで合わせると、入力法線との平均角度は 18.52° から 16.91° へ減りました。一方、原画に対する横顔の誤差は 3.76 px から 3.95 px に増えました。入力法線と一致しても、絵に似るとは限りません。</p>
+  <div class="known">
+   <div><div class="eyebrow">奥行きの正解が分かる別試験</div><h3>別角度の奥行きも合うか</h3>
+    <p>形状を変えた 3 種類の既知の顔から正面法線を計算し、共通の基準形状を補正しました。入力に使っていない 35°、65°、85° からの奥行き誤差は、全 9 条件で減りました。改善率の中央値は <strong>35.54%</strong> です。</p>
+    <p class="note">この試験には同じ顔の設計式から作った理想的な法線を使用しました。前後と正解の全モデルに当たる共通の光線で比較しています。実際の生成画像でこの改善率を期待できるとは言えません。</p>
+   </div>
+   <div class="table"><table><thead><tr><th>RMS 減少率</th><th>35°</th><th>65°</th><th>85°</th></tr></thead><tbody>@@KNOWN@@</tbody></table></div>
+  </div>
+ </section>
+
+ <section id="motion">
+  <div class="kicker">04　/　STAGE</div>
+  <h2>動かすと見つかる干渉</h2>
+  <p>モデルを複製して仕上げ用のシーンを作成し、髪や手の動きを付けました。試作の 43 フレーム目には髪と袖、裏地とタイツなど 11 組の交差がありました。髪の動きと、スカートに隠れるタイツの形を調整しました。</p>
+  <div class="stage">
+   @@PORTRAIT@@
+   <div>@@BLINK@@@@LOOK@@</div>
+  </div>
+  <p class="note">主画像は最終形のセル調レンダー。表情の例は調整途中のモデルでの閉眼と笑顔、眉と視線の組み合わせです。</p>
+  <div class="results">
+   <div><strong>146</strong><span>本のボーン</span><p>髪 78、指 30、スカート 16 など。うち 94 本に動きを設定。</p></div>
+   <div><strong>6</strong><span>個の表情コントロール</span><p>まばたき、笑顔、困り顔、真剣な表情、左右の視線。</p></div>
+   <div><strong>0</strong><span>組の検出交差</span><p>96 コマとループの継ぎ目で、対象の 13,789 組を毎回検査。</p></div>
+  </div>
+  <details><summary>検査範囲と残る制限</summary>
+   <p>各フレームで変形後のメッシュの三角形を使い、髪と主な衣装・手、手と衣装・顔、スカートと裏地・タイツなどを検査しました。演出用の線、同じ部品内の交差、対象外の組み合わせ、フレーム間の連続衝突は検査に含みません。体格やポーズを変えた場合は再検査してください。</p>
+   <p>全 550,769 頂点でボーンの重みの合計は 1、頂点あたり最大 4 本です。ループの先頭と 97 フレーム目で、手、顔、毛束、裾など 7 部品の頂点位置が一致しました。衣装の動きは手付けのキーフレームです。</p>
+  </details>
+  <div class="last">
+   <div class="eyebrow">TRY IN BLENDER　/　4.3+</div>
+   <h3>自分で試すには</h3>
+   <p>空のシーンで N → Astra → Astra Character → Create Lyra sample を選びます。Astra Surface で Load example inputs → Run study と進み、画像を確認して Apply candidate を選びます。Pose controls と Greeting loop を有効にして Make stage を押すと、Space で再生できます。</p>
+   <p>この版で新しい絵を扱うには、切り出し位置、縮尺、高さや部品の対応を指定します。全身を一枚絵から自動復元する機能や、汎用の外部モデルの自動リグは含みません。冒頭の映像には作例専用のカメラ移動と背景を加えました。</p>
+   <a href="#top">冒頭の映像に戻る ↑</a>
+  </div>
+ </section>
+</main>
+<footer>Astra Modeler 0.3.1　/　LYRA <span>オフライン実験レポート　・　2026.12</span></footer>
+<script id="measurements" type="application/json">@@JSON@@</script>
+<script id="pictures" type="application/json">@@PICTURES@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

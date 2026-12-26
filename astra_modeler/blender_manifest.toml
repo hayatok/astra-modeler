@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+id = "astra_modeler"
+version = "0.3.1"
+name = "Astra Modeler"
+tagline = "Shape characters, check assemblies and compare revisions"
+maintainer = "Astra Modeler contributors"
+type = "add-on"
+tags = ["Mesh", "3D View"]
+blender_version_min = "4.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read references and recipes, save previews and model copies"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", ".*", "*.pyc"]

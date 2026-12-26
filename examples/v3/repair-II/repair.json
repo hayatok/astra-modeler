@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "label": "Reflect the five misplaced plates",
+      "targets": "Fingernail * R",
+      "reflect": {
+        "axis": "x"
+      }
+    }
+  ]
+}

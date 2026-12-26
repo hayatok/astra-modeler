@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+def register():
+    from . import ui, workspace_ui
+    from .character import ui as character_ui
+    from .surface import ui as surface_ui
+
+    ui.register()
+    try:
+        workspace_ui.register()
+        try:
+            character_ui.register()
+            try:
+                surface_ui.register()
+            except Exception:
+                character_ui.unregister()
+                raise
+        except Exception:
+            workspace_ui.unregister()
+            raise
+    except Exception:
+        ui.unregister()
+        raise
+
+
+def unregister():
+    from . import ui, workspace_ui
+    from .character import ui as character_ui
+    from .surface import ui as surface_ui
+
+    surface_ui.unregister()
+    character_ui.unregister()
+    workspace_ui.unregister()
+    ui.unregister()

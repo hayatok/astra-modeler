@@ -1,0 +1,66 @@
+{
+  "format": "astra-surface-1",
+  "name": "Lyra",
+  "sections": [
+    {
+      "id": "skirt",
+      "part": "skirt",
+      "span": [
+        4.3,
+        6.63
+      ],
+      "count": 11,
+      "smooth": 6,
+      "front": {
+        "id": "aux-turnaround",
+        "allow_generated": true,
+        "crop": [
+          0,
+          0,
+          532,
+          1024
+        ],
+        "axis": 329,
+        "baseline": 1002,
+        "scale": 100,
+        "threshold": 246,
+        "bridge": 8
+      },
+      "side": {
+        "id": "aux-turnaround",
+        "allow_generated": true,
+        "crop": [
+          532,
+          0,
+          465,
+          1024
+        ],
+        "axis": 223,
+        "baseline": 1002,
+        "scale": 100,
+        "threshold": 246,
+        "bridge": 8
+      },
+      "back": {
+        "id": "aux-turnaround",
+        "allow_generated": true,
+        "crop": [
+          997,
+          0,
+          539,
+          1024
+        ],
+        "axis": 210,
+        "baseline": 1002,
+        "scale": 100,
+        "threshold": 246,
+        "bridge": 8
+      },
+      "diagnostic": true
+    }
+  ],
+  "request_ids": [
+    "front",
+    "side"
+  ]
+}

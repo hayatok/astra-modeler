@@ -1,0 +1,483 @@
+{
+  "format": "astra-project-1",
+  "subject": "星の配達人",
+  "language": "ja",
+  "parts": {
+    "model": {
+      "label": "全パーツ",
+      "objects": "Lyra.*",
+      "coverage": false,
+      "isolate": false
+    },
+    "face": {
+      "label": "顔と耳",
+      "objects": "Lyra.Face.*",
+      "coverage": true,
+      "isolate": true,
+      "views": [
+        {
+          "yaw": -56.0,
+          "pitch": 3.0
+        },
+        {
+          "yaw": 56.0,
+          "pitch": 3.0
+        },
+        {
+          "yaw": -71.0,
+          "pitch": 0.0
+        },
+        {
+          "yaw": 71.0,
+          "pitch": 0.0
+        },
+        {
+          "yaw": -38.0,
+          "pitch": 12.0
+        },
+        {
+          "yaw": 38.0,
+          "pitch": 12.0
+        },
+        {
+          "yaw": -49.0,
+          "pitch": -12.0
+        },
+        {
+          "yaw": 49.0,
+          "pitch": -12.0
+        }
+      ],
+      "priority": 5,
+      "description": "星の配達人の目元、鼻先、唇、あごの拡大図。青緑の瞳と左右各1点の青い雫の耳飾りを維持。前髪で目を隠さず、耳とあごを入れる。表情と視線を変えない。"
+    },
+    "iris": {
+      "label": "虹彩",
+      "objects": "Lyra.Face.*.Eye.Iris",
+      "coverage": false,
+      "isolate": false
+    },
+    "eyes": {
+      "label": "目元",
+      "objects": "Lyra.Face.*.Eye.*",
+      "coverage": false,
+      "isolate": true
+    },
+    "earrings": {
+      "label": "耳飾り",
+      "objects": "Lyra.Face.*.Ear.Drop.*",
+      "coverage": false,
+      "isolate": true
+    },
+    "hair": {
+      "label": "髪",
+      "objects": "Lyra.Hair.*",
+      "coverage": true,
+      "isolate": true,
+      "priority": 4,
+      "description": "後頭部のハーフアップの結い目から腰までの全ての毛束のつながりがわかるように。",
+      "views": [
+        "back",
+        {
+          "yaw": 135,
+          "pitch": 15
+        },
+        {
+          "yaw": -140,
+          "pitch": 10
+        },
+        "top",
+        "front",
+        "right"
+      ]
+    },
+    "tendrils": {
+      "label": "顔周りの巻き毛",
+      "objects": "Lyra.Hair.*.Tendril",
+      "coverage": false,
+      "isolate": false
+    },
+    "hands": {
+      "label": "手と爪",
+      "objects": "Lyra.Hand.*",
+      "coverage": false,
+      "isolate": true
+    },
+    "skin": {
+      "label": "手のひらと指",
+      "objects": "Lyra.Hand.*.Skin",
+      "coverage": false,
+      "isolate": false
+    },
+    "nails": {
+      "label": "爪",
+      "objects": "Lyra.Hand.*.Nail.*",
+      "coverage": false,
+      "isolate": false
+    },
+    "sleeves": {
+      "label": "袖とカフス",
+      "objects": "Lyra.Sleeve.*",
+      "coverage": true,
+      "isolate": true,
+      "description": "青緑の長いパフスリーブと白いカフス。手首側のギャザー、細い金縁、金のボタンの位置を示す。"
+    },
+    "skirt": {
+      "label": "スカート",
+      "objects": "Lyra.Skirt.*",
+      "coverage": true,
+      "isolate": true,
+      "description": "紺のプリーツスカート。裾の2本の金線と白い裏地の段差と、プリーツからのつながりが分かるように。"
+    },
+    "jacket": {
+      "label": "ジャケット",
+      "objects": "Lyra.Jacket.*",
+      "coverage": false,
+      "isolate": false
+    },
+    "ribbon": {
+      "label": "リボンと留め具",
+      "objects": "Lyra.Ribbon.*",
+      "coverage": true,
+      "isolate": true
+    },
+    "boots": {
+      "label": "ブーツ",
+      "objects": "Lyra.Boot.*",
+      "coverage": true,
+      "isolate": true,
+      "description": "茶革の編み上げブーツ。靴紐と金具の通り方、折り返し、靴底の厚みを示す。"
+    },
+    "bag": {
+      "label": "ポーチ",
+      "objects": "Lyra.Bag.*",
+      "coverage": true,
+      "isolate": true,
+      "priority": 4,
+      "description": "金色の留め金1つ、フラップ付きの茶革の小型ポーチ。取っ手や肩ひもはつけない。背面のベルト通しは二つ、細い革製。",
+      "views": [
+        "front",
+        "right",
+        "left",
+        "back",
+        {
+          "yaw": 135,
+          "pitch": 12
+        },
+        {
+          "yaw": -142,
+          "pitch": 25
+        }
+      ]
+    },
+    "hand_l": {
+      "label": "キャラクター自身の左手",
+      "objects": "Lyra.Hand.L.*",
+      "coverage": true,
+      "isolate": true,
+      "priority": 5,
+      "views": [
+        {
+          "yaw": 78.0,
+          "pitch": 6.0
+        },
+        {
+          "yaw": -75.0,
+          "pitch": 7.0
+        },
+        {
+          "yaw": 106.0,
+          "pitch": -9.0
+        },
+        {
+          "yaw": -107.0,
+          "pitch": -5.0
+        },
+        {
+          "yaw": 55.0,
+          "pitch": 16.0
+        },
+        {
+          "yaw": -54.0,
+          "pitch": 18.0
+        },
+        {
+          "yaw": 125.0,
+          "pitch": 14.0
+        },
+        {
+          "yaw": -125.0,
+          "pitch": 14.0
+        },
+        {
+          "yaw": 90.0,
+          "pitch": 0.0
+        },
+        {
+          "yaw": -90.0,
+          "pitch": 0.0
+        }
+      ],
+      "description": "本人の左手だけを手首から5本の指先まで大きく描く。親指の向き、指の曲がり、爪の付く側を示す。左右を反転させず、手のポーズは設定画のまま。"
+    },
+    "hand_r": {
+      "label": "キャラクター自身の右手",
+      "objects": "Lyra.Hand.R.*",
+      "coverage": true,
+      "isolate": true,
+      "priority": 5,
+      "views": [
+        {
+          "yaw": -78.0,
+          "pitch": 6.0
+        },
+        {
+          "yaw": 75.0,
+          "pitch": 7.0
+        },
+        {
+          "yaw": -106.0,
+          "pitch": -9.0
+        },
+        {
+          "yaw": 107.0,
+          "pitch": -5.0
+        },
+        {
+          "yaw": -55.0,
+          "pitch": 16.0
+        },
+        {
+          "yaw": 54.0,
+          "pitch": 18.0
+        },
+        {
+          "yaw": -125.0,
+          "pitch": 14.0
+        },
+        {
+          "yaw": 125.0,
+          "pitch": 14.0
+        },
+        {
+          "yaw": -90.0,
+          "pitch": 0.0
+        },
+        {
+          "yaw": 90.0,
+          "pitch": 0.0
+        }
+      ],
+      "description": "本人の右手だけを手首から5本の指先まで大きく描く。親指の向き、指の曲がり、爪の付く側を示す。左右を反転させず、手のポーズは設定画のまま。"
+    }
+  },
+  "checks": [
+    {
+      "id": "surface",
+      "kind": "self",
+      "target": "@model",
+      "limit": 100000
+    },
+    {
+      "id": "assembly",
+      "kind": "assembly",
+      "target": "@model",
+      "count": 1
+    },
+    {
+      "id": "iris_pair",
+      "kind": "pairs",
+      "target": "@iris",
+      "count": 1,
+      "plane": 0.0
+    },
+    {
+      "id": "eye_L",
+      "kind": "angles",
+      "target": "Lyra.Face.L.Eye.Iris",
+      "views": [
+        "front",
+        {
+          "yaw": 28
+        },
+        {
+          "yaw": -28
+        }
+      ],
+      "size": 156,
+      "minimum": 0.52,
+      "floor": 0.25
+    },
+    {
+      "id": "eye_R",
+      "kind": "angles",
+      "target": "Lyra.Face.R.Eye.Iris",
+      "views": [
+        "front",
+        {
+          "yaw": 28
+        },
+        {
+          "yaw": -28
+        }
+      ],
+      "size": 156,
+      "minimum": 0.52,
+      "floor": 0.25
+    },
+    {
+      "id": "gems",
+      "kind": "pairs",
+      "target": "Lyra.Face.*.Ear.Drop.Jewel",
+      "count": 1,
+      "plane": 0.0
+    },
+    {
+      "id": "locks",
+      "kind": "pairs",
+      "target": "@tendrils",
+      "count": 1,
+      "plane": 0.0
+    },
+    {
+      "id": "nail_count",
+      "kind": "pairs",
+      "target": "@nails",
+      "count": 5,
+      "plane": 0.0
+    },
+    {
+      "id": "nails_L",
+      "kind": "mounts",
+      "target": "Lyra.Hand.L.Nail.*",
+      "count": 5,
+      "supports": "Lyra.Hand.L.Skin"
+    },
+    {
+      "id": "nails_R",
+      "kind": "mounts",
+      "target": "Lyra.Hand.R.Nail.*",
+      "count": 5,
+      "supports": "Lyra.Hand.R.Skin"
+    },
+    {
+      "id": "lining",
+      "kind": "apart",
+      "a": "Lyra.Skirt.Lining",
+      "b": "Lyra.Skirt.Shell"
+    },
+    {
+      "id": "order",
+      "kind": "layers",
+      "inner": "Lyra.Skirt.Lining",
+      "outer": "Lyra.Skirt.Shell",
+      "origin": [
+        0.0,
+        0.0,
+        5.37109375
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "levels": [
+        6.5175,
+        6.27,
+        5.9399999999999995,
+        5.4725,
+        5.17,
+        4.8125,
+        4.55125,
+        4.234999999999999
+      ],
+      "minimum": 0.018,
+      "rays": 240
+    },
+    {
+      "id": "hair_clear",
+      "kind": "apart",
+      "a": "@hair",
+      "b": [
+        "Lyra.Jacket.*",
+        "Lyra.Shirt.Blouse",
+        "Lyra.Shirt.Placket.*",
+        "Lyra.Shirt.Collar.*",
+        "Lyra.Shirt.Pearl*",
+        "Lyra.Ribbon.*",
+        "Lyra.Sleeve.*",
+        "Lyra.Boot.*",
+        "Lyra.Belt.*",
+        "Lyra.Skirt.*",
+        "Lyra.Bag.*"
+      ],
+      "limit": 30000
+    }
+  ],
+  "description": "成人女性のオリジナルフィギュア。濃紺に紫を含む長いウェーブ髪、金の星形髪飾り2つ、青い雫の耳飾り、青緑の上着、橙の蝶結び、二本の金線を入れた紺のプリーツスカートを保持。",
+  "references": [
+    {
+      "id": "front",
+      "view": "front",
+      "crop": [
+        10,
+        0,
+        400,
+        1024
+      ],
+      "center": [
+        0,
+        0,
+        4.9
+      ],
+      "scale": 100,
+      "image": "reference.png",
+      "sha256": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+      "trust": "original"
+    },
+    {
+      "id": "side",
+      "view": "right",
+      "crop": [
+        368,
+        0,
+        400,
+        1024
+      ],
+      "center": [
+        0,
+        0,
+        4.9
+      ],
+      "scale": 100,
+      "image": "reference.png",
+      "sha256": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+      "trust": "original"
+    },
+    {
+      "id": "face",
+      "view": "front",
+      "crop": [
+        744,
+        0,
+        792,
+        1024
+      ],
+      "center": [
+        0,
+        0,
+        8.63
+      ],
+      "scale": 380,
+      "image": "reference.png",
+      "sha256": "9c35561221cda0ca830b9b030dbe3952a2dfa72a6bef240310242972cd6641bb",
+      "trust": "original",
+      "edges": [
+        247,
+        305,
+        316,
+        228
+      ]
+    }
+  ]
+}

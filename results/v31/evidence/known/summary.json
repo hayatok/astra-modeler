@@ -1,0 +1,514 @@
+{
+  "blender": "4.3.2",
+  "cases": {
+    "low": {
+      "truth": {
+        "nose": 0.6,
+        "smile": 0.16
+      },
+      "fit": {
+        "pixels": 98027,
+        "usable": 93946,
+        "length_outliers": 0.0,
+        "median_length": 1.000076890546421,
+        "facing_away": 0.0,
+        "green": "up",
+        "closure": {
+          "cells": 90968,
+          "median": 0.0027392812937524214,
+          "p90": 0.009935571382152845
+        },
+        "axis_contrast": {
+          "right_minus_left": 1.2099299702938673,
+          "upper_minus_lower": 0.8999284946668575
+        },
+        "source": {
+          "id": "known",
+          "kind": "normal",
+          "trust": "original",
+          "sha256": "8c32519bf63f613cc47caf8115b58bab79fec01dcf961253ae0683eacb319cde",
+          "dimensions": [
+            361,
+            441
+          ],
+          "crop": null
+        },
+        "registration": {
+          "axis": 180.5,
+          "scale": 400.0,
+          "rows": [
+            [
+              -0.432,
+              433.3
+            ],
+            [
+              0.616,
+              14.1
+            ]
+          ],
+          "widths": []
+        },
+        "before": {
+          "count": 18003,
+          "mean": 0.9357179248008293,
+          "median": 0.14715510881454957,
+          "p90": 2.0313254919735004
+        },
+        "after": {
+          "count": 18003,
+          "mean": 0.5801501748861345,
+          "median": 0.17207820663647094,
+          "p90": 1.5656640267971356
+        },
+        "step": 0.005555555555555556,
+        "solver": [
+          {
+            "iterations": 188,
+            "relative_residual": 9.629727128238361e-07
+          },
+          {
+            "iterations": 132,
+            "relative_residual": 9.907145048826786e-07
+          },
+          {
+            "iterations": 87,
+            "relative_residual": 9.888385207436851e-07
+          }
+        ],
+        "parameters": {
+          "radius": 0.06,
+          "smooth": 0.1,
+          "robust": 0.38,
+          "amount": 0.88,
+          "limit": 0.041
+        },
+        "max_displacement": 0.01603359999999998,
+        "rms_displacement": 0.0011947490187426734,
+        "fraction_used": 0.9297829561272362,
+        "symmetric": true
+      },
+      "settings": {
+        "id": "known",
+        "resolution": 9,
+        "amount": 0.88,
+        "axis": 180.5,
+        "scale": 400,
+        "rows": [
+          [
+            -0.432,
+            433.3
+          ],
+          [
+            0.616,
+            14.1
+          ]
+        ],
+        "limit": 0.041,
+        "polish": 2,
+        "radius": 0.06
+      },
+      "views": {
+        "0": {
+          "before": {
+            "rms": 0.0028800422521690345,
+            "mae": 0.0007479909946858312,
+            "p95": 0.004589134454727165,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.0016508681680939825,
+            "mae": 0.0007332330739840515,
+            "p95": 0.0036052644252777093,
+            "silhouette_error": 0
+          },
+          "rays": 9192
+        },
+        "35": {
+          "before": {
+            "rms": 0.003654586991099149,
+            "mae": 0.0006950562797540298,
+            "p95": 0.0032689750194549623,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.001974526703287948,
+            "mae": 0.0006719105189453576,
+            "p95": 0.00324538350105286,
+            "silhouette_error": 2
+          },
+          "rays": 10024
+        },
+        "65": {
+          "before": {
+            "rms": 0.007608983228067044,
+            "mae": 0.0008014004670518491,
+            "p95": 0.001464682817459095,
+            "silhouette_error": 25
+          },
+          "after": {
+            "rms": 0.0049044668380591825,
+            "mae": 0.0006407010353217691,
+            "p95": 0.0027558624744415216,
+            "silhouette_error": 14
+          },
+          "rays": 10620
+        },
+        "85": {
+          "before": {
+            "rms": 0.001377117695147049,
+            "mae": 0.00019406348117285808,
+            "p95": 1.4358758926391471e-05,
+            "silhouette_error": 105
+          },
+          "after": {
+            "rms": 0.0012150930547371922,
+            "mae": 0.0002687510834935823,
+            "p95": 0.001141452789306636,
+            "silhouette_error": 61
+          },
+          "rays": 10912
+        }
+      }
+    },
+    "high": {
+      "truth": {
+        "nose": 1.44,
+        "smile": 1.0
+      },
+      "fit": {
+        "pixels": 98027,
+        "usable": 93946,
+        "length_outliers": 0.0,
+        "median_length": 1.000076890546421,
+        "facing_away": 0.0,
+        "green": "up",
+        "closure": {
+          "cells": 90968,
+          "median": 0.0028195110162321513,
+          "p90": 0.010415438541993578
+        },
+        "axis_contrast": {
+          "right_minus_left": 1.2099299702938673,
+          "upper_minus_lower": 0.9368816779300255
+        },
+        "source": {
+          "id": "known",
+          "kind": "normal",
+          "trust": "original",
+          "sha256": "cf2b16b67dc6900f295981e1486d6df9f41594e05a96ccdd5ab0360a61274dc0",
+          "dimensions": [
+            361,
+            441
+          ],
+          "crop": null
+        },
+        "registration": {
+          "axis": 180.5,
+          "scale": 400.0,
+          "rows": [
+            [
+              -0.432,
+              433.3
+            ],
+            [
+              0.616,
+              14.1
+            ]
+          ],
+          "widths": []
+        },
+        "before": {
+          "count": 18003,
+          "mean": 0.7901474487578075,
+          "median": 0.14660885093485285,
+          "p90": 1.753454367532429
+        },
+        "after": {
+          "count": 18003,
+          "mean": 0.5425868265103984,
+          "median": 0.16984112069669524,
+          "p90": 1.5812930316360179
+        },
+        "step": 0.005555555555555556,
+        "solver": [
+          {
+            "iterations": 187,
+            "relative_residual": 9.929453116552465e-07
+          },
+          {
+            "iterations": 133,
+            "relative_residual": 9.366779068179033e-07
+          },
+          {
+            "iterations": 96,
+            "relative_residual": 9.340900432451627e-07
+          }
+        ],
+        "parameters": {
+          "radius": 0.06,
+          "smooth": 0.1,
+          "robust": 0.38,
+          "amount": 0.88,
+          "limit": 0.041
+        },
+        "max_displacement": 0.015023359999999986,
+        "rms_displacement": 0.0011781391009599762,
+        "fraction_used": 0.9297829561272362,
+        "symmetric": true
+      },
+      "settings": {
+        "id": "known",
+        "resolution": 9,
+        "amount": 0.88,
+        "axis": 180.5,
+        "scale": 400,
+        "rows": [
+          [
+            -0.432,
+            433.3
+          ],
+          [
+            0.616,
+            14.1
+          ]
+        ],
+        "limit": 0.041,
+        "polish": 2,
+        "radius": 0.06
+      },
+      "views": {
+        "0": {
+          "before": {
+            "rms": 0.0031632886795885445,
+            "mae": 0.0008085443207862794,
+            "p95": 0.005048120021820059,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.0019308814655332055,
+            "mae": 0.0007906630570417492,
+            "p95": 0.003932362794876095,
+            "silhouette_error": 0
+          },
+          "rays": 9192
+        },
+        "35": {
+          "before": {
+            "rms": 0.005608340320550755,
+            "mae": 0.0008217191111061541,
+            "p95": 0.0033689796924591094,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.004372582328976236,
+            "mae": 0.0007790053071541873,
+            "p95": 0.003104472160339356,
+            "silhouette_error": 0
+          },
+          "rays": 10024
+        },
+        "65": {
+          "before": {
+            "rms": 0.006460313843606436,
+            "mae": 0.0006023719101755016,
+            "p95": 0.0015809178352355951,
+            "silhouette_error": 64
+          },
+          "after": {
+            "rms": 0.003645948779699365,
+            "mae": 0.0004498201754827266,
+            "p95": 0.0027629852294921873,
+            "silhouette_error": 43
+          },
+          "rays": 10643
+        },
+        "85": {
+          "before": {
+            "rms": 0.0013411456316168736,
+            "mae": 0.000220830474070836,
+            "p95": 7.53760337829589e-05,
+            "silhouette_error": 107
+          },
+          "after": {
+            "rms": 0.0009723315431710449,
+            "mae": 0.00025054025368640706,
+            "p95": 0.0018128156661987244,
+            "silhouette_error": 58
+          },
+          "rays": 11015
+        }
+      }
+    },
+    "mixed": {
+      "truth": {
+        "nose": 0.71,
+        "smile": -0.56,
+        "mouth_height": -0.018,
+        "lip": 1.125
+      },
+      "fit": {
+        "pixels": 98027,
+        "usable": 93946,
+        "length_outliers": 0.0,
+        "median_length": 1.000076890546421,
+        "facing_away": 0.0,
+        "green": "up",
+        "closure": {
+          "cells": 90968,
+          "median": 0.0027497538227153062,
+          "p90": 0.010010223036716994
+        },
+        "axis_contrast": {
+          "right_minus_left": 1.2099299702938673,
+          "upper_minus_lower": 0.8504536606792353
+        },
+        "source": {
+          "id": "known",
+          "kind": "normal",
+          "trust": "original",
+          "sha256": "44a4a5754e4da2b2c16408bb4c048eefc2230028e4613fc82a03864cbb5dafb2",
+          "dimensions": [
+            361,
+            441
+          ],
+          "crop": null
+        },
+        "registration": {
+          "axis": 180.5,
+          "scale": 400.0,
+          "rows": [
+            [
+              -0.432,
+              433.3
+            ],
+            [
+              0.616,
+              14.1
+            ]
+          ],
+          "widths": []
+        },
+        "before": {
+          "count": 18003,
+          "mean": 1.118836435102069,
+          "median": 0.1473619867566395,
+          "p90": 2.5238399587328666
+        },
+        "after": {
+          "count": 18003,
+          "mean": 0.6322412427722557,
+          "median": 0.16361505375855012,
+          "p90": 1.5016680415980834
+        },
+        "step": 0.005555555555555556,
+        "solver": [
+          {
+            "iterations": 179,
+            "relative_residual": 9.428006017275127e-07
+          },
+          {
+            "iterations": 129,
+            "relative_residual": 9.417941953362759e-07
+          },
+          {
+            "iterations": 100,
+            "relative_residual": 9.76607925580967e-07
+          }
+        ],
+        "parameters": {
+          "radius": 0.06,
+          "smooth": 0.1,
+          "robust": 0.38,
+          "amount": 0.88,
+          "limit": 0.041
+        },
+        "max_displacement": 0.012161599999999995,
+        "rms_displacement": 0.0009631159316596522,
+        "fraction_used": 0.9297829561272362,
+        "symmetric": true
+      },
+      "settings": {
+        "id": "known",
+        "resolution": 9,
+        "amount": 0.88,
+        "axis": 180.5,
+        "scale": 400,
+        "rows": [
+          [
+            -0.432,
+            433.3
+          ],
+          [
+            0.616,
+            14.1
+          ]
+        ],
+        "limit": 0.041,
+        "polish": 2,
+        "radius": 0.06
+      },
+      "views": {
+        "0": {
+          "before": {
+            "rms": 0.0022031097845445014,
+            "mae": 0.0006404436599492404,
+            "p95": 0.004292982816696166,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.0012220307208183363,
+            "mae": 0.0005592538985716353,
+            "p95": 0.002854865789413444,
+            "silhouette_error": 0
+          },
+          "rays": 9192
+        },
+        "35": {
+          "before": {
+            "rms": 0.0029263052764130974,
+            "mae": 0.000596307580792609,
+            "p95": 0.00344989895820618,
+            "silhouette_error": 0
+          },
+          "after": {
+            "rms": 0.0014796206206173072,
+            "mae": 0.0005107549838989331,
+            "p95": 0.0025636196136474623,
+            "silhouette_error": 0
+          },
+          "rays": 10024
+        },
+        "65": {
+          "before": {
+            "rms": 0.006486211076002781,
+            "mae": 0.0006678431791417739,
+            "p95": 0.0017681598663329954,
+            "silhouette_error": 20
+          },
+          "after": {
+            "rms": 0.00386156657610579,
+            "mae": 0.0004693084155811983,
+            "p95": 0.002265286445617666,
+            "silhouette_error": 12
+          },
+          "rays": 10625
+        },
+        "85": {
+          "before": {
+            "rms": 0.001235748535402195,
+            "mae": 0.00018661731381266328,
+            "p95": 2.4974346160888672e-05,
+            "silhouette_error": 85
+          },
+          "after": {
+            "rms": 0.0009289510063966879,
+            "mae": 0.00020957428038163872,
+            "p95": 0.0008987188339233398,
+            "silhouette_error": 46
+          },
+          "rays": 10936
+        }
+      }
+    }
+  }
+}

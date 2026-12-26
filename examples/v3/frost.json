@@ -1,0 +1,36 @@
+{
+  "character": [
+    {
+      "name": "Eira",
+      "part": "portrait",
+      "style": "frost",
+      "face": {
+        "gaze": [-0.52, 0.05],
+        "eyes": 1.01,
+        "brow": 0.15,
+        "smile": 0.64,
+        "jaw": 0.95,
+        "spacing": 0.985,
+        "blush": 0.77,
+        "tilt": 0.008
+      },
+      "hair": {
+        "style": "long",
+        "length": 2.3,
+        "wave": 1.28,
+        "part": 0.029,
+        "bangs": 0.856,
+        "shine": 0.46,
+        "tuft": false
+      },
+      "outfit": {
+        "head_turn": [4, 8, 23],
+        "bow_scale": 0.94
+      },
+      "origin": [0, 0, 8.9],
+      "palette": {
+        "gold": "E8BD86"
+      }
+    }
+  ]
+}

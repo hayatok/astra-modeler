@@ -1,0 +1,69 @@
+{
+  "name": "Lyra",
+  "scene": "Astra • Lyra • Cel",
+  "meshes": 323,
+  "bones": 146,
+  "weighted_bones": 145,
+  "vertices": 550769,
+  "max_weight_error": 0.0,
+  "max_links": 4,
+  "max_rest_error": 3.337860107421875e-06,
+  "strokes": 179,
+  "action": "Astra • A small hello",
+  "movement": {
+    "15": {
+      "Hand.L.Skin": 1.579528916265778,
+      "Hand.L.Nail.Index": 1.5635272384510142,
+      "Hair.Curl1-01": 0.0848586689489005,
+      "Skirt.Shell": 0.013219099248966781,
+      "Face.L.Eye.Upper": 0.009480750346441648,
+      "Face.Mouth": 0.009821912747096304,
+      "Boot.L.Upper": 0.0
+    },
+    "32": {
+      "Hand.L.Skin": 5.088514625385938,
+      "Hand.L.Nail.Index": 4.978084963815474,
+      "Hair.Curl1-01": 0.530533401769315,
+      "Skirt.Shell": 0.16645996727501758,
+      "Face.L.Eye.Upper": 0.1422635035689863,
+      "Face.Mouth": 0.10787230865009997,
+      "Boot.L.Upper": 0.0
+    },
+    "43": {
+      "Hand.L.Skin": 5.116186154307019,
+      "Hand.L.Nail.Index": 4.995936950618025,
+      "Hair.Curl1-01": 0.5182371920751524,
+      "Skirt.Shell": 0.1718501655253625,
+      "Face.L.Eye.Upper": 0.12919423798227353,
+      "Face.Mouth": 0.09929821213407103,
+      "Boot.L.Upper": 0.0
+    },
+    "58": {
+      "Hand.L.Skin": 5.095865286136088,
+      "Hand.L.Nail.Index": 4.988898987161999,
+      "Hair.Curl1-01": 0.49255997342942376,
+      "Skirt.Shell": 0.171811710906684,
+      "Face.L.Eye.Upper": 0.10909552377244106,
+      "Face.Mouth": 0.08750259783013051,
+      "Boot.L.Upper": 0.0
+    },
+    "79": {
+      "Hand.L.Skin": 3.4017290598532473,
+      "Hand.L.Nail.Index": 3.3739326105417495,
+      "Hair.Curl1-01": 0.20119631643323663,
+      "Skirt.Shell": 0.12137919842902635,
+      "Face.L.Eye.Upper": 0.02065250190129726,
+      "Face.Mouth": 0.019827564929181182,
+      "Boot.L.Upper": 0.0
+    },
+    "97": {
+      "Hand.L.Skin": 0.0,
+      "Hand.L.Nail.Index": 0.0,
+      "Hair.Curl1-01": 0.0,
+      "Skirt.Shell": 0.0,
+      "Face.L.Eye.Upper": 0.0,
+      "Face.Mouth": 0.0,
+      "Boot.L.Upper": 0.0
+    }
+  }
+}

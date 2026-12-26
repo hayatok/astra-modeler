@@ -1,0 +1,89 @@
+{
+  "marks": {
+    "face": {
+      "Face.R.Eye.Brow": [
+        325,
+        347
+      ],
+      "Face.R.Eye.Outer": [
+        280,
+        401
+      ],
+      "Face.R.Eye.Iris": [
+        324,
+        408
+      ],
+      "Face.R.Eye.Inner": [
+        360,
+        418
+      ],
+      "Face.R.Eye.Upper": [
+        324,
+        387
+      ],
+      "Face.R.Eye.Lower": [
+        324,
+        429
+      ],
+      "Face.L.Eye.Brow": [
+        471,
+        338
+      ],
+      "Face.L.Eye.Inner": [
+        435,
+        407
+      ],
+      "Face.L.Eye.Iris": [
+        470,
+        397
+      ],
+      "Face.L.Eye.Outer": [
+        509,
+        390
+      ],
+      "Face.L.Eye.Upper": [
+        471,
+        375
+      ],
+      "Face.L.Eye.Lower": [
+        471,
+        419
+      ],
+      "Face.Nose": [
+        401,
+        470
+      ],
+      "Face.SmileR": [
+        373,
+        509
+      ],
+      "Face.Lip": [
+        406,
+        512
+      ],
+      "Face.SmileL": [
+        439,
+        503
+      ],
+      "Face.Chin": [
+        411,
+        573
+      ]
+    }
+  },
+  "face": {
+    "adjust": [
+      "eyes",
+      "openness",
+      "eye_height",
+      "spacing",
+      "tilt",
+      "brow",
+      "smile",
+      "lip",
+      "mouth_height",
+      "gaze",
+      "head_turn"
+    ]
+  }
+}
