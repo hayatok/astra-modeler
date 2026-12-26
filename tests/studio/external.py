@@ -10,12 +10,13 @@ import tempfile
 import unittest
 import zlib
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, os.environ.get("ASTRA_TEST_ROOT", str(ROOT)))
 from astra_modeler.spec import digest, fingerprint, read
-from astra_modeler.studio import detail, judge, options, rubric, transport
+from astra_modeler.studio import detail, judge, options, preference, refine, rubric, transport
 from astra_modeler.studio.records import Study, write
 
 
@@ -30,9 +31,9 @@ def png(seed):
     )
 
 
-def study(folder, part="eyes", same=False, failed=False, row=None, direction=1, seed=1):
+def study(folder, part="eyes", same=False, failed=False, row=None, direction=1, seed=1, shots=None):
     row = row or dict(name="Test", part="figure", face={})
-    shots = list(rubric.GUARDS.get(part, ("front", "left", "right", "full")))
+    shots = shots or list(rubric.GUARDS.get(part, ("front", "left", "right", "full")))
     results = []
     for i, item in enumerate(options.choices(row, part, directions=[direction])):
         key = item["id"]
@@ -241,6 +242,148 @@ class Tests(unittest.TestCase):
             transport.StopRedirect().redirect_request(None)
         with self.assertRaises(ValueError):
             transport.clean(png(1)[:-6] + b"broken")
+
+    def test_reversed_ballot_and_holdout(self):
+        ballot = dict(format="astra-ballot-1", study=self.study.id, a="plus", b="base", choice="A")
+        self.assertEqual(preference.vote(self.study, ballot), ("plus", "alternative"))
+        with self.assertRaises(ValueError):
+            preference.vote(self.study, {**ballot, "study": "old"})
+        report = judge.evaluate(self.study, self.out, live=True, client=self.client, originals=[png(3)])
+        p = preference.record(
+            self.study, self.folder / "rated", ballot=ballot, holdout=True, evaluation=report["evaluation"]
+        )
+        self.assertEqual(p["selected"], "base")
+        self.assertEqual(p["agreement"]["decisive_only"]["fraction"], 1)
+        self.assertEqual(p["preference"]["direction"], 0)
+        events = preference.read_profile(p["profile"])
+        self.assertEqual(len(events), 1)
+        summary = preference.summary(events)
+        self.assertEqual(summary["held_out"], 1)
+        self.assertEqual(summary["parts"]["eyes"]["direction"], 0)
+        self.assertEqual(summary["agreement"], p["agreement"])
+        with self.assertRaises(ValueError):
+            preference.record(
+                self.study, self.folder / "twice", key="plus", selection="alternative", profile=p["profile"]
+            )
+        for k in ("uncertain", "tie"):
+            result = preference.record(self.study, self.folder / k, ballot={**ballot, "choice": k})
+            self.assertEqual(result["selected"], "base")
+            self.assertIsNone(result["agreement"]["including_ties"]["fraction"])
+            self.assertEqual(result["preference"]["direction"], 0)
+
+    def test_local_learning(self):
+        profile = None
+        for i in range(2):
+            s = study(
+                self.folder / f"study{i}", row=dict(name="X", part="head", face=dict(iris=0.95 + 0.015 * i))
+            )
+            p = preference.record(
+                s, self.folder / f"r{i}", key="plus", selection="alternative", profile=profile
+            )
+            self.assertEqual(p["selected"], "plus")
+            self.assertEqual(p["preference"]["direction"], i)
+            profile = p["profile"]
+        events = preference.read_profile(profile)
+        self.assertEqual(preference.preference(events, "hair")["direction"], 0)
+        self.assertEqual(preference.preference(events, "eyes")["direction"], 1)
+        modified = read(profile)
+        modified["events"][0]["human"] = "original"
+        file = self.folder / "tampered.json"
+        write(file, modified)
+        with self.assertRaises(ValueError):
+            preference.read_profile(file)
+
+    def loop_args(self):
+        pic = self.folder / "drawing.png"
+        pic.write_bytes(png(55))
+        return SimpleNamespace(
+            recipe=self.study.folder / "base" / "recipe.json",
+            profile=None,
+            parts=["eyes", "face"],
+            strength=1.0,
+            rounds=1,
+            size=128,
+            samples=1,
+            max_calls=16,
+            threshold=0.55,
+            first_plan=None,
+            direction="plus",
+            reference=[pic],
+            live=True,
+            env_file=None,
+            output=self.out,
+            save=None,
+        )
+
+    def fake_run(self, cmd):
+        def param(k):
+            return cmd[cmd.index(k) + 1]
+
+        row = read(param("--recipe"))["character"][0]
+        views = cmd[cmd.index("--views") + 1 : cmd.index("--size")]
+        study(param("-o"), part=param("--part"), row=row, shots=views)
+
+    def test_refine_advance(self):
+        args = self.loop_args()
+        with (
+            patch.object(refine, "invoke", side_effect=self.fake_run),
+            patch.object(transport, "Client", return_value=self.client),
+        ):
+            result = refine.run(args)
+        self.assertEqual(result["usage"]["calls"], 16)
+        self.assertEqual(result["usage"]["input_tokens"], 8000)
+        self.assertEqual(len(result["champions"]), 2)
+        self.assertTrue(all(s["action"] == "accept" for s in result["steps"]))
+        self.assertNotEqual(result["final"], result["initial"])
+        selected = read(result["recipe"])["character"][0]
+        self.assertIn("iris", selected["face"])
+        self.assertIn("smile", selected["face"])
+        self.assertNotIn("high_r", read(self.out / "01-eyes/review/plan.json")["views"])
+        self.assertIn("high_r", read(self.out / "01-eyes/guard/plan.json")["views"])
+
+    def test_refine_rollback(self):
+        args = self.loop_args()
+        args.parts = ["face"]
+
+        class Contrary(Mock):
+            def __call__(self, body):
+                resp = super().__call__(body)
+                if self.calls > 4:
+                    for r in resp["answers"]:
+                        if r["type"] == "choice":
+                            r["choice"] = "A" if r["choice"] == "B" else "B"
+                            r["probabilities"] = [
+                                dict(
+                                    value=p["value"],
+                                    probability=0.97 if p["value"] == r["choice"] else 0.01,
+                                )
+                                for p in r["probabilities"]
+                            ]
+                return resp
+
+        with (
+            patch.object(refine, "invoke", side_effect=self.fake_run),
+            patch.object(transport, "Client", Contrary),
+        ):
+            result = refine.run(args)
+        self.assertEqual(result["initial"], result["final"])
+        self.assertEqual(result["steps"][0]["action"], "rollback")
+        self.assertEqual(result["usage"]["calls"], 8)
+
+    def test_refine_dry_and_cap(self):
+        args = self.loop_args()
+        args.max_calls = 1
+        with (
+            patch.object(refine, "invoke", side_effect=self.fake_run),
+            patch.object(transport, "Client", side_effect=AssertionError("No network")),
+        ):
+            with self.assertRaises(ValueError):
+                refine.run(args)
+            self.assertFalse(self.out.exists())
+            args.live = False
+            result = refine.run(args)
+        self.assertEqual(result["initial"], result["final"])
+        self.assertEqual(result["usage"]["calls"], 0)
 
     def test_malformed(self):
         body, qs = rubric.request(self.study, ["base", "plus"], self.study.views, [])

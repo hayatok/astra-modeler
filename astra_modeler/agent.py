@@ -155,14 +155,22 @@ def external(args):
     package = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = package
     spec.loader.exec_module(package)
-    from _astra_client.studio import judge
+    from _astra_client.studio import judge, preference
 
+    if args.command == "refine":
+        from _astra_client.studio import refine
+
+        return refine.run(args)
+    if args.command == "profile":
+        return preference.summary(preference.read_profile(args.path))
+    if args.command == "prefer":
+        return preference.run(args)
     return judge.run(args)
 
 
 def main(argv):
     args = arguments(argv)
-    if args.command in ("judge",):
+    if args.command in ("judge", "prefer", "profile", "refine"):
         try:
             print(json.dumps(external(args), ensure_ascii=False, indent=2, allow_nan=False))
             return 0

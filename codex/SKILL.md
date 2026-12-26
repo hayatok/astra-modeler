@@ -1,9 +1,9 @@
 ---
 name: astra-modeler
-description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, original and supplemental drawings, request briefs, fit checks, cel materials, expressions and rigged pose tests. Use for Astra projects and Astra image briefs.
+description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, original and supplemental drawings, request briefs, fit checks, cel materials, expressions, rigged pose tests, per-part rendering, aesthetic A/B reviews and saved-file verification. Use for Astra projects and Astra image briefs.
 ---
 
-# Astra Modeler 0.5.0
+# Astra Modeler 0.6.0
 
 Set AGENT to the absolute path of `scripts/astra_modeler/agent.py` next to this skill. The JSON recipes in the sibling `demo` directory and the illustrated workflow in `QUICKSTART.md` and `MANUAL-ja.md` use the same CLI. Use normal Python 3 with Blender 4.3+ on PATH or set BLENDER to its executable. The CLI runs a separate local Blender with automatic script execution disabled. The user's open session and unsaved state are separate.
 
@@ -16,6 +16,12 @@ Read `scripts/astra_modeler/STUDIO-ja.md`. Prioritize a face close-up for eyelid
 Run `studio --recipe recipe.json --part hair --views front left right full high_r low_l bare_r -o study` or use the saved editable .blend and --name. Keep pose, lighting and camera fixed. Review index.html blind before inspecting next.md. Record observed angle, actual evidence, symptom, cause hypothesis, proposed local fix and protected area in a copy of review-template.json. Check character appeal first and original likeness separately. Preserve the original on a tie or doubt. Never equate geometric visibility or a model preference with a human vote. After selecting a passing recipe, build a copy with --require-pass and re-open it in Blender. Check held-out views and any expressions on the saved file.
 
 For optional image judgments read `scripts/astra_modeler/DECISIONS-ja.md`. Run `judge study --reference original.png -o plan` first. Use --live only within authorized image sharing and API spending scope, with a small --max-calls and the reported --expect plan ID. Keep credentials out of command arguments, reports, Blender and version control. Inspect both orders in evaluation.json and keep the unsigned recommendation separate from actual human preferences. If comparison is inconclusive, use a matched --detail crop when useful. A crop win alone cannot select a candidate.
+
+Only use actual user-provided feedback with `prefer study --ballot vote.json -o selected`. Read `profile profile.json` locally to see direction support and held-out agreement, never fill in votes on behalf of the user. Use --holdout to exclude a vote from selection and adaptation. Keep personal profiles out of the repository. For automatic iteration start with `refine --recipe recipe.json --parts hair --direction plus -o trial`. Without --live it only prepares separate studies, preserving the starting design. Use --live only if the image set, repeated calls, and cost ceiling are authorized. Inspect initial, retained and best, including rollbacks in timeline.json.
+
+After saving, run `verify Stage.blend --name Lyra --study study --id plus --require-pass -o reopened` with the actual name, comparison and ID. With no matching study, omit --study and --id. Run `verify Stage.blend --audit face turn details -o inspect` for cheeks and occlusion from 35° and 45° above, bare sculpt, underside, head sweep and close-ups. On a static rig include `--audit blink --expressions Bright Worried Serious Look.L Look.R` in a separate run. Use --frames on an animated stage. Inspect the images linked by inspect.md. Document defects by view and region, preserve approved landmarks, and repeat affected angles after a repair. Report what is still unverified. A saved-file check cannot certify aesthetic quality or downstream exports.
+
+The tuned, editable sample ships in `scripts/astra_modeler/demo/studio/lyra.json` with its sibling project.json. Use it as a worked example when requested.
 
 ## Surface fitting and presentation
 

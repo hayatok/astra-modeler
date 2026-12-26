@@ -18,7 +18,7 @@ from astra_modeler.character.construct import construct, layout
 from astra_modeler.character.templates import recipe
 from astra_modeler.motion import Changes
 from astra_modeler.spec import Project, read
-from astra_modeler.studio import design, optics, options, records, refs, session, ui
+from astra_modeler.studio import audit, design, optics, options, records, refs, session, ui, verify
 from astra_modeler.surface import briefs, stage
 
 DEMO = Path(astra_modeler.__file__).parent / "demo" / "character" / "project.json"
@@ -142,6 +142,19 @@ class Native(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.out = Path(tmp.name) / "comparison"
 
+    def test_build_studio_sample(self):
+        C.scene.astra_character.name = "NewLyra"
+        self.assertEqual(bpy.ops.astra.studio(action="import_best"), {"FINISHED"})
+        row = session.source(C, "NewLyra")
+        self.assertEqual(row["name"], "NewLyra")
+        self.assertEqual(row["art"]["contact"], 0.75)
+        self.assertIn("Crest", row["hair"]["locks"])
+        self.assertNotIn("Lyra.Face.Head", bpy.data.objects)
+        self.assertIn("NewLyra.Face.Head", bpy.data.objects)
+        with self.assertRaises(RuntimeError):
+            bpy.ops.astra.studio(action="import_best")
+        self.assertEqual(session.source(C, "NewLyra"), row)
+
     def test_preview_and_apply(self):
         row = recipe(part="head", quality="draft")
         build(row)
@@ -174,6 +187,46 @@ class Native(unittest.TestCase):
         with self.assertRaises(ValueError):
             records.Study(self.out)
 
+    def test_manual_parameters_and_reopened_scene(self):
+        row = recipe(part="head", quality="draft")
+        row.update(art=dict(contact=0.69, gradient=0.78))
+        build(row)
+        controls = C.scene.astra_studio
+        controls.manual = True
+        controls.part = "hair"
+        self.assertEqual(bpy.ops.astra.studio(action="load"), {"FINISHED"})
+        with self.assertRaises(ValueError):
+            ui.controls_plan(controls, row)
+        controls.tip = (0.035, 0, 0.043)
+        plan = ui.controls_plan(controls, row)
+        self.assertEqual(
+            plan["candidates"][0]["patch"], {"hair": {"locks": {"Crest": {"tip": [0.035, 0, 0.043]}}}}
+        )
+        controls.part = "eyes"
+        with self.assertRaises(ValueError):
+            ui.controls_plan(controls, row)
+        ui.sync(controls, row)
+        controls.lash = 0.855
+        self.assertEqual(
+            ui.controls_plan(controls, row)["candidates"][0]["patch"], {"face": {"lash": 0.855}}
+        )
+        scene, _ = stage.make(C, "Lyra", samples=1)
+        head = scene.objects["Stage.Face.Head"]
+        self.assertIn("Astra.contact", head.data.attributes)
+        self.assertGreater(max(v.value for v in head.data.attributes["Astra.contact"].data), 0.2)
+        path = self.out.with_suffix(".blend")
+        bpy.ops.wm.save_as_mainfile(filepath=str(path), copy=True)
+        bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
+        from astra_modeler.studio.verify import locate
+
+        stage_scene, original = locate(C, "Lyra", None)
+        self.assertIsNotNone(stage_scene)
+        self.assertEqual(C.scene, original)
+        self.assertEqual(session.source(C, "Lyra"), row)
+        bpy.data.objects["Lyra.Face.Head"].location.x += 0.05
+        with self.assertRaises(ValueError):
+            session.source(C, "Lyra")
+
     def test_small_paint_stays_connected(self):
         full = read(ROOT / "examples/studio/lyra.json")["character"][0]
         row = {k: full[k] for k in ("name", "style", "face", "hair")}
@@ -195,6 +248,50 @@ class Native(unittest.TestCase):
         # Narrowing the lid too far is still caught by the independent iris gate.
         self.assertEqual(result["checks"]["eye_R"], "fail")
         self.assertIn("eye_R", result["failures"])
+
+    def test_final_audit(self):
+        row = recipe(part="head", quality="draft")
+        build(row)
+        _, info = session.read_character(C, "Lyra")
+        original = C.scene
+        scene, _ = stage.make(C, "Lyra", samples=1)
+        C.window.scene = scene
+        C.view_layer.update()
+        meshes, arm, failures = verify.check_meshes(scene, original, info)
+        self.assertFalse(failures)
+        self.assertFalse(arm)
+        with self.assertRaises(ValueError):
+            audit.check_groups(["blink"], arm, False)
+        with self.assertRaises(ValueError):
+            audit.check_groups(["face", "face"], arm, False)
+        with self.assertRaises(ValueError):
+            audit.check_groups(["blink"], True, True)
+        directions = list(audit.angles("face", row))
+        self.assertEqual(len(directions), 18)
+        self.assertEqual(len(list(audit.angles("turn", row))), 16)
+        a = next(m for _, (_, _, m), bare, y, p in directions if (y, p, bare) == (45, 35, False))
+        np.testing.assert_allclose(a.T @ a, np.eye(3), atol=1e-6)
+        self.assertGreater(-a[2, 1], 0.56)
+        details = [key for key, _, _ in audit.focused(C, meshes, row)]
+        self.assertIn("eye-L", details)
+        self.assertNotIn("hand-L", details)
+        meshes["Face.Head"].location.x += 0.08
+        C.view_layer.update()
+        self.assertIn("Face.Head", verify.check_meshes(scene, original, info)[2])
+        C.window.scene = original
+        C.view_layer.update()
+        report = session.inspect(C, row, info["pins"], extra_angles=[(45, 35)])
+        self.assertEqual(len(report["visibility"]), 20)
+        pages = {
+            "face": {
+                "1": dict(yaw=45, pitch=35, hair_hidden=False),
+                "2": dict(yaw=45, pitch=35, hair_hidden=True),
+            }
+        }
+        audit.annotate(pages, report["visibility"])
+        self.assertEqual(set(pages["face"]["1"]["iris"]), {"L", "R"})
+        self.assertIn("L", audit.describe(pages["face"]["1"]))
+        self.assertNotIn("iris", pages["face"]["2"])
 
     def test_blender_guards(self):
         row = recipe(part="face", quality="draft")

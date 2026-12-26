@@ -17,6 +17,35 @@ python "$AGENT" judge fringe --detail right 68 140 175 119 --ids plus -o crop-pl
 
 --expect は任意。事前出力の plan_id で置き換えると、候補・視点・参照画像が変わった時に中断する。領域の座標は左上原点の x,y,幅,高さ（各辺24ピクセル以上）。3行目の例は384pxの正方形。切り出し結果を確認してから、新しい出力先で --live を指定する。--detail は --views や --reference と併用できない。
 
+## 好みをローカルに記録する
+
+比較用の index.html で人が A、B、同点、保留を選ぶと、その時の表示順を含む投票ファイルがダウンロードされる。次の例の vote.json はそのファイル名に置き換える。--evaluation は同じ組の実際の evaluation.json がある場合だけ付ける。
+
+~~~bash
+python "$AGENT" prefer fringe --ballot vote.json -o selected
+python "$AGENT" profile selected/profile.json
+python "$AGENT" prefer eyes --ballot vote2.json --profile selected/profile.json --evaluation judged-eyes/evaluation.json --holdout -o checked
+~~~
+
+- 表示順が反転していても元の案に戻して対応づける。投票と比較セットの取り違え、不合格の形状、同じ設計の重複票は拒否する。本人の選択を直接入力する場合は --ballot の代わりに --id plus --choice alternative などを使う。original は初期案、alternative は指定候補。tie と uncertain は初期案を残す。エージェントは本人の投票を作らない。
+- 選んだ案は best/recipe.json と best/project.json に出力する。選択前のデータは変更しない。Blender の Astra Studio • Parts で Best recipe にファイルを指定し、未使用の名前で Build separate copy を実行できる。
+- --holdout を付けた投票は一致率の検証専用とし、次の候補や選択には反映しない。profile コマンドは保存した履歴を読み、同点込みと両者が勝者を選んだ組だけの一致率を、対象件数と併記する。本人の保留を除き、API の保留件数も表示する。評価できる組がなければ fraction は null となる。
+- 個人の好みを反映する範囲は次に試すプリセットの向き。部位ごと・方向ごとに、保留を除く票数を n、変更案の勝ち数を w として (w+1)/(n+2) を比較する。勝ち2件以上、値0.65以上、反対方向との差0.10以上なら片方向を優先し、それ以外は両方を試す。カスタム案は方向の集計から除外する。画像モデルの再学習や API への履歴送信はしない。1組だけで好みを断定しない。
+- 配布レポートの投票履歴も同じ形式。既定は検証用で、チェックした場合に限り次の提案に使う。自分で選んだ票だけを保存する。profile.json は端末の個人用フォルダで管理する。
+
+## 複数の部位を順に直す
+
+~~~bash
+python "$AGENT" refine --recipe examples/studio/lyra.json --parts hair eyes --direction plus --rounds 1 --size 320 --samples 4 -o trial
+python "$AGENT" refine --recipe examples/studio/lyra.json --parts hair eyes --direction plus --rounds 1 --reference astra_modeler/demo/character/reference.png --live --max-calls 16 --save Best.blend -o evolving
+~~~
+
+1行目はオフライン。各工程の study/index.html と review/plan.json を作り、選ぶまでは元の案を維持する。途中から手動で進める場合は prefer の best/recipe.json を次の入力にする。--profile で実際の投票履歴を読み込み、既定の --direction auto で使える。--first-plan は1工程目にだけカスタム案を指定する。--rounds は1〜4周。周回ごとに変更の強さを0.6倍とする。
+
+2行目は有料の例。画像共有と費用の了承がある場合のみ実行する。各部位で現在の案と比べ、魅力が優勢で他の条件にも合格した場合に限り、最初の形と再比較する。後者は上方と下方、体形・衣装では側方と斜め後方の2視点を追加する。最初の形との再比較では他の条件に問題のない同点も許容する。悪化や不確かさが残ればその工程を取り消す。
+
+工程ごとに片方向は最大8回、両方向は12回、カスタムは 4 × (候補数+1) 回を見込む。refine の --max-calls は同じ実行全体の上限で既定12回。見込みが上限を超えると送信前に止まる。--live には原画が必要。結果は schedule.json、各工程の decision.json と retained、最初の initial、最後の best、履歴 timeline.json。--save は既存のファイルと出力フォルダ内を避けた新しい .blend に限る。採用後も [保存後の点検](STUDIO-ja.md) を行う。
+
 ## 送信範囲と費用
 
 - 標準 Python で OPENAI_API_KEY を用意するか、--env-file にローカルのファイルを指定する。対象行の値だけを読み、ファイル内のコマンドは実行しない。キーはコマンドの引数、ログ、.blend、配布 ZIP、リポジトリに書かない。ファイルは自分だけが読める場所に置く。

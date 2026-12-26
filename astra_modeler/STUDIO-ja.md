@@ -4,7 +4,11 @@ Blender 4.3 以降を使う。ここでは AGENT に astra_modeler/agent.py の�
 
 ## 最初の比較
 
-Blender の 3D ビューで N → Astra → Astra Studio を開く。編集用の名前と部位を指定して Render comparison を実行。CPU では数分かかることがある。Show review folder から index.html を開く。必ず正面と両斜めを切り替え、次に全景を見る。案名を確認して Chosen ID に入れ、Apply checked choice で適用する。新しいパーツを追加する案は Best recipe に対象の recipe.json を指定し、未使用の名前で Build separate copy を使う。仕上げのステージは独立したコピーなので、編集後に作り直す。
+Blender の 3D ビューで N → Astra → Astra Studio • Parts を開く。編集用の名前と部位を指定して Render comparison を実行。CPU では数分かかることがある。Show review folder から index.html を開く。必ず正面と両斜めを切り替え、次に全景を見る。案名を確認して Chosen ID に入れ、Apply checked choice で適用する。新しいパーツを追加する案は Best recipe に対象の recipe.json を指定し、未使用の名前で Build separate copy を使う。仕上げのステージは独立したコピーなので、編集後に作り直す。
+
+空のシーンで **Best recipe** を空欄にして **Build Lyra Studio sample** を押すと、調整済みのライラを指定した未使用の名前で組み立てる。Astra Surface → Make stage で仕上げシーンを作る。既存の Astra Studio パネルは投影図と比較画像の閲覧用。
+
+スライダーを使う場合は **Adjust individual controls** をオンにし、部位と毛束名を選んで **Load current values** を押す。提案を実際に描く前に数値を調整する。部位、毛束名、元のメッシュの状態が変わったら値を再取得する。Custom plan にファイルを指定した場合はそちらを優先する。
 
 同じ手順を CLI で実行する。出力先は毎回新しいフォルダを指定する。
 
@@ -50,15 +54,36 @@ pairs.json の a と b は登録パネルの ID。points の各行はそれぞ�
 | body | art の shoulders, waist, calves, stance | 肩、腰、ふくらはぎ、足幅。0.83〜1.17。服と靴も追従 |
 | costume | skirt の pleat, hem, twist, lift, length, depth、sleeve の puff, radius, gathers, twist | ひだ、袖口、裾と身体の交差 |
 | detail | hair.star_size と outfit.bow_scale | 星とリボンの大きさと固定位置 |
-| finish | art の face_line, hair_line, cloth_line, shade, softness, shine | 輪郭線、肌の影の濃さと境界、髪の艶 |
+| finish | art の face_line, hair_line, cloth_line, shade, softness, shine, contact, gradient | 輪郭線、肌の影の濃さと境界、髪の艶 |
 
-angles は頭の向きを基準にする。front、left (-45°)、right (+45°)、three_l、three_r、high_l、high_r、low_l、low_r、profile_l、profile、eyes、bare、bare_l、bare_r。全景 full、turn、back と torso、hem は体軸基準。画面の左右とキャラクター自身の L/R は区別する。
+angles は頭の向きを基準にする。front、left (-45°)、right (+45°)、three_l、three_r、high_l、high_r、low_l、low_r、profile_l、profile、eyes、bare、bare_l、bare_r。全景 full、turn、back、side、rear_l と torso、hem は体軸基準。画面の左右とキャラクター自身の L/R は区別する。
 
 hair.locks のキーは Hair. を除いた名前。tip と bend は頭部ローカルの3次元移動、width は全体倍率、taper は先端側の倍率、roll は先端までの回転角、fork は枝先の移動ベクトル。edges は既存の制御点の順に [左端X,右端X,Z] を並べる。中心と半幅を再計算し、奥行きは保持する。左右対称の毛束は反転前の座標で指定。枝の追加は別の .blend に組み立てる。
 
 redlines は比較画像左上を原点とするピクセル単位。match に限定したパーツ名、view と正方形の size、start、end、radius、必要なら protect を指定する。変位は半径の半分以内、両端と保護点は画像の範囲内。投影した全頂点を対象にするので、同じパーツの裏面も確認する。髪の垂れや衣装との接触調整は後工程で変わりうる。
 
 手動の演出に限り、元レシピの art.far_eye と art.chin を 0〜1 で指定すると、仕上げシーンにカメラ向き連動のシェイプキーを作る。既定は両方 0。静止した頭部と正投影カメラを前提とする。頭を動かしたアニメの補正には使わない。検査は補正前の素体を使用する。比較実験では無効のままにする。
+
+art.contact（0〜1）は前髪から肌への近距離の影をステージ生成時に頂点属性へ記録する。形状と元の肌色は保つ。静止状態の近似なので髪が大きく動く場合は影のずれを点検する。art.gradient（0〜1）は彩色の濃淡を調整する。bare 系の検査では前髪とその影を外す。
+
+## 保存したファイルを点検する
+
+~~~bash
+python "$AGENT" verify Stage.blend --name Lyra --study fringe --id plus --expressions Blink Bright Worried Serious Look.L Look.R --require-pass -o verified
+python "$AGENT" verify Stage.blend --name Lyra --views front full --audit face turn details blink --size 320 --samples 4 -o audit
+python "$AGENT" verify Greeting.blend --views front full --frames 1 12 43 60 96 --require-pass -o movement
+~~~
+
+1行目は fringe の plus から作ったステージに使う。比較フォルダがない場合は --study と --id を省略する。--study を付けると指定案のレシピ、画像サイズ、サンプル数、比較する視点が基準になる。複数のステージがある場合は --stage にシーン名を指定する。静止リグで表情を確認する。動作付きのステージでは --frames に範囲内のフレーム番号を12個まで指定する。
+
+- **face** は上35°・45°の12方向、髪なしの3方向、下25°の3方向。頬のへこみ、目と口角、前髪の重なりを見る。左右の虹彩の可視率と、半分以上が隠れる際の主な遮蔽物を記録する。これは補正前の素体での投影。髪なしの対を使って原因を確認する。
+- **turn** は顔を固定倍率で回り込む16方向。左右90°の間を15°ごとに、さらに左右135°と背面を撮る。
+- **details** は両目、唇、髪飾り、襟、リボン、ベルト、両手、靴のうち存在する部品を拡大する。実際の部品の位置を使い、ほかの物体が隠している部分はそのまま見せる。
+- **blink** は静止リグで閉眼率を25%、50%、75%、100%と変え、シェイプキーの値も検査する。個別のグループだけでも使える。追加の画像は API に送られない。
+
+結果は index.html、inspect.md と verification.json。stage が reopened ならステージを再読込し、from_reopened_meshes なら保存した編集メッシュから検査用の一時ステージを作っている。--require-pass は、形状検査の不合格、部品やリグの食い違い、指定した動作確認の異常などでエラーを返す。--study では RGB 各8ビットの平均絶対差が 1.5 を超えるか、いずれかのチャンネルが12を超えて違う画素が 1.5% を超えると再確認とする。バージョンやレンダー環境によっても差が生じる。追加視点の画像は人かエージェントが確認し、意図した重なりと破綻を区別する。透視カメラや任意の外部メッシュをこの方法で保証することはできない。
+
+[好みの記録と反復調整、API の任意利用](DECISIONS-ja.md) も参照。
 
 ## 指摘の読み方
 

@@ -1,4 +1,4 @@
-# Astra Modeler 0.3.1 仕様と実例
+# Astra Modeler 0.6.0 仕様と実例
 
 まず [5 分の作例](QUICKSTART.md) を試してください。この文書は Blender 上の操作と CLI が共有する入力・出力を説明します。コマンド例は配布拡張の展開先で実行します。Codex スキルを展開した場合、同じファイルが scripts/astra_modeler にあります。
 

@@ -12,7 +12,7 @@ PARTS = {
     "body": {"art": "shoulders waist calves stance"},
     "costume": {"skirt": "hem pleat twist lift length depth", "sleeve": "puff radius gathers twist"},
     "detail": {"hair": "star_size", "outfit": "bow_scale"},
-    "finish": {"art": "shade softness shine face_line hair_line cloth_line"},
+    "finish": {"art": "shade softness shine face_line hair_line cloth_line contact gradient"},
 }
 REDLINES = {
     "face": ("Face.Head", "Face.Nose", "Face.Mouth", "Face.Cheek"),
@@ -64,6 +64,8 @@ STEPS = {
         "art": [
             ("shade", 1, 0, 1, -0.50),
             ("softness", 0, 0, 1, 0.65),
+            ("contact", 0, 0, 1, 0.65),
+            ("gradient", 0, 0, 1, 0.70),
             ("face_line", 1, 0, 2.25, -0.25),
             ("cloth_line", 1, 0, 2.25, 0.14),
             ("hair_line", 1, 0, 2.25, 0.18),

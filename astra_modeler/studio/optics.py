@@ -19,7 +19,10 @@ def axes(row, shot):
 
 
 def aim(scene, camera, row, shot, size):
-    center, span, mat = axes(row, shot)
+    return place(scene, camera, *axes(row, shot), size)
+
+
+def place(scene, camera, center, span, mat, size):
     right, away, up = mat.T
     camera.location = center - away * span * 5
     camera.rotation_euler = Matrix([right.tolist(), up.tolist(), (-away).tolist()]).transposed().to_euler()
@@ -31,7 +34,7 @@ def aim(scene, camera, row, shot, size):
     return dict(center=center.tolist(), span=float(span), right=right.tolist(), up=up.tolist(), size=size)
 
 
-def visibility(world, row, size=512, yaws=(-60, -45, -35, -28, 0, 28, 35, 45, 60)):
+def visibility(world, row, size=512, yaws=(-60, -45, -35, -28, 0, 28, 35, 45, 60), *, extra=()):
     """Fraction of the naturally visible iris remaining after adding hair. No beauty threshold."""
     size = integer(size, 128, 1024, "sampling resolution")
     pre = row["name"] + "."
@@ -40,9 +43,10 @@ def visibility(world, row, size=512, yaws=(-60, -45, -35, -28, 0, 28, 35, 45, 60
     hair = world.group(locks) if locks else None
     center, span, base = axes(row, "front")
     data = []
-    for yaw in yaws:
+    for yaw, pitch in [*((a, 0) for a in yaws), *extra]:
         cam = Camera("front", center, size / span, size, size, span * 5)
-        x, y, z = (base @ rotation([0, 0, yaw])).T
+        basis = base @ rotation([0, 0, yaw])
+        x, y, z = (basis @ rotation([-pitch, 0, 0]) if pitch else basis).T
         cam.axes = np.array([x, z, -y])
         for side in ("L", "R"):
             iris = pre + "Face." + side + ".Eye.Iris"
@@ -61,6 +65,7 @@ def visibility(world, row, size=512, yaws=(-60, -45, -35, -28, 0, 28, 35, 45, 60
             data.append(
                 dict(
                     yaw=yaw,
+                    **({"pitch": pitch} if pitch else {}),
                     side=side,
                     bare=total,
                     visible=visible,

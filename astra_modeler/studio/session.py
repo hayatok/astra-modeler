@@ -21,8 +21,14 @@ from .design import SHOTS
 
 def source(context, name):
     root, info = read_character(context, name)
-    for key in info["objects"]:
-        require_pristine(protected_part(context, root, name, key))
+    parts = [protected_part(context, root, name, key) for key in info["objects"]]
+    # In a re-opened multi-scene file the inactive scene can still have identity world matrices.
+    # Ask Blender to sync transforms from the dependency graph before comparing edit signatures.
+    for obj in parts:
+        obj.update_tag(refresh={"OBJECT"})
+    context.view_layer.update()
+    for obj in parts:
+        require_pristine(obj)
     return options.single({"character": [info["recipe"]]})
 
 
@@ -44,7 +50,7 @@ def temporary(context):
             bpy.data.batch_remove(added)
 
 
-def inspect(context, row, pins):
+def inspect(context, row, pins, *, extra_angles=()):
     world = World(context, Project(project(row)), paint=False)
     result = evaluate(world)
     checks = {k: v["status"] for k, v in result.items()}
@@ -53,7 +59,7 @@ def inspect(context, row, pins):
     return dict(
         checks=checks,
         failures=failures,
-        visibility=optics.visibility(world, row, size=768),
+        visibility=optics.visibility(world, row, size=768, extra=extra_angles),
         contours=contours.inspect(world, row, pins),
     )
 
@@ -67,6 +73,10 @@ def images(context, row, views, size, samples, folder):
     for shot in views:
         for obj in hair:
             obj.hide_render = shot.startswith("bare")
+        if row.get("art", {}).get("contact", 0):
+            from .light import show_contact
+
+            show_contact(scene, 0 if shot.startswith("bare") else row["art"]["contact"])
         frame = optics.aim(scene, camera, row, shot, size)
         context.view_layer.update()
         path = folder / (shot + ".png")

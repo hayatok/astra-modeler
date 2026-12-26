@@ -73,7 +73,10 @@ def write_guide(folder, study):
         "",
         "## 最終確認",
         "",
-        "保存した .blend を再読込し、同じ画角・光・表情で正面と左右を照合する。リグがある場合は瞬きと口の開閉も確認する。",
+        "選んだ案で保存した .blend を verify で再読込し、同じ画角・光・表情で正面と左右を照合する。",
+        "顔・目・髪は --audit face turn で上方35°と45°の頬、口角、毛束、後頭部を確認する。遮蔽が意図的なら残す。",
+        "衣装と接続部は --audit details、静止リグの閉眼途中は --audit blink、動作は --frames で確認する。",
+        "検査画像は index.html、記入用の一覧は inspect.md。画像名と位置を具体的に示し、確かめられない箇所は保留にする。",
     ]
     (folder / "next.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     dump(folder / "review-template.json", template)

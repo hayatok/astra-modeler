@@ -4,7 +4,15 @@
 from pathlib import Path
 
 import bpy
-from bpy.props import EnumProperty, FloatProperty, IntProperty, PointerProperty, StringProperty
+from bpy.props import (
+    BoolProperty,
+    EnumProperty,
+    FloatProperty,
+    FloatVectorProperty,
+    IntProperty,
+    PointerProperty,
+    StringProperty,
+)
 from bpy.types import Operator, Panel, PropertyGroup
 
 from ..character.construct import construct
@@ -16,7 +24,7 @@ from ..projection import World
 from ..spec import Project, fingerprint, read
 from ..surface.stage import STAMP
 from ..ui import choices, new_folder
-from .options import PARTS, single
+from .options import PARTS, STEPS, single
 from .records import Study
 from .session import create, source
 
@@ -44,10 +52,79 @@ class ASTRA_PG_Studio(PropertyGroup):
         ),
     )
     plan: StringProperty(name="Custom plan", subtype="FILE_PATH")
+    manual: BoolProperty(name="Adjust individual controls")
+    lock: StringProperty(name="Lock name", default="Crest")
+    tip: FloatVectorProperty(name="Tip offset", size=3, min=-0.32, max=0.32, subtype="XYZ")
+    loaded: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     folder: StringProperty(name="Comparison", subtype="DIR_PATH")
     pick: StringProperty(name="Chosen ID", default="plus")
     best: StringProperty(name="Best recipe", subtype="FILE_PATH")
     status: StringProperty(name="Status", options={"SKIP_SAVE"})
+
+
+# Reuse the same bounds and defaults as the agent's paired search.
+SLIDERS = {
+    p: [(g, k, d, lo, hi) for g, fields in groups.items() for k, d, lo, hi, _ in fields]
+    for p, groups in STEPS.items()
+}
+SLIDERS["hair"] = [
+    ("lock", "width", 1, 0.45, 1.55),
+    ("lock", "taper", 1, 0.35, 1.6),
+    ("lock", "roll", 0, -70, 70),
+]
+SLIDERS["detail"] = [("hair", "star_size", 1, 0.64, 1.45), ("outfit", "bow_scale", 1, 0.74, 1.26)]
+for controls in SLIDERS.values():
+    for group, key, default, lo, hi in controls:
+        ASTRA_PG_Studio.__annotations__[key] = FloatProperty(
+            name=key.replace("_", " ").title(),
+            default=float(default),
+            min=float(lo),
+            max=float(hi),
+            precision=3,
+        )
+
+
+def fields(s, row):
+    for group, key, default, _, _ in SLIDERS[s.part]:
+        if group == "outfit" and (
+            row.get("part") != "figure" or not row.get("outfit", {}).get("bow", True)
+        ):
+            continue
+        if key == "star_size" and not row.get("hair", {}).get("stars", True):
+            continue
+        data = (
+            row.get("hair", {}).get("locks", {}).get(s.lock, {}) if group == "lock" else row.get(group, {})
+        )
+        yield group, key, data.get(key, default)
+
+
+def sync(s, row):
+    for _, key, value in fields(s, row):
+        setattr(s, key, value)
+    if s.part == "hair":
+        s.tip = row.get("hair", {}).get("locks", {}).get(s.lock, {}).get("tip", [0, 0, 0])
+    s.loaded = fingerprint([row, s.part, s.lock])
+
+
+def controls_plan(s, row):
+    if fingerprint([row, s.part, s.lock]) != s.loaded:
+        raise ValueError("Load current values for this character and focus first")
+    patch = {}
+    for group, key, value in fields(s, row):
+        v = round(getattr(s, key), 6)
+        if abs(v - value) > 1e-6:
+            patch.setdefault(group, {})[key] = v
+    if s.part == "hair":
+        edits = patch.pop("lock", {})
+        tip = [round(v, 6) for v in s.tip]
+        default = row.get("hair", {}).get("locks", {}).get(s.lock, {}).get("tip", [0, 0, 0])
+        if any(abs(a - b) > 1e-6 for a, b in zip(default, tip)):
+            edits["tip"] = tip
+        if edits:
+            patch = {"hair": {"locks": {s.lock: edits}}}
+    if not patch:
+        raise ValueError("Move at least one available slider before previewing")
+    return dict(candidates=[dict(id="custom", patch=patch)])
 
 
 def apply(context, study, key, name):
@@ -75,7 +152,7 @@ class ASTRA_OT_Studio(Operator):
     bl_idname = "astra.studio"
     bl_label = "Astra Studio"
     bl_options = {"UNDO"}
-    action: EnumProperty(items=choices(("render", "apply", "folder", "import_best")))
+    action: EnumProperty(items=choices(("render", "apply", "folder", "import_best", "load")))
 
     def execute(self, context):
         scene = context.scene
@@ -84,9 +161,18 @@ class ASTRA_OT_Studio(Operator):
         try:
             if context.mode != "OBJECT" or scene.get(STAMP):
                 raise ValueError("Use the editable scene in Object Mode")
-            if self.action == "render":
+            if self.action == "load":
+                sync(s, source(context, c.name))
+                s.status = "Edit a control and preview the change"
+            elif self.action == "render":
                 row = source(context, c.name)
-                plan = read(bpy.path.abspath(s.plan)) if s.plan else None
+                plan = (
+                    read(bpy.path.abspath(s.plan))
+                    if s.plan
+                    else controls_plan(s, row)
+                    if s.manual
+                    else None
+                )
                 out = new_folder(scene.astra, "studio-" + s.part)
                 views = {
                     "focus": None,
@@ -122,7 +208,12 @@ class ASTRA_OT_Studio(Operator):
                 s.pick = next(iter(list(Study(out).items)[1:]), "base")
                 s.status = "Open index.html in the comparison folder"
             elif self.action == "import_best":
-                row = single(read(bpy.path.abspath(s.best)))
+                path = (
+                    bpy.path.abspath(s.best)
+                    if s.best
+                    else Path(__file__).resolve().parents[1] / "demo/studio/lyra.json"
+                )
+                row = single(read(path))
                 if not c.name.strip():
                     raise ValueError("Set an unused character name")
                 row = {**row, "name": c.name}
@@ -151,7 +242,7 @@ class ASTRA_OT_Studio(Operator):
 
 
 class ASTRA_PT_Studio(Panel):
-    bl_label = "Astra Studio"
+    bl_label = "Astra Studio • Parts"
     bl_category = "Astra"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -170,6 +261,17 @@ class ASTRA_PT_Studio(Panel):
         ui.prop(s, "part")
         ui.prop(s, "plan")
         if not s.plan:
+            ui.prop(s, "manual")
+        if not s.plan and s.manual:
+            box = ui.box()
+            if s.part == "hair":
+                box.prop(s, "lock")
+            box.operator("astra.studio", text="Load current values", icon="FILE_REFRESH").action = "load"
+            for _, key, *_ in SLIDERS[s.part]:
+                box.prop(s, key)
+            if s.part == "hair":
+                box.prop(s, "tip")
+        elif not s.plan:
             ui.prop(s, "direction")
             if s.direction != "base":
                 ui.prop(s, "strength")
@@ -187,7 +289,8 @@ class ASTRA_PT_Studio(Panel):
         box = ui.box()
         box.label(text="Import under an unused name")
         box.prop(s, "best")
-        box.operator("astra.studio", text="Build separate copy", icon="ADD").action = "import_best"
+        label = "Build separate copy" if s.best else "Build Lyra Studio sample"
+        box.operator("astra.studio", text=label, icon="ADD").action = "import_best"
         if s.status:
             ui.label(text=s.status)
 

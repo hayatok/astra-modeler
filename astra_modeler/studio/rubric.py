@@ -20,6 +20,8 @@ VIEWS = {
     "full": "whole model",
     "turn": "three-quarter body",
     "back": "back of body",
+    "side": "side of whole model",
+    "rear_l": "rear three-quarter of whole model",
     "torso": "torso",
     "hem": "hem and skirt",
     "profile": "near profile",

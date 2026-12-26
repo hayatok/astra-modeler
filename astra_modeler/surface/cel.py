@@ -118,13 +118,21 @@ def material(role, frame, group, art=None, portrait=False):
             g.feed(ramp, "From Min", 0.087 - width)
             g.feed(ramp, "From Max", 0.087 + width)
             t = ramp.outputs[0]
+    if art.get("gradient", 0):
+        from ..studio.light import gradient
+
+        t = gradient(g, t, d, art["gradient"], skin)
     if role in {"lace", "shirt"}:
         lit = (1.0, 0.981, 0.947)
         dark = (0.799, 0.694, 0.690)
     shade = g.mix("Shadow / Light", -350, 347, t, (*dark, 1.0), (*lit, 1.0))
     pigment = g.vec("MULTIPLY", "Two tones", -123, 370, paint, shade)
     if skin:
-        g.output(136, 382, pigment)
+        if portrait and art.get("contact", 0):
+            from ..studio.light import contact
+
+            pigment = contact(g, pigment, art["contact"])
+        g.output(720 if portrait else 136, 382, pigment)
         return mat
     if hair:
         # The authored band follows animated vertices, even if a lock bends.
@@ -218,10 +226,18 @@ def paint(objects, frame, row, light=(-0.49, -0.69, 0.54), stroke=1.0):
     group = lighting(frame, light)
     materials, inks = {}, {}
     art = row.get("art", {})
+    if art.get("contact", 0):
+        from ..studio.light import fringe_shadow
+
+        fringe_shadow(objects, frame, row, light)
     count = 0
     for key, obj in objects.items():
         role = frame.pieces[key].role
-        portrait = role == "skin" and key.startswith("Face.") and bool({"shade", "softness"} & art.keys())
+        portrait = (
+            role == "skin"
+            and key.startswith("Face.")
+            and bool({"shade", "softness", "contact"} & art.keys())
+        )
         token = role, portrait
         if token not in materials:
             materials[token] = material(role, frame, group, art, portrait)

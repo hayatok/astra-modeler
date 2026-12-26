@@ -52,6 +52,78 @@ def _decisions(p):
 
 
 def add_commands(commands):
+    proof = commands.add_parser(
+        "verify", help="Reopen a saved .blend and inspect the actual meshes and presentation"
+    )
+    _source(proof)
+    _output(proof)
+    proof.add_argument("--name", default="Lyra")
+    proof.add_argument(
+        "--study", type=Path, help="Compare neutral renders with the selected study candidate"
+    )
+    proof.add_argument("--id", default="base")
+    proof.add_argument("--stage", help="Specific saved stage name, when several stages exist")
+    proof.add_argument("--views", nargs="+")
+    proof.add_argument("--frames", type=int, nargs="+", help="Check saved motion at these frames")
+    proof.add_argument(
+        "--expressions",
+        choices=("Blink", "Bright", "Worried", "Serious", "Look.L", "Look.R"),
+        nargs="+",
+        help="Exercise a saved static rig",
+    )
+    proof.add_argument(
+        "--audit",
+        nargs="+",
+        choices=("face", "turn", "details", "blink"),
+        help="Extra local inspection sheets from the reopened file, outside the scored views",
+    )
+    proof.add_argument("--size", type=int, default=320)
+    proof.add_argument("--samples", type=int, default=4)
+    proof.add_argument(
+        "--require-pass",
+        action="store_true",
+        help="Return failure after writing evidence if any check needs review",
+    )
+    loop = commands.add_parser(
+        "refine", help="Make a sequence of reversible studies and save the best verified recipe"
+    )
+    _output(loop)
+    _save(loop)
+    _decisions(loop)
+    loop.set_defaults(max_calls=12)
+    loop.add_argument("--recipe", required=True, type=Path)
+    loop.add_argument("--profile", type=Path, help="Local profile.json of actual votes")
+    loop.add_argument(
+        "--parts",
+        nargs="+",
+        choices=("eyes", "face", "hair", "body", "costume", "detail", "finish"),
+        required=True,
+    )
+    loop.add_argument("--first-plan", type=Path, help="Use explicit candidates for the first step only")
+    loop.add_argument("--direction", choices=("auto", "plus", "minus", "both"), default="auto")
+    loop.add_argument("--rounds", type=int, default=1)
+    loop.add_argument("--strength", type=float, default=1.0)
+    loop.add_argument("--size", type=int, default=320)
+    loop.add_argument("--samples", type=int, default=4)
+    profile = commands.add_parser(
+        "profile", help="Inspect a local human feedback profile without sending it anywhere"
+    )
+    profile.add_argument("path", type=Path)
+    pref = commands.add_parser("prefer", help="Record one actual human vote and export the chosen recipe")
+    pref.add_argument("study", type=Path)
+    _output(pref)
+    pref.add_argument("--profile", type=Path, help="Earlier profile.json. Never edited in place")
+    pref.add_argument("--ballot", type=Path, help="Ballot downloaded from the local comparison page")
+    pref.add_argument("--id", help="Manually identify the alternative instead of passing a ballot")
+    pref.add_argument(
+        "--choice",
+        choices=("original", "alternative", "tie", "uncertain"),
+        help="Human label for base versus the chosen ID",
+    )
+    pref.add_argument("--evaluation", type=Path, help="Matching evaluation.json for agreement testing")
+    pref.add_argument(
+        "--holdout", action="store_true", help="Exclude this vote from personalization and selection"
+    )
     judge = commands.add_parser("judge", help="Plan a blind comparison. No network without --live.")
     judge.add_argument("study", type=Path)
     _output(judge)
@@ -385,6 +457,11 @@ def execute_command(context, args):
         raise ValueError("Blender did not load the requested source.")
     project = Project.load(getattr(args, "project", None))
     result = {"output": str(out)}
+    if name == "verify":
+        from .studio.verify import run as verify
+
+        result.update(verify(context, args, out))
+        return result
     if name == "studio":
         from .studio.session import run
 

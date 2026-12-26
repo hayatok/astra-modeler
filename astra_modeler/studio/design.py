@@ -28,16 +28,20 @@ SHOTS = {
     "full": 0,
     "turn": 28,
     "back": 162,
+    "side": 82,
+    "rear_l": -145,
     "torso": 0,
     "hem": -18,
     "eyes": 0,
 }
-WIDE = {"full", "turn", "back", "torso", "hem"}
+WIDE = {"full", "turn", "back", "side", "rear_l", "torso", "hem"}
 DEFAULTS = {
     "face_line": 1,
     "hair_line": 1,
     "cloth_line": 1,
     "softness": 0,
+    "contact": 0,
+    "gradient": 0,
     "shade": 1,
     "shine": 1,
     "far_eye": 0,
@@ -93,7 +97,7 @@ def framing(row, shot):
         raise ValueError("Unknown studio shot " + str(shot))
     figure = row.get("part") == "figure"
     face = shot not in WIDE
-    if shot in {"full", "turn", "back"}:
+    if shot in {"full", "turn", "back", "side", "rear_l"}:
         center, span = ([0, 0, 5.0], 10.6) if figure else ([0, 0, -0.72], 4.15)
     elif shot == "torso":
         center, span = ([0, 0, 7.26 if figure else -1.12], 3.74)
@@ -182,7 +186,7 @@ def sculpt(g, row, face_only=False):
     art = keys(row["art"], (*DEFAULTS, "redlines"), location="art controls")
     for k in ("face_line", "hair_line", "cloth_line", "shine"):
         number(art.get(k, 1), 0, 2.25, k)
-    for k in ("softness", "shade", "far_eye", "chin"):
+    for k in ("softness", "shade", "far_eye", "chin", "contact", "gradient"):
         number(art.get(k, DEFAULTS[k]), 0, 1, k)
     body = ("shoulders", "waist", "stance", "calves")
     b = {k: number(art.get(k, 1), 0.83, 1.17, k) - 1 for k in body}
