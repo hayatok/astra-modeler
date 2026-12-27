@@ -1,6 +1,8 @@
 # Astra Modeler v0.7　Reference Fit 仕様
 
-**0.7.0**　[操作手順](../../astra_modeler/FIT-ja.md) ・ [検証手順](testing-ja.md)
+> **0.7.0 の記録です。** 本文の「同梱」は 0.7.0 当時の配布物を指します。 [旧版のファイル配置](https://github.com/hayatok/astra-modeler/tree/v0.7.0) を参照できます。0.8.1 から、開発用の入力資料はリポジトリの [examples/inputs](../../examples/inputs) に保管しています。現在の配布 ZIP に作例は含まれません。[現行版の手順](../../astra_modeler/QUICKSTART.md) と [検証結果の要約](../v81/results-ja.md) は別ページにまとめています。
+
+**0.7.0**　[操作手順](https://github.com/hayatok/astra-modeler/blob/v0.7.0/astra_modeler/FIT-ja.md) ・ [検証手順](testing-ja.md)
 
 ## 採用方針
 
@@ -89,7 +91,7 @@ OpenCV の採用判断では、修正後の形状、別の視点での遮蔽、�
 
 ### 設定画での点検
 
-同梱の[ライラの設定画](../../astra_modeler/demo/character/reference.png)で、髪 32 点とそれ以外 32 点を目視で指定した。評価点とは別に前景・背景それぞれ 12 点を選び、採取位置の影響を確認した。[採取点と評価点](../../tests/fit/illustration.json) ・ [集計](../../results/v7/sparse.json)
+同梱の[ライラの設定画](../../examples/inputs/character/reference.png)で、髪 32 点とそれ以外 32 点を目視で指定した。評価点とは別に前景・背景それぞれ 12 点を選び、採取位置の影響を確認した。[採取点と評価点](../../tests/fit/illustration.json) ・ [集計](../../results/v7/sparse.json)
 
 | 方式 | 元の採取位置での正解点数 | 9 通りの中央値 | 最小〜最大 |
 |---|---:|---:|---:|

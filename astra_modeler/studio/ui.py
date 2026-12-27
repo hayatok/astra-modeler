@@ -19,19 +19,21 @@ from ..character.construct import construct
 from ..character.templates import project
 from ..character.ui import refresh
 from ..diagnostics import evaluate
+from ..i18n import CTX, message, notice
 from ..motion import Changes
 from ..projection import World
 from ..spec import Project, fingerprint, read
 from ..surface.stage import STAMP
-from ..ui import blend_path, choices, new_folder
+from ..ui import blend_path, choices, new_folder, path_field
 from .options import PARTS, STEPS, single
 from .records import Study
 from .session import create, source
 
 
 class ASTRA_PG_Studio(PropertyGroup):
-    part: EnumProperty(name="Focus", items=choices(tuple(PARTS)), default="hair")
+    part: EnumProperty(translation_context=CTX, name="Focus", items=choices(tuple(PARTS)), default="hair")
     direction: EnumProperty(
+        translation_context=CTX,
         name="Proposals",
         items=(
             ("plus", "One (+)", "Single change"),
@@ -40,10 +42,11 @@ class ASTRA_PG_Studio(PropertyGroup):
             ("base", "Check only", "Inspect the original"),
         ),
     )
-    strength: FloatProperty(name="Strength", default=1, min=0.05, max=1.5)
-    size: IntProperty(name="Pixels", default=320, min=128, max=1536)
-    samples: IntProperty(name="Samples", default=4, min=1, max=128)
+    strength: FloatProperty(translation_context=CTX, name="Strength", default=1, min=0.05, max=1.5)
+    size: IntProperty(translation_context=CTX, name="Pixels", default=320, min=128, max=1536)
+    samples: IntProperty(translation_context=CTX, name="Samples", default=4, min=1, max=128)
     views: EnumProperty(
+        translation_context=CTX,
         name="Shots",
         items=(
             ("focus", "Per part", "Use the recommended views"),
@@ -52,15 +55,22 @@ class ASTRA_PG_Studio(PropertyGroup):
             ("above", "High angles", "Compare front and obliques with 35 and 45 degree elevations"),
         ),
     )
-    plan: blend_path(name="Custom plan", subtype="FILE_PATH")
-    manual: BoolProperty(name="Adjust individual controls")
-    lock: StringProperty(name="Lock name", default="Crest")
-    tip: FloatVectorProperty(name="Tip offset", size=3, min=-0.32, max=0.32, subtype="XYZ")
+    plan: blend_path(translation_context=CTX, name="Custom plan", subtype="FILE_PATH")
+    manual: BoolProperty(translation_context=CTX, name="Adjust individual controls")
+    lock: StringProperty(translation_context=CTX, name="Lock name", default="Crest")
+    tip: FloatVectorProperty(
+        translation_context=CTX, name="Tip offset", size=3, min=-0.32, max=0.32, subtype="XYZ"
+    )
     loaded: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
-    folder: blend_path(name="Comparison", subtype="DIR_PATH")
-    pick: StringProperty(name="Chosen ID", default="plus")
-    best: blend_path(name="Best recipe", subtype="FILE_PATH")
-    status: StringProperty(name="Status", options={"SKIP_SAVE"})
+    folder: blend_path(translation_context=CTX, name="Comparison", subtype="DIR_PATH")
+    pick: StringProperty(translation_context=CTX, name="Chosen ID", default="plus")
+    best: blend_path(
+        translation_context=CTX,
+        name="Recipe JSON",
+        subtype="FILE_PATH",
+        description="Choose your character recipe. Studio creates a separate copy under the name above",
+    )
+    status: StringProperty(translation_context=CTX, name="Status", options={"SKIP_SAVE"})
 
 
 # Reuse the same bounds and defaults as the agent's paired search.
@@ -77,6 +87,7 @@ SLIDERS["detail"] = [("hair", "star_size", 1, 0.64, 1.45), ("outfit", "bow_scale
 for controls in SLIDERS.values():
     for group, key, default, lo, hi in controls:
         ASTRA_PG_Studio.__annotations__[key] = FloatProperty(
+            translation_context=CTX,
             name=key.replace("_", " ").title(),
             default=float(default),
             min=float(lo),
@@ -151,6 +162,7 @@ def apply(context, study, key, name):
 
 class ASTRA_OT_Studio(Operator):
     bl_idname = "astra.studio"
+    bl_translation_context = CTX
     bl_label = "Astra Studio"
     bl_options = {"UNDO"}
     action: EnumProperty(items=choices(("render", "apply", "folder", "import_best", "load")))
@@ -216,11 +228,11 @@ class ASTRA_OT_Studio(Operator):
                 s.pick = next(iter(list(study.items)[1:]), "base")
                 s.status = "Open index.html in the comparison folder"
             elif self.action == "import_best":
-                path = (
-                    bpy.path.abspath(s.best)
-                    if s.best
-                    else Path(__file__).resolve().parents[1] / "demo/studio/lyra.json"
-                )
+                if not s.best.strip():
+                    raise ValueError("Select a character recipe before building a copy")
+                path = Path(bpy.path.abspath(s.best))
+                if not path.is_file():
+                    raise ValueError("The selected character recipe is unavailable")
                 row = single(read(path))
                 if not c.name.strip():
                     raise ValueError("Set an unused character name")
@@ -250,11 +262,12 @@ class ASTRA_OT_Studio(Operator):
             return {"FINISHED"}
         except Exception as exc:
             s.status = str(exc)
-            self.report({"ERROR"}, s.status)
+            self.report({"ERROR"}, message(s.status))
             return {"CANCELLED"}
 
 
 class ASTRA_PT_Studio(Panel):
+    bl_translation_context = CTX
     bl_label = "Astra Studio • Parts"
     bl_category = "Astra"
     bl_space_type = "VIEW_3D"
@@ -272,14 +285,16 @@ class ASTRA_PT_Studio(Panel):
         s = scene.astra_studio
         ui.prop(scene.astra_character, "name")
         ui.prop(s, "part")
-        ui.prop(s, "plan")
+        path_field(ui, s, "plan")
         if not s.plan:
             ui.prop(s, "manual")
         if not s.plan and s.manual:
             box = ui.box()
             if s.part == "hair":
                 box.prop(s, "lock")
-            box.operator("astra.studio", text="Load current values", icon="FILE_REFRESH").action = "load"
+            box.operator(
+                "astra.studio", text_ctxt=CTX, text="Load current values", icon="FILE_REFRESH"
+            ).action = "load"
             for _, key, *_ in SLIDERS[s.part]:
                 box.prop(s, key)
             if s.part == "hair":
@@ -292,20 +307,29 @@ class ASTRA_PT_Studio(Panel):
         row = ui.row(align=True)
         row.prop(s, "size")
         row.prop(s, "samples")
-        ui.label(text="Local render • may take several minutes")
-        ui.operator("astra.studio", text="Render comparison", icon="RENDER_STILL").action = "render"
+        ui.label(text_ctxt=CTX, text="Local render • may take several minutes")
+        ui.operator(
+            "astra.studio", text_ctxt=CTX, text="Render comparison", icon="RENDER_STILL"
+        ).action = "render"
         box = ui.box()
-        box.prop(s, "folder")
-        box.operator("astra.studio", text="Show review folder", icon="FILE_FOLDER").action = "folder"
+        path_field(box, s, "folder")
+        box.operator(
+            "astra.studio", text_ctxt=CTX, text="Show review folder", icon="FILE_FOLDER"
+        ).action = "folder"
         box.prop(s, "pick")
-        box.operator("astra.studio", text="Apply checked choice", icon="CHECKMARK").action = "apply"
+        box.operator(
+            "astra.studio", text_ctxt=CTX, text="Apply checked choice", icon="CHECKMARK"
+        ).action = "apply"
         box = ui.box()
-        box.label(text="Import under an unused name")
-        box.prop(s, "best")
-        label = "Build separate copy" if s.best else "Build Lyra Studio sample"
-        box.operator("astra.studio", text=label, icon="ADD").action = "import_best"
+        box.label(text_ctxt=CTX, text="Import under an unused name")
+        path_field(box, s, "best")
+        row = box.row()
+        row.enabled = bool(s.best.strip() and scene.astra_character.name.strip())
+        row.operator(
+            "astra.studio", text_ctxt=CTX, text="Build separate copy", icon="ADD"
+        ).action = "import_best"
         if s.status:
-            ui.label(text=s.status)
+            notice(ui, s.status)
 
 
 CLASSES = (ASTRA_PG_Studio, ASTRA_OT_Studio, ASTRA_PT_Studio)

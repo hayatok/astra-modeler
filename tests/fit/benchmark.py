@@ -31,7 +31,7 @@ def blender(folder):
 
     from astra_modeler import registration as old
 
-    im, _ = old.image_data(ROOT / "astra_modeler/demo/character/reference.png")
+    im, _ = old.image_data(ROOT / "examples/inputs/character/reference.png")
     panels = {"portrait": im[:, 744:], "figure": im[:, 10:410], "eyes": im[335:480, 980:1290]}
     for name, rgb in panels.items():
         mask = rgb.min(axis=2) < 240

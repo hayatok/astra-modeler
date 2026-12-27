@@ -2,27 +2,21 @@
 """Stage the exact, previously tested release assets, or verify a downloaded copy."""
 
 import argparse
-import base64
 import hashlib
 import re
 import tempfile
 from functools import cache
 from pathlib import Path
 
-from package import DIST, EXT, ROOT, SKILL, VERSION, package
+from package import EXT, ROOT, SKILL, VERSION, package
 
 
 def start():
-    """Make the illustrated guide readable offline as a single HTML file."""
-    root = ROOT / "docs/v8"
+    """Return a self-contained production guide without any reference images."""
+    root = ROOT / "docs/v81"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
-    for name in ("guide.png", "comparison.png"):
-        image = base64.b64encode((root / name).read_bytes()).decode("ascii")
-        if source.count(f'src="{name}"') != 1:
-            raise ValueError("Missing start guide image: " + name)
-        source = source.replace(f'src="{name}"', f'src="data:image/png;base64,{image}"')
     return source.encode("utf-8")
 
 
@@ -30,11 +24,7 @@ def start():
 def files():
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", VERSION):
         raise ValueError("A stable manifest version is required")
-    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md", ROOT / "examples/fit/lyra-eye-contours.json"]
-    result.extend(
-        DIST / f"Astra-{VERSION}-{name}-ja.html"
-        for name in ("Shape", "Hair", "Finish", "Review", "Examples")
-    )
+    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md"]
     return {**{p.name: p.read_bytes() for p in result}, f"Astra-{VERSION}-Start-ja.html": start()}
 
 

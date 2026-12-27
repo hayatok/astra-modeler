@@ -2,7 +2,6 @@
 """Character sidebar. Controls are explicit edits, never background callbacks."""
 
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
 import bpy
@@ -19,11 +18,12 @@ from bpy.types import Operator, Panel, PropertyGroup
 
 from ..diagnostics import evaluate
 from ..forms import curve_recipe
+from ..i18n import CTX, EYE, message, notice, tr
 from ..motion import Changes, execute
 from ..observe import dump, fresh
 from ..projection import World
 from ..spec import Project, fingerprint
-from ..ui import blend_path, choices, new_folder
+from ..ui import blend_path, choices, new_folder, path_field
 from .construct import COMPONENTS, KEY, collection_name, read_character
 from .hands import NAMES, POSES, hand_options
 from .materials import STYLES
@@ -31,71 +31,105 @@ from .templates import project, recipe, write_pack
 
 
 class ASTRA_PG_Character(PropertyGroup):
-    name: StringProperty(name="Name", default="Lyra", maxlen=22)
-    part: EnumProperty(name="Build", items=choices(COMPONENTS), default="head")
-    style: EnumProperty(name="Colors", items=choices(STYLES), default="courier")
-    quality: EnumProperty(name="Quality", items=choices(("draft", "studio")), default="studio")
-    scale: FloatProperty(name="Scale", default=1, min=0.01, max=100)
-    cursor: BoolProperty(name="At 3D cursor", default=True)
-    trace_panel: BoolProperty(name="Match drawing")
+    name: StringProperty(translation_context=CTX, name="Name", default="Character", maxlen=22)
+    part: EnumProperty(translation_context=CTX, name="Build", items=choices(COMPONENTS), default="head")
+    style: EnumProperty(translation_context=CTX, name="Colors", items=choices(STYLES), default="courier")
+    quality: EnumProperty(
+        translation_context=CTX, name="Quality", items=choices(("draft", "studio")), default="studio"
+    )
+    scale: FloatProperty(translation_context=CTX, name="Scale", default=1, min=0.01, max=100)
+    cursor: BoolProperty(translation_context=CTX, name="At 3D cursor", default=True)
+    trace_panel: BoolProperty(translation_context=CTX, name="Match drawing")
     suggest_views: BoolProperty(
+        translation_context=CTX,
         name="Suggest missing views",
         description="Check other calibrated views before planning face and hand references. No images are sent or generated",
         default=True,
     )
-    guide: blend_path(name="Guide JSON", subtype="FILE_PATH")
+    guide: blend_path(translation_context=CTX, name="Guide JSON", subtype="FILE_PATH")
     guarded: BoolProperty(
-        name="Require character checks", description="Restore the scene if a check fails or is inconclusive"
+        translation_context=CTX,
+        name="Require character checks",
+        description="Restore the scene if a check fails or is inconclusive",
     )
-    jaw: FloatProperty(name="Jaw", default=1, min=0.82, max=1.14)
-    eyes: FloatProperty(name="Eye size", default=1, min=0.78, max=1.13)
-    spacing: FloatProperty(name="Spacing", default=1, min=0.88, max=1.06)
-    eye_height: FloatProperty(name="Eyes Z", default=0, min=-0.033, max=0.036, precision=3)
-    mouth_height: FloatProperty(name="Mouth Z", default=0, min=-0.042, max=0.037, precision=3)
-    openness: FloatProperty(name="Eye opening", default=1, min=0.5, max=1.18)
-    smile: FloatProperty(name="Smile", default=0.72, min=-1, max=1)
-    brow: FloatProperty(name="Brow angle", default=0, min=-1, max=1)
-    gaze: FloatVectorProperty(name="Gaze X/Y", size=2, default=(0, 0), min=-1, max=1)
-    cut: EnumProperty(name="Hair", items=choices(("long", "bob")))
-    wave: FloatProperty(name="Wave", default=1, min=0, max=1.4)
-    bangs: FloatProperty(name="Fringe length", default=1, min=0.54, max=1.44)
-    sweep: FloatProperty(name="Sweep", default=0, min=-0.125, max=0.125, precision=3)
-    tuft: BoolProperty(name="Crown curl", default=True)
-    stars: BoolProperty(name="Star pins", default=True)
+    jaw: FloatProperty(translation_context=CTX, name="Jaw", default=1, min=0.82, max=1.14)
+    eyes: FloatProperty(translation_context=CTX, name="Eye size", default=1, min=0.78, max=1.13)
+    spacing: FloatProperty(translation_context=CTX, name="Spacing", default=1, min=0.88, max=1.06)
+    eye_height: FloatProperty(
+        translation_context=CTX, name="Eyes Z", default=0, min=-0.033, max=0.036, precision=3
+    )
+    mouth_height: FloatProperty(
+        translation_context=CTX, name="Mouth Z", default=0, min=-0.042, max=0.037, precision=3
+    )
+    openness: FloatProperty(translation_context=CTX, name="Eye opening", default=1, min=0.5, max=1.18)
+    smile: FloatProperty(translation_context=CTX, name="Smile", default=0.72, min=-1, max=1)
+    brow: FloatProperty(translation_context=CTX, name="Brow angle", default=0, min=-1, max=1)
+    gaze: FloatVectorProperty(
+        translation_context=CTX, name="Gaze X/Y", size=2, default=(0, 0), min=-1, max=1
+    )
+    cut: EnumProperty(translation_context=CTX, name="Hair", items=choices(("long", "bob")))
+    wave: FloatProperty(translation_context=CTX, name="Wave", default=1, min=0, max=1.4)
+    bangs: FloatProperty(translation_context=CTX, name="Fringe length", default=1, min=0.54, max=1.44)
+    sweep: FloatProperty(
+        translation_context=CTX, name="Sweep", default=0, min=-0.125, max=0.125, precision=3
+    )
+    tuft: BoolProperty(translation_context=CTX, name="Crown curl", default=False)
+    stars: BoolProperty(translation_context=CTX, name="Star pins", default=False)
     drape: BoolProperty(
+        translation_context=CTX,
         name="Clear clothing",
         default=True,
         description="Fit the hanging hair to the clothes in local depth",
     )
-    pitch: FloatProperty(name="Nod", min=-17, max=17, description="Nod in degrees")
-    tilt: FloatProperty(name="Tilt", min=-15, max=15, description="Head tilt in degrees")
-    yaw: FloatProperty(name="Turn", min=-32, max=32, description="Head turn in degrees")
-    gap: FloatProperty(name="Hair gap", default=0.026, min=0.005, max=0.15, precision=3)
-    bow_scale: FloatProperty(name="Bow size", default=1, min=0.74, max=1.26)
-    curve: BoolProperty(name="Use active curve")
-    grooves: IntProperty(name="Grooves", default=5, min=1, max=16)
-    depth: FloatProperty(name="Depth", default=0.56, min=0.08, max=1.5)
-    width: FloatProperty(name="Guide radius", default=0.065, min=0.001, max=8, precision=3)
-    pose: EnumProperty(name="Pose", items=choices((*POSES, "custom")))
-    pose_right: EnumProperty(name="Right", items=choices((*POSES, "custom")))
-    bend: FloatVectorProperty(name="Curl", size=5, min=0, max=1, default=tuple(POSES["relaxed"]))
-    bend_right: FloatVectorProperty(name="Curl", size=5, min=0, max=1, default=tuple(POSES["relaxed"]))
-    spread: FloatProperty(name="Finger spread", default=0.72, min=0.19, max=1.5)
-    spread_right: FloatProperty(name="Finger spread", default=0.72, min=0.19, max=1.5)
-    side: EnumProperty(
-        name="Side", items=(("L", "Left", "Character's left"), ("R", "Right", "Character's right"))
+    pitch: FloatProperty(translation_context=CTX, name="Nod", min=-17, max=17, description="Nod in degrees")
+    tilt: FloatProperty(
+        translation_context=CTX, name="Tilt", min=-15, max=15, description="Head tilt in degrees"
     )
-    folds: IntProperty(name="Pleats", default=15, min=6, max=36)
-    pleat: EnumProperty(name="Fold", items=choices(("knife", "box", "soft")))
-    length: FloatProperty(name="Length", default=2.75, min=0.62, max=4.9)
-    hem: FloatProperty(name="Hem radius", default=1.396, min=0.20, max=7.5, precision=3)
-    allowance: FloatProperty(name="Lining gap", default=0.053, min=0.001, max=0.24, precision=3)
-    sleeve: EnumProperty(name="Sleeve", items=choices(("bishop", "fitted")))
-    puff: FloatProperty(name="Volume", default=1, min=0.45, max=1.42)
-    gathers: IntProperty(name="Gather count", default=9, min=4, max=18)
+    yaw: FloatProperty(
+        translation_context=CTX, name="Turn", min=-32, max=32, description="Head turn in degrees"
+    )
+    gap: FloatProperty(
+        translation_context=CTX, name="Hair gap", default=0.026, min=0.005, max=0.15, precision=3
+    )
+    bow_scale: FloatProperty(translation_context=CTX, name="Bow size", default=1, min=0.74, max=1.26)
+    curve: BoolProperty(translation_context=CTX, name="Use active curve")
+    grooves: IntProperty(translation_context=CTX, name="Grooves", default=5, min=1, max=16)
+    depth: FloatProperty(translation_context=CTX, name="Depth", default=0.56, min=0.08, max=1.5)
+    width: FloatProperty(
+        translation_context=CTX, name="Guide radius", default=0.065, min=0.001, max=8, precision=3
+    )
+    pose: EnumProperty(translation_context=CTX, name="Pose", items=choices((*POSES, "custom")))
+    pose_right: EnumProperty(translation_context=CTX, name="Right", items=choices((*POSES, "custom")))
+    bend: FloatVectorProperty(
+        translation_context=CTX, name="Curl", size=5, min=0, max=1, default=tuple(POSES["relaxed"])
+    )
+    bend_right: FloatVectorProperty(
+        translation_context=CTX, name="Curl", size=5, min=0, max=1, default=tuple(POSES["relaxed"])
+    )
+    spread: FloatProperty(translation_context=CTX, name="Finger spread", default=0.72, min=0.19, max=1.5)
+    spread_right: FloatProperty(
+        translation_context=CTX, name="Finger spread", default=0.72, min=0.19, max=1.5
+    )
+    side: EnumProperty(
+        translation_context=CTX,
+        name="Side",
+        items=(("L", "Left", "Character's left"), ("R", "Right", "Character's right")),
+    )
+    folds: IntProperty(translation_context=CTX, name="Pleats", default=15, min=6, max=36)
+    pleat: EnumProperty(translation_context=CTX, name="Fold", items=choices(("knife", "box", "soft")))
+    length: FloatProperty(translation_context=CTX, name="Length", default=2.75, min=0.62, max=4.9)
+    hem: FloatProperty(
+        translation_context=CTX, name="Hem radius", default=1.396, min=0.20, max=7.5, precision=3
+    )
+    allowance: FloatProperty(
+        translation_context=CTX, name="Lining gap", default=0.053, min=0.001, max=0.24, precision=3
+    )
+    sleeve: EnumProperty(translation_context=CTX, name="Sleeve", items=choices(("bishop", "fitted")))
+    puff: FloatProperty(translation_context=CTX, name="Volume", default=1, min=0.45, max=1.42)
+    gathers: IntProperty(translation_context=CTX, name="Gather count", default=9, min=4, max=18)
     loaded: StringProperty(options={"HIDDEN"})
     status: StringProperty(options={"HIDDEN"})
-    last: blend_path(name="Files", subtype="DIR_PATH")
+    last: blend_path(translation_context=CTX, name="Files", subtype="DIR_PATH")
 
 
 # Settings and JSON defaults need not have the same floating point precision. Record a UI
@@ -259,6 +293,7 @@ def _inspect(context, row):
 
 class ASTRA_OT_Character(Operator):
     bl_idname = "astra.character"
+    bl_translation_context = CTX
     bl_label = "Character tools"
     bl_description = "Read a shape, build a new assembly or change only its specified features"
     bl_options = {"UNDO"}
@@ -275,7 +310,6 @@ class ASTRA_OT_Character(Operator):
                 "tints",
                 "board",
                 "trace",
-                "sample",
             )
         )
     )
@@ -297,9 +331,9 @@ class ASTRA_OT_Character(Operator):
             if self.action == "new":
                 s.loaded = ""
                 n = 1
-                while collection_name("Lyra" + str(n)) in bpy.data.collections:
+                while collection_name("Character" + str(n)) in bpy.data.collections:
                     n += 1
-                s.name = "Lyra" + str(n)
+                s.name = "Character" + str(n)
                 s.status = "New assembly"
                 return {"FINISHED"}
             if self.action == "load":
@@ -342,7 +376,7 @@ class ASTRA_OT_Character(Operator):
                 if "queue" in info:
                     n = queue(w, out / "requests.json")
                     s.status += f" / {n} image requests" if n else " / See trace.json"
-                self.report({"INFO"}, s.status)
+                self.report({"INFO"}, message(s.status))
                 return {"FINISHED"}
             if self.action in ("select", "export", "inspect"):
                 data = None
@@ -389,8 +423,7 @@ class ASTRA_OT_Character(Operator):
                 updating = self.action == "update"
                 if bool(s.loaded) != updating:
                     raise ValueError("Load for editing, or start a new assembly")
-                sample = self.action == "sample"
-                row = recipe() if sample else revision(context, s) if updating else new_recipe(context, s)
+                row = revision(context, s) if updating else new_recipe(context, s)
                 with Changes(context) as txn:
                     result = execute(context, txn, Project(), dict(character=[row]), ".")
                     receipt = result["character"][0]
@@ -401,20 +434,11 @@ class ASTRA_OT_Character(Operator):
                             raise ValueError("Checks did not pass: " + ", ".join(issues))
                     refresh(s, receipt["recipe"])
                     txn.commit()
-                if sample:
-                    bundle = Path(__file__).resolve().parents[1] / "demo" / "character"
-                    w.project = str(bundle / "project.json")
-                    w.recipe = str(bundle / "tailor.json")
-                    w.variants = w.choice = ""
-                    w.candidates.clear()
-                    w.require_pass = True
-                    s.trace_panel = True
-                    s.guide = str(bundle / "drawing.json")
                 n = len(receipt["updated"]) if updating else receipt["objects"]
                 s.status = f"{n} meshes " + ("updated" if updating else "created")
                 if receipt["settings_only"]:
                     s.status = "Settings saved. Meshes unchanged."
-            self.report({"INFO"}, s.status)
+            self.report({"INFO"}, message(s.status))
             return {"FINISHED"}
         except Exception as e:
             self.report({"ERROR"}, str(e))
@@ -422,10 +446,11 @@ class ASTRA_OT_Character(Operator):
 
 
 def _button(layout, action, text, icon="NONE"):
-    layout.operator("astra.character", text=text, icon=icon).action = action
+    layout.operator("astra.character", text_ctxt=CTX, text=text, icon=icon).action = action
 
 
 class ASTRA_PT_Character(Panel):
+    bl_translation_context = CTX
     bl_label = "Astra Character"
     bl_category = "Astra"
     bl_space_type = "VIEW_3D"
@@ -436,26 +461,28 @@ class ASTRA_PT_Character(Panel):
         s = context.scene.astra_character
         ui = self.layout
         if context.mode != "OBJECT":
-            ui.label(text="Switch to Object Mode", icon="INFO")
+            ui.label(text_ctxt=CTX, text="Switch to Object Mode", icon="INFO")
             return
         fields = COMPONENTS[s.part]
         edit = bool(s.loaded)
-        line = ui.row(align=True)
+        line = ui.column(align=True)
         _button(line, "load", "Load selected", "EYEDROPPER")
         if edit:
             _button(line, "new", "New", "ADD")
         if edit:
-            ui.label(text=s.name + " / " + s.part + " / " + s.quality, icon="MESH_DATA")
+            ui.label(
+                translate=False,
+                text=s.name + " / " + tr(s.part.capitalize()) + " / " + tr(s.quality.capitalize()),
+                icon="MESH_DATA",
+            )
             shade = context.space_data.shading
             color_view = shade.type == "SOLID" and shade.color_type == "VERTEX"
             _button(ui, "tints", "Solid • Materials" if color_view else "Solid • Vertex colors", "COLOR")
         else:
-            _button(ui, "sample", "Create Lyra sample", "SOLO_ON")
             ui.prop(s, "name")
             ui.prop(s, "part")
-            line = ui.row(align=True)
-            line.prop(s, "quality", text="")
-            line.prop(s, "style", text="")
+            ui.prop(s, "quality")
+            ui.prop(s, "style")
             if s.part in ("sleeve", "lock"):
                 ui.prop(s, "curve")
             if s.curve and s.part in ("sleeve", "lock"):
@@ -466,20 +493,20 @@ class ASTRA_PT_Character(Panel):
                 ui.prop(s, "scale")
         if "face" in fields:
             b = ui.box()
-            b.label(text="Face")
+            b.label(text_ctxt=CTX, text="Face")
             line = b.row(align=True)
             line.prop(s, "jaw")
             line.prop(s, "eyes")
             line = b.row(align=True)
             line.prop(s, "spacing")
-            line.prop(s, "openness", text="Open")
+            line.prop(s, "openness", text_ctxt=EYE, text="Open")
             line = b.row(align=True)
             line.prop(s, "eye_height")
             line.prop(s, "mouth_height")
             b.prop(s, "gaze")
             line = b.row(align=True)
             line.prop(s, "smile")
-            line.prop(s, "brow", text="Brow")
+            line.prop(s, "brow", text_ctxt=CTX, text="Brow")
             if "outfit" in fields:
                 b.prop(s, "yaw", slider=True)
                 line = b.row(align=True)
@@ -505,26 +532,29 @@ class ASTRA_PT_Character(Panel):
             ui.prop(s, "depth")
         if "hands" in fields or "hand" in fields:
             b = ui.box()
-            b.label(text="Hands")
+            b.label(text_ctxt=CTX, text="Hands")
             if "hand" in fields and not edit:
                 b.prop(s, "side", expand=True)
             for suffix in ("", "_right") if "hands" in fields else ("",):
                 b.prop(
-                    s, "pose" + suffix, text="Pose" if "hand" in fields else "Right" if suffix else "Left"
+                    s,
+                    "pose" + suffix,
+                    text_ctxt=CTX,
+                    text="Pose" if "hand" in fields else "Right" if suffix else "Left",
                 )
                 if getattr(s, "pose" + suffix) == "custom":
                     for index, title in enumerate(NAMES):
-                        b.prop(s, "bend" + suffix, index=index, text=title, slider=True)
+                        b.prop(s, "bend" + suffix, index=index, text_ctxt=CTX, text=title, slider=True)
                 b.prop(s, "spread" + suffix)
         if "sleeve" in fields:
             b = ui.box()
             b.prop(s, "sleeve")
             line = b.row(align=True)
             line.prop(s, "puff")
-            line.prop(s, "gathers", text="Folds")
+            line.prop(s, "gathers", text_ctxt=CTX, text="Folds")
         if "skirt" in fields:
             b = ui.box()
-            b.label(text="Skirt")
+            b.label(text_ctxt=CTX, text="Skirt")
             line = b.row(align=True)
             line.prop(s, "pleat", text="")
             line.prop(s, "folds")
@@ -544,15 +574,15 @@ class ASTRA_PT_Character(Panel):
             b = ui.box()
             b.prop(s, "trace_panel", icon="TRIA_DOWN" if s.trace_panel else "TRIA_RIGHT", emboss=False)
             if s.trace_panel:
-                b.prop(context.scene.astra_workspace, "project")
+                path_field(b, context.scene.astra_workspace, "project")
                 _button(b, "board", "Export landmark board", "IMAGE_DATA")
-                b.prop(s, "guide")
+                path_field(b, s, "guide")
                 b.prop(s, "suggest_views")
                 _button(b, "trace", "Fit marked points", "TRACKER")
         if s.status:
-            ui.label(text=s.status, icon="INFO")
+            notice(ui, s.status, icon="INFO")
         if s.last:
-            ui.prop(s, "last")
+            path_field(ui, s, "last")
 
 
 CLASSES = (ASTRA_PG_Character, ASTRA_OT_Character, ASTRA_PT_Character)

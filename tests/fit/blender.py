@@ -29,7 +29,7 @@ from astra_modeler.registration import reference_key
 from astra_modeler.spec import Project, digest
 
 CV = os.environ.get("ASTRA_TEST_CV_PYTHON")
-SAMPLE = ROOT / "astra_modeler/demo"
+SAMPLE = ROOT / "examples/inputs"
 SPEC = dict(id="field", roi=[2, 3, 48, 36], goal="center", min_pixels=8, tolerance=2)
 VALID = np.ones((36, 48), bool)
 A = np.zeros_like(VALID)

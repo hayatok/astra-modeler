@@ -64,7 +64,9 @@ def setup():
     scene = C.scene
     assert scene.get(STAMP)
     scene.astra.folder = str(root)
-    bpy.ops.astra.fit(action="hair")
+    inputs = Path(__file__).resolve().parents[2] / "examples/inputs"
+    scene.astra_fit.project = str(inputs / "character/project.json")
+    scene.astra_fit.guide = str(inputs / "fit/hair.json")
     bpy.ops.astra.fit_locks(action="load")
     s = scene.astra_fit
     keys = pick.selection(s)

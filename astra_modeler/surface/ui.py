@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Reference studies and presentation scenes in Blender's Astra sidebar."""
 
-from pathlib import Path
-
 import bpy
 from bpy.props import (
     BoolProperty,
@@ -17,55 +15,60 @@ from bpy.types import Operator, Panel, PropertyGroup
 from ..character.construct import collection_name, read_character
 from ..character.ui import refresh
 from ..diagnostics import evaluate
+from ..i18n import CTX, message, notice
 from ..motion import Changes, execute
 from ..observe import fresh
 from ..projection import World
 from ..spec import Project, read
-from ..ui import blend_path, choices, new_folder
+from ..ui import blend_path, choices, new_folder, path_field
 from ..variants import choose, preview
 from ..workspace_ui import load_project, local, queue, sheets
 from . import briefs, stage, study
 from .expressions import EXPRESSIONS
 
-DEMO = Path(__file__).resolve().parents[1] / "demo" / "surface"
-EXAMPLES = (
-    ("pleats", "Lyra • face, sections and pleats", "Starter figure with original edge anchors"),
-    ("face", "Face normal map", "A frontal camera-space normal pass"),
-    ("surface", "Auxiliary images only", "Examine the effect of unanchored images"),
-    ("anchored", "With original edges", "Use sparse original anchors"),
-    ("scan-normal_sheet", "Check full normal sheet", "Occlusions require an isolated component"),
-    ("scan-turnaround", "Check turnaround", "Compare all three silhouette views"),
-    ("scan-skirt", "Skirt cross sections", "Study the isolated component"),
-    ("loft", "Standalone loft", "An independent mesh with explicit stations"),
-    ("courier", "Lyra • existing fitted figure", "Add the normal and crease study to the fitted character"),
-)
-
 
 class ASTRA_PG_Surface(PropertyGroup):
-    guide: blend_path(name="Surface guide", subtype="FILE_PATH")
-    example: EnumProperty(name="Example", items=EXAMPLES)
-    request: EnumProperty(name="Drawing", items=choices(briefs.KINDS), default="normal")
-    part: StringProperty(name="Part ID", default="face")
-    ids: StringProperty(name="Source IDs", default="face", description="Comma-separated original panel IDs")
-    show_request: BoolProperty(name="Request a drawing")
+    guide: blend_path(translation_context=CTX, name="Surface guide", subtype="FILE_PATH")
+    request: EnumProperty(
+        translation_context=CTX, name="Drawing", items=choices(briefs.KINDS), default="normal"
+    )
+    part: StringProperty(translation_context=CTX, name="Part ID", default="face")
+    ids: StringProperty(
+        translation_context=CTX,
+        name="Source IDs",
+        default="face",
+        description="Comma-separated original panel IDs",
+    )
+    show_request: BoolProperty(translation_context=CTX, name="Request a drawing")
     style: EnumProperty(
+        translation_context=CTX,
         name="Finish",
         items=(
             ("cel", "Cel", "Two-tone material and colored outlines"),
             ("studio", "Studio", "Keep the source materials"),
         ),
     )
-    stroke: FloatProperty(name="Ink width", default=1.0, min=0, max=2.4)
+    stroke: FloatProperty(translation_context=CTX, name="Ink width", default=1.0, min=0, max=2.4)
     light: FloatVectorProperty(
-        name="Key direction", size=3, default=(-0.49, -0.69, 0.54), subtype="DIRECTION"
+        translation_context=CTX,
+        name="Key direction",
+        size=3,
+        default=(-0.49, -0.69, 0.54),
+        subtype="DIRECTION",
     )
-    rig: BoolProperty(name="Pose controls", description="Full character, including hands, hair and pleats")
+    rig: BoolProperty(
+        translation_context=CTX,
+        name="Pose controls",
+        description="Full character, including hands, hair and pleats",
+    )
     motion: BoolProperty(
-        name="Greeting loop", description="Add a four second motion study on the new armature"
+        translation_context=CTX,
+        name="Greeting loop",
+        description="Add a four second motion study on the new armature",
     )
-    status: StringProperty(name="Status", options={"HIDDEN"})
-    last: blend_path(name="Study", subtype="DIR_PATH")
-    candidate: blend_path(name="Comparison", subtype="DIR_PATH")
+    status: StringProperty(translation_context=CTX, name="Status", options={"HIDDEN"})
+    last: blend_path(translation_context=CTX, name="Study", subtype="DIR_PATH")
+    candidate: blend_path(translation_context=CTX, name="Comparison", subtype="DIR_PATH")
     pending: StringProperty(options={"HIDDEN"})
     saved_stage: StringProperty(options={"HIDDEN"})
 
@@ -89,7 +92,7 @@ def _activate_camera(context, camera):
 def _study(context, s, w):
     p = load_project(w, True)
     guide = read(local(s.guide))
-    name = guide.get("name", "Lyra")
+    name = guide.get("name", "Character")
     existing = collection_name(name) in bpy.data.collections
     out = new_folder(context.scene.astra, "surface")
     info = study.run(context, p, guide, out, existing=existing)
@@ -147,6 +150,7 @@ def _apply(context, s):
 
 class ASTRA_OT_Surface(Operator):
     bl_idname = "astra.surface"
+    bl_translation_context = CTX
     bl_label = "Astra Surface"
     bl_options = {"UNDO"}
     action: StringProperty(default="study")
@@ -160,12 +164,7 @@ class ASTRA_OT_Surface(Operator):
         try:
             if context.mode != "OBJECT":
                 raise ValueError("Switch to Object Mode")
-            if self.action == "sample":
-                w.project = str(DEMO / "project.json")
-                s.guide = str(DEMO / (s.example + ".json"))
-                s.pending = s.candidate = s.last = ""
-                s.status = "Lyra example loaded • Run study"
-            elif self.action == "request":
+            if self.action == "request":
                 ids = [key.strip() for key in s.ids.split(",") if key.strip()]
                 part = s.part.strip() or None
                 out = new_folder(scene.astra, "blueprint")
@@ -216,20 +215,21 @@ class ASTRA_OT_Surface(Operator):
                 return {"FINISHED"}
             else:
                 raise ValueError("Unsupported Astra surface action")
-            self.report({"INFO"}, s.status)
+            self.report({"INFO"}, message(s.status))
             return {"FINISHED"}
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
 
 
 def _button(ui, action, label, icon="NONE"):
-    b = ui.operator("astra.surface", text=label, icon=icon)
+    b = ui.operator("astra.surface", text_ctxt=CTX, text=label, icon=icon)
     b.action = action
     return b
 
 
 class ASTRA_PT_Surface(Panel):
+    bl_translation_context = CTX
     bl_label = "Astra Surface"
     bl_category = "Astra"
     bl_space_type = "VIEW_3D"
@@ -243,7 +243,7 @@ class ASTRA_PT_Surface(Panel):
         c = scene.astra_character
         if scene.get(stage.STAMP):
             _button(ui, "original", "Back to editable scene", "LOOP_BACK")
-            ui.label(text="Camera • F12 renders the final colors")
+            ui.label(text_ctxt=CTX, text="Camera • F12 renders the final colors")
             grid = ui.grid_flow(columns=2, align=True)
             for obj in scene.objects:
                 if obj.type == "CAMERA" and obj.get("shot"):
@@ -251,16 +251,16 @@ class ASTRA_PT_Surface(Panel):
             arm = next((o for o in scene.objects if o.get("astra_rig")), None)
             if arm:
                 if arm.animation_data and arm.animation_data.action:
-                    ui.label(text="Keyed controls • Space to play", icon="PLAY")
+                    ui.label(text_ctxt=CTX, text="Keyed controls • Space to play", icon="PLAY")
                 row = ui.box()
                 for name in EXPRESSIONS:
                     if name in arm:
-                        row.prop(arm, '["' + name + '"]', text=name, slider=True)
+                        row.prop(arm, '["' + name + '"]', translate=False, text=name, slider=True)
             return
         if context.mode != "OBJECT":
-            ui.label(text="Switch to Object Mode", icon="INFO")
+            ui.label(text_ctxt=CTX, text="Switch to Object Mode", icon="INFO")
             return
-        ui.prop(scene.astra_workspace, "project")
+        path_field(ui, scene.astra_workspace, "project")
         ui.prop(s, "show_request", toggle=True)
         if s.show_request:
             block = ui.box()
@@ -268,21 +268,19 @@ class ASTRA_PT_Surface(Panel):
                 block.prop(s, key)
             _button(block, "request", "Prepare request", "IMAGE_DATA")
         box = ui.box()
-        box.label(text="Normals and sections")
-        box.prop(s, "example")
-        _button(box, "sample", "Load example inputs", "FILE_FOLDER")
-        box.prop(s, "guide")
+        box.label(text_ctxt=CTX, text="Normals and sections")
+        path_field(box, s, "guide")
         _button(box, "study", "Run study", "VIEWZOOM")
         if s.pending:
             if s.candidate:
-                box.prop(s, "candidate")
+                path_field(box, s, "candidate")
             _button(box, "apply", "Apply candidate", "CHECKMARK")
         if s.status:
-            box.label(text=s.status)
+            notice(box, s.status)
         if s.last:
-            box.prop(s, "last")
+            path_field(box, s, "last")
         box = ui.box()
-        box.label(text="Separate presentation scene")
+        box.label(text_ctxt=CTX, text="Separate presentation scene")
         box.prop(c, "name")
         box.prop(s, "style", expand=True)
         if s.style == "cel":

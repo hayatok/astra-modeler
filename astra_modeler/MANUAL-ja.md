@@ -1,67 +1,48 @@
-# Astra Modeler 0.6.0 仕様と実例
+# Astra Modeler の共通機能とファイルの使い方
 
-まず [5 分の作例](QUICKSTART.md) を試してください。この文書は Blender 上の操作と CLI が共有する入力・出力を説明します。コマンド例は配布拡張の展開先で実行します。Codex スキルを展開した場合、同じファイルが scripts/astra_modeler にあります。
+この手順書では、制作者が自分の Blender ファイルを調べ、複数の部品を調整し、候補を比較して保存するまでを説明します。例では、青い石と金色の枠を持つ耳飾りを扱います。制作者は各オブジェクト名を手元のモデルに合わせて読み替えます。
 
-0.3 の全身・顔・髪・手・衣装の作成、目印の入力、左右と衣装の検査、既存メッシュの補修は [キャラクター造形](CHARACTER-ja.md) を参照してください。
+初めて頭部を作る方は [入門ガイド](QUICKSTART.md) から始められます。キャラクターの造形には [Character](CHARACTER-ja.md)、設定画との輪郭比較には [Reference Fit](FIT-ja.md)、候補のレンダーには [Studio](STUDIO-ja.md)、法線図や動きの確認には [Surface](SURFACE-ja.md) の手順書があります。
 
-顔の法線、衣装の断面、追加図の依頼、リグとアニメーションは [Astra Surface](SURFACE-ja.md) を参照してください。
+この手順書では、Blender の日本語表示に合わせて操作名を示します。英語表示を使う方は、末尾の対応表で項目名を確認できます。
 
-## 1　ファイルと作業の流れ
+## 1　元のモデルを残して作業を始める
 
-| 必要なこと | コマンド | 最初に見るもの |
-|---|---|---|
-| 法線・三面図などの資料依頼 | reference blueprint | requests.json |
-| 断面・顔の補正案 | surface | report.json、normals.png、部位ごとの CSV、候補または資料依頼 |
-| 別シーンに質感・骨・動きを追加 | finish | 保存した Blender ファイルと指定したカメラの PNG |
-| キャラクターのひな型・保存した設定の取り出し | character | recipe.json、project.json、variants.json、保存済みの場合は pins.json |
-| 設定画上の目や指先の位置を指定 | trace | board.html、trace.json、形状案があれば variants.json、--suggest-views で requests.json |
-| ワールド座標の指先を目標に調整 | fingertips | fit.json、variants.json |
-| 部品名、コレクション、モディファイアの把握 | inventory | inventory.json |
-| 設定画を使った形の評価 | align | 各 ID の .match.png、alignment.json、対応点があれば landmarks.json |
-| 交差、取り付け、遮り、メッシュ品質の検査 | diagnose | diagnostics.json の failed、uncertain、scan.complete |
-| 部品の多方向確認と資料の提案 | review | index.png、各部品の review.png、review.json |
-| 追加画像の相談と登録 | reference analyze / init / regions / add / panel / accept / reject / check / pack / retry | requests.json、領域案、依頼 ZIP または新しい project.json |
-| 曲線、断面、面から新規に作る | build | model.png、result.json |
-| 既存メッシュの連動編集 | transform | result.json の changes、checks |
-| 独立した案を見比べる | variants | variants.png、variants.json |
-| 選んだ案を再現する | choose | result.json と保存した .blend |
-| 画像上の点で編集する | observe / pick / edit / compare | 単独視点の画像、selection.png、comparison.png |
+1. 制作者は信頼できる `.blend` をオブジェクトモードで開き、作業用のコピーを保存します。Astra が扱うのは、現在のビューレイヤーで表示されている実体のメッシュです。カーブやインスタンスをメッシュとして調べるときは、制作者が必要な部分をコピーしてメッシュ化します。
+2. 制作者は 3D ビューポートの **N → Astra → Astra Studio** で **「出力先」** に結果の保存先を指定します。プロジェクトがすでにある場合は **「資料JSON」** に指定します。
+3. コマンドを使う場合、制作者は展開した拡張の `agent.py` がある場所で次のコマンドを実行します。Codex 版では `scripts/astra_modeler` が同じ構成です。
 
 ~~~bash
 python agent.py inventory actor.blend -o names
-python agent.py diagnose actor.blend --project project.json -o audit
-python agent.py review actor.blend --project project.json -o parts
-python agent.py align actor.blend --project project.json -o before
-python agent.py variants actor.blend --project project.json --recipe variants.json -o options
-python agent.py choose actor.blend --source options --id narrow --require-pass --save actor-02.blend -o chosen
-python agent.py align actor-02.blend --project project.json --lock before/alignment.json -o after
 ~~~
 
-- CLI は Blender を初期状態から起動し、埋め込みスクリプトの自動実行を無効にします。ローカルの信頼できるファイルを使用してください。実行中の Blender の未保存状態は反映されません。
-- コマンドの標準出力は JSON です。パスには空白・日本語を使えます。文字コードは UTF-8。通常は標準 Python 3 と Blender 4.3 以降で実行でき、拡張のために pip パッケージを入れる必要はありません。
-- 出力フォルダは毎回新しく指定します。build、transform、choose、edit は --save があるときに新しい .blend を保存します。出力フォルダの内部は保存先にできません。相対参照のある素材は別名保存後にも開けるか確認します。ベースメッシュの編集と新規作成はまとめて取り消せます。
-- diagnose の実行成功は検査結果の合格を意味しません。failed と uncertain の中身を確認します。--require-pass は build、transform、choose で、登録した検査が 1 件以上あり、すべて pass のときだけ保存を許可します。自動走査の全接触を禁止する機能ではありません。
-- 大規模なモデルのレンダリングや交差検査は時間がかかります。--objects や --parts、--checks-only、review の views、modes、size で絞ります。画面操作中は同期処理の完了を待ちます。長い仕事はコピーを CLI で扱うと作業を並行できます。
+Astra は `names/inventory.json` にオブジェクト、コレクション、モディファイアなどの一覧を保存します。制作者はその一覧を見ながら第2節で部品を定義します。
 
-## 2　プロジェクト
+### コマンドラインでの共通ルール
 
-最小のプロジェクトは空の JSON オブジェクトです。多くのコマンドは --project を省いても実行できます。プロジェクト ID、部品 ID、画像 ID、検査 ID、候補 ID には英数字で始まる 63 文字以内の英数字・ハイフン・下線を使います。Windows の予約名や大文字小文字だけが違う ID は使えません。物体名やラベルは日本語でも構いません。
+CLI は Blender を初期状態から別に起動し、埋め込みスクリプトの自動実行を無効にします。起動中の Blender の未保存の変更は読みません。通常の処理には標準 Python 3 と Blender 4.3 以降を使えます。OpenCV を使う機能には [専用の Python 環境](FIT-ja.md) が必要です。
 
-次は耳飾りを例にした設定です。実物の名前は inventory.json に合わせてください。
+- 制作者は各コマンドの `-o` に未使用のフォルダー名を指定します。Astra は結果を JSON で標準出力に返し、詳しい結果をフォルダーに保存します。文字コードは UTF-8 です。日本語や空白を含むパスを使えます。
+- `build`、`transform`、`choose`、`edit` は `--save` を指定した場合に新しい `.blend` を書き出します。制作者は出力フォルダーの外に未使用の保存先を指定し、保存後にファイルを開き直して相対パスの素材を確認します。
+- `build`、`transform`、`choose` の `--require-pass` は、登録済みの検査が1件以上あり、すべて `pass` になったときに保存を許可します。制作者は形状全体の自動走査と個別の検査を区別して結果を読みます。
+- 大きなモデルでは、制作者が `--objects`、`--parts`、`--checks-only` などで対象を絞ると、Astra が調べる部品や組み合わせを減らせます。利用できる引数は `python agent.py コマンド名 --help` で確認できます。
+
+## 2　プロジェクトに部品と検査条件を登録する
+
+プロジェクトは、Astra にどのオブジェクトを1つの部品として扱い、どの画像や検査条件を使うかを伝える JSON ファイルです。最小構成は `{}` です。以下では、青い石と枠が接しているか、正面から石が見えるかを検査するために、制作者が次の内容を `project.json` に保存します。
 
 ~~~json
 {
   "format": "astra-project-1",
-  "subject": "配達人",
+  "subject": "耳飾り",
   "language": "ja",
-  "description": "髪は濃紺。耳飾りは金色の枠と青い石。",
+  "description": "金色の枠が青い石を支えています。",
   "parts": {
-    "gem": {"objects": "Blue stone", "label": "左の石", "priority": 5},
-    "setting": {"objects": ["Gold frame", "Hook"], "label": "耳飾りの枠"},
+    "gem": {"objects": "Blue stone", "label": "青い石", "priority": 5},
+    "setting": {"objects": ["Gold frame", "Hook"], "label": "枠とフック"},
     "earring": {
       "objects": ["@gem", "@setting"],
-      "label": "左耳のしずく形の飾り",
-      "description": "金具と石のつなぎ方を見せる。",
+      "label": "耳飾り全体",
       "isolate": true,
       "views": ["front", "back", {"yaw": 135, "pitch": 20}]
     }
@@ -76,339 +57,355 @@ python agent.py align actor-02.blend --project project.json --lock before/alignm
 }
 ~~~
 
-参照パスは project.json があるフォルダを基準にします。メッシュを指定するセレクターは以下の通りです。
+制作者はプロジェクト、部品、画像、検査、候補の ID に、英数字で始まる63文字以内の英数字、ハイフン、下線を使います。Windows の予約名と大文字小文字だけが異なる ID は使えません。オブジェクト名やラベルには日本語も使えます。ファイルへの相対パスの基準は `project.json` がある場所です。
 
-| 書式 | 解決方法 |
+| 制作者が指定する書式 | Astra が対象を見つける方法 |
 |---|---|
-| Gold frame | 名前を完全一致で検索 |
-| Ribbon * または Hair ? | 完全一致する物体がなければパターン検索 |
-| =@star | 特殊文字を含めて @star という物体を検索 |
-| #Dress | Dress コレクションとその子の表示メッシュ |
-| @earring | parts 内の部品を再帰展開 |
-| 配列 | 合併して重複を除去。部分的にしか一致しない編集は停止 |
+| `Gold frame` | 同名のオブジェクトを探します。 |
+| `Ribbon *`、`Hair ?` | 名前が完全に一致する物体がない場合、パターンを使って検索します。 |
+| `=@star` | 特殊文字を含めて `@star` という名前のオブジェクトを探します。 |
+| `#Dress` | Dress コレクションとその子にある表示メッシュを選びます。 |
+| `@earring` | `parts` の定義をたどり、石と枠とフックに展開します。 |
+| 複数の指定を含む配列 | 一覧をまとめ、重複を取り除きます。編集対象の一部しか見つからない場合は処理を止めます。 |
 
-対象は現在のビューレイヤーにあり、表示されている実体のメッシュです。カーブやインスタンスは必要なものをコピーしてメッシュ化します。Object Mode で作業します。未制作の部品は optional を true にすると資料計画で制作前として扱えます。optional は編集の部分失敗を無視する指定にはなりません。
+制作前の部品を資料の計画に含める場合、制作者はその部品に `"optional":true` を指定できます。Astra はその指定があっても、編集対象の一部が見つからない場合には編集を中止します。
 
-## 3　画像・投影・差分
+## 3　設定画と同じ方向からモデルを見る
 
-上を +Z、正面カメラの位置を −Y とした正投影です。正面から見て右が +X。yaw は front が 0 度、right が 90 度、back が 180 度です。pitch は上から見下ろすと正です。方向は front、back、right、left、top、bottom、iso、rear、high、low または {"yaw": 35, "pitch": 12, "roll": 0}。画像依頼では roll は 0 にします。
+設定画がない場合、制作者は第4節へ進めます。絵と比べる場合は、制作者が `project.json` に `references` 配列を追加し、その配列に画像ごとの指定を入れます。以下は1枚分の書式です。制作者は画像名、切り抜き、目印の位置、倍率を自分の資料に合わせます。
 
 ~~~json
 {
-  "id": "front",
-  "image": "design.png",
-  "view": "front",
-  "crop": [100, 20, 640, 960],
-  "center": [0, 0, 4.5],
-  "scale": 100,
-  "background": "white",
-  "threshold": 240,
-  "components": "largest",
-  "tolerance": 4,
-  "landmarks": [
-    {"label":"brooch", "object":"Cabochon", "pixel":[341.5,380.5]}
-  ]
+  "id": "front", "image": "design.png", "view": "front",
+  "crop": [100, 20, 640, 960], "center": [0, 0, 4.5], "scale": 100,
+  "background": "white", "threshold": 240, "components": "largest", "tolerance": 4,
+  "landmarks": [{"label":"gem", "object":"Blue stone", "pixel":[341.5,380.5]}]
 }
 ~~~
 
-この例を references 配列に入れます。画像内の座標は左上が原点で右と下が正。crop は元の画像の左上 X、Y と幅・高さです。pixel と edges の矩形は指定した範囲の左上からの座標です。最初の画素中心は [0.5,0.5]。scale は 1 ワールド単位当たりのピクセル数。center は画像中心に映る XYZ です。画像の一部に対応する部品だけを比べる場合は scope に部品 ID を @ なしで列挙します。align はその部品だけを投影するため、周囲の遮りも検証するには visible を併用します。
+Astra は上を +Z、正面カメラの位置を −Y とする正投影を使います。正面から見て右は +X です。水平角 `yaw` は `front` が0度、`right` が90度、`back` が180度です。上から見下ろす場合の仰角 `pitch` は正です。
 
-**カメラの決め方**
+制作者は `front`、`back`、`right`、`left`、`top`、`bottom`、`iso`、`rear`、`high`、`low` または `{"yaw":35,"pitch":12,"roll":0}` のような角度を指定できます。追加画像の依頼では `roll` は0です。
 
-- fixed では center と scale を指定します。複数の修正案を評価するときに適しています。
-- anchors では異なる投影位置を持つ 2 点以上の対応から、指定した向きの倍率と平行移動を最小二乗で求めます。各点は point と pixel、または object と pixel の組です。object は評価後の外接箱の中心を使い、vertex を与えるとその頂点番号を参照します。anchors と center / scale は併用できません。anchors と評価用の landmarks には原則として別の点を使います。
-- bounds は設定がないときの仮合わせです。画像とモデルの大きさに合わせ直すので、移動・拡縮を比べるときは最初の alignment.json を --lock で再利用します。比較前後で画像、範囲、向き、基準の定義が変わったら新しく測ります。variants の align でもベースラインを固定します。
+### 画像の位置と縮尺を決める
 
-**輪郭と目印の読み方**
+制作者は `crop` に `[左, 上, 幅, 高さ]` を指定します。`pixel` と `edges` の原点は切り抜いた領域の左上で、右と下が正、最初の画素の中心は `[0.5,0.5]` です。制作者が `scope` に部品 ID を `@` なしで列挙すると、Astra はその部品だけを投影します。ほかの物体による遮りは第4節の `visible` で調べます。
 
-- .match.png は原図、簡易投影、輪郭、面積差です。.areas.png の橙は原図にだけある部分、青はモデルにだけある部分です。IoU は塗りの共通部分を和集合で割った値です。contour.f1 は指定したピクセル誤差内で相互に近い輪郭の適合率と再現率の調和平均です。
-- 背景の推定は auto、white、black、alpha または RGB の 3 値で指定します。白背景では RGB の最小値が threshold 未満の画素を対象にします。components は largest が最大の 4 連結成分、all は小物を含む全成分です。mask は入力画像または比較範囲と同寸の白黒画像で対象を白にします。画像の元ファイルは変更しません。
-- edges を true または [x,y,w,h] にすると内部の線の一致も測ります。色、影、模様に影響されるため補助値として使います。写真やパースの強い絵はカメラ差を形の誤差として測りやすいので、数値を過信しないでください。
-- delta_px はモデルから目標への右・下方向の差です。world_delta_in_plane は画像面上の移動だけを返します。奥行きを 1 枚から決めることはできません。
-- 同じ物体や同じ頂点を示す同じ label を複数の図に設定すると、landmarks.json に 3D での移動量が出ます。許容誤差で重み付けした最小二乗法を使います。正面と背面だけなら depth_ambiguous、角度が近過ぎれば unstable_angles、図ごとの残差が許容値を超すと inconsistent になります。異なる対象や同じ図に重複するラベルも分けて報告します。
-- resolved で単一物体の中心が対象の場合は preview_recipe を個別に提示します。これは links をオフにした移動案です。必要な追従先を確認してから variants で試します。補助生成画像だけなら generated_only とし、自動適用用のレシピは出しません。元資料があればその目印を優先します。毎回仮合わせした図では正しい基準が得られないため、先にカメラを確定します。
-
-静止画像は PNG、JPEG、WebP、BMP、TIFF に対応します。ファイルは 100 MiB 以下、各辺 8〜16,384 px、全体で 2,400 万画素以下。1 回の比較範囲は各辺 4,096 px 以下、600 万画素以下です。
-
-## 4　検査と部品シート
-
-diagnose は評価後のメッシュを調べます。自動走査では境界辺・3 面以上が共有する辺・巻き順の不一致・極小の三角形を集計します。外接箱が重なる候補から、三角形が交差する物体の組も報告します。--max-pairs は既定 30,000、上限 100,000 です。上限で打ち切った場合は complete が false になり、未調査の物体を浮きと誤認しないよう isolated を出しません。
-
-組み立てのための重なりはあり得ます。isolated は面交差の相手が見つからない物体です。意図的な隙間、完全に内包されたシェル、接線状の面でもこの結果が出ます。交差した三角形ペアの数は貫通箇所の数とは異なります。物体ごとの意味を与えるには checks を使います。
-
-| kind | どう指定するか | 判定の意味 |
+| 方法 | 制作者の指定 | Astra が決める内容 |
 |---|---|---|
-| apart | a、b、必要なら tolerance | 両グループ間で表面の交差がないこと。正の許容距離では隙間も確認 |
-| touch | a、b、tolerance、require | a の各物体が b のどれかに接することが既定。all は全組、any はどれか 1 組 |
-| center | a、b、axes、tolerance | ワールド軸に沿う両外接箱の中心間距離。axes が xy なら高さを除く |
-| self | target、limit | 同じメッシュ内で頂点を共有しない三角形同士の交差。limit は 1 物体の三角形数。既定 30,000。超えたものは skipped |
-| visible | target、view、minimum | 指定方向で部品だけの投影に対して最前面に見える画素割合 |
-| angles | target、views、minimum、floor | 複数方向を均等に扱った平均が minimum 以上、かつ最低の視点でも floor 以上 |
+| `fixed` | `center` に画像の中央に投影するワールド座標、`scale` に1ワールド単位あたりの画素数を指定します。 | 候補の形が変わっても、同じ中心と縮尺を保ちます。 |
+| `anchors` | 異なる位置の2点以上について `point` と `pixel`、または `object` と `pixel` を指定します。 | 指定した向きで倍率と平行移動を最小二乗法で求めます。物体の基準は評価後の外接枠の中心です。`vertex` があればその頂点を使います。 |
+| `bounds` | 位置や倍率が未定の場合に、外接枠で仮の位置を求めます。 | 絵と物体の大きさから画角を合わせます。候補ごとに合わせ直すと、モデルの移動や拡縮が分かりにくくなります。 |
 
-- apart と touch の距離判定は、外接箱間の距離を下界、頂点と面の最近距離を上界として使います。境界を確定できなければ uncertain です。三角形の交差検査だけでは、立体の内外や布の厚みの正しさは保証できません。
-- visible、angles は size または center と scale と width・height を指定できます。視野外や画素未満で測れない場合は uncertain。画像上で見える対象は全画素中心で測ります。occluders は最前面の遮蔽物、blocking_layers はさらに奥で重なる物体を最大 4,096 点のサンプルで調べたものです。後者は物体ごとに重複を数えるため、割合の合計が 100% を超えます。透明材質も不透明として扱います。
-- 角度の例は {"kind":"angles","id":"ear","target":"@gem","views":["front",{"yaw":30},"right"],"minimum":0.6,"floor":0.2} です。正面さえ通ればよい、といった評価の偏りを避けられます。
-- review の各要素は id、objects、views、modes、size、padding、minimum、label を受け取ります。modes には assembly、isolate、clay、normals、visibility、highlight があります。visibility では緑が見える部分、橙が遮られた部分です。部品の角度間で縮尺を共有します。--objects を使うと指定グループに絞れます。多数の部品では review を明示してください。省略時は先頭 12 部品までが自動対象です。
-- 画像は頂点色または簡易的なマテリアル色と診断用の陰影を使います。ノード全体、テクスチャ、透明度、実際のシーン照明は再現しません。仕上げは別途 Cycles などで確認してください。
+制作者は `anchors` と `center`、`scale` を同時に使わず、カメラ合わせ用の点と評価用の `landmarks` を分けます。最初の投影を固定するには、制作者が次のコマンドで `before/alignment.json` を作り、次回以降に `--lock before/alignment.json` を付けます。画像、範囲、向き、基準を変えた場合は新しい位置合わせが必要です。
 
-## 5　断面と曲線で形を作る
-
-build は .blend を省略すると空のシーンから始めます。引数に元の .blend を置くと、既存のモデルに追加します。すべてワールド座標です。steps は形の内部では補間分割数、レシピ直下では順に実行する編集の配列です。
-
-~~~json
-{
-  "shapes": [
-    {
-      "name": "Lock",
-      "kind": "strand",
-      "path": [[0,0,1],[0.2,-0.04,0.7],[0.14,0.1,0.26]],
-      "radius": 0.09,
-      "twist": 32,
-      "color": "484B7C",
-      "branches": [
-        {"name":"Fine lock","at":0.45,"path":[[0.31,0.05,0.5],[0.35,0.1,0.33]],"radius":0.026}
-      ]
-    },
-    {
-      "name": "Cloth",
-      "kind": "pleat",
-      "path": [[0,0,0,0.4,0.33],[0,0,-0.8,0.82,0.65]],
-      "pleats": {"count":12,"profile":"soft","envelope":[0.01,0.04,0.067]},
-      "thickness": 0.008,
-      "color": "22667B"
-    }
-  ]
-}
+~~~bash
+python agent.py align actor.blend --project project.json -o before
 ~~~
 
-| 形 | 主な入力 |
-|---|---|
-| sweep | path に沿って断面を平行移動し、向きの急変を抑える。closed で閉じた輪にする |
-| strand | 扁平な毛束。XYZ のみの制御点では先端を自動的に絞る。branches で枝を分ける |
-| loft | 高さ順の水平断面を結ぶ。対応する点数をそろえた複数の XYZ 閉曲線 rings も可 |
-| pleat | 高さ、半径、折り数を指定したひだ。profile は soft、box、knife。envelope は始点から終点までの深さの列 |
-| patch | 格子状の XYZ を grid に渡す。列方向と行方向の外積が表の向き |
-| layer | source に 1 個の実メッシュを指定し、offset だけ頂点法線に沿って離した三角形の層を作る |
-| seam | XYZ の列に沿って pitch 間隔で糸を生成。radius は半径、gap は縫い目の隙間の比率。1 物体内に独立した糸のメッシュが並ぶ |
+### 差分と目印を読む
 
-**形の制御**
+- `*.match.png` では Astra が原画、簡易投影、輪郭、面積差を並べます。`*.areas.png` の橙は原画だけ、青はモデルだけにある領域です。IoU は共通面積を和集合の面積で割った値、`contour.f1` は許容画素数以内で対応する輪郭の適合率と再現率の調和平均です。
+- 制作者は `background` に `auto`、`white`、`black`、`alpha` または RGB の3値を指定できます。白背景では、Astra は RGB の最小値が `threshold` 未満の画素を対象にします。`components` の `largest` は最大の4連結領域、`all` は小物も含む全領域を使います。`mask` は原画または比較範囲と同じ寸法で、対象を白にした画像です。
+- `edges` が `true` または `[x,y,w,h]` の場合、Astra は内部の線も比べます。色や影、模様、強い遠近感が一致度に影響します。制作者は差分の位置を原画と照合します。
+- `delta_px` はモデルから目標への右・下方向の差、`world_delta_in_plane` は画像面上だけの移動量です。1枚の図から奥行きは決まりません。
+- 制作者が同じ物体や同じ頂点に複数の図で同じ `label` を指定すると、Astra は許容誤差で重み付けした最小二乗法で3Dの移動量を求め、`landmarks.json` に保存します。`depth_ambiguous` は奥行きが不明、`unstable_angles` は角度が近すぎる状態、`inconsistent` は図の間の矛盾です。
+- `resolved` で対象が単一物体の中心の場合、Astra は連動を切った `preview_recipe` を提案します。制作者は追従先を確認してから第7節の候補比較で試します。生成補助図だけなら `generated_only` になり、Astra は適用用のレシピを作りません。
 
-- path の制御点は [x,y,z]、[x,y,z,半径]、[x,y,z,横半径,奥行半径] または最後にねじり角度を加えた 6 数です。別指定の radius、断面分割数 sides、初期軸 axis、全体のねじり twist、端面 caps、interpolation に smooth または linear を使えます。ループを作るときは最初の点を末尾に重複させません。閉曲線の総ねじりは 360 度の整数倍です。
-- profile は ellipse、superellipse、または断面内 XY の列です。superellipse では power を 1 より小さくすると角が張ります。branches の at は補間後のサンプル番号に対する 0〜1 の位置です。
-- thickness は面から内側へ肉厚を持たせ、開いた縁をふさぎます。急曲率や狭い部分では自己交差が起き得ます。ひだの付け根で厚みを減らす、envelope を浅くする、self で再確認する、という順に試してください。
-- sweep、strand、seam、patch の conform は {"target":"Body","offset":0.01,"direction":[0,1,0],"max_distance":0.4} のように使います。指定した向きへの投影、または direction がなければ最近面に合わせます。曲線は中心線、patch は各頂点を投影します。許容距離内に投影先がないと停止します。
-- 色は 6 桁の sRGB、roughness と metallic は 0〜1。grain に {"pattern":"pebbled","scale":22,"strength":0.56,"distance":0.009} を指定すると細かな凹凸をシェーダーで表現します。pattern は noise も選べます。既存のマテリアル名を material に指定する場合は色や表面パラメーターを併記しません。
-- 生成物はローカルの編集可能なメッシュで、生成時の入力をカスタムプロパティ astra_recipe に記録します。カーブとの常時同期はありません。1 形状あたり 120 万頂点、1 レシピの追加分に 200 万頂点の上限があります。
-- [同梱作例](demo/start.json) の Mount、Compass、Skirt、Accent を見ると、断面・分岐・布を組み合わせる例が分かります。
+静止画像には PNG、JPEG、WebP、BMP、TIFF を使えます。容量は100 MiB 以下、各辺8～16,384画素、全体で2,400万画素以下です。1回の比較範囲は各辺4,096画素以下、合計600万画素以下です。
 
 
-## 6　部品を連動させる
+## 4　交差、取り付け、見え方を確認する
 
-transform のレシピでは steps を上から順に実行します。1 ステップでは targets に選んだメッシュが駆動側です。複数をまとめて動かすときの pivot は全体の外接箱中心が既定です。拡縮、XYZ オイラー角による回転（度）、平行移動の順です。オブジェクトの行列や原点を残して、頂点の座標を変えます。
+制作者は Blender の **「Astra Studio → 検査」** で検査を行い、**「部品一覧」** で部品ごとの画像を見ます。コマンドの場合は、次の2行が同じ目的に対応します。
 
-~~~json
-{
-  "steps": [
-    {
-      "targets": "Left lock",
-      "pivot": [0, 0, 1.24],
-      "move": [0.046, 0.028, 0],
-      "rotate": [0, -8, 0],
-      "region": {"center":[0.3, -0.1, 1.32], "radius":[0.23, 0.42, 0.57], "hardness":0.18},
-      "followers": [
-        {"targets":"Gold thread", "mode":"surface", "max_distance":0.03},
-        {"targets":"Pin", "mode":"rigid", "max_distance":0.12},
-        {"targets":"Right lock", "mode":"mirror", "axis":"x", "plane":0}
-      ]
-    },
-    {"targets":"Blue stone", "align_to":"Gold frame", "axes":"xy"}
-  ]
-}
+~~~bash
+python agent.py diagnose actor.blend --project project.json -o audit
+python agent.py review actor.blend --project project.json -o parts
 ~~~
 
-- region を省略すると全体、半径を 1 個にすると球、3 個にすると楕円体になります。hardness は完全に効かせる中心域の割合です。箱の場合は {"bounds":[[最小X,最小Y,最小Z],[最大X,最大Y,最大Z]],"feather":0.1} にします。外側に向かって効果が滑らかに弱まります。
-- align_to は対象と目標の外接箱中心を指定軸だけ一致させます。move を併記すると追加で平行移動します。中心が一致しても取り付いていない場合があるため、touch で確認してください。
-- 複数ステップで共有したい関係は project.json の links 配列に入れます。上例の各 followers 要素に "source":"Left lock" を加えます。特定ステップで共有関係を使わない場合は "links":false を設定します。そのステップの followers は引き続き有効です。
+制作者は `diagnostics.json` の `failed`、`uncertain`、`scan.complete` を先に確認します。コマンドが正常に終了しても、形状検査の一部が失敗している場合があります。
 
-| mode | 追従の意味 |
-|---|---|
-| surface | 各頂点の変形前の最近面を探し、その面内の位置と局所方向のずれを変形後に再現。刺繍や縁取り向き |
-| rigid | 頂点群の平均位置で同じ計算をし、飾り全体の形を保って回転・移動 |
-| translate | 取り付け点の移動量だけを使う。向きを保ちたいパーツ向き |
-| field | 同じワールド座標の変形を再利用。房と飾り糸、多層の裾など |
-| mirror | 指定した axis と plane の鏡面の対側に変形を適用。左右の毛束など |
+| `kind` | 制作者が指定する項目 | Astra が調べる内容 |
+|---|---|---|
+| `apart` | `a`、`b`、必要なら `tolerance` | 2グループの表面の交差と、正の許容距離を指定した場合は隙間を調べます。 |
+| `touch` | `a`、`b`、`tolerance`、`require` | 既定では a の各物体が b のどれかに接するかを調べます。`all` は全組、`any` は少なくとも1組を要求します。 |
+| `center` | `a`、`b`、`axes`、`tolerance` | ワールド軸に沿う外接枠の中心間距離を測ります。`axes` が `xy` なら高さを除きます。 |
+| `self` | `target`、`limit` | 物体内で頂点を共有しない三角形同士の交差を調べます。1物体の三角形数が上限（既定30,000）を超えると `skipped` になります。 |
+| `visible` | `target`、`view`、`minimum` | 指定方向から部品だけを見た投影面積のうち、組み立て後も見える割合を測ります。 |
+| `angles` | `target`、`views`、`minimum`、`floor` | 各方向を同じ重みで扱い、平均が `minimum` 以上、最も低い方向でも `floor` 以上かを調べます。 |
 
-strength は 0〜1 です。surface、rigid、translate は max_distance を指定すると、遠い面に誤って追従することを防げます。field と mirror は直接指定した駆動側からだけ出せます。1 ステップ内で同じ物体を二度動かす関係や循環は停止します。最後に実際に動いた頂点の数と最大移動量、追従先を result.json で確認してください。
+`apart` と `touch` では、Astra は外接枠間の距離を下限、頂点と面の最近距離を上限として使います。Astra が条件の成立を確定できない場合は `uncertain` が残ります。`visible` と `angles` では、制作者は `size` または `center`、`scale`、`width`、`height` を指定できます。視野外や画素より小さく測れない対象も `uncertain` になります。
 
-**金具のつぶれを防ぐ**　各ステップで、追従部品の頂点に移動と回転だけを最小二乗で合わせ、なお残る距離を follower.shape_error に記録します。maximum は最大、rms は二乗平均平方根で、どちらもワールド単位です。fraction_of_diagonal は最大距離を移動前の外接箱対角長で割った比率です。これは意図した曲げや拡縮でも増えます。複数ステップではステップごとに判定します。
+Astra は全画素の中心で可視性を調べ、透明な素材も不透明として扱います。`occluders` は最前面で隠す部品、`blocking_layers` はその奥も含めた重なりを最大4,096点で調べた結果です。同じ位置に複数の部品が重なるため、後者の合計は100%を超え得ます。
 
-例として、革を変形しつつ鋲を保護する場合は followers に {"targets":"Brass stud","mode":"rigid","max_shape_error":0.00001} を追加します。許容距離を超えるとレシピ全体が中断されます。浮動小数点誤差を考慮し、モデルの大きさに合う正の値にしてください。初めは制限なしで試し、結果を見て決めます。候補の largest_follower_change に相対変形の最大値が入ります。Blender の候補には 0.1% 以上で Shape Δ が出ます。既存部品ならこのボタンで選択できます。
+### 自動走査の結果を読む
 
-駆動側の代わりに、0.1 の画像選択を使う場合の例です。source はレシピファイルからの相対パスです。座標と名前は最新の observe と pick の結果に置き換えます。
+Astra は評価後のメッシュで境界辺、3面以上が共有する辺、巻き順の不一致、極小の三角形を数え、外接枠の重なる物体の三角形同士を調べます。`--max-pairs` の既定は30,000、上限は100,000です。上限で打ち切ると `complete` は `false` になり、Astra は未調査の物体を浮きと誤認しないよう `isolated` を出力しません。
+
+`isolated` は面が交差する相手を見つけられなかった物体です。意図した隙間、内側に収まった部品、接するだけの面でもこの結果が出ます。三角形の交差ペアの数だけでは、貫通箇所の数や服の厚みは分かりません。制作者は `review` の画像と個別の `checks` で取り付けの意図を確かめます。
+
+### 部品の画像を確認する
+
+`review` では、制作者が `id`、`objects`、`views`、`modes`、`size`、`padding`、`minimum`、`label` を指定できます。表示方式は `assembly`、`isolate`、`clay`、`normals`、`visibility`、`highlight` です。`visibility` の緑が見える部分、橙が隠れた部分です。Astra は角度が変わっても同じ部品の縮尺を保ちます。
+
+制作者が一覧を省略した場合、Astra は先頭の12部品までを自動で選びます。`--objects` を指定すると対象を絞れます。制作者は `index.png`、各部品の `review.png`、`review.json` で結果を確認できます。画像は頂点色や簡易的な材質と陰影を使うため、制作者は最終的なシェーダー、テクスチャ、透明度、照明を本番のレンダーで確認します。
+
+## 5　曲線や断面から新しい部品を作る
+
+既存の部品だけを動かす方は第6節へ進めます。曲線を使う場合、制作者はスプラインを1本持つベジェ曲線またはポリ曲線をアクティブにし、**「形状の操作と候補の比較」** で **「生成方法」**、**「新しい名前」**、**「半径」** を指定して **「選択したカーブから作る」** を押します。Astra は元の曲線を残して編集可能なメッシュを作ります。
+
+レシピを使う場合、制作者は `shapes` 配列の各要素に `name`、`kind` と形状に必要な値を指定します。例えば、耳飾りに沿う細い縁には次のような曲線を指定できます。
 
 ~~~json
 {
-  "steps": [{
-    "pick":{"source":"capture","view":"front","at":[212,178],"radius":0.08,"expect":"Body"},
-    "tool":"move",
-    "params":{"delta":[0,0.02,0]},
-    "followers":[{"targets":"Stitch","mode":"surface","max_distance":0.06}]
+  "shapes": [{
+    "name": "Rim", "kind": "sweep", "radius": 0.01,
+    "path": [[0,0,0],[0.06,0,0.12],[0,0,0.20]],
+    "color": "BE994C"
   }]
 }
 ~~~
 
-連動編集には、シェイプキー、モディファイア、ライブラリリンク、オーバーライドのないメッシュを使います。共有メッシュの書き換えはそのユーザーだけを複製します。評価状態を編集したい場合はコピーで実体化し、リグやモーフを使う原本を残します。links はレシピ適用時の計算で、アニメーション制約を常設しません。
+| `kind` | Astra が作る形と主な入力 |
+|---|---|
+| `sweep` | `path` に沿って向きの急変を抑えながら断面を動かします。`closed` で輪を閉じます。 |
+| `strand` | 扁平な毛束を作ります。XYZ だけの制御点では先端を自動で絞り、`branches` があれば枝を作ります。 |
+| `loft` | 高さ順の水平断面を結びます。対応点数をそろえた複数の閉曲線 `rings` も使えます。 |
+| `pleat` | 高さ、半径、折り数からひだを作ります。`profile` は `soft`、`box`、`knife`、`envelope` は始点から終点までの深さの列です。 |
+| `patch` | 格子状の XYZ を `grid` から読みます。列方向と行方向の外積が表の向きです。 |
+| `layer` | `source` のメッシュから頂点法線に沿って `offset` だけ離れた三角形の層を作ります。 |
+| `seam` | XYZ の列に沿って `pitch` ごとに糸を作ります。`radius` は糸の半径、`gap` は隙間の比率です。1物体内に独立した縫い目が並びます。 |
 
-## 7　候補を比較する
+- **経路と断面**　制作者は `path` の各点に XYZ、必要なら半径または横と奥行きの2半径、さらにねじり角を指定します。`radius`、`sides`、`axis`、`twist`、`caps`、`interpolation`（`smooth` または `linear`）も使えます。閉曲線では始点を末尾に重複させず、総ねじりを360度の整数倍にします。
+- **断面の形**　`profile` は `ellipse`、`superellipse` または断面内の XY の列です。`superellipse` の `power` が1より小さいと角が張ります。`branches` の `at` は補間後のサンプル番号を0～1で表した位置です。
+- **表面に沿わせる方法**　`sweep`、`strand`、`seam`、`patch` では、制作者が `conform` に `{"target":"Body","offset":0.01,"direction":[0,1,0],"max_distance":0.4}` のような条件を指定できます。Astra は曲線の中心線か面の各頂点を指定方向に投影し、方向を省略した場合は最近面に合わせます。許容距離内に投影先がない場合は処理を止めます。
+- **厚み**　`thickness` を指定すると、Astra は面の内側に厚みを付けて縁を閉じます。自己交差がある場合、制作者は厚みやひだの深さを小さくし、`self` で再検査します。
+- **材質**　制作者は `color` に6桁の sRGB、`roughness` と `metallic` に0～1を指定します。`grain` は `{"pattern":"pebbled","scale":22,"strength":0.56,"distance":0.009}` のように凹凸をシェーダーで表現します。`noise` も選べます。既存の `material` を指定する場合、色や表面パラメーターを併記する必要はありません。
 
-各案を同じ元シーンから試します。前の案の影響を次に持ち越しません。original は予約 ID です。候補は一度に 1〜8 案、視点は 1〜8 方向です。既存のプロジェクトに references がなければ align を省いてください。
+Astra は生成時の条件を `astra_recipe` に記録します。作成後に元の曲線を動かしても、メッシュは自動では変わりません。頂点数の上限は1形状あたり120万、1レシピの追加分全体で200万です。
+
+
+## 6　枠と飾りを一緒に動かす
+
+制作者が枠を変形させるとき、Astra は飾りの位置を枠に合わせて動かせます。画面から操作する場合、制作者は追従させる部品を先に選び、動きの基準になるメッシュを最後に選んでアクティブにします。次に **「形状の操作と候補の比較」** で **「追従方法」** と **「移動」** を指定し、**「連動するメッシュを移動」** を押します。
+
+レシピでは `steps` に操作を順に記録します。次の例では、Astra が枠を移動させ、青い石を元の形のまま枠に追従させます。
 
 ~~~json
 {
-  "focus": "@earring",
-  "context": true,
+  "steps": [{
+    "targets": "Gold frame",
+    "move": [0.01, 0, 0],
+    "followers": [{"targets":"Blue stone","mode":"rigid","max_distance":0.12}]
+  }]
+}
+~~~
+
+| `mode` | Astra が計算する動き | 主な用途 |
+|---|---|---|
+| `surface` | 各頂点に近い面を見つけ、変形後も面上の位置と局所方向のずれを保ちます。 | 刺繍、縁取り |
+| `rigid` | 頂点群の平均位置を基準にし、部品全体を回転、移動します。 | 石、鋲、金具 |
+| `translate` | 取り付け位置の移動量だけを使い、部品の向きを保ちます。 | 方向を固定した飾り |
+| `field` | 同じワールド座標での変形を別の部品にも使います。 | 房と飾り糸、多層の裾 |
+| `mirror` | `axis` と `plane` が指定する鏡面の反対側に変形を反映します。 | 左右の毛束 |
+
+**移動範囲**　制作者が `region` を省略すると、Astra は全体を動かします。`center` と `radius` を指定した場合、半径が1個なら球、3個なら楕円体が範囲になります。`hardness` は中心から効果が完全に及ぶ割合です。箱の範囲は `bounds` に最小と最大の XYZ を入れ、`feather` で境界をぼかします。`align_to` は指定した `axes` に沿って外接枠の中心をそろえ、`move` はそこからの平行移動を加えます。制作者は `touch` で接触も確認します。
+
+**共通の連動関係**　制作者は複数の操作で使う関係に `"source":"Gold frame"` のような基準を付け、プロジェクトの `links` 配列に入れます。個別の操作に `"links":false` を指定すると、Astra はその操作で共通の関係を使わず、操作内の `followers` だけを扱います。同じ物体に二重に作用する指定や循環があると、Astra は処理を止めます。
+
+**変形の制限**　`strength` は0～1です。`surface`、`rigid`、`translate` は `max_distance` を指定すると遠い面への追従を防げます。`field` と `mirror` は直接指定した基準側のメッシュから使えます。Astra はレシピ適用時に連動を計算します。アニメーションの制約は追加しません。
+
+**金具の形を守る方法**　Astra は追従先に回転と平行移動だけを当てはめ、それでも残る変形を `follower.shape_error` に記録します。`maximum` は最大距離、`rms` は二乗平均平方根、`fraction_of_diagonal` は最大距離を変更前の外接枠の対角長で割った値です。意図した曲げや拡縮でも値は増えます。
+
+制作者は `result.json` の移動頂点数、最大移動量、追従先を見て、必要なら `max_shape_error` にモデルの大きさに合う正の許容距離を設定します。どこかの操作で上限を超えると、Astra はレシピ全体を中止します。`largest_follower_change` は最も大きな相対変形です。Blender は0.1%以上で候補に **Shape Δ** を表示し、既存部品ならそのボタンで対象を選べます。
+
+**画像から編集位置を選ぶ方法**　制作者は **「Astra Modeler → 4方向から記録 → 1方向の画像 → 画像で選ぶ」** で位置を選び、`selection.png` で対象を確認します。**「編集モードで選択」** で編集箇所を選ぶか、**「変更を反映して比較 → 比較結果を表示」** で変化を確認します。前後の比較では緑が輪郭の追加、赤が削除、黄が面の変化です。CLI では `observe`、`pick`、`edit`、`compare` が対応します。`steps` に `pick` を書く場合、`source` はレシピから観測フォルダーへの相対パスです。制作者は最新の観測結果から `view`、`at`、`radius`、`expect` を指定します。
+
+連動編集にはシェイプキー、モディファイア、ライブラリリンク、オーバーライドのないメッシュを使います。共有メッシュの場合、Astra は変更するユーザーの分だけ複製します。評価後の形を直接編集したい場合、制作者はリグやモーフを持つ原本を残し、コピー上でメッシュを実体化します。
+
+## 7　同じ原型から作った候補を比較して保存する
+
+`variants` は各候補を同じ元シーンから作ります。候補は1～8案、視点は1～8方向です。`original` は予約済みの ID です。例えば制作者は石と枠の位置関係を2通り試すために、次の入力を `variants.json` に保存できます。
+
+~~~json
+{
+  "focus": "@earring", "context": true,
   "views": ["front", {"yaw":35,"pitch":0}, "right"],
-  "size": 360,
-  "padding": 1.5,
-  "align": ["front"],
+  "size": 360, "padding": 1.5,
   "variants": [
-    {"id":"narrow","steps":[{"targets":"Left lock","move":[0.03,0.02,0]}]},
-    {"id":"open","steps":[{"targets":"Left lock","move":[0.06,0.02,0]}]}
+    {"id":"centered","steps":[{"targets":"Blue stone","align_to":"Gold frame","axes":"xy"}]},
+    {"id":"higher","steps":[{"targets":"Blue stone","move":[0,0,0.01]}]}
   ]
 }
 ~~~
-
-1. focus は比較の中心です。context を false にすると周囲を隠します。明示したい場合は views・padding・size の代わりに frames 配列で正方形のカメラを指定できます。style は paint、clay、normal など。構造の読める画像と、周囲から浮いていないことの両方を確認します。
-2. align が true のとき比較可能なすべての画像、配列のとき指定 ID を基準にします。checks の既定は true で各案の検査を実行します。variants.json の candidates にある warnings、checks、references、changes と各候補画像を見ます。外にはみ出した場合は padding を増やして再実行します。
-3. choose に元の .blend、--source に比較フォルダ、--id に採用案を指定します。プレビュー時の記録、元の評価メッシュと簡易材質、再実行後の形が合わない場合は適用を中断します。候補のレシピに古い画像選択を使う場合、その観測フォルダも元のパスで必要です。Blender の版や評価状態が変わったら再プレビューします。
-4. 完成版をもう一度開き、diagnose と review、必要に応じて --lock を使う align と本番レンダリングを行います。候補画像のダイジェストは意図した編集の再現確認に使います。照明・ノード全体や外部素材の保証、第三者のファイルの安全性評価には使えません。
-
-顔と裾のように離れた部品を同じ候補シートで確かめる場合は、各カメラにも focus と context を設定できます。指定した部品がそのカメラの外に出たときだけ、その部品の見切れを警告します。省略するとレシピ全体の値を使います。中心と縮尺はすべての案で固定されます。以下の frames をレシピに入れると、耳飾りを周囲と一緒に、裾を単独で確認できます。部品 ID や数値はモデルに合わせます。
-
-~~~json
-{
-  "frames": [
-    {"focus":["@pendantL","@pendantR"],"view":"front","center":[0,0,8.5],"scale":145,"width":320,"height":320,"distance":30},
-    {"focus":"@lace","context":false,"view":"front","center":[0,0,4.75],"scale":98,"width":320,"height":320,"distance":30}
-  ]
-}
-~~~
-
-## 8　追加の参考画像を依頼する
-
-Blender からエージェントに情報を渡す単位は **requests.json と現在の project.json** です。CLI では reference analyze と review の標準出力にも reference_requests が入ります。Astra は通信・常駐・API キーを必要としません。画像生成機能のあるエージェントが依頼を読み、用途を確認して原画とともに画像生成ツールへ渡します。手動の場合は Blender の Use prompt でも依頼文をコピーできます。
-
-顔と手では **Match drawing → Suggest missing views** で目印の調整時にも依頼を作れます。CLI は trace --guide と --suggest-views を併用します。trace.json の advice に既存の図で再確認できる点が入り、追加図の候補があると requests.json に部位ごとの依頼が入ります。focus_points は角度見本で見えると推定した目印です。pack と add には trace の入力に使った project.json を指定します。[キャラクター造形の第3節](CHARACTER-ja.md) に操作例があります。
-
-### 何を描いてほしいか
-
-- view は全体の別角度、isolated は服や小物の単体図、detail は取り付け位置も分かる拡大図、construction は内側の作りを示す図です。後ろの留め具を確認するための指定例を示します。
-- 部品の request を省くと自動提案になります。isolate が true の部品は自動提案を単体図に限定します。全体図に絞る coverage.allow_isolation が false の場合、この組み合わせはエラーです。部品の isolate を false にするか、全体図に絞る指定を外します。手動の request があればそちらを優先します。
-- 視点の候補を views に入れ、必要なら priority を 1〜5（5 が最高）で指定します。元資料がない段階の案は source_mode が description です。生成した資料だけを次の原画として使い回すことは避けます。
-- 手動指定の例を project.json の parts に追加します。
-
-~~~json
-{
-  "bag": {
-    "label":"腰のポーチ",
-    "objects":["Leather","Stitches *","Clasp"],
-    "description":"茶革のかぶせと金の留め具。ベルト通しと縫い目を明示。",
-    "priority":5,
-    "request":{
-      "kind":"isolated",
-      "view":{"yaw":155,"pitch":-12},
-      "reason":"腰に隠れる取り付け部と底の厚みを見たい。"
-    }
-  }
-}
-~~~
-
-### 裏面と厚みを使い分ける
-
-通常の分析では、よく見えていない面が多く見える角度を選びます。正面しかなければ反対側が候補になりやすくなります。正面の絵でわからない厚みや前後のずれを見たいときは、基準にする原画の ID を指定します。
-
-~~~sh
-python agent.py reference analyze --project project.json --depth-from front -o depth01
-python agent.py reference analyze actor.blend --project project.json --depth-from front --parts bag -o depth02
-~~~
-
-Blender では Reference requests の **Depth from ID** に front を入れて Preflight または Analyze 3D を押します。プロジェクトで既定値を決めるには coverage の depth_from に画像 ID を書きます。コマンドまたは入力欄の値が優先です。parts の request で部品ごとに角度を指定している場合、その手動指定を優先します。
-
-- 使用できる基準は採用済みの original または approved です。landmarks.json で depth_ambiguous や unstable_angles になったときは、利用可能なら request_hint.depth_from に候補 ID が入ります。対応点を確認し、既存図で不足している場合にだけ追加を依頼します。
-- カメラの投影軸のなす角を 0〜90 度に折り返します。反対側は同じ投影軸なので 0 度です。30 度未満を除外し、90 度に近い候補を優先します。3D では対象がまったく見えない角度を除き、角度が同じなら見える標本数を比較します。単体の標本数は比較時に 0.88 倍します。通常の追加面積のしきい値は使いません。expected_gain は引き続き見える面積の推定です。
-- coverage 内の各部品の depth に選定理由を記録します。primary_view_available は別角度の原画がある状態です。対応する点をその図に追加できるか確認します。supplementary_view_available は同じ用途の補助図があります。どちらも対応点の位置が確定したという意味ではありません。
-- outside_scope、source_not_visible なら、その部品が写る基準図を選びます。no_complementary_view なら views に別の角度を加えるか、単体の図を許可します。手動で確認済みの生成図は参考にできます。正しい角度の生成図であっても、その目印から原画の奥行きを自動確定することはありません。
-
-### 依頼から返答の確認まで
 
 ~~~bash
-python agent.py reference init design.png --subject "星の配達人" --id front --view front -o r0
+python agent.py variants actor.blend --project project.json --recipe variants.json -o options
+~~~
+
+1. 制作者は `options/variants.png` と `options/variants.json` の `warnings`、`checks`、`references`、`changes` を確認します。Astra は `focus` に指定した部品を中心に描き、`context` が `false` なら周囲を隠します。画像から部品がはみ出したら、制作者は `padding` を増やして別のフォルダーに再出力します。
+2. 設定画を登録した場合、制作者は `align` に `true` または参照 ID の配列を指定できます。Astra はカメラを固定して候補を比べます。`checks` は既定で有効です。
+3. 離れた部品を同じシートに載せる場合、制作者は `views`、`padding`、`size` の代わりに `frames` に正方形のカメラを指定できます。各カメラには `view`、`center`、`scale`、`width`、`height`、`distance` を指定し、必要なら `focus` と `context` を個別に与えます。Astra は各視点に指定した部品について見切れを警告します。
+4. `centered` が検査を通過し、制作者がその案を採用すると決めた場合、次のコマンドが別名のファイルを作ります。2行目と3行目は保存後の再検査です。
+
+~~~bash
+python agent.py choose actor.blend --source options --id centered --require-pass --save actor-02.blend -o chosen
+python agent.py diagnose actor-02.blend --project project.json -o audit-02
+python agent.py review actor-02.blend --project project.json -o parts-02
+~~~
+
+Astra は元の評価メッシュ、簡易材質、プレビューの記録、再実行後の形を照合します。内容が一致しなければ Astra は反映を中止します。画像選択を使ったレシピでは以前の観測フォルダーも必要です。制作者が Blender の版や評価状態を変えた場合は、新しい条件で候補を作り直します。最後に制作者は保存済みファイルを開き、必要に応じてカメラを固定した `align` と本番のレンダーを行います。
+
+
+## 8　足りない参考画像を依頼して登録する
+
+制作者は、現在の資料で判断できない部分を明確にしてから、必要な角度や部位を選びます。Astra が作るのは依頼文と資料の一覧です。制作者が画像制作者や画像生成機能を持つエージェントに依頼を渡すと、その相手が別途画像を用意します。
+
+### 元の設定画を登録する
+
+**「追加資料の依頼」** の **「画像」** に画像を指定し、制作者は **「画像ID」**、**「方向」**、必要なら切り抜きの範囲を決めます。**「資料を新規作成」** で最初のプロジェクトを作り、**「原画を追加」** で別の原画を追加できます。Astra は登録のたびに新しいプロジェクトと資料のコピーを出力します。制作者は直近の `project.json` を次の操作に使います。
+
+1枚に複数の方向が描かれている場合、制作者は **「一覧を表示」** で画像を開きます。画像エディターで候補の番号を選ぶか、**「ドラッグで範囲を指定」** を押して範囲を囲みます。**Esc** で制作者は選択を取り消せます。Astra は入力欄に座標を入れ、画像ファイルはそのまま残します。制作者は向きと範囲を確認してから登録します。
+
+~~~bash
+python agent.py reference regions sheet.png -o boxes
+python agent.py reference init design.png --subject "耳飾り" --id front --view front -o r0
+~~~
+
+最初のコマンドは `boxes/regions.json` に候補を上の段から左、右の順で保存します。候補がなければ配列は空です。制作者は `--metadata` に `boxes/region-01.json` などの選んだファイル、または `{"crop":[100,20,640,960],"purpose":"structure"}` のような JSON を保存したファイルを渡せます。向きは `--view` で指定します。
+
+### 追加する図を選ぶ
+
+制作者が部品を選択して **「選択した部品を登録」** を押すと、Astra は説明と部位をプロジェクトに登録します。**「事前確認」** は資料だけを、**「立体を解析」** はモデルから見える面も使って不足を調べます。顔と手の目印には **「設定画の目印に合わせる → 不足する角度の資料を提案」** も使えます。
+
+~~~bash
 python agent.py reference analyze --project r0/project.json -o preflight
 python agent.py reference analyze actor.blend --project r0/project.json --limit 2 -o queue
 ~~~
 
-必要なら 1 行目の後に project.json の parts を設定します。別の原画は reference add side.png --project r0/project.json --id side --view right -o r1 で追加し、以降は新しい r1/project.json を使います。制作前の preflight は資料の向きだけを見ます。モデルを渡すとレイで遮りを確認します。各依頼には次の情報が入ります。
+制作者は必要に応じて `r0/project.json` に部品の定義を加えてから分析します。`request` を省略すると、Astra は別の角度の全体図（`view`）、単体図（`isolated`）、取り付け位置を含む拡大図（`detail`）、内部構造の図（`construction`）などから候補を選びます。制作者は `views` に候補方向、`priority` に1～5の優先度を指定できます。5が最優先です。
 
-| フィールド | エージェントが読む内容 |
+**裏側を確認したい場合**　Astra は、今の設定画で隠れている面が多く見える向きを探します。制作者は `isolate` で単体図を指定したり、`coverage.allow_isolation` で全体図に絞ったりできます。
+
+**厚みを確認したい場合**　制作者は **「奥行き用ID」** に基準の原画の ID を入れます。コマンドでは `--depth-from front`、プロジェクトでは `coverage.depth_from` に相当します。Astra は受理済みの `original` または `approved` を基準にし、投影軸が30度以上離れ、90度に近い方向を優先します。正面と真後ろは軸が同じなので、背面しか増えなくても厚みは確定しません。
+
+Astra は `coverage` の各部品の `depth` に選定理由を残します。`primary_view_available` なら制作者は手元の原画に目印を追加できるかを確認します。`outside_scope` または `source_not_visible` なら制作者は部品が写る基準図を選びます。`no_complementary_view` なら、制作者が `views` に別の角度を追加するか、部品単独の図を許可します。
+
+### 依頼内容と送る範囲を確認する
+
+| `requests.json` の項目 | 依頼を受ける人が確認する内容 |
 |---|---|
-| id、part、target、kind | 依頼 ID、部品 ID、表示名、用途 |
-| reason、priority、expected_gain | 欲しい理由・優先順位・新たに確認できそうな割合。制作前や手動指定は推定なし |
-| view、yaw、pitch、isolated | 向きと単体指定。guide がある場合はキューの隣の画像を確認 |
-| sources、inputs | 参照する原画の ID・領域・ハッシュと実行時のファイル位置。実体は最新プロジェクトから確認 |
-| suggested_prompt | 原画の色・形状・個数・左右を維持する依頼文案。language が en のときは英語 |
-| default_status | 生成画像は pending。登録しただけでは比較や資料の充足率には使われない |
+| `id`、`part`、`target`、`kind` | 依頼の ID、部品の ID、表示名、図の用途 |
+| `reason`、`priority`、`expected_gain` | 資料が必要な理由、優先度、新たに確認できそうな面の割合。制作前や手動指定では推定がない場合があります。 |
+| `view`、`yaw`、`pitch`、`isolated` | 図の向きと単体指定。`guide` がある場合は角度見本も確認できます。 |
+| `sources`、`inputs` | 原画の ID、領域、ハッシュ、実行時のファイル位置 |
+| `suggested_prompt` | 原画の色、形、個数、左右を保つための依頼文案。`language` が `en` なら英語です。 |
+| `default_status` | 生成された返答の初期状態は `pending` です。確認が済むまで Astra は比較や資料の充足率に使いません。 |
 
-**別の作業環境の Codex へ渡す場合**は、キュー内の ID を例の REF_ID に置き換えて、1 件の依頼だけを ZIP にできます。Blender の Pack ZIP with originals と同じ処理です。
+制作者は **「元の画像を含むZIPを作成」** で1件分の資料を保存できます。コマンドでは `REF_ID` を `reference_requests` の中の実際の ID に置き換えます。
 
 ~~~bash
 python agent.py reference pack --project r0/project.json --queue queue/requests.json --request REF_ID -o brief
 ~~~
 
-ZIP には brief.json、prompt.txt、README.txt、参照する原画全体（同じ原画は 1 回）、存在する場合は角度見本の camera.png が入ります。元ファイルのメタデータや指定範囲外の図を含め、共有する内容を事前に確認してください。原画合計の上限は 256 MiB です。.blend、過去の生成画像、手元のプロジェクトは入りません。カメラ見本は試作中の形を示すので、色や細部は原画を優先します。返答は元の requests.json を使って登録します。brief.json は生成依頼用です。
+Astra は `brief.json`、`prompt.txt`、`README.txt`、該当する原画全体と、存在する場合は `camera.png` を ZIP に入れます。原画の合計上限は256 MiB です。ZIP には切り抜きの外側や元画像のメタデータも入るため、制作者は共有前に全ファイルを確認します。`.blend`、過去の生成画像、ローカルプロジェクトは入りません。
 
-以下は同じ依頼の返答を異なる方針で扱う例です。途中のスナップショットを直接書き換えず、出力される新しい project.json に進みます。
+### 返答を確認して採否を決める
+
+制作者は **「届いた画像を登録」** を使い、元の `requests.json` の依頼 ID と返答を対応付けます。次の例では、制作者が後ろからの図を依頼して受け取ったものとします。
 
 ~~~bash
 python agent.py reference add reply.png --project r0/project.json --queue queue/requests.json --request REF_ID --id back01 -o r2
 python agent.py reference check --project r2/project.json -o inspection
-python agent.py reference accept back01 --project r2/project.json --view back --confirm-camera --notes "構造のみ。長さは原画を優先" -o r3
+~~~
+
+1. 制作者は元の絵と返答の向き、左右、個数、色、ポーズを確認します。`features` に指定した特徴や固定カメラ間の同じ目印に矛盾があると、Astra が `consistency.json` に記録します。画像に描かれた内容の意味や意図は制作者が判断します。
+2. 返答が複数方向を含む場合、制作者は **「一覧ID」** に登録済みの ID、**「画像ID」** に新しい ID、**「方向」** に向き、領域欄に切り抜きを指定して **「一覧から1枚を登録」** を押します。Astra は図ごとに確認待ちにします。
+3. 制作者は **「確認メモ」** に採否の理由を記入します。向きと範囲を確認した場合は **「向きと切り抜きを確認済み」** をオンにし、位置合わせにも使いたい場合だけ **「位置合わせにも使う」** を選び、**「承認」** を押します。生成図の既定の用途は `structure` です。Reference Fit と目印の調整は生成補助図を計測の基準に使いません。
+4. 想定外の角度や形だった場合、制作者は実際の方向で登録するか、却下して **「確認メモを添えて再依頼」** を使います。資料の取り違えを防ぐため、Astra は確認待ちの返答がある部品への追加提案を抑えます。
+
+**制作者が承認した場合のコマンド**
+
+~~~bash
+python agent.py reference accept back01 --project r2/project.json --view back --confirm-camera --notes "私はこの図で裏側の構造を確認しました。寸法には原画を使います。" -o r3
 python agent.py reference analyze actor.blend --project r3/project.json -o next
 ~~~
 
-- 一度のキューで複数の返答を受け取るときは、同じ --queue と各 ID を使って最新のスナップショットに 1 枚ずつ追加します。元絵が変わった場合や部品設定を変えた場合は再分析します。応答待ちの取り違えを防ぐため、登録された pending がある部品には新しい提案を抑えます。
-- 元絵からの推定に違いがあれば notes で記録します。features で指定した個数や色、固定カメラ間の同一ラベルに矛盾があれば consistency.json で確認できます。目で見た特徴には担当者が名前と値を付ける必要があります。自動で画像の意味まで判定する機能はありません。
-- 1 枚に何方向も描かれた場合は consistency.json の suggested_crops を見て、領域を自分で確認します。左右、上下、上下の段に異なる数の図が並ぶ白地の資料を想定した候補です。図が接したり離れた飾りがあったりすると、候補を誤ることがあります。
-- 登録前に **python agent.py reference regions sheet.png -o boxes** を実行すると、boxes/regions.json に左上を原点とした候補が並び、許容サイズの各領域は boxes/region-01.json などに出ます。上の段から左→右の順です。候補がなければ配列は空です。実際に絵を見たうえで --metadata に選んだファイル、または {"crop":[1058,126,667,675],"purpose":"structure"} などの JSON を保存したファイルを渡せます。方向は別途 --view に指定します。
-- Blender では Image を選ぶか Registered images で画像 ID を押し、**View sheet** を押します。画像エディターで候補の番号を選ぶか、**Drag region** を押して図を囲みます。ドラッグは逆方向にもでき、Esc で取り消せます。原画と返答のどちらでも使えます。領域は入力欄へ入るだけです。座標と向きを確認してから登録・採否を決めてください。画像ファイルそのものは変更しません。
-- 同じ画像の別の領域を使う場合は、別の ID で reference panel back01 --project r3/project.json --id side01 --view right --metadata side.json -o r4 とします。side.json に crop は必須です。新しい図も個別に pending から確認します。元の依頼がキューにない場合は reference add に --origin generated、--view と --id を指定してください。
-- 生成図の既定の用途は structure です。向きと範囲が確かであれば --confirm-camera を付けて見通せる範囲にも反映できます。位置比較にも使う場合は確認に加え、--metadata の purpose を measurement にします。手書きの JSON でも用途を省いた生成図は構造の確認に限ります。フラグには引用符を付けず true または false と書きます。モデルとの一致は補助図の提案と合うことを示すだけです。
-- 保留中の案と原画で部品数などが異なる場合、その差を表示し、原画の登録は許可します。差を解決せずにその案を採用すると停止します。目印の位置の整合性は、位置比較に使える画像どうしで調べます。
-- **角度が違ったとき**は、実際の向きに直して使うか、以下のように却下した後に再依頼します。明示的に retry を実行すると新しい ID、前の依頼 ID と修正理由を付けて、元と同じ部品・向きを原画から再度依頼します。再依頼でも画像の生成と取り込みは別の操作です。
+**制作者が却下して依頼し直す場合のコマンド**
 
 ~~~bash
-python agent.py reference reject back01 --project r2/project.json --notes "側面になっている。真後ろから留め具を確認したい" -o refused
+python agent.py reference reject back01 --project r2/project.json --notes "返答は側面図でした。制作者は真後ろから留め具を確認したいと考えています。" -o refused
 python agent.py reference retry back01 actor.blend --project refused/project.json -o retry
-python agent.py reference add corrected.png --project refused/project.json --queue retry/requests.json --request NEW_REF_ID --id back02 -o r5
 ~~~
 
---feedback で訂正内容を指定できます。Blender では画像 ID を選んで Review note に入力し **Retry with review note** を押します。確認待ちのままの部品、希望した向きを既に確認できた返答、後継のある古い依頼は再依頼できません。
+制作者は新しい依頼 ID で修正版を登録します。同じ一覧から複数の返答を登録するときは、制作者が最新のプロジェクトに1枚ずつ追加します。元の依頼が一覧にない場合は `reference add` に `--origin generated`、`--view`、`--id` を指定します。原画や部品の定義が変わったら、制作者は追加資料の分析をやり直します。
 
-### coverage の意味
+### `coverage` が表す割合
 
-対象の三角形の面積に比例させて、固定シードで点を選びます。各候補方向について、全体と部品単体で最初に見える点を調べます。既定は 1,400 点、候補の上限は 48 方向です。center と scale または anchors がある画像は画角も考慮します。
+Astra は対象の三角形の面積に比例して点を取り、最大48方向から各点が見えるかを調べます。初期設定は1,400点です。Astra は同じ条件で同じ点を選び、登録済みの画像に位置や倍率があれば、その画角も考慮します。
 
-- tested_exposed は、登録図と調査した候補方向から一度でも見える点の和集合です。already_visible は登録した資料の方向で幾何的に見える点の数です。coverage は後者を前者で割った値です。primary_coverage には原画と明示的な一次資料だけを数えます。
-- 既定では coverage が 85% 未満で、新たな点が分母の 3.5% 以上見込める場合に提案します。単体の場合は比較時の利得を 0.88 倍し、組み立てた図で同程度に見えればそちらを選びます。個別の request はこの得点に依存しません。
-- 調べる範囲や対象の形を変えると分母も変わります。画材の描き込み、画像の内容、透明度、奥行きの正しさ、見えない面の美しさまでは測れません。数値を造形品質の百分率として使わないでください。
+- `tested_exposed` は、登録済みの方向と調べた候補方向のうち、どこかから見えた点の総数です。
+- `already_visible` は、登録済みの方向だけで見えた点の数です。Astra はこの数を `tested_exposed` で割り、`coverage` を求めます。`primary_coverage` は原画と明示した一次資料だけを対象にします。
+- 既定では、`coverage` が85%未満で、新たに分母の3.5%以上を確認できそうなときに Astra が追加図を提案します。単体図の場合は利得に0.88を掛け、全体図で同程度に見えるなら全体図を優先します。個別に指定した依頼はこの条件に依存しません。
 
-## 9　うまくいかないとき
+形や候補方向が変わると分母も変わります。この割合から、絵の描き込み、奥行きの正しさ、作品の完成度や魅力を判断することはできません。
 
-| 表示・症状 | 確認箇所 |
+## 9　操作が止まったときに原因を確かめる
+
+| 表示や症状 | 制作者が次に行う作業 |
 |---|---|
-| Stale variants / Replayed geometry differs | 元ファイル、版、評価状態、簡易材質を確認。新しいフォルダにプレビューを取り直す |
-| Stale request queue | 原画の変更や別のプロジェクトでないか確認し、最新 project.json から再分析 |
-| No projected surface / uncertain | 視野、遮り、部品名、寸法、検査上限を確認。通ったものとして扱わない |
-| Missing, unconfirmed or unaccepted | pending、structure、方向確認、--ids の対象を確認 |
-| 画面上で時間がかかる | 先に部品と方向を絞り、全体走査や多数の候補はコマンドからコピーで実行 |
-| 画像生成が起きない | 正常動作。エージェントが requests.json を読み、利用可能な画像生成機能で別途処理する |
+| `Stale variants`、`Replayed geometry differs` | 元ファイル、Blender の版、評価状態、簡易材質を確認し、新しいフォルダーに候補を再出力します。 |
+| `Stale request queue` | 原画やプロジェクトの変更を確認し、最新の `project.json` で再分析します。 |
+| `No projected surface`、`uncertain` | 画角、遮り、部品名、寸法、検査上限を調べます。Astra が確認できなかった箇所は保留として扱います。 |
+| `Missing, unconfirmed or unaccepted` | 承認状態、構造用と計測用の区別、向きの確認、`--ids` の対象を見直します。 |
+| 計算に時間がかかる | 部品や角度を絞り、長い検査は保存済みのコピーを使って CLI で実行します。 |
+| 依頼後も画像が増えない | 制作者が `requests.json` の内容と共有範囲を確認し、画像制作者や画像生成機能を持つエージェントに依頼します。 |
 
+## 付録　Blender の日本語表示と英語表示の対応
+
+以下の表では、この手順書に登場する項目を本文と同じ順番で掲載しています。左の列は日本語表示での名前、右の列は英語表示での名前です。
+
+| 日本語表示 | 英語表示 |
+|---|---|
+| 出力先 | Output |
+| 資料JSON | Project JSON |
+| 検査 | Checks |
+| 部品一覧 | Parts |
+| 形状の操作と候補の比較 | Shapes, links and candidates |
+| 生成方法 | From curve |
+| 新しい名前 | New mesh |
+| 半径 | Radius |
+| 選択したカーブから作る | Build from active curve |
+| 追従方法 | Followers |
+| 移動 | Move |
+| 連動するメッシュを移動 | Move linked meshes |
+| 4方向から記録 | Capture 4 views |
+| 1方向の画像 | Single view |
+| 画像で選ぶ | Pick in image |
+| 編集モードで選択 | Select in Edit Mode |
+| 変更を反映して比較 | Apply and compare |
+| 比較結果を表示 | Show comparison |
+| 追加資料の依頼 | Reference requests |
+| 画像 | Image |
+| 画像ID | Image ID |
+| 方向 | View |
+| 資料を新規作成 | Start project |
+| 原画を追加 | Add original |
+| 一覧を表示 | View sheet |
+| ドラッグで範囲を指定 | Drag region |
+| 選択した部品を登録 | Register selected part |
+| 事前確認 | Preflight |
+| 立体を解析 | Analyze 3D |
+| 設定画の目印に合わせる | Match drawing |
+| 不足する角度の資料を提案 | Suggest missing views |
+| 奥行き用ID | Depth from ID |
+| 元の画像を含むZIPを作成 | Pack ZIP with originals |
+| 届いた画像を登録 | Register generated reply |
+| 一覧ID | Sheet ID |
+| 一覧から1枚を登録 | Add panel from sheet |
+| 確認メモ | Review note |
+| 向きと切り抜きを確認済み | I verified the view and crop |
+| 位置合わせにも使う | Also allow alignment |
+| 承認 | Accept |
+| 確認メモを添えて再依頼 | Retry with review note |

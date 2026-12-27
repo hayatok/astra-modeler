@@ -19,6 +19,7 @@ from bpy.props import (
 from bpy.types import Operator, Panel, PropertyGroup
 
 from .edit import MODES, TOOLS, apply, pick
+from .i18n import CTX, MESH_TOOL, SELECTION, message
 from .observe import compare, manifest, observe
 from .scene import DEFAULT_VIEWS
 
@@ -31,28 +32,41 @@ def blend_path(**kwargs):
     return StringProperty(options=options, **kwargs)
 
 
+def path_field(layout, settings, key):
+    """Keep the field name readable next to Blender's file chooser button."""
+    line = layout.column(align=True)
+    line.use_property_split = True
+    line.use_property_decorate = False
+    line.prop(settings, key)
+
+
 def choices(keys):
     return [(k, k.capitalize(), "") for k in keys]
 
 
 class ASTRA_PG_Settings(PropertyGroup):
-    folder: blend_path(name="Output", subtype="DIR_PATH", default="//AstraViews/")
-    size: IntProperty(name="Pixels", min=64, max=2048, default=384)
-    geometry: EnumProperty(name="Mesh", items=choices(("evaluated", "base")))
-    selected: BoolProperty(name="Selected meshes only")
-    view: EnumProperty(name="View", items=choices(DEFAULT_VIEWS))
-    source: blend_path(name="Observation", subtype="DIR_PATH", options={"HIDDEN"})
+    folder: blend_path(translation_context=CTX, name="Output", subtype="DIR_PATH", default="//AstraViews/")
+    size: IntProperty(translation_context=CTX, name="Pixels", min=64, max=2048, default=384)
+    geometry: EnumProperty(translation_context=CTX, name="Mesh", items=choices(("evaluated", "base")))
+    selected: BoolProperty(translation_context=CTX, name="Selected meshes only")
+    view: EnumProperty(translation_context=CTX, name="View", items=choices(DEFAULT_VIEWS))
+    source: blend_path(translation_context=CTX, name="Observation", subtype="DIR_PATH", options={"HIDDEN"})
     baseline: StringProperty(options={"HIDDEN"})
     last: StringProperty(options={"HIDDEN"})
     token: StringProperty(options={"HIDDEN"})
     preview_image: StringProperty(options={"HIDDEN"})
     summary: StringProperty(options={"HIDDEN"})
-    x: IntProperty(name="X", min=0)
-    y: IntProperty(name="Y", min=0)
-    mode: EnumProperty(name="Selection", items=choices(MODES))
-    radius: FloatProperty(name="Radius", min=0.000001, default=0.25, precision=4, subtype="DISTANCE")
-    hardness: FloatProperty(name="Hardness", min=0.0, max=1.0, default=0.0, subtype="FACTOR")
+    x: IntProperty(translation_context=CTX, name="X", min=0)
+    y: IntProperty(translation_context=CTX, name="Y", min=0)
+    mode: EnumProperty(translation_context=SELECTION, name="Selection", items=choices(MODES))
+    radius: FloatProperty(
+        translation_context=CTX, name="Radius", min=0.000001, default=0.25, precision=4, subtype="DISTANCE"
+    )
+    hardness: FloatProperty(
+        translation_context=CTX, name="Hardness", min=0.0, max=1.0, default=0.0, subtype="FACTOR"
+    )
     project: FloatProperty(
+        translation_context=CTX,
         name="Project max",
         min=0.0,
         default=0.0,
@@ -60,14 +74,24 @@ class ASTRA_PG_Settings(PropertyGroup):
         subtype="DISTANCE",
         description="Opt into nearest-face projection for changed topology. Zero blocks it",
     )
-    tool: EnumProperty(name="Tool", items=choices(TOOLS))
+    tool: EnumProperty(translation_context=MESH_TOOL, name="Tool", items=choices(TOOLS))
     delta: FloatVectorProperty(
-        name="World delta", default=(0.0, 0.0, 0.05), subtype="TRANSLATION", precision=4
+        translation_context=CTX,
+        name="World delta",
+        default=(0.0, 0.0, 0.05),
+        subtype="TRANSLATION",
+        precision=4,
     )
-    factors: FloatVectorProperty(name="Factors", min=0.0001, default=(1.0, 1.0, 1.0), subtype="XYZ")
-    amount: FloatProperty(name="Amount", default=0.05, precision=4, subtype="DISTANCE")
-    strength: FloatProperty(name="Strength", min=0.001, max=1.0, default=0.5, subtype="FACTOR")
-    iterations: IntProperty(name="Iterations", default=3, min=1, max=100)
+    factors: FloatVectorProperty(
+        translation_context=CTX, name="Factors", min=0.0001, default=(1.0, 1.0, 1.0), subtype="XYZ"
+    )
+    amount: FloatProperty(
+        translation_context=CTX, name="Amount", default=0.05, precision=4, subtype="DISTANCE"
+    )
+    strength: FloatProperty(
+        translation_context=CTX, name="Strength", min=0.001, max=1.0, default=0.5, subtype="FACTOR"
+    )
+    iterations: IntProperty(translation_context=CTX, name="Iterations", default=3, min=1, max=100)
 
 
 def new_folder(s, name):
@@ -127,6 +151,7 @@ def show(context, path, *, fit_sidebar=False):
 
 class ASTRA_OT_capture(Operator):
     bl_idname = "astra.capture"
+    bl_translation_context = CTX
     bl_label = "Capture 4 views"
     bl_description = "Make a new baseline without changing your camera, lights or render settings"
 
@@ -141,13 +166,14 @@ class ASTRA_OT_capture(Operator):
             s.token = s.last = s.summary = ""
             self.report({"INFO"}, f"{len(info['objects'])} meshes • {out}")
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class ASTRA_OT_show(Operator):
     bl_idname = "astra.show"
+    bl_translation_context = CTX
     bl_label = "Open view"
     kind: StringProperty(default="view")
 
@@ -164,7 +190,7 @@ class ASTRA_OT_show(Operator):
                 name = s.view if self.kind == "view" else "sheet"
                 show(context, Path(s.source) / (name + ".png"))
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
@@ -185,6 +211,7 @@ def preview(context, s):
 
 class ASTRA_OT_pick(Operator):
     bl_idname = "astra.pick"
+    bl_translation_context = CTX
     bl_label = "Preview selection"
     bl_description = "Review a selection at X,Y (top-left of the individual view)"
 
@@ -192,13 +219,14 @@ class ASTRA_OT_pick(Operator):
         try:
             self.report({"INFO"}, preview(context, context.scene.astra))
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class ASTRA_OT_click(Operator):
     bl_idname = "astra.click"
+    bl_translation_context = CTX
     bl_label = "Pick in image"
     bl_description = "Click on the single view to select a surface. Esc cancels"
 
@@ -212,7 +240,7 @@ class ASTRA_OT_click(Operator):
             context.window.cursor_modal_set("CROSSHAIR")
             context.area.header_text_set("Astra  •  Pick a mesh pixel  /  Esc cancels")
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"RUNNING_MODAL"}
 
@@ -237,7 +265,7 @@ class ASTRA_OT_click(Operator):
                 s.x, s.y = x, y
                 self.report({"INFO"}, preview(context, s))
             except Exception as exc:
-                self.report({"ERROR"}, str(exc))
+                self.report({"ERROR"}, message(str(exc)))
                 return {"CANCELLED"}
             return {"FINISHED"}
         return {"RUNNING_MODAL"}
@@ -245,6 +273,7 @@ class ASTRA_OT_click(Operator):
 
 class ASTRA_OT_transfer(Operator):
     bl_idname = "astra.transfer"
+    bl_translation_context = CTX
     bl_label = "Select in Edit Mode"
     bl_description = "Select the previewed vertices for manual modeling. Does not move the mesh"
     bl_options = {"UNDO"}
@@ -278,13 +307,14 @@ class ASTRA_OT_transfer(Operator):
             obj.data.update()
             bpy.ops.object.mode_set(mode="EDIT")
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class ASTRA_OT_apply(Operator):
     bl_idname = "astra.apply"
+    bl_translation_context = CTX
     bl_label = "Apply and compare"
     bl_description = "Edit mesh vertices in Object Mode. Use Blender Undo to revert"
     bl_options = {"UNDO"}
@@ -310,13 +340,14 @@ class ASTRA_OT_apply(Operator):
             s.token = s.summary = ""
             self.report({"INFO"}, f"{result['moved']} vertices moved")
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class ASTRA_OT_compare(Operator):
     bl_idname = "astra.compare"
+    bl_translation_context = CTX
     bl_label = "Compare to baseline"
     bl_description = "Recapture current geometry at the first camera settings, including manual edits"
 
@@ -329,12 +360,13 @@ class ASTRA_OT_compare(Operator):
             s.source, s.last = str(new), str(out)
             s.token = s.summary = ""
         except Exception as exc:
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
         return {"FINISHED"}
 
 
 class AstraPanel:
+    bl_translation_context = CTX
     bl_label = "Astra Modeler"
     bl_category = "Astra"
     bl_region_type = "UI"
@@ -343,28 +375,28 @@ class AstraPanel:
         s = context.scene.astra
         layout = self.layout
         if context.mode != "OBJECT":
-            layout.label(text="Switch to Object Mode", icon="INFO")
+            layout.label(text_ctxt=CTX, text="Switch to Object Mode", icon="INFO")
             return
         box = layout.box()
-        box.prop(s, "folder")
+        path_field(box, s, "folder")
         if not bpy.data.is_saved and s.folder.startswith("//"):
-            box.label(text="Unsaved file uses temp folder", icon="INFO")
+            box.label(text_ctxt=CTX, text="Unsaved file uses temp folder", icon="INFO")
         box.prop(s, "geometry")
         box.prop(s, "size")
         box.prop(s, "selected")
         box.operator("astra.capture", icon="RENDER_STILL")
         if context.area.type == "IMAGE_EDITOR":
-            layout.operator("astra.show", text="Return to 3D", icon="VIEW3D").kind = "3d"
+            layout.operator("astra.show", text_ctxt=CTX, text="Return to 3D", icon="VIEW3D").kind = "3d"
         if not s.source:
             return
         box = layout.box()
         box.prop(s, "view")
         row = box.row(align=True)
-        row.operator("astra.show", text="Single view").kind = "view"
-        row.operator("astra.show", text="All views").kind = "sheet"
+        row.operator("astra.show", text_ctxt=CTX, text="Single view").kind = "view"
+        row.operator("astra.show", text_ctxt=CTX, text="All views").kind = "sheet"
         box.prop(s, "mode")
         if s.mode == "volume":
-            box.label(text="Reaches through walls", icon="ERROR")
+            box.label(text_ctxt=CTX, text="Reaches through walls", icon="ERROR")
         if s.mode in ("brush", "volume"):
             box.prop(s, "radius")
             box.prop(s, "hardness")
@@ -376,8 +408,10 @@ class AstraPanel:
         row.prop(s, "y")
         box.operator("astra.pick", icon="RESTRICT_SELECT_OFF")
         if s.token == token(s):
-            box.label(text=s.summary, icon="MESH_DATA")
-            box.operator("astra.show", text="Show selection", icon="IMAGE_DATA").kind = "pick"
+            box.label(translate=False, text=s.summary, icon="MESH_DATA")
+            box.operator(
+                "astra.show", text_ctxt=CTX, text="Show selection", icon="IMAGE_DATA"
+            ).kind = "pick"
             box.operator("astra.transfer", icon="EDITMODE_HLT")
             box = layout.box()
             box.prop(s, "tool")
@@ -393,7 +427,9 @@ class AstraPanel:
             box.operator("astra.apply", icon="CHECKMARK")
         layout.operator("astra.compare")
         if s.last:
-            layout.operator("astra.show", text="Show comparison", icon="IMAGE_DATA").kind = "diff"
+            layout.operator(
+                "astra.show", text_ctxt=CTX, text="Show comparison", icon="IMAGE_DATA"
+            ).kind = "diff"
 
 
 class ASTRA_PT_View(AstraPanel, Panel):

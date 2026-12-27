@@ -2,6 +2,7 @@
 """Install, enable, restart and exercise the extension using a temporary Blender user directory."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,16 +10,34 @@ from contextlib import contextmanager
 from pathlib import Path
 
 CHECK = """
-import bpy, addon_utils
+import bpy, addon_utils, sys
+from pathlib import Path
 name="bl_ext.user_default.astra_modeler"
 assert addon_utils.check(name)==(True,True), addon_utils.check(name)
 scene=bpy.context.scene
 assert scene.astra_studio
-scene.astra_character.name="LyraStudio"
+package = Path(sys.modules[name].__file__).parent
+assert not (package/"demo").exists()
+assert not (package/"examples").exists()
+assert not scene.astra_studio.best and not scene.astra_fit.guide and not scene.astra_fit.project
+assert not hasattr(scene.astra_fit,"examples")
+assert not hasattr(scene.astra_surface,"example")
+assert scene.astra_character.name=="Character"
+scene.astra_character.name="ExternalDesign"
 scene.astra_studio.views="above"
+before=set(bpy.data.objects)
+try:
+    bpy.ops.astra.studio(action="import_best")
+except RuntimeError as exc:
+    assert "Select a character recipe" in str(exc)
+else:
+    raise AssertionError("Empty input unexpectedly imported a character")
+assert before==set(bpy.data.objects)
+inputs=Path.cwd()/"制作資料"
+scene.astra_studio.best=str(inputs/"character"/"courier.json")
 assert bpy.ops.astra.studio(action="import_best")=={"FINISHED"}
-assert scene.objects.get("LyraStudio.Face.Head") is not None
-assert scene.objects.get("LyraStudio.Hair.Crest") is not None
+assert scene.objects.get("ExternalDesign.Face.Head") is not None
+assert scene.objects.get("ExternalDesign.Hair.Crest") is not None
 addon_utils.disable(name,default_set=False)
 assert not hasattr(scene,"astra_studio")
 addon_utils.enable(name,default_set=False)
@@ -72,7 +91,10 @@ def isolated():
 
 
 def run(path):
-    with isolated() as (_, call):
+    with isolated() as (home, call):
+        data = Path(__file__).resolve().parents[2] / "examples/inputs"
+        for sub in ("character", "fit"):
+            shutil.copytree(data / sub, home / "制作資料" / sub)
         call("--command", "extension", "install-file", "-r", "user_default", "-e", path)
         result = call("--python-exit-code", "1", "--python-expr", CHECK)
         if "ASTRA INSTALLED AND REOPENED" not in result:

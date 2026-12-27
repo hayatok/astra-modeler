@@ -15,7 +15,7 @@ cli.add_argument("--complete", action="store_true", help="Expect measurements fo
 args = cli.parse_args()
 args.out.mkdir(parents=True, exist_ok=False)
 root = Path(__file__).resolve().parents[2]
-guide = json.loads((root / "astra_modeler/demo/fit/hair.json").read_text(encoding="utf-8"))
+guide = json.loads((root / "examples/inputs/fit/hair.json").read_text(encoding="utf-8"))
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"), headless=True)
     page = browser.new_page(viewport={"width": 1100, "height": 1010}, accept_downloads=True)

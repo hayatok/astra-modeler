@@ -11,6 +11,7 @@ def compare(folder, study):
         part=study["part"],
         views=study["views"],
         ids=[x["id"] for x in study["candidates"]],
+        passed=[x["id"] for x in study["candidates"] if x["passed"]],
     )
     template = Path(__file__).with_name("viewer.html").read_text(encoding="utf-8")
     (folder / "index.html").write_text(

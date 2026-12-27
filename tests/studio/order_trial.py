@@ -46,7 +46,7 @@ def run():
     p.add_argument("--env-file", type=Path)
     args = p.parse_args()
     studies_ = {k: Study(v) for k, v in studies(args.work)}
-    refs = judge.references([ROOT / "astra_modeler/demo/character/reference.png"])
+    refs = judge.references([ROOT / "examples/inputs/character/reference.png"])
     count = sum(len(judge.review_plan(s, refs, judge.chosen_views(s))["tasks"]) for s in studies_.values())
     if args.live and count > args.max_calls:
         raise ValueError(f"Would use {count} API calls")

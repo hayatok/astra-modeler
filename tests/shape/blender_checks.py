@@ -143,7 +143,7 @@ class ShapeSettings(unittest.TestCase):
             shape.controls(g)
 
     def test_traced_source_binding(self):
-        project = Project.load(ROOT / "astra_modeler/demo/character/project.json")
+        project = Project.load(ROOT / "examples/inputs/character/project.json")
         target = dict(
             id="Iris",
             ref="face",

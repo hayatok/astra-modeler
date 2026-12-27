@@ -123,7 +123,7 @@ def main():
     save(result / "answers.json", calls)
     report["usage"] = dict(total)
     report["combined"] = final["results"]["combined"]
-    report["original"] = image(ROOT / "astra_modeler/demo/character/reference.png", 1110)
+    report["original"] = image(ROOT / "examples/inputs/character/reference.png", 1110)
 
     primary = ("front", "left", "right", "profile", "full", "high_r", "low_l", "bare_r")
     report["before"] = {s: image(work / "hair/base" / (s + ".png")) for s in primary}
@@ -157,7 +157,7 @@ def main():
     save(result / "audit.json", audit)
     save(result / "angles.json", read(folder / "inspection.json")["visibility"])
     tilted = Study(work / "elevated")
-    if tilted.rows["base"] != read(ROOT / "astra_modeler/demo/studio/lyra.json")["character"][0]:
+    if tilted.rows["base"] != read(ROOT / "examples/inputs/studio/lyra.json")["character"][0]:
         raise ValueError("Unexpected base for the supplemental experiment")
     report["hairStudy"] = {}
     for k in ("base", "lift", "short"):

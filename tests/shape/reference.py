@@ -30,7 +30,7 @@ def masks(folder):
 
     folder.mkdir(parents=True)
     guide = load(ROOT / "examples/fit/lyra-eye-contours.json")
-    project = load(ROOT / "astra_modeler/demo/character/project.json")
+    project = load(ROOT / "examples/inputs/character/project.json")
     dims = {r["id"]: tuple(r["crop"][2:]) for r in project["references"] if "crop" in r}
     for target in guide["targets"]:
         mask = trace(target["source"]["polygon"], dims[target["ref"]][::-1])

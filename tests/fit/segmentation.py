@@ -79,7 +79,7 @@ def main(out):
     backend = Backend("opencv", os.environ["ASTRA_TEST_CV_PYTHON"])
     data = []
     for key in ("courier", "frost", "dawn"):
-        row = read(ROOT / "astra_modeler/demo/character" / (key + ".json"))["character"][0]
+        row = read(ROOT / "examples/inputs/character" / (key + ".json"))["character"][0]
         with temporary(ctx):
             with Changes(ctx) as txn:
                 construct(ctx, txn, [row])

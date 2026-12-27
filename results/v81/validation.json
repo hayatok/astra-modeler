@@ -1,0 +1,147 @@
+{
+  "version": "0.8.1",
+  "assets_sha256": {
+    "astra_modeler-0.8.1.zip": "eaf5d20087da71ddb9c5a5ac156f026f5eae8392637a42c46d7c3e5e7c11e7b1",
+    "astra-modeler-codex-0.8.1.zip": "21ac16c69ca538200beb04cc32b2d22320c3b8ff5d06f41b218ca3d50b90d536",
+    "FIT-ja.md": "4191f345adc1b94c265168c7889fd23ec6702c63505492c6f61a9394bd2ff7d8",
+    "Astra-0.8.1-Start-ja.html": "44bd9dbbed2eed8a1b89ff956cc3c12a92cffd282d002fdfc0334649b13c47ae"
+  },
+  "zip_members": {
+    "astra_modeler-0.8.1.zip": 125,
+    "astra-modeler-codex-0.8.1.zip": 126
+  },
+  "standard_blender_build": {
+    "blender": "4.3.2",
+    "identical_member_names_and_content": true
+  },
+  "source_tests": {
+    "studio-external": 13,
+    "integration": 15,
+    "v2-suite": 73,
+    "v3-suite": 78,
+    "v31-suite": 40,
+    "studio-blender": 12,
+    "shape-tools": 10,
+    "fit-gates": 16,
+    "fit-protection": 23,
+    "fit-vision-cv": 9,
+    "shape-kernels-cv": 10,
+    "fit-vision-cv4": 9,
+    "shape-kernels-cv4": 10,
+    "fit-blender-cv4": 22,
+    "shape-blender": 9
+  },
+  "source_executions": 349,
+  "distinct_source_tests": 330,
+  "scope": "The source run includes the same 19 worker tests in two environments. ZIP, browser, end-to-end and live UI checks are recorded separately.",
+  "application": {
+    "platform": "Linux x86_64",
+    "blender": {
+      "4.3.2": {
+        "opencv": "5.1.0",
+        "external_numpy": "2.3.5",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "4.5.10": {
+        "opencv": "4.11.0",
+        "external_numpy": "1.26.4",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "5.0.1": {
+        "opencv": "4.11.0",
+        "external_numpy": "1.26.4",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "5.2.0": {
+        "opencv": "5.1.0",
+        "external_numpy": "2.3.5",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      }
+    }
+  },
+  "japanese_interface": {
+    "strings": 543,
+    "panels": {
+      "4.3.2": [
+        "fit",
+        "first"
+      ],
+      "4.5.10": [
+        "fit",
+        "first",
+        "studio",
+        "surface"
+      ],
+      "5.0.1": [
+        "fit",
+        "first"
+      ],
+      "5.2.0": [
+        "fit",
+        "first"
+      ]
+    },
+    "test": "Switch languages, preserve settings and selected locks, disable and re-enable the extension."
+  },
+  "end_to_end": {
+    "new_head_compare_apply_reopen": "pass",
+    "eye_guide": "pass",
+    "automatic_recheck": "pass",
+    "selected_hair_shape_recheck": "pass",
+    "selected_hair_flow_recheck": "pass",
+    "studio_id_and_check_visibility": "pass",
+    "offline_comparisons": "pass",
+    "documentation_example_commands": "pass"
+  },
+  "browser": {
+    "engine": "Chromium",
+    "editor_and_review_widths": [
+      320,
+      390,
+      1280
+    ],
+    "start_guide_widths": [
+      320,
+      360,
+      390,
+      768,
+      900,
+      960,
+      1024,
+      1320
+    ]
+  },
+  "package_tests": {
+    "documentation": 10,
+    "distribution": 6
+  },
+  "package_integration": {
+    "blender_extension": "pass",
+    "codex_skill": "pass",
+    "studio": "pass",
+    "surface": "pass",
+    "character": "pass",
+    "legacy_cli": "pass",
+    "release_guide_links": "pass"
+  }
+}

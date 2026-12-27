@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -39,8 +40,11 @@ def test(archive):
                 s in skill for s in ("# Astra Modeler " + version, "SURFACE-ja.md", "reference blueprint")
             )
         assert (home / "SURFACE-ja.md").is_file()
-        demo = home / "demo" / "surface"
-        original = home / "demo" / "character" / "project.json"
+        inputs = root / "検査用の入力"
+        shutil.copytree(Path(__file__).resolve().parents[2] / "examples/inputs", inputs)
+        assert not (home / "demo").exists()
+        demo = inputs / "surface"
+        original = inputs / "character/project.json"
         project = demo / "project.json"
         refs = {r["id"]: r for r in read(project)["references"]}
         assert sum(r.get("trust") == "generated" for r in refs.values()) == 4

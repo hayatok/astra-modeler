@@ -57,7 +57,7 @@ def add_commands(commands):
     )
     _source(proof)
     _output(proof)
-    proof.add_argument("--name", default="Lyra")
+    proof.add_argument("--name")
     proof.add_argument(
         "--study", type=Path, help="Compare neutral renders with the selected study candidate"
     )
@@ -157,7 +157,7 @@ def add_commands(commands):
     _source(post)
     _output(post)
     _project(post, required=True)
-    post.add_argument("--name", default="Lyra")
+    post.add_argument("--name")
     post.add_argument("--stage", help="Astra stage name. Required if there are several")
     post.add_argument("--guide", type=Path, required=True)
     post.add_argument("--lock", type=Path)
@@ -179,7 +179,7 @@ def add_commands(commands):
     _project(fit, required=True)
     _output(fit)
     fit.add_argument("--recipe", type=Path, help="One complete character instead of a .blend")
-    fit.add_argument("--name", default="Lyra", help="Editable character name in the .blend")
+    fit.add_argument("--name", help="Editable character name in the .blend")
     fit.add_argument(
         "--locks",
         nargs="+",
@@ -222,7 +222,7 @@ def add_commands(commands):
     _source(studio, optional=True)
     _output(studio)
     studio.add_argument("--recipe", type=Path, help="One complete character recipe instead of a .blend")
-    studio.add_argument("--name", default="Lyra")
+    studio.add_argument("--name")
     studio.add_argument(
         "--part", choices=("eyes", "face", "hair", "body", "costume", "detail", "finish"), required=True
     )
@@ -235,9 +235,7 @@ def add_commands(commands):
     maker = commands.add_parser("character", help="Write an editable character recipe, checks and variants")
     _source(maker, optional=True)
     _output(maker)
-    maker.add_argument(
-        "--name", default="Lyra", help="Assembly name. With a blend, export its construction recipe"
-    )
+    maker.add_argument("--name", help="Assembly name. With a blend, export its construction recipe")
     maker.add_argument(
         "--part",
         choices=("figure", "portrait", "head", "face", "hair", "lock", "hand", "hands", "skirt", "sleeve"),
@@ -249,7 +247,7 @@ def add_commands(commands):
     fingers = commands.add_parser("fingertips", help="Fit a hand pose to partial 3D fingertip coordinates")
     _source(fingers)
     _output(fingers)
-    fingers.add_argument("--name", default="Lyra")
+    fingers.add_argument("--name")
     fingers.add_argument("--guide", type=Path, required=True)
     study = commands.add_parser(
         "surface", help="Fit a normal map or measure calibrated orthographic sections"
@@ -264,7 +262,7 @@ def add_commands(commands):
     _source(stage)
     _output(stage)
     _save(stage)
-    stage.add_argument("--name", default="Lyra")
+    stage.add_argument("--name")
     stage.add_argument("--style", default="cel", choices=("cel", "studio"))
     stage.add_argument(
         "--rig", action="store_true", help="Add an armature and facial shape keys on the stage copy"
@@ -285,7 +283,7 @@ def add_commands(commands):
     _source(trace)
     _output(trace)
     _project(trace, required=True)
-    trace.add_argument("--name", default="Lyra")
+    trace.add_argument("--name")
     trace.add_argument("--ids", nargs="+", help="Original or approved calibrated reference IDs")
     trace.add_argument("--guide", type=Path, help="Target pixels from board.html, or a hand-written guide")
     trace.add_argument(
@@ -534,6 +532,20 @@ def execute_command(context, args):
     src = getattr(args, "blend", None)
     if src and (not bpy.data.filepath or Path(bpy.data.filepath).resolve() != src.resolve()):
         raise ValueError("Blender did not load the requested source.")
+    if hasattr(args, "name") and args.name is None:
+        if src:
+            from .character.construct import KEY
+
+            names = [
+                collection.name.removeprefix("Astra.")
+                for collection in bpy.data.collections
+                if not collection.library and KEY in collection and collection.name.startswith("Astra.")
+            ]
+            if len(names) != 1:
+                raise ValueError("Specify --name to select one editable Astra character in the file")
+            args.name = names[0]
+        else:
+            args.name = "Character"
     project = Project.load(getattr(args, "project", None))
     result = {"output": str(out)}
     if name == "verify":

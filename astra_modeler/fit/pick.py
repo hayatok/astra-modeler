@@ -10,6 +10,7 @@ from bpy.types import Operator
 from bpy_extras import view3d_utils as view
 
 from ..character.construct import read_character
+from ..i18n import CTX, message, tr
 from ..observe import dump, fresh
 from ..spec import fingerprint, read
 from ..surface.stage import STAMP
@@ -153,6 +154,7 @@ def issues(report):
 
 class ASTRA_OT_FitLocks(Operator):
     bl_idname = "astra.fit_locks"
+    bl_translation_context = CTX
     bl_label = "Movable fringe locks"
     bl_description = "Limit the movable controls. Reference masks and scene selection stay intact"
     action: StringProperty(default="load")
@@ -224,21 +226,23 @@ class ASTRA_OT_FitLocks(Operator):
             return {"FINISHED"}
         except Exception as exc:
             s.lock_note = str(exc)
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
 
 
 def hit_label(s, hover):
     selected = selection(s, validate=False) or []
     return (
-        f"{len(selected)} movable    ·    "
-        + (", ".join(selected) if selected else "choose a lock")
+        tr("{count} movable").format(count=len(selected))
+        + "    ·    "
+        + (", ".join(selected) if selected else tr("choose a lock"))
         + ("    /    Hair." + hover if hover else "")
     )
 
 
 class ASTRA_OT_FitPick(Operator):
     bl_idname = "astra.fit_pick"
+    bl_translation_context = CTX
     bl_label = "Pick hair in 3D"
     bl_description = "Click the visible fringe to toggle. M cycles the guide and measured map, Tab changes target, Enter confirms, Esc restores"
     bl_options = {"BLOCKING"}
@@ -282,7 +286,7 @@ class ASTRA_OT_FitPick(Operator):
                 self._map = inset.prepare(context.scene)
             except Exception as exc:
                 self._map = None
-                self.report({"WARNING"}, "Picker without map • " + str(exc))
+                self.report({"WARNING"}, "Picker without map • " + message(str(exc)))
             self._running = True
             self._handle = bpy.types.SpaceView3D.draw_handler_add(
                 self.draw_status, (), "WINDOW", "POST_PIXEL"
@@ -290,7 +294,7 @@ class ASTRA_OT_FitPick(Operator):
             self._tint = bpy.types.SpaceView3D.draw_handler_add(self.draw_locks, (), "WINDOW", "POST_VIEW")
             self._window.cursor_modal_set("CROSSHAIR")
             self._area.header_text_set(
-                "Astra Fit   •   Click strand to toggle   |   Enter to confirm   |   Esc to restore"
+                tr("Astra Fit   •   Click strand to toggle   |   Enter to confirm   |   Esc to restore")
             )
             self._area.tag_redraw()
             _current = self
@@ -299,7 +303,7 @@ class ASTRA_OT_FitPick(Operator):
         except Exception as exc:
             if self._running:
                 self.end(False)
-            self.report({"ERROR"}, str(exc))
+            self.report({"ERROR"}, message(str(exc)))
             return {"CANCELLED"}
 
     def draw_locks(self):
@@ -366,7 +370,7 @@ class ASTRA_OT_FitPick(Operator):
             blf.shadow_offset(0, 1, -1)
             blf.color(0, *color, 1)
             blf.position(0, x, y, 0)
-            blf.draw(0, text)
+            blf.draw(0, tr(text))
             blf.disable(0, blf.SHADOW)
 
         s = self._settings
@@ -408,7 +412,7 @@ class ASTRA_OT_FitPick(Operator):
                 return {"RUNNING_MODAL"}
             if event.type in {"RET", "NUMPAD_ENTER", "SPACE"} and event.value == "PRESS":
                 if not selection(self._settings, validate=False):
-                    self.report({"WARNING"}, "Select at least one lock or press Esc")
+                    self.report({"WARNING"}, tr("Select at least one lock or press Esc"))
                     return {"RUNNING_MODAL"}
                 selection(self._settings)
                 return self.end(True)
@@ -436,7 +440,7 @@ class ASTRA_OT_FitPick(Operator):
                 self._area.tag_redraw()
             return {"RUNNING_MODAL"}
         except Exception as exc:
-            self.report({"WARNING"}, str(exc))
+            self.report({"WARNING"}, message(str(exc)))
             return self.end(False)
 
     def cancel(self, context):

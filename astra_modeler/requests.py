@@ -165,16 +165,19 @@ def request(
         )
     else:
         task = {
-            "view": f"組み立てた状態で、{label}の構造がよく見えるように。",
-            "isolated": f"{label}だけを取り出して単体で描く。ほかの部品や人は含めない。",
-            "detail": f"{label}の取り付け位置を含む拡大図。",
-            "construction": f"{label}を取り外し、内側の構造がわかるように描く。",
+            "view": f"作画担当者は全体を組み立てた状態で「{label}」の構造が分かる図を描いてください。",
+            "isolated": f"作画担当者は「{label}」を取り外した部品として単体で描いてください。ほかの部品や人物は不要です。",
+            "detail": f"作画担当者は「{label}」とその取り付け位置を一緒に拡大して描いてください。",
+            "construction": f"作画担当者は「{label}」を本体から取り外し、部品の内側の構造が分かる図を描いてください。",
         }[kind]
         prompt = (
-            f"添付の「{name}」の設定画に基づき、立体造形用の補助設定画を1枚作成する。{task} {description} "
-            f"正面を0度、右側面を90度、背面を180度とし、カメラの方位は{yaw:g}度、仰角は{pitch:g}度。"
-            "遠近感を抑えた正投影に近い単一の視点。元の色、輪郭、部品の数、左右を保ち、見えない部分は控えめに補う。"
-            "中立の照明、白一色の背景、四辺に余白。文字、寸法線、床の影、新たな装飾は入れない。"
+            f"添付の「{name}」の設定画を基に、立体を作るための補助設定画を1枚お願いします。{task}"
+            + (f" 制作者は次の説明を添えています。\n「{description}」\n" if description else "")
+            + f" カメラの方位は{yaw:g}度、仰角は{pitch:g}度です。正面を0度、右側面を90度、背面を180度とします。"
+            "図にはこの方向から見た姿だけを、遠近感を抑えて正投影に近い形で描いてください。"
+            "作画担当者は元の色、輪郭、部品の数、左右の向きを保ち、見えない部分だけを控えめに補ってください。"
+            "照明は色の偏りがないものとし、背景は白一色にしてください。四辺には余白を残してください。"
+            "文字、寸法線、床に落ちる影、新しい装飾は不要です。"
         )
     if not origin:
         prompt = prompt.replace(
@@ -185,7 +188,11 @@ def request(
     # sampling statistics that would add noise to an illustration request.
     question = None if kind in briefs.KINDS else (info.get("request") or {}).get("reason")
     if question and question not in prompt:
-        prompt += (" Pay special attention to " if en else " 特に確認したい点は ") + question
+        prompt += (
+            f" Pay special attention to {question}"
+            if en
+            else f" 制作者は次の点を確認したいと考えています。\n「{question}」"
+        )
     if depth_from is not None:
         ref = next(r for r in project.refs if r["id"] == depth_from)
         a, b, _ = angles(ref.get("view", "front"))
@@ -193,22 +200,25 @@ def request(
             f" Clarify depth relative to the source at yaw {a:g}°, elevation {b:g}°. "
             "Keep the same landmarks recognizable. Show thickness and front-to-back offsets."
             if en
-            else f" 方位{a:g}度・仰角{b:g}度の元絵からは読み取れない奥行きを確認したい。"
-            "元絵と同じ目印を見分けられるようにし、厚みと前後の位置関係を示す。"
+            else f" 制作者は、方位{a:g}度・仰角{b:g}度の元絵からは読み取れない奥行きを確認します。"
+            "作画担当者は元絵と同じ目印を残し、部品の厚みと前後の位置関係を示してください。"
         )
     if revision:
         prompt += (
             (
                 " Show one view only, even when the original sheet contains several panels."
                 if en
-                else " 原画が複数図でも、返答には指定方向の図だけを1つ描く。"
+                else " 原画に複数の図があっても、作画担当者は指定した方向の図だけを1つ描いてください。"
             )
             if kind not in briefs.KINDS
             else ""
         )
-        prompt += (" Correction for this attempt: " if en else " 今回、特に直したい点は ") + revision[
-            "feedback"
-        ]
+        feedback = revision["feedback"]
+        prompt += (
+            f" Correction for this attempt: {feedback}"
+            if en
+            else f" 制作者は次の修正を依頼しています。\n「{feedback}」"
+        )
     if focus_points is not None:
         prompt += focus
     return dict(
@@ -262,7 +272,7 @@ def _preflight(project, part, views, req, origin):
         reason = (
             f"Plan before mesh creation. Missing view for {label}."
             if en
-            else f"制作前の資料確認。{label}について未登録の視点です。"
+            else f"Astra は制作前に登録資料を調べました。「{label}」をこの方向から見た図はまだ登録されていません。"
         )
         req.append(request(project, part, kind, v, reason, rule.get("priority", 2), origin))
 
@@ -311,8 +321,8 @@ def _depth_plan(project, part, anchor, observed, candidates, stat, origin):
         f"The view axis is {angle:g}° from {anchor['id']}. A reversed view alone cannot show depth. "
         "Use a trusted second drawing with matching landmarks for measurement."
         if en
-        else f"基準図 {anchor['id']} と投影軸が{angle:g}度異なる向きです。正反対の図だけでは奥行きは決まりません。"
-        "実測には対応する目印のある信頼できる別の図が必要です。"
+        else f"Astra が提案する図の投影軸は、基準図 {anchor['id']} の投影軸と{angle:g}度の角度をなします。"
+        "制作者が奥行きを測るには、基準図と同じ目印を斜めや横から確認できる信頼性の高い図が必要です。正反対から見た図だけでは、奥行きは決まりません。"
     )
     return request(
         project,
@@ -492,11 +502,13 @@ def analyze(project, world=None, *, out=None, only=None, limit=None, samples=Non
         reason = (
             f"Visible samples {count}/{total}. This view may expose {gain} additional surface samples."
             if en
-            else f"候補視点から見える表面の{total}点中、登録資料の向きで確認できるのは{count}点。この角度ならさらに{gain}点が見込めます。"
+            else f"Astra が候補の視点から確認できた表面の{total}点のうち、登録資料の向きで見える点は{count}点です。Astra は、この図を追加するとさらに{gain}点が見えると推定しました。"
         )
         if kind == "isolated" and solo > new:
             reason += (
-                " Other parts obstruct this angle." if en else "組み立てた状態では他の部品が遮ります。"
+                " Other parts obstruct this angle."
+                if en
+                else "組み立てた状態では、ほかの部品が対象の一部を隠します。"
             )
         req.append(request(project, part, kind, view, reason, priority, origin, gain / total))
     req.sort(

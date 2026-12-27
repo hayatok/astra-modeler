@@ -60,7 +60,7 @@ def focus_text(part, points, english=False):
             + ", ".join(selected)
             + "."
         )
-    return " 左右は本人を基準とし、特に" + "、".join(selected) + "の位置と重なりが分かるように描く。"
+    return " 左右はキャラクター自身の左右です。作画を担当する方は、特に" + "、".join(selected) + "の位置と重なりが分かるように描いてください。"
 
 
 def directions(row, part):
@@ -104,7 +104,7 @@ def configure(row, parts):
         parts["face"].update(
             views=directions(row, "face"),
             priority=5,
-            description="目元、鼻先、唇、あごを確認できる角度の顔の拡大図。前髪で目を隠さず、耳とあごを入れる。表情と視線を変えない。",
+            description="顔の拡大図には耳とあごも含めてください。制作者は目元、鼻先、唇、あごの位置を確認します。前髪が目にかからないようにし、表情と視線は元の設定画に合わせてください。",
         )
         for key in ("eyes", "earrings"):
             if key in parts:
@@ -123,7 +123,7 @@ def configure(row, parts):
                 isolate=True,
                 priority=5,
                 views=directions(row, key),
-                description=f"本人の{label}だけを手首から5本の指先まで大きく描く。親指の向き、指の曲がり、爪の付く側を示す。左右を反転させず、手のポーズは設定画のまま。",
+                description=f"制作者はキャラクター自身の{label}を確認します。手首から5本の指先までを拡大し、親指の向き、指の曲がり、爪が付く側を示してください。左右と手のポーズは設定画に合わせてください。",
             )
 
 
@@ -285,7 +285,7 @@ def plan(world, cameras, row, pins, errors, out):
         reason = (
             f"{count} of {missing} unresolved points may be visible at least {angle:g}° from their marked axes. Use generated references for structure only."
             if project.data.get("language") == "en"
-            else f"奥行きの手掛かりが不足した{missing}点中、{count}点の周囲が元の投影軸から{angle:g}度以上離れた方向で見える見込みです。生成図は構造確認用です。"
+            else f"奥行きの手掛かりが足りない目印は{missing}点です。元の投影軸から{angle:g}度以上離れた方向なら、そのうち{count}点の周囲が見えると Astra は推定しました。制作者は追加図で構造を確認できます。"
         )
         eligible = {r["id"] for r in project.refs if requests._applicable(project, r, key)}
         item = requests.request(

@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,7 +20,10 @@ def run(package):
             assert not archive.testzip()
             archive.extractall(folder / "工具")
         (agent,) = (folder / "工具").rglob("agent.py")
-        example = agent.parent / "demo" / "character"
+        inputs = Path(tmp) / "資料"
+        shutil.copytree(Path(__file__).resolve().parents[2] / "examples/inputs", inputs)
+        assert not (agent.parent / "demo").exists()
+        example = inputs / "character"
         assert (agent.parent / "CHARACTER-ja.md").is_file()
         assert (agent.parent / "character" / "board.html").is_file()
         if "codex" in package.name:

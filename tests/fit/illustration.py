@@ -76,7 +76,7 @@ def run(image, points):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "sheet", type=Path, nargs="?", default=ROOT / "astra_modeler/demo/character/reference.png"
+        "sheet", type=Path, nargs="?", default=ROOT / "examples/inputs/character/reference.png"
     )
     parser.add_argument("points", type=Path, nargs="?", default=Path(__file__).with_suffix(".json"))
     args = parser.parse_args()

@@ -8,11 +8,12 @@ import hashlib
 import json
 import math
 import sys
+import zipfile
 from copy import deepcopy
 from types import SimpleNamespace
 
 from check_fit import viewer
-from package import DIST, EXT, ROOT, SKILL, VERSION, package
+from package import DIST, ROOT
 
 sys.path[:0] = [str(ROOT), str(ROOT / "tests/shape")]
 import ablation
@@ -34,6 +35,19 @@ from astra_modeler.spec import fingerprint
 from astra_modeler.studio import options
 
 RESULT = ROOT / "results/v8"
+VERSION = "0.8.0"
+EXT = DIST / f"astra_modeler-{VERSION}.zip"
+SKILL = DIST / f"astra-modeler-codex-{VERSION}.zip"
+
+
+def archived_source(path):
+    """Read the released source, even when the current UI has changed."""
+    if path.startswith("astra_modeler/"):
+        with zipfile.ZipFile(EXT) as z:
+            return z.read(path.removeprefix("astra_modeler/"))
+    if path in {"tests/shape/blender_checks.py", "tests/shape/reference.py", "tests/shape/native.py"}:
+        return (RESULT / "legacy" / (path.rsplit("/", 1)[1] + ".txt")).read_bytes()
+    return (ROOT / path).read_bytes()
 
 
 def read(key):
@@ -63,7 +77,10 @@ def check_method():
     } <= frozen["method"].keys()
     for path, signature in frozen["method"].items():
         assert path.startswith(("astra_modeler/", "tests/shape/", "docs/v8/"))
-        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == signature, path
+        assert hashlib.sha256(archived_source(path)).hexdigest() == signature, path
+        # Do not silently reuse these measurements if the fitting algorithm changes.
+        if path.startswith("astra_modeler/fit/"):
+            assert (ROOT / path).read_bytes() == archived_source(path), path
     print("Checked source comparison and frozen method")
 
 
@@ -71,7 +88,8 @@ def check_archive():
     validation = read("validation")
     assert validation["version"] == VERSION == "0.8.0"
     for target in (EXT, SKILL):
-        package(target, validate=True)
+        with zipfile.ZipFile(target) as z:
+            assert z.testzip() is None
         assert hashlib.sha256(target.read_bytes()).hexdigest() == validation["packages"][target.name]
     assert validation["human_ballots"] == 0
     assert validation["tests"] and all(n > 0 for n in validation["tests"].values())
@@ -83,13 +101,13 @@ def check_archive():
         ), version
     for path, sha in validation["sources"].items():
         assert path.startswith(("astra_modeler/", "tests/shape/", "docs/v8/"))
-        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha, path
+        assert hashlib.sha256(archived_source(path)).hexdigest() == sha, path
     print("Checked package versions and evidence sources")
 
 
 def check_fit_case(report, data, part):
     hashed(report)
-    row = analysis.read(ROOT / "astra_modeler/demo/character/courier.json")["character"][0]
+    row = analysis.read(ROOT / "examples/inputs/character/courier.json")["character"][0]
     assert report["part"] == part and report["solver"] == "shape" and report["stability_px"] == 1
     assert report["source"] == fingerprint(row) == data["source"]
     assert report["backend"]["name"] == "opencv"

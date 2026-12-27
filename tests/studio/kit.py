@@ -4,6 +4,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,7 +27,9 @@ def test(archive):
         (agent,) = tools.rglob("agent.py")
         hashes = {file: sha(file) for file in tools.rglob("*") if file.is_file()}
         home = agent.parent
-        assert (home / "demo/studio/lyra.json").is_file()
+        inputs = Path(temp) / "資料"
+        shutil.copytree(Path(__file__).resolve().parents[2] / "examples/inputs", inputs)
+        assert not (home / "demo").exists()
         assert (home / "STUDIO-ja.md").is_file() and (home / "DECISIONS-ja.md").is_file()
         env = {
             k: v
@@ -77,9 +80,15 @@ def test(archive):
         )
         assert study["checks"] == {"base": True, "plus": True}
         assert (root / "比較/index.html").is_file()
+        page = (root / "比較/index.html").read_text(encoding="utf-8")
+        payload = json.loads(page.split("const review=")[1].split(";\nconst get=")[0])
+        saved = json.loads((root / "比較/studio.json").read_text(encoding="utf-8"))
+        assert payload["ids"] == [c["id"] for c in saved["candidates"]]
+        assert payload["passed"] == [c["id"] for c in saved["candidates"] if c["passed"]]
+        assert 'id="identity" hidden' in page and "案名を確認" in page
         checks = json.loads((root / "比較/base/inspection.json").read_text(encoding="utf-8"))
         assert {v.get("pitch", 0) for v in checks["visibility"]} == {0, 35, 45}
-        plan = cli("judge", "比較", "--reference", home / "demo/character/reference.png", "-o", "計画")
+        plan = cli("judge", "比較", "--reference", inputs / "character/reference.png", "-o", "計画")
         assert plan["calls"] == 0 and plan["planned_calls"] == 4 and not plan["live"]
         cli("judge", "比較", "--expect", plan["plan_id"], "-o", "変更", reject=True)
         assert not (root / "変更").exists()

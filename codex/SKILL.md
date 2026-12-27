@@ -3,15 +3,15 @@ name: astra-modeler
 description: Use Astra Modeler for editable Blender meshes, character construction, camera-space normals and garment profiles, calibrated reference masks, optional OpenCV, original and supplemental drawings, request briefs, fit checks, cel materials, expressions, rigged pose tests, per-part rendering, aesthetic A/B reviews and saved-file verification. Use for Astra projects and Astra image briefs.
 ---
 
-# Astra Modeler 0.8.0
+# Astra Modeler 0.8.1
 
-Set AGENT to the absolute path of `scripts/astra_modeler/agent.py` next to this skill. The JSON recipes in the sibling `demo` directory and the illustrated workflow in `QUICKSTART.md` and `MANUAL-ja.md` use the same CLI. Use normal Python 3 with Blender 4.3+ on PATH or set BLENDER to its executable. The CLI runs a separate local Blender with automatic script execution disabled. The user's open session and unsaved state are separate.
+Set AGENT to the absolute path of `scripts/astra_modeler/agent.py` next to this skill. Read `scripts/astra_modeler/QUICKSTART.md` for the workflow. Use the user's inputs and the commands below to prepare a new project. Keep design files and working data outside the skill. Use normal Python 3 with Blender 4.3+ on PATH or set BLENDER to its executable. The CLI runs a separate local Blender with automatic script execution disabled. The user's open session and unsaved state are separate.
 
 Keep the source, references and previous results intact. Use trusted files, a new output directory for every call and a new .blend name outside that directory when saving. Parse stdout as JSON. Inspect the output images. CLI success alone does not imply the mesh passed its checks. Do not edit a user's real rig, shape keys or linked data destructively.
 
 ## Reference Fit
 
-Use `scripts/astra_modeler/FIT-ja.md` for a guide schema, sample pixels and the manual correction loop. Measure only accepted original or approved drawings. Keep the same crops, calibrated cameras and masks across trials. Use `fit-guide --project project.json --refs face -o editor` to prepare a local pixel selection page. The included hair and eye coordinates belong to the bundled courier figure. Build a guide for the user's own calibration. Keep independent checks under the report role.
+Use `scripts/astra_modeler/FIT-ja.md` for a guide schema, sample pixels and the manual correction loop. Measure only accepted original or approved drawings. Keep the same crops, calibrated cameras and masks across trials. Use `fit-guide --project project.json --refs face -o editor` to prepare a local pixel selection page. Build a guide for the user's own calibration. Keep independent checks under the report role.
 
 Run `python "$AGENT" fit --recipe character.json --project project.json --guide guide.json --suggest -o measurement`. The default backend uses Blender. For HSV, GrabCut or OpenCV distances, run the same CLI with a trusted external venv interpreter and `--backend opencv`. Never execute project-supplied code or install wheels into Blender. Fit proposals are bounded and limited to eyes and hair. When a small registration error could reverse a choice, add `--stability` with the OpenCV backend to require every one-pixel shift to pass in up to three required views. Treat counts as a sensitivity check, never a probability. Inspect the original pixels, masks, per-piece errors, exclusions, adverse angles and checks. Use `--corrections` for mask edits downloaded from the report.
 
@@ -37,17 +37,15 @@ For an occlusion visible only from above, compare the same locks with `--views f
 
 Only use actual user-provided feedback with `prefer study --ballot vote.json -o selected`. Read `profile profile.json` locally to see direction support and held-out agreement, never fill in votes on behalf of the user. Use --holdout to exclude a vote from selection and adaptation. Keep personal profiles out of the repository. For automatic iteration start with `refine --recipe recipe.json --parts hair --direction plus -o trial`. Without --live it only prepares separate studies, preserving the starting design. Use --live only if the image set, repeated calls, and cost ceiling are authorized. Inspect initial, retained and best, including rollbacks in timeline.json.
 
-After saving, run `verify Stage.blend --name Lyra --study study --id plus --require-pass -o reopened` with the actual name, comparison and ID. With no matching study, omit --study and --id. Run `verify Stage.blend --audit face turn details -o inspect` for cheeks and occlusion from 35° and 45° above, bare sculpt, underside, head sweep and close-ups. On a static rig include `--audit blink --expressions Bright Worried Serious Look.L Look.R` in a separate run. Use --frames on an animated stage. Inspect the images linked by inspect.md. Document defects by view and region, preserve approved landmarks, and repeat affected angles after a repair. Report what is still unverified. A saved-file check cannot certify aesthetic quality or downstream exports.
-
-The tuned, editable sample ships in `scripts/astra_modeler/demo/studio/lyra.json` with its sibling project.json. Use it as a worked example when requested.
+After saving, run `verify Stage.blend --name Character --study study --id plus --require-pass -o reopened` with the actual name, comparison and ID. With no matching study, omit --study and --id. Run `verify Stage.blend --audit face turn details -o inspect` for cheeks and occlusion from 35° and 45° above, bare sculpt, underside, head sweep and close-ups. On a static rig include `--audit blink --expressions Bright Worried Serious Look.L Look.R` in a separate run. Use --frames on an animated stage. Inspect the images linked by inspect.md. Document defects by view and region, preserve approved landmarks, and repeat affected angles after a repair. Report what is still unverified. A saved-file check cannot certify aesthetic quality or downstream exports.
 
 ## Surface fitting and presentation
 
-Read `scripts/astra_modeler/SURFACE-ja.md` for the calibration conventions and the examples in `demo/surface`. Use the raw drawings to judge likeness. Keep a baseline .blend and repeatable cameras before modifying the character.
+Read `scripts/astra_modeler/SURFACE-ja.md` for the calibration conventions. Use the raw drawings to judge likeness. Keep a baseline .blend and repeatable cameras before modifying the character.
 
 1. Inspect the input panels. When a missing drawing would change construction use `reference blueprint` with kind `normal` for one camera-space map, `normal_sheet` or `turnaround` for three views, `without_accessory` for an attachment, or `base_layer` for a fully clothed mannequin. Use project part IDs for isolated parts. See the reference workflow below for the handoff. Never silently substitute generated references for originals.
 2. Review the actual returned files. Keep a generated drawing pending until reviewed. To use an accepted supporting drawing in a study, set `allow_generated: true` separately for each intended panel. Keep raw source panels for anchors and independent checks. Never score a normal image as a silhouette reference. Normal images encode right, up and toward the camera in RGB. Inspect sign, seams, occlusions and view alignment.
-3. Copy an appropriate guide into the project. Measure each crop, center axis, vertical origin, pixel scale, face rows and requested heights for this design. The bundled values belong to Lyra. If the report blocks a scan, check occlusion flags and the returned reference queue. Prefer an isolated component over bridging a missing region. Counts for pleats and the choice of parts require review.
+3. Create a guide for the selected view and part in the user's project. Measure each crop, center axis, vertical origin, pixel scale, face rows and requested heights for this design. If the report blocks a scan, check occlusion flags and the returned reference queue. Prefer an isolated component over bridging a missing region. Counts for pleats and the choice of parts require review.
 4. Inspect the scan, confidence and normal panels, warnings, profile CSV and proposed checks. Proceed only when proposed and justified. From empty, build the recipe into a new file. For an existing Astra character preview the variants and choose with --require-pass. Keep project.json from the study for the proposed checks and retain the source reference project separately. Compare shape under fixed lighting before evaluating stylization. Report declines as well as gains.
 5. Use `finish` to create a separate presentation scene. Use --rig for posing a complete figure or --motion for the keyed greeting. Check the face, wrist and garment at several frames and the loop seam. Studio and cel cameras are presentation aids. A normal fit measures agreement with the input. Preserve unseen viewpoints for validation when available.
 
@@ -56,12 +54,12 @@ python "$AGENT" reference blueprint --project originals.json --kind normal_sheet
 python "$AGENT" surface Start.blend --project reviewed.json --guide aligned.json -o study
 python "$AGENT" variants Start.blend --project study/project.json --recipe study/variants.json -o options
 python "$AGENT" choose Start.blend --source options --id surface --require-pass --save Fitted.blend -o check
-python "$AGENT" finish Fitted.blend --name Lyra --style cel --motion --shots portrait turn --save Stage.blend -o shots
+python "$AGENT" finish Fitted.blend --name Character --style cel --motion --shots portrait turn --save Stage.blend -o shots
 ~~~
 
 ## Character work
 
-Read `scripts/astra_modeler/CHARACTER-ja.md` for the controls and examples. Character recipes create static clothed figures or components. First inspect the source and decide which components fit the design. Use generic modeling tools for forms outside the supported family. The courier sample is a demonstration. Preserve the user's design, proportions and palette.
+Read `scripts/astra_modeler/CHARACTER-ja.md` for the controls and examples. Character recipes create static clothed figures or components. First inspect the source and decide which components fit the design. Use generic modeling tools for forms outside the supported family. Preserve the user's design, proportions and palette.
 
 1. From empty, use `character --part figure` or choose portrait, head, face, hair, lock, hand, hands, skirt or sleeve. Generate a draft recipe at low cost. For a saved character use `character input.blend --name Name` to recover its recipe, project, variants and construction pins. Check that the pins still match the mesh. For arbitrary imports use the general checks and steps below.
 2. Set a descriptive name. Edit the saved JSON in the project workspace. Start at the large forms. Use local profiles to reshape related parts together, then hair path controls, hand poses and expression. Build under a new name for changes to the part list, assembly placement, detail or color scheme. Keep the original recipe and scene.
@@ -70,19 +68,19 @@ Read `scripts/astra_modeler/CHARACTER-ja.md` for the controls and examples. Char
 5. Inspect the proposed checks. If a recipe was proposed, preview its variants with the corresponding checks. Compare the face at multiple angles, eyes behind bangs, nails and fingers, cuffs, and garment layers. Confirm a candidate only after inspection. Re-export the saved recipe and re-evaluate it using its updated checks. Verify edited geometry, materials and the silhouette in additional views. Report marked-point errors separately from independent quality evidence.
 
 ~~~bash
-python "$AGENT" character --part figure --name Lyra --quality studio -o starter
+python "$AGENT" character --part figure --name Character --quality studio -o starter
 python "$AGENT" build --recipe starter/recipe.json --project starter/project.json --require-pass --save base.blend -o initial
 python "$AGENT" trace base.blend --project drawing-project.json -o board
 python "$AGENT" trace base.blend --project drawing-project.json --guide marked.json --suggest-views -o fit
 python "$AGENT" variants base.blend --project fit/project.json --recipe fit/variants.json -o trial
 python "$AGENT" choose base.blend --source trial --id traced --require-pass --save approved.blend -o adopted
-python "$AGENT" character approved.blend --name Lyra -o saved
+python "$AGENT" character approved.blend --name Character -o saved
 python "$AGENT" diagnose approved.blend --project saved/project.json --checks-only -o verify
 ~~~
 
 For missing character views inspect the advice in fit/trace.json. Check the listed original views first and mark the same points only where visible. Then consider the entries in fit/requests.json. Each gives one part, an angle, a local mesh preview and focus_points. Use the original drawing-project.json with reference pack or reference add. The generated fit/project.json contains shape checks. Keep the face, hand_l and hand_r groups from the character project. Use reference analyze for clothing, hair, accessories or a custom part. The section on reference requests below covers the handoff.
 
-For the included demonstration set drawing-project.json and marked.json to the absolute paths of `demo/character/project.json` and `demo/character/drawing.json` next to agent.py. The kit includes a separate art-directed example in `courier.json`. The equivalent update in `tailor.json` branches from the untouched base and uses the candidate ID `tailored`.
+Use the user's calibrated project for `drawing-project.json` and their marked guide for `marked.json`. Choose an ID that the generated comparison actually offers.
 
 Use `pairs` to test actual sides of a plane, `mounts` to check one support per detail and an optional per-support quota, `layers` for radial slices and `assembly` for groups of triangle islands in contact. Inspect inconclusive tests and sample gaps. These tests cannot prove printability. For existing meshes, `sculpt` uses fixed and moving handles, `profile` reshapes sections, `reflect` mirrors selected meshes and `seat` moves them within an explicit distance bound. A character update preserves untouched parts and refuses to regenerate edited data. Preserve manual edits in their own file.
 

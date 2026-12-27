@@ -40,7 +40,7 @@ from astra_modeler.surface.rig import _quantize
 from astra_modeler.surface.skeleton import Skeleton
 from astra_modeler.variants import choose, preview, signature
 
-DEMO = Path(study.__file__).resolve().parents[1] / "demo" / "surface"
+DEMO = Path(__file__).resolve().parents[2] / "examples/inputs/surface"
 
 
 class Temp(unittest.TestCase):

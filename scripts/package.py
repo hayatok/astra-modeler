@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import os
+import re
 import stat
 import tempfile
 import tomllib
@@ -16,15 +17,52 @@ DIST = ROOT / "dist"
 VERSION = tomllib.loads((SOURCE / "blender_manifest.toml").read_text(encoding="utf-8"))["version"]
 EXT = DIST / f"astra_modeler-{VERSION}.zip"
 SKILL = DIST / f"astra-modeler-codex-{VERSION}.zip"
-ALLOWED = {".py", ".md", ".png", ".json", ".toml", ".html"}
+MANIFEST = "blender_manifest.toml"
+# Both ZIPs contain source, documentation and HTML templates only. Keep references,
+# model data and comparison fixtures outside the runtime, even in source checkouts.
+FORMATS = {".py", ".md", ".html"}
+SPECIAL = {"LICENSE"}
+EXCLUDED = {"demo", "examples", "fixtures", "tests", "results", "benchmarks", "models"}
+BINARY_URI = re.compile(rb"data:[^\s,]{0,120};base64,[a-zA-Z0-9+/]{64,}", re.IGNORECASE)
+
+
+def runtime_files():
+    manifest = tomllib.loads((SOURCE / MANIFEST).read_text(encoding="utf-8"))
+    names = manifest.get("build", {}).get("paths", [])
+    if not names or sorted(set(names)) != names:
+        raise ValueError("The runtime list must be nonempty, unique and sorted")
+    for name in names:
+        path = Path(name)
+        if (
+            not name
+            or path.is_absolute()
+            or path.as_posix() != name
+            or "\\" in name
+            or any(p.startswith(".") or p.lower() in EXCLUDED for p in path.parts)
+            or (name not in SPECIAL and path.suffix not in FORMATS)
+        ):
+            raise ValueError("Invalid runtime source: " + name)
+    return {*names, MANIFEST}
+
+
+def check_text(path):
+    data = path.read_bytes()
+    data.decode("utf-8")
+    if b"\0" in data or b"/workspace/" in data or b"-----BEGIN PRIVATE KEY" in data:
+        raise ValueError("Binary, local path or private key in " + path.name)
+    if BINARY_URI.search(data):
+        raise ValueError("An embedded asset is not allowed in " + path.name)
+    return data
 
 
 def sources(codex):
     prefix = "astra-modeler/scripts/astra_modeler/" if codex else ""
+    pending = runtime_files()
     if codex:
         guide = ROOT / "codex/SKILL.md"
         if guide.is_symlink() or "# Astra Modeler " + VERSION not in guide.read_text(encoding="utf-8"):
             raise ValueError("Unexpected skill version")
+        check_text(guide)
         yield "astra-modeler/SKILL.md", guide
     # The archive order is independent of case folding by the host OS.
     for path in sorted(SOURCE.rglob("*"), key=lambda p: p.relative_to(SOURCE).as_posix()):
@@ -35,9 +73,14 @@ def sources(codex):
             raise ValueError("Refusing linked content: " + str(relative))
         if not path.is_file() or path.suffix in {".pyc", ".pyo"}:
             continue
-        if path.suffix not in ALLOWED and path.name != "LICENSE":
-            raise ValueError("Unexpected file: " + str(relative))
-        yield prefix + relative.as_posix(), path
+        name = relative.as_posix()
+        if name not in pending:
+            raise ValueError("Unexpected file: " + name)
+        check_text(path)
+        pending.remove(name)
+        yield prefix + name, path
+    if pending:
+        raise ValueError("Missing runtime files: " + ", ".join(sorted(pending)))
 
 
 def check(path, files):
@@ -58,11 +101,7 @@ def package(target, validate=False):
             tmp = Path(temp) / target.name
             with zipfile.ZipFile(tmp, "w") as archive:
                 for name, path in files.items():
-                    data = path.read_bytes()
-                    if path.suffix != ".png" and (
-                        b"/workspace/" in data or b"-----BEGIN PRIVATE KEY" in data
-                    ):
-                        raise ValueError("Local path or key in package member " + name)
+                    data = check_text(path)
                     item = zipfile.ZipInfo(name, (2020, 1, 1, 0, 0, 0))
                     item.create_system = 3
                     item.external_attr = (stat.S_IFREG | 0o644) << 16

@@ -4,6 +4,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,7 +29,10 @@ def test(path):
             z.extractall(package)
         cli = next(package.rglob("agent.py"))
         src = cli.parent
-        demo = src / "demo"
+        inputs = Path(tmp) / "資料"
+        shutil.copytree(Path(__file__).resolve().parents[2] / "examples/inputs", inputs)
+        assert not (src / "demo").exists()
+        demo = inputs
         recipe = demo / "character/courier.json"
         project = demo / "character/project.json"
         guide = demo / "fit/hair.json"

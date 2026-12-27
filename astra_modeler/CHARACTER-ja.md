@@ -1,235 +1,219 @@
-# Astra Modeler 0.6.0　キャラクター造形
+# Astra Character で原型を作り、設定画の目印を合わせる
 
-設定画から静止フィギュアを作るときに、形を作る工程、絵と照合する工程、修正の確認を分けて進められます。絵の読み取りと採用する案の判断は人や Codex が担当します。出力は通常の Blender メッシュ、マテリアル、頂点カラー、コレクションです。
+Astra Character は、制作者が指定した寸法、配色、髪や衣装の形を基にメッシュを作ります。Astra はその作成条件を「レシピ」として保存します。制作者は元のレシピを使って、後から一部の形を調整できます。
 
-同梱の「星の配達人」は ImageGen で作った成人のオリジナルキャラクターの設定画を使用しています。モデルはスクリプトで造形し、目や髪、リボン、指を個別の立体として作っています。このひな型は衣装を着せた静止像です。衣装の下に全身の素体はありません。[Astra Surface](SURFACE-ja.md) で別のシーンにリグと表情用シェイプキーを追加できます。UV 展開と布の動力学は含みません。
+この手順書では、制作者が原型を作り、設定画の目や指先に目印を置き、調整案を比べる順に説明します。目や前髪の**輪郭全体**を合わせたい場合は、原型を作った後に [Reference Fit の手順](FIT-ja.md) へ進めます。
 
-## 1　まず初稿を開く
+この手順書では、Blender の日本語表示に合わせて操作名を示します。英語表示を使う方は、末尾の対応表で項目名を確認できます。
 
-Blender 4.3 以降のオブジェクトモードで、3D ビューの **N → Astra → Astra Character** を開きます。新しい空のシーンで **Create Lyra sample** を押すと、全身の初稿を原点に作ります。出力先は Astra の **Output** に設定します。未保存のシーンで既定のまま使うとレポートが一時フォルダに入ります。
+## 1　作る範囲を選ぶ
 
-- **Select** でモデルを選び、テンキーのピリオドで全身に寄れます。**Solid • Vertex colors** を押すと目、髪、頬の塗り分けを表示します。最終確認には照明を置き、レンダーを使ってください。
-- **Check** でその構成に応じた検査を実行します。**Require character checks** を有効にして作成・変更すると、失敗や判定保留の際にシーンを戻します。
-- **Load selected** で選んだ部品から親の設定を読み込みます。調整後は **Apply changed controls** を押します。別の候補を採用した場合もいったん読み込み直します。
-- **Export saved recipe** で作成条件、検査、変更案、設計上の点を新しいフォルダに保存します。書き出すのは構築時の情報です。手で編集した頂点やマテリアルも残すには別名で .blend を保存してください。
-- **New** は新規作成の画面に戻ります。元の形は残ります。ひな型、密度、原点、配色、部品構成を変更したいときは新しい名前で作ります。
+制作者は Blender のオブジェクトモードで 3D ビューポートの **N → Astra → Astra Character** を開き、**「名前」** に未使用の名前、**「作る部位」** に作る範囲を指定します。名前には文字、数字、下線、ハイフンを使えます。長さの上限は22文字かつ UTF-8 で25バイトです。
 
-### 初稿から試せる二つの例
+| **「作る部位」** の選択肢 | Astra が作るもの | 原点の位置 |
+|---|---|---|
+| **「頭部」**、**「顔」**、**「髪」** | 頭部、顔だけ、髪だけのいずれか | 顔の基準点 |
+| **「上半身」** | 頭部と上半身の衣装 | 顔の基準点 |
+| **「全身」** | 靴から頭髪までの全身 | 靴底の近く。倍率1で顔の基準点は Z=8.9、全高は約10単位です。 |
+| **「片手」**、**「両手」** | 片手または両手 | 手首。両手の場合は中央から左右へ0.41単位ずつ離れます。 |
+| **「毛束」** | 曲線に沿う毛束 | 毛束の経路を置く基準点 |
+| **「スカート」** | 折り目、裏地、裾飾りを持つスカート | ウエスト |
+| **「袖」** | 肩から袖口までの袖 | 袖の経路を置く基準点 |
 
-| やりたいこと | 初稿での操作 |
+1. 制作者は **「精細さ」** の欄で、軽い試作には **「下描き」**、細部を確認する場合には **「スタジオ」** を選びます。制作者は **「配色」** で全体の色を、**「倍率」** で全体の大きさを指定します。**「3Dカーソルの位置に作る」** がオンなら、Astra は3Dカーソルの位置に原点を置きます。
+2. 制作者が **「原型を作る」** を押すと、Astra は選んだ部品を作ります。**「形状検査の合格を必須にする」** がオンなら、検査が失敗または判定保留になったときに Astra がシーンを元に戻します。
+3. 制作者が **「原型を選択」** を押し、テンキーのピリオドを押すと、Blender が作った形を画面に収めます。**「ソリッドで頂点カラーを表示」** で虹彩、髪、頬などの色を表示できます。
+4. 制作者は原型を `.blend` に保存します。さらに **「保存済みのレシピを書き出す」** を押すと、Astra がレシピ、検査条件、候補、目印を **「ファイル」** のフォルダーに書き出します。手で編集した頂点やマテリアルを残すには `.blend` が必要です。
+
+## 2　原型の一部を調整する
+
+| 制作者の目的 | 操作 | Astra が変更する範囲 |
+|---|---|---|
+| 以前作った原型を編集する | 制作者が部品を1つ選び、**「選択した原型を読み込む」** を押します。 | Astra は所属する原型の設定を読み込みます。この時点では形を変えません。 |
+| 目の開きや前髪の長さを変える | 制作者が **「目の開き」** や **「前髪の長さ」** を調整し、**「変更した項目を反映」** を押します。 | Astra は変更した値を保存済みの条件に反映し、影響を受けるメッシュを更新します。 |
+| 変更箇所を調べる | 制作者が **「形状を検査」** を押します。 | Astra は原型の構成に合う検査を行い、結果を保存します。 |
+| 別の構成、密度、配色を試す | 制作者が **「新規作成」** を押し、別の名前で原型を作ります。 | 以前の原型はシーンに残ります。 |
+
+Astra は変更対象に手編集、共有メッシュ、モディファイア、シェイプキー、頂点グループ、親子関係などを検出すると、対象の再構築を中止する場合があります。制作者は元ファイルを残し、必要なら書き出したレシピで別の原型を作ります。候補を採用した後にスライダーを使うときは、制作者が **「選択した原型を読み込む」** で最新の値を読み直します。
+
+## 3　顔や指先の位置を絵の上で指定する
+
+制作者は [Reference Fit の第4節](FIT-ja.md) を参考に、画像と正投影の条件をプロジェクトに登録します。目印による調整には、中心と倍率を指定した図、または複数の対応点で位置を合わせた図を使えます。Astra が利用するのは計測を認めた原画と承認済みの資料です。自動で外接枠だけを合わせた図や生成補助図は、目印の計算から外れます。
+
+| 順番 | 制作者の操作 | Astra またはブラウザーの処理 |
+|---|---|---|
+| 1 | 原型を読み込んだ状態で **「設定画の目印に合わせる」** を開き、**「資料JSON」** にプロジェクトを指定して **「目印の入力画面を書き出す」** を押します。 | Astra が設定画と現在の目印の位置を `board.html` に保存します。 |
+| 2 | **「ファイル」** にある `board.html` をブラウザーで開き、図、部位、点の順に選びます。目や指先など、絵で見える位置をクリックします。 | ブラウザーが指定した目標位置を表示します。隠れた指や目印は空欄のままで構いません。 |
+| 3 | ドラッグで絵を移動し、クリックし直して目印の位置を直します。次に **目印の JSON を保存** を押します。 | ブラウザーが図の ID、点の名前、目標座標を JSON に書き出します。 |
+| 4 | Blender に戻り、**「目印JSON」** に保存したファイルを指定して **「目印に合わせる」** を押します。 | Astra が原型と目標の位置を比べ、変更案があれば新しい `board.html` に提案位置も重ねます。 |
+| 5 | **「形状の操作と候補の比較 → 候補を比較」** を実行し、**Astra Studio** から比較画像を開きます。 | Astra が原型と候補を描画します。変更案がないときは `trace.json` の `proposed` が `false` になり、`variants.json` は生成されません。 |
+| 6 | 制作者が顔の左右、斜めからの見え方、手の甲と手のひら、指の重なりを確かめます。採用する場合は **「3D画面に戻る」** で戻り、候補 **traced** を選んで **「確認した案を反映」** を押します。 | Astra が選択した変更を原型に反映します。制作者は変更後のファイルを別名で保存します。 |
+
+目印の位置は、切り抜いた画像の左上を原点として右向きに x、下向きに y を数えた画素座標です。正面から見た画面では、ワールド座標の +X が右、+Z が上です。**L と R はキャラクター自身の左右**を表します。縮小したスクリーンショット上の位置と元画像の画素座標は異なります。
+
+### 絵が複数ある場合
+
+制作者が **「不足する角度の資料を提案」** をオンにして **「目印に合わせる」** を実行すると、Astra は指定した顔や左右の手について、奥行きを確かめる別の角度を探します。
+
+1. 制作者は `board.html` の **別角度の確認と追加図の候補** を開きます。Astra が既存の図を示した場合、制作者はその図でも同じ点が見えるかを確認し、見える位置だけに目印を追加します。
+2. 現在の図だけで位置が決まらない場合、Astra は別角度の見本と依頼文を作ります。見本は提案中のメッシュを描いた画像です。制作者は見本と原画の違いを確認します。
+3. 制作者は **「追加資料の依頼」** で依頼文をコピーするか、**「元の画像を含むZIPを作成」** で資料一式を保存できます。Astra が作る ZIP は原画ファイル全体を含みます。外部への送信は、制作者が共有範囲を確認した後に行う別の作業です。
+
+Astra は既存の投影軸から30度以上離れ、目印の近くの面が見える角度を優先します。正面と真後ろの図は投影軸が同じなので、2枚がそろっても奥行きが決まりません。髪や衣装などの資料を探すときは、制作者が **「追加資料の依頼 → 立体を解析」** を使います。
+
+## 4　目印の誤差と形状検査を読む
+
+| 記録する項目 | Astra が調べること | 制作者が次に行う確認 |
+|---|---|---|
+| `before_rms_px`、`after_rms_px` | 指定した点と絵の目標との距離を、変更前後で二乗平均平方根にまとめます。 | `worsened` が示す悪化点の数、指定しなかった場所、背面の形を個別に見ます。 |
+| `errors.geometry` | `depth_ambiguous` は奥行きが一意に決まらない状態、`unstable_angles` は角度差が小さい状態、`multi_view` は方向の条件を満たす状態を表します。 | 位置を決めたい点が別の方向からも見えるかを確かめます。 |
+| `conflicts` | 2つの視線の最短距離が両方の許容幅の合計を超える点を記録します。各図の既定の許容幅は4画素です。 | 同じ部位を指定したか、カメラやポーズが一致しているかを確認します。 |
+| `pairs` | 指定平面の両側の個数と、許容幅を指定した場合は反転した外接枠中心の対応を調べます。 | 形状全体の左右差は画像で確かめます。 |
+| `mounts` | 爪などの各部品が1つの支持部品に接しているか、指定した数だけ付いているかを調べます。 | 爪の向きと指の対応を確かめます。 |
+| `layers` | 指定断面で内側と外側の面の順序を調べます。 | サンプル間の食い込みは `apart` や別の断面で確かめます。 |
+| `assembly` | 共有頂点や三角形の交差でつながるグループ数を調べます。 | 強度、印刷の適否、実際に一体化したかは別に確認します。 |
+
+`trace.json` の `advice` では、`review` が既存の図で確認できる点、`unresolved` が未解決の点、`visible` が追加図で見えると推定した点です。検査上限や情報不足で Astra が結果を保留した場合、制作者は該当箇所を確認してから条件を変更します。
+
+
+## 5　手、髪、衣装を調整する
+
+### 手と指先
+
+制作者は片手なら `hand.side` で `L` または `R` を選びます。両手や全身なら、`hands` の共通値に加えて `L`、`R` に左右別の値を指定できます。Astra は手のひらと指の間で頂点を共有し、爪は指先に沿う別のメッシュとして作ります。
+
+| 調整項目 | 制作者が指定できる値 |
 |---|---|
-| 顔と両手を絵に合わせる | **Match drawing → Fit marked points** を押すと、同梱の 29 点を使って提案を作ります。続いて **Shapes, links and candidates → Preview variants** を実行。候補名は **traced** です |
-| 髪、衣装、ブーツも調整する | 初稿を開いた直後に **Shapes, links and candidates → Preview variants** を実行します。候補名は **tailored** です |
+| `pose`、`curl` | 姿勢は `relaxed`、`open`、`point`、`grace`、`cup` です。**「個別に調整」** では、親指から小指まで順に0～1で曲げ量を指定できます。両方を指定すると Astra は `curl` を優先し、更新時に `pose` だけを変えるとその姿勢に戻します。 |
+| `spread`、`opposition`、`turn` | 指の開きは0.19～1.5、親指の対立は0～1、手首の回転は XYZ の度数です。 |
+| `size`、`nails`、`nail_size` | 手の大きさは0.78～1.22、爪の有無は真偽値、爪の大きさは0.66～1.12です。 |
+| `wrist`（全身） | 組み立て座標の X は1.05～1.62、Y は−0.42～0.44、Z は5.42～5.98です。両手とも X は正で指定します。Astra が右手側の値を反転し、袖口を手首に合わせます。 |
 
-比較は **Astra Studio → Compare candidates** で表示します。**Return to 3D** で戻り、選んだ案を **Apply verified choice** で採用します。これらの例は同じ初稿から分岐します。別の例を試すときは元の初稿に戻してください。プレビュー後にメッシュや作成条件を変更したら再計算してください。
+`fingertips` で制作者が指定する目標は実際のワールド座標です。例えば、次のガイドでは左手の人差し指と中指の X、Z だけを指定します。`null` は奥行きを拘束しない指定です。
 
-## 2　Codex とコマンドラインで使う
+~~~json
+{"L":{"Index":[1.36,null,5.10],"Middle":[1.44,null,4.96]},"rotation_limit":30}
+~~~
 
-拡張 ZIP を別途展開し、agent.py のあるフォルダで実行します。スキル版では scripts/astra_modeler です。通常の Python から Blender を別プロセスで呼びます。実行ファイルを PATH または環境変数 BLENDER で指定します。CLI は起動中の Blender の未保存データを参照しません。各コマンドには新しい出力フォルダと未使用の保存名を指定します。
+制作者は `Thumb`、`Index`、`Middle`、`Ring`、`Little` を選択できます。全身の手首にも目標を置く場合は、制作者が `wrist_limit` に可動幅を指定して `Wrist` を追加します。`rotation_limit` は各軸の回転差、`resize` は倍率調整の許可、`size_limit` は倍率の変化幅です。Astra は `fit.json` の `before_rms` と `after_rms` に、指定した指先の座標成分ごとの誤差の二乗平均平方根を記録します。手首と未指定の軸は集計から外れます。
+
+### 顔、髪、衣装のレシピ
+
+制作者は書き出した `recipe.json` の `character` 配列から対象を選びます。新規作成時は `name`、`part`、`quality` を明記すると、画面とコマンドで同じ構成を選べます。コマンド `character` の既定は全身、JSON で `part` を省略した場合の既定は頭部です。
+
+| 項目 | Astra が扱う設定 |
+|---|---|
+| 配置と色 | `origin` は原点、`rotate` は XYZ の度数、`scale` は0.01～100の一様倍率です。`style` は `courier`、`dawn`、`frost` です。制作者は `palette` に `{"hair":"#40315C","jacket":"294C53"}` のような6桁の sRGB 値を指定できます。頂点色の属性名は `Astra.tint` です。 |
+| `face` | 顔の幅 `width`、あご `jaw`、鼻 `nose`、目の大きさ `eyes`、間隔 `spacing`、開き `openness`、傾き `tilt`、目と口の高さ `eye_height` と `mouth_height`、唇の幅 `lip`、眉 `brow`、笑み `smile`、頬 `blush`、視線 `gaze`、耳飾り `earrings` に対応します。視線は `[横, 縦]` の各値、眉と笑みはそれぞれ−1～1です。`look` は `star` と `clear` から選べます。 |
+| `hair` | `style` は `long` または `bob` です。`length` の範囲は前者が1.45～4.4、後者が0.54～1.38です。制作者は `wave`、`width`、`part`、`bangs`、`sweep`、`shine`、`tuft`、`stars` を調整し、`guides` に毛束を追加できます。 |
+| `outfit` | `head_turn` は `[上下, 傾き, 左右]` の度数です。絶対値の上限は順に17、15、32です。Astra は首と長い毛束に回転を段階的に反映します。`bow` がリボンの有無、`bow_scale` が倍率、`bag` が全身のポーチを指定します。 |
+| `lock` | `path` の各点は `[x,y,z,半幅]` で、制作者は2～128点を指定します。端の半幅が0なら毛先が細くなります。`grooves` は1～16、`twist` は1個の度数または通過点ごとの度数です。 |
+| `skirt` | 折り方 `style` は `knife`、`box`、`soft` で、折り数 `folds` は6～36です。長さ `length`、ウエスト `waist`、裾 `hem`、奥行き `depth`、折り目 `pleat`、ひねり `twist`、うねり `lift`、裏地 `lining`、隙間 `clearance`、縁取り `trim`、レース `lace` を指定できます。 |
+| `sleeve` | `style` は `bishop` と `fitted` です。制作者は `puff`、`gathers`、`radius`、`twist` を調整できます。単体の袖の `path` は `[x,y,z]` の2～40点です。 |
+
+毛束と袖では、制作者が開いたポリ曲線またはベジェ曲線をアクティブにして **「選択中のカーブを使う」** を選べます。`outfit.drape` が有効なとき、Astra は断面変形と首の回転を適用した後に、主な巻き毛を衣装の表面に沿わせます。`hair_gap` は奥行き方向の目安（0.005～0.15）です。制作者は `hair_clear` の結果と複数の方向からの画像を使って食い込みを確認します。
+
+### 更新と局所的な補修
+
+制作者が既存の `name` と `"update":true` を指定すると、Astra は指定した項目を保存済みの設定に重ねます。例えば次の入力は全身の原型で表情と左手の姿勢を更新します。
+
+~~~json
+{"character":[{"name":"Character","update":true,"face":{"smile":0.2},"hands":{"L":{"pose":"grace"}}}]}
+~~~
+
+Astra は `character`、`shapes`、`steps` の順に処理します。制作者は必要な範囲に応じて次の方法を使い分けます。
+
+| 目的 | 設定と注意点 |
+|---|---|
+| 複数の部品を同じ断面で変形する | 制作者は `character` の `profiles` に名前の接頭辞を除いた `match` と、`[元の高さ, 幅倍率, 奥行き倍率, 横移動, 奥行き移動, 新しい高さ]` の `rows` を指定します。座標は組み立てのローカル座標で、高さは新旧とも昇順です。`bilateral` は左右に分かれた部品に使います。更新時に配列全体が置き換わるので、制作者は必要な既存行も残します。 |
+| 点の周囲を滑らかに動かす | `steps` の `sculpt` では、制作者が各点に `to`、`move`、`fixed` のいずれかを指定します。`mirror` は `x`、`y`、`z` の1軸で、入力は片側だけです。`limit` は最大移動量、`stretch` は辺長変化の上限です。 |
+| 指定メッシュに断面変形をかける | `steps` の `profile` と `sculpt` はワールド座標で動きます。制作者は連動させる部品を `links` や `followers` で指定できます。 |
+| 向きや接触を直す | `reflect` は軸または法線で定めた平面で反転して面の向きを直します。`seat` は離れた部品を支持面へ近づけ、すでに接触している部品を維持します。最大距離には食い込み量も入ります。制作者は両操作の対象を明示します。 |
+
+## 6　コマンドで原型と候補を別々に保存する
+
+制作者は `agent.py` があるフォルダーで、各コマンドに未使用の出力名を指定します。起動中の Blender に未保存の変更がある場合、制作者は先に必要な変更を保存します。
 
 ~~~bash
-python agent.py character --part figure --name Lyra --quality studio -o starter
+python agent.py character --part figure --name Character --quality studio -o starter
 python agent.py build --recipe starter/recipe.json --project starter/project.json --require-pass --save start.blend -o base
-python agent.py trace start.blend --project demo/character/project.json -o board
-python agent.py trace start.blend --project demo/character/project.json --guide demo/character/drawing.json --suggest-views -o fit
+~~~
+
+次に制作者は `starter/project.json` の部品と検査を保ちながら、設定画と投影条件を追加した `project.json` を用意します。次のコマンドが作る `board/board.html` で、制作者は第3節の目印を登録し、`marks.json` に保存します。
+
+~~~bash
+python agent.py trace start.blend --name Character --project project.json -o board
+python agent.py trace start.blend --name Character --project project.json --guide marks.json --suggest-views -o fit
+~~~
+
+`fit/variants.json` ができた場合、制作者は次の最初のコマンドで候補を描画し、`preview/variants.png` と検査結果を確認します。制作者が `traced` を採用すると決めた場合だけ、2行目以降のコマンドで別名のファイルを保存して再検査します。
+
+~~~bash
 python agent.py variants start.blend --project fit/project.json --recipe fit/variants.json -o preview
 python agent.py choose start.blend --source preview --id traced --require-pass --save fitted.blend -o accept
-python agent.py character fitted.blend --name Lyra -o saved
+python agent.py character fitted.blend --name Character -o saved
 python agent.py diagnose fitted.blend --project saved/project.json --checks-only -o verify
 ~~~
 
-board/board.html には原画と初稿の投影位置が入ります。fit/board.html は変更後の位置も重ねます。preview/variants.png には Blender の形状から得た比較画像が入ります。saved/pins.json の positions はワールド座標、owners は対応するメッシュ名です。
+`--require-pass` は指定プロジェクトの全検査が `pass` のときだけ保存を許可します。`saved/pins.json` の `positions` がワールド座標、`owners` が対応するメッシュ名です。制作者が頭の向き、全体の配置、衣装の長さを変えた場合は、新しい `project.json` に必要な参照図や独自検査を引き継ぎます。
 
-調整済みの作例を直接作るには次を実行します。これは人やエージェントが調整した設定を含みます。自動適合だけの例は上の fitted.blend です。
+### 目印を直接記述する場合
 
-~~~bash
-python agent.py build --project demo/character/project.json --recipe demo/character/courier.json --require-pass --save lyra.blend -o build-lyra
-python agent.py align lyra.blend --project demo/character/project.json -o alignment
-python agent.py reference analyze lyra.blend --project demo/character/project.json -o requests
-~~~
+`marks` の最初のキーは図の ID、次のキーは `trace.json` の `views` に記録された点の名前です。制作者は作成画面が出力した `stamp` を保持します。作成条件、画像、カメラ、対象 ID が変わると Astra は古い指定を拒否します。`--ids` を使う場合も同じ図を指定します。
 
-## 3　絵の上で目印を指定する
+- 顔の目印には `Face.Chin`、`Face.JawL`、`Face.JawR`、`Face.Nose`、`Face.Lip`、`Face.SmileL`、`Face.SmileR` が使えます。左右の目には `Face.L.Eye` または `Face.R.Eye` の下にある `Inner`、`Outer`、`Iris`、`Brow`、`Upper`、`Lower` を使います。
+- 手の目印には `Hand.L.Index.Tip` などの各指先、全身では `Hand.L.Wrist` などの手首が使えます。`trace` の手首の可動幅は各軸で既定0.19です。固定する場合は、制作者が `wrist_limit` を0にして `Wrist` の指定を外します。
+- 制作者は `face.adjust` で `eyes`、`openness`、`eye_height`、`spacing`、`tilt`、`brow`、`smile`、`lip`、`mouth_height`、`jaw`、`width`、`nose`、`gaze` のうち変更を許す項目を絞れます。全身と上半身では `head_turn` も指定できます。`regularity` は元の形を残す強さで、既定は顔が0.004、手が0.018です。
+- 追加の参考図を依頼するときは、制作者が `fit/requests.json` の `reference_requests` にある ID を選び、`python agent.py reference pack --project project.json --queue fit/requests.json --request REF_ID -o briefing` の `REF_ID` に指定します。原画が入っているプロジェクトを使います。`fit/project.json` は提案した形状の検査用です。
 
-1. 元の図の切り出し範囲と正投影カメラを登録します。画面座標の原点は切り出し範囲の左上です。X は右、Y は下。world の正面からは +X が画面右、+Z が上です。L と R はキャラクター本人にとっての左右です。
-2. **Match drawing** に Project JSON を指定し、**Export landmark board** を押します。Files 内の board.html をブラウザで開き、図、部位、点を選び、目標の場所をクリックします。ドラッグで移動し、ホイールか＋と−で拡大します。隠れた指の位置を無理に埋める必要はありません。
-3. **目印の JSON を保存** でダウンロードしたファイルを Guide JSON に指定します。**Fit marked points** を実行し、Files の board.html と trace.json で点ごとの誤差や見え方を確認します。コマンドでは --guide にこのファイルを渡します。
-4. **Preview variants** と **Apply verified choice** の間に、顔の左右と斜め、手の甲と手のひら、指の重なりを必ず見ます。提案の計算では入力ファイルを書き換えません。すでに合っていて変更案がない場合は proposed が false で、variants.json も作りません。
+## 付録　Blender の日本語表示と英語表示の対応
 
-原画に追加画像を使いたい場合は [共通仕様の第 8 節](MANUAL-ja.md) を参照してください。trace で採用するのは status が accepted、用途が measurement、trust が original または approved で、center と scale または複数の anchors がある図です。自動の外接枠合わせや generated の補助図はこの適合計算から除きます。背景やマスクは目印の計算に使いません。ボードには指定図の画素を含めます。配布時は参照画像の共有範囲を確認してください。
+以下の表では、この手順書に登場する項目を本文と同じ順番で掲載しています。左の列は日本語表示での名前、右の列は英語表示での名前です。
 
-### 別角度の参考画像を選ぶ
-
-**Match drawing → Suggest missing views** を有効にして **Fit marked points** を実行します。CLI では目印を渡すときに --suggest-views を追加します。対象は目印を指定した顔、左手、右手です。髪や衣装など他の部品には **Reference requests → Analyze 3D** を使います。
-
-1. board.html の **別角度の確認と追加図の候補** を開きます。既存の図で確認できそうな点があれば **side を見る** などのボタンで移動できます。同じ箇所が見えたらその図にも点を置き、目印を保存して計算し直します。
-2. まだ奥行きが決まらない点には、角度見本と依頼文が出ます。見本は提案形状のメッシュから描いたものです。元絵を優先してください。**Reference requests** の依頼一覧で文をコピーするか、**Pack ZIP with originals** でエージェントに渡す一式をローカルに保存できます。生成・送信は自動では行いません。
-3. 次のコマンドの REF_ID を fit/requests.json の reference_requests にある id に置き換えます。--project は目印指定時の原画入りプロジェクトです。fit/project.json は変更案の形状検査に使います。
-
-~~~bash
-python agent.py reference pack --project demo/character/project.json --queue fit/requests.json --request REF_ID -o briefing
-~~~
-
-trace.json の advice に、既存の図で見直せる点 review、未解決の点 unresolved、角度見本で見えそうな点 visible を記録します。各投影軸と30度以上離れ、目印付近の面が見える候補を優先します。正面と背面だけでは奥行きは決まりません。見え方は推定です。図の間に矛盾があれば対応を、返答が保留中ならその内容を先に確認します。
-
-自作プロジェクトでは character で出力した face、hand_l、hand_r の対象を維持し、必要に応じて views と description を調整します。hands は両手をまとめて扱う編集用のグループです。依頼には部品の coverage、isolate、対象の図の scope、coverage.parts、allow_isolation、limit が反映されます。--ids で参照図を絞った場合、依頼には選択した対象図だけを含めます。ZIP には対応する原画ファイル全体が入るので、他の欄やメタデータの扱いを確認してください。
-
-### エージェントが直接書く入力
-
-~~~json
-{
-  "marks": {
-    "face": {
-      "Face.R.Eye.Iris": [324,408],
-      "Face.L.Eye.Iris": [470,397],
-      "Face.Lip": [406,512]
-    },
-    "front": {
-      "Hand.L.Thumb.Tip": [340.5,486.7],
-      "Hand.L.Wrist": [330.5,435]
-    }
-  },
-  "face": {"adjust": ["eye_height","gaze","mouth_height"]},
-  "hands": {"wrist_limit": 0.16, "resize": true, "size_limit": 0.08}
-}
-~~~
-
-- キーはプロジェクトの図の ID と trace.json の views 内の点名です。位置を測るときはボードで指定するか元画像の画素を使います。表示用に縮小したスクリーンショットの座標はそのまま渡せません。
-- stamp はボードから書き出すと付与されます。作成条件、画像、カメラ、対象ビューが変わると古いボードを拒否します。--ids で絞った場合は同じ ID 群を指定してください。エージェントが新規に入力を作るときも、対応する guide.json の stamp を残すと取り違えを検出できます。
-- 使える顔の点は Face.Chin、JawL/R、Nose、Lip、SmileL/R、Face.L.Eye と Face.R.Eye の各 Inner、Outer、Iris、Brow、Upper、Lower です。手は Hand.L と Hand.R の各 Thumb、Index、Middle、Ring、Little の .Tip、全身モデルでは Wrist も指定できます。
-- adjust は動かす変数を絞ります。既定は eyes、openness、eye_height、spacing、tilt、brow、smile、lip、mouth_height、jaw、width、nose、gaze。figure と portrait のみ head_turn も明示できます。regularity は元の形を残す強さで、既定値は顔 0.004、手 0.018 です。大きくすると変更を控えます。
-- 手は投影上で指と手首を同時に合わせます。figure の trace では手首の可動幅は既定で各軸 0.19 です。固定時は wrist_limit を 0 にし、Wrist の指定を外します。
-- errors.geometry の depth_ambiguous は奥行きが一意に決まらず、unstable_angles は角度差が小さく不安定です。multi_view は方向の条件を満たしたことだけを示します。conflicts には、2 図の視線の最短距離が両図の許容幅を足した値を超える点を記録します。図ごとの tolerance は既定で 4 ピクセルです。図同士が矛盾したら位置やカメラを見直し、ポーズが違う場合は一方の目印を外します。
-- before_rms_px と after_rms_px は指定点ごとの二次元距離の二乗平均平方根です。worsened には悪化した点の数を記録します。適合には図の拡大率を考慮し、表示誤差は各図のピクセル単位で集計します。合わせた点の誤差だけでは他の場所や裏側の精度は判断できません。
-
-## 4　形を作るレシピ
-
-最初は character コマンドが書き出す recipe.json を編集すると便利です。character 配列の次に、共通の shapes、steps が順に実行されます。1 つの例を示します。
-
-~~~json
-{
-  "character": [
-    {
-      "name": "Noa",
-      "part": "portrait",
-      "quality": "studio",
-      "style": "frost",
-      "origin": [0,0,0],
-      "face": {"eyes": 1.01, "smile": 0.54, "gaze": [-0.3,0.1]},
-      "hair": {"style": "bob", "wave": 0.64, "stars": false},
-      "outfit": {"head_turn": [2,-4,12], "drape": true}
-    }
-  ]
-}
-~~~
-
-| part | 内容と原点 |
+| 日本語表示 | 英語表示 |
 |---|---|
-| figure | ブーツから髪先までの全身。靴底付近が Z=0、顔の基準点が Z=8.9。全高は約 10 |
-| portrait | 上半身、衣装、頭髪。顔の基準点が原点 |
-| head、face、hair | 頭部、顔のみ、髪のみ。いずれも顔の基準点が原点 |
-| hand、hands | 手首が基準。両手の場合は左右に 0.41 ずつ離します |
-| lock | 指定した曲線に沿う毛束 |
-| skirt | ウエストが基準。裏地、裾飾り、折り目を別々に調整できます |
-| sleeve | 肩からカフスに向かう袖。任意の通過点を指定できます |
-
-name は 1〜22 字、UTF-8 で 25 バイト以内の文字・数字・下線・ハイフンです。CLI の character は figure が既定です。JSON では part を省略すると head になるため明記してください。quality は draft または studio。作り直しが必要な変更では、先に軽い draft で形を探し、別名で studio を作ります。
-
-- origin は原点、rotate は XYZ の度数、scale は 0.01〜100 の一様倍率です。style は配色で courier、dawn、frost の 3 種類です。palette に {"hair":"#40315C","jacket":"294C53"} のように sRGB の 6 桁を指定できます。頂点色の属性名は Astra.tint です。
-- face は顔の幅 width、あご jaw、鼻 nose、目の大きさ eyes、間隔 spacing、開き openness、傾き tilt、目と口の高さ eye_height と mouth_height、唇の幅 lip、眉 brow、笑み smile、頬 blush、視線 gaze、耳飾り earrings に対応します。gaze は [横,縦] で各 −1〜1。smile と brow も −1〜1。look は star と clear から選びます。
-- outfit.head_turn は [上下,傾き,左右] の度数で、絶対値の上限は順に 17、15、32 です。顔を回し、首と長い毛束の動きを徐々に弱めます。リボンの有無は bow、倍率は bow_scale、全身のポーチは bag で指定します。
-- hair.style は long と bob。length は long で 1.45〜4.4、bob で 0.54〜1.38。wave、width、part、bangs、sweep、shine、tuft、stars を指定できます。guides は追加の毛束の配列です。長さを省略して髪型を変更すると新しい型の既定長を使います。
-- lock.path は [x,y,z,半幅] を 2〜128 個。端の半幅を 0 にすると先細りします。grooves は 1〜16。twist は度数または通過点と同じ個数の度数列です。単体の sleeve.path は [x,y,z] を 2〜40 個。Blender では開いたポリまたはベジェ曲線をアクティブにして **Use active curve** を選べます。
-- skirt は style が knife、box、soft。folds は 6〜36。長さ length、ウエスト半径 waist、裾半径 hem、厚み方向の倍率 depth、折り目の深さ pleat、ひねり twist、うねり lift、裏地の有無 lining、隙間 clearance、金線 trim、レース lace を指定できます。sleeve は style が bishop と fitted、ほかに puff、gathers、radius、twist です。
-- outfit.drape は標準で有効です。髪と衣装の組み合わせを作り、断面変形と首の回転を適用してから、主な巻き毛を衣装表面の手前または奥に沿わせます。hair_gap はローカル奥行きの目安で 0.005〜0.15。すべての頂点の最短距離を保証する値ではありません。変更後は hair_clear と全身の見え方を確認します。
-
-### 既存の組み立てを変更する
-
-~~~json
-{"character":[{"name":"Lyra","update":true,"face":{"smile":0.2},"hands":{"L":{"pose":"grace"}}}]}
-~~~
-
-update は指定された項目を保存済みの作成条件に重ねます。部品名、個数、原点などを維持し、変化したメッシュのデータのみを差し替えます。衣装に合わせて髪や袖が動く場合があります。手編集を検出した部品が変更対象であれば中止します。親子関係、モディファイア、シェイプキー、頂点グループ、共有メッシュなども再構築の対象外です。表情だけを変えるときに、変更不要な別の部品は再作成しません。
-
-構成が変わる操作や、初期条件へ巻き戻す必要のある場合は、書き出した recipe.json に別名を付けて新たに build してください。独自の手編集を残すには元ファイルを保管して、必要な部分だけ手動で移します。
-
-## 5　手を動かす
-
-手のひらと指の間は頂点を共有します。爪は細分化後の指先に沿う個別メッシュです。単体の hand は side に L または R、両手と全身の hands は共通値と L、R の上書きを指定できます。
-
-- pose は relaxed、open、point、grace、cup。curl は親指、人差し指、中指、薬指、小指の順に 0〜1 の曲げ量を 5 つ指定します。Blender では各手の **Custom** から各指を変更できます。JSON で両方を指定すると curl が優先され、更新時に pose だけ変えると新しいプリセットに戻ります。
-- spread は 0.19〜1.5、親指の opposition は 0〜1、turn は手首まわりの XYZ 角度、size は 0.78〜1.22。nails は爪の有無、nail_size は 0.66〜1.12 です。
-- figure の wrist は [X,Y,Z] の組み立て座標です。両側とも X を正で与え、R は自動で反転します。X は 1.05〜1.62、Y は −0.42〜0.44、Z は 5.42〜5.98。袖口が追従します。fingertips の目標座標は左右とも実際のワールド座標を指定します。
-
-~~~bash
-python agent.py fingertips start.blend --name Lyra --guide demo/character/fingertips.json -o finger-fit
-python agent.py variants start.blend --project starter/project.json --recipe finger-fit/variants.json -o poses
-python agent.py choose start.blend --source poses --id pose --require-pass --save posed.blend -o pose-result
-~~~
-
-部分的な指定もできます。次は左手の 2 指を正面から見た位置に寄せ、奥行きは未指定にする例です。
-
-~~~json
-{"L":{"Index":[1.397,null,5.086],"Middle":[1.443,null,4.924]},"rotation_limit":30}
-~~~
-
-指名は Thumb、Index、Middle、Ring、Little です。Wrist は figure で wrist_limit を明示して可動にする場合に追加します。rotation_limit は元からの各軸の角度差、resize は倍率の調整許可、size_limit は倍率の変化幅です。fit.json の before_rms と after_rms は指定した指先の座標成分単位の二乗平均平方根です。手首と未指定軸は集計外です。可動範囲や正則化があるため完全一致しないことがあります。
-
-## 6　大きな輪郭から局所的な補修へ
-
-キャラクターの profiles は部品をまとめて変形します。例ではブーツとタイツの断面を左右同時に変えます。
-
-~~~json
-{"character":[{"name":"Lyra","update":true,"profiles":[
-  {"match":["Boot.*","Tights.L","Tights.R"],"bilateral":true,"pivot":[0.764,0],
-   "rows":[[0,1.05,1.20,-0.04,0.07,0],[1.3,1.08,1.11,-0.06,0.04,1.32],[4.15,1,1,0,0,4.15]]}
-]}]}
-~~~
-
-各行は [元の高さ,幅倍率,奥行き倍率,横の移動,奥の移動,新しい高さ]。高さは両方とも昇順にします。組み立てのローカル座標で、名前から Lyra. を除いたパターンを使います。bilateral は変形する部分が左右に分かれた部品向けです。配列は指定順に作用し、更新時は丸ごと置き換えます。元の指定も残すには先に character で取り出してください。
-
-### ほかのモデルにも使える操作
-
-steps はワールド座標です。各操作を一つずつプレビューできます。次の名前は説明用で、手元の inventory の名前に合わせます。
-
-~~~json
-{"steps":[
-  {"targets":"Head","sculpt":{"radius":[0.18,0.14,0.22],"mirror":"x",
-    "pins":[{"at":[0.16,-0.32,0.05],"move":[0.01,-0.018,0]},{"at":[0,-0.35,0.02],"fixed":true}]}},
-  {"targets":"Boot.*","profile":{"rows":[[0,1,1.08,0,0,0],[1,1,1,0,0,1]]}},
-  {"targets":"Misplaced.Nail.*","links":false,"reflect":{"axis":"x","plane":0}},
-  {"targets":"Misplaced.Nail.*","links":false,"seat":{"supports":"Hand.R","max_distance":0.03,"embed":0.001}}
-]}
-~~~
-
-- sculpt は指定点の変位を滑らかに補間します。各点には to、move、fixed のいずれか一つを指定します。mirror は x、y、z から選び、片側だけを入力します。limit は最大移動量、stretch は辺長の変化を抑える上限です。元から遠い部分は動かしません。
-- profile は指定メッシュに断面変形をかけます。sculpt と profile は共通の links や followers と組み合わせられます。
-- reflect は平面で反転し、面の向きも直します。axis の代わりに normal で傾いた平面を指定できます。seat は既に接触している部品をそのままにして、離れた部品を指定した支持面に近づけます。最大距離は食い込み量を含みます。この二つの操作では対象を明示します。
-- steps や Blender の編集モードで既存メッシュを変えると、作成レシピと一致しなくなる場合があります。以後同じ部品を update したい場合は、組み立ての設定や profiles を優先します。
-
-## 7　検査結果の読み方
-
-| 検査 | 判断できること | 限界 |
-|---|---|---|
-| pairs | 指定した平面の両側に count 個ずつあるか。tolerance 指定時は外接枠中心を反転して一対一で照合 | 平面をまたぐ物体は判定保留になり得ます。形全体の一致は検査しません |
-| mounts | 各対象が一つの支持部品に接触し、支持側の個数指定も満たすか | 指一本ずつの所属や爪の向きには目視も必要です |
-| layers | 指定断面の各半直線で、内側の最外面と外側の最内面が正しい順序で並ぶか | 通らない方向、サンプル間は保証できません。apart も併用します |
-| assembly | 共有頂点や三角形の交差でつながるグループが count 個か。単一オブジェクト内の孤立した島も扱います | 一体化、強度、3D プリント適性の証明には使えません。検査上限に達すると判定保留です |
-
-~~~json
-{"checks":[
-  {"id":"balance","kind":"pairs","target":"Lyra.Hand.*.Nail.*","count":5},
-  {"id":"support","kind":"mounts","target":"Lyra.Hand.*.Nail.*","supports":"Lyra.Hand.*.Skin","count":5},
-  {"id":"hem","kind":"layers","inner":"Lyra.Skirt.Lining","outer":"Lyra.Skirt.Shell",
-   "levels":[4.3,4.8,5.2,5.8,6.2],"rays":240,"minimum":0.018},
-  {"id":"body","kind":"assembly","target":"Lyra.*","count":1}
-]}
-~~~
-
-カメラや検査は作成条件から生成します。頭の向き、全体の座標、スカートの長さなどを変えた場合は採用後に character コマンドで project.json を再作成し、必要な参照図や独自のチェックを引き継ぎます。--require-pass は指定プロジェクトの全検査が pass のときだけ保存を許可します。
-
-## 8　うまくいかないとき
-
-- **入力が違うと表示される**。比較後に部品を移動、再作成、改名した場合は、保存し直したファイルからボードやプレビューを新規作成します。--ids を使った場合は対象図も揃えます。
-- **画面が白い、髪が一色**。Solid 表示の頂点色、またはマテリアルプレビューを選びます。CLI で生成した .blend は照明なしで開ける確認用データです。レンダリングではカメラと照明を用意してください。
-- **結果が不自然**。指の対応やキャラクターの左右を確認し、絵で見えない目印を外します。髪が袖に重なった場合は毛束のカーブ、head_turn、hair_gap を少しずつ変えて斜めと背面も確認します。
-- **保存できない**。保存名の重複、既存部品の改変、判定保留の項目を確認します。検査の details に対象名や欠測数があります。見落としやすい点は [共通仕様](MANUAL-ja.md) も参照してください。
+| 名前 | Name |
+| 作る部位 | Build |
+| 頭部 | Head |
+| 顔 | Face |
+| 髪 | Hair |
+| 上半身 | Portrait |
+| 全身 | Figure |
+| 片手 | Hand |
+| 両手 | Hands |
+| 毛束 | Lock |
+| スカート | Skirt |
+| 袖 | Sleeve |
+| 精細さ | Quality |
+| 下描き | Draft |
+| スタジオ | Studio |
+| 配色 | Colors |
+| 倍率 | Scale |
+| 3Dカーソルの位置に作る | At 3D cursor |
+| 原型を作る | Create meshes |
+| 形状検査の合格を必須にする | Require character checks |
+| 原型を選択 | Select |
+| ソリッドで頂点カラーを表示 | Solid • Vertex colors |
+| 保存済みのレシピを書き出す | Export saved recipe |
+| ファイル | Files |
+| 選択した原型を読み込む | Load selected |
+| 目の開き | Eye opening |
+| 前髪の長さ | Fringe length |
+| 変更した項目を反映 | Apply changed controls |
+| 形状を検査 | Check |
+| 新規作成 | New |
+| 設定画の目印に合わせる | Match drawing |
+| 資料JSON | Project JSON |
+| 目印の入力画面を書き出す | Export landmark board |
+| 目印JSON | Guide JSON |
+| 目印に合わせる | Fit marked points |
+| 形状の操作と候補の比較 | Shapes, links and candidates |
+| 候補を比較 | Preview variants |
+| 3D画面に戻る | Return to 3D |
+| 確認した案を反映 | Apply verified choice |
+| 不足する角度の資料を提案 | Suggest missing views |
+| 追加資料の依頼 | Reference requests |
+| 元の画像を含むZIPを作成 | Pack ZIP with originals |
+| 立体を解析 | Analyze 3D |
+| 個別に調整 | Custom |
+| 選択中のカーブを使う | Use active curve |
