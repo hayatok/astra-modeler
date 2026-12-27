@@ -1,0 +1,126 @@
+{
+  "inputs": {
+    "irisR.mask.png": "0eba00100acf9f5ba850b4ebd654fba7e6ebae7c529849637049022c451069ce",
+    "irisR.valid.png": "e978fb5463ff2ccc3a6c2e32037b063975906817ed3e4de8d2db9e7516daf5a6",
+    "irisR.model.png": "9144281c35f6b63f09ac0f3392d5ebf9755955deb7654091a1aac99c47ed7cc7",
+    "irisL.mask.png": "7bf5d845d23caa7ef8956dbe4bee7bec6c038d2f05bd1e58891e240960cfe252",
+    "irisL.valid.png": "ed9cbbc952ba42906338667b3250c2b481adcee0e97d8b9f3f30af0696b4c788",
+    "irisL.model.png": "72eae8cde5b162f23f98c3b91b03ca4b2e120449e7cc8a769e0c05b6a77bf011",
+    "openR.mask.png": "1580604c40df7bf58a53c248ba0e8320f28f240aeda30b10296c1403d3609d2a",
+    "openR.valid.png": "e978fb5463ff2ccc3a6c2e32037b063975906817ed3e4de8d2db9e7516daf5a6",
+    "openR.model.png": "e98d8ae0f8be2721841fc2160183db213bd67d5ccaac5151f71eeaee7e1a2fce",
+    "openL.mask.png": "96e3a7e8802d5cd3c0547bc23573a479c284c4ee59fb12678185b4c950d45bd0",
+    "openL.valid.png": "ed9cbbc952ba42906338667b3250c2b481adcee0e97d8b9f3f30af0696b4c788",
+    "openL.model.png": "67878c84ac4fca4550dc55e4249f7dfd9221c86158ad9948a94f5fa51b90c866"
+  },
+  "source": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+  "base": {
+    "selection": "base",
+    "center_px": {
+      "irisR": 2.5014322350916407,
+      "irisL": 0.9252941651905116,
+      "openR": 5.155348477030301,
+      "openL": 2.4980610967301575
+    },
+    "mean_center_px": 2.770034,
+    "contour_px": {
+      "irisR": 2.3614580878842393,
+      "irisL": 1.7446790117455726,
+      "openR": 3.8348167761465923,
+      "openL": 2.24868240396547
+    },
+    "mean_contour_px": 2.547409,
+    "iou": {
+      "irisR": 0.7933059307105108,
+      "irisL": 0.873850197109067,
+      "openR": 0.7158167036215817,
+      "openL": 0.8249270529387245
+    },
+    "mean_iou": 0.801975
+  },
+  "prior": {
+    "selection": "base",
+    "center_px": {
+      "irisR": 2.5014322350916407,
+      "irisL": 0.9252941651905116,
+      "openR": 5.155348477030301,
+      "openL": 2.4980610967301575
+    },
+    "mean_center_px": 2.770034,
+    "contour_px": {
+      "irisR": 2.3614580878842393,
+      "irisL": 1.7446790117455726,
+      "openR": 3.8348167761465923,
+      "openL": 2.24868240396547
+    },
+    "mean_contour_px": 2.547409,
+    "iou": {
+      "irisR": 0.7933059307105108,
+      "irisL": 0.873850197109067,
+      "openR": 0.7158167036215817,
+      "openL": 0.8249270529387245
+    },
+    "mean_iou": 0.801975,
+    "report": "70bc7c709e3b0337538c24ec27c688bcea473d39555b8e17bf27c62b6aaa03a9",
+    "attempts": {
+      "r1-full": [
+        "overlap_loss:irisL"
+      ],
+      "r1-half": [
+        "shift_sensitive"
+      ]
+    },
+    "blocked": []
+  },
+  "new": {
+    "selection": "r1-anchored-small",
+    "center_px": {
+      "irisR": 2.3444827314244945,
+      "irisL": 0.8398745783457149,
+      "openR": 4.930104714570886,
+      "openL": 2.307946247770045
+    },
+    "mean_center_px": 2.605602,
+    "contour_px": {
+      "irisR": 2.245857763787998,
+      "irisL": 1.7155099588990246,
+      "openR": 2.942379801721728,
+      "openL": 1.5586810702952554
+    },
+    "mean_contour_px": 2.115607,
+    "iou": {
+      "irisR": 0.8013126491646778,
+      "irisL": 0.8841544607190412,
+      "openR": 0.7744213417026284,
+      "openL": 0.8725361366622865
+    },
+    "mean_iou": 0.833106,
+    "loss": 0.00554,
+    "stability": 9,
+    "patch": {
+      "face": {
+        "spacing": 1.019592,
+        "eye_height": 0.002965,
+        "iris": 1.022498,
+        "openness": 1.024031,
+        "eyes": 0.975393,
+        "tilt": 0.007487
+      }
+    },
+    "report": "6210320a769f37270bbfaf3e524e5448e2a2b213d3bac1f140bb5820fa6f063b",
+    "attempts": {
+      "r1-full": [
+        "regression:irisL",
+        "overlap_loss:irisL"
+      ],
+      "r1-anchored": [
+        "shift_sensitive"
+      ],
+      "r1-anchored-small": [],
+      "r1-reduced": [
+        "shift_sensitive"
+      ]
+    },
+    "blocked": []
+  }
+}

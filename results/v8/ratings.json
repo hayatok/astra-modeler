@@ -1,0 +1,6349 @@
+{
+  "models": {
+    "siglip2-base-patch16-224": "google/siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "clip-vit-large-patch14": "openai/clip-vit-large-patch14@32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "waifu-scorer-v3": "Eugeoter/waifu-scorer-v3@c2a747fd61d310a90e9cbbf8fc590c522f234424"
+  },
+  "prompts": [
+    "a photo of a cute anime character.",
+    "a photo of an anime character."
+  ],
+  "cases": {
+    "eyes01": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "6fb55810dc3f3c86fb3650c4befc84aa8e302d29933743da366a1add448db826",
+          "mae": 1.09927734,
+          "cosine_distance": 0.0007628373,
+          "text": -0.3363352,
+          "waifu": 2.144978
+        },
+        {
+          "view": 1,
+          "sha256": "e7e644f3e9197b7e8bc7f18ef30140b5e1daac0317f53b5c7614c648b4360da0",
+          "mae": 0.92394287,
+          "cosine_distance": 0.00131731,
+          "text": -0.5891733,
+          "waifu": 1.8584877
+        },
+        {
+          "view": 2,
+          "sha256": "619ff18cbd606a0b13d428ca7d6372e49f2969ab7cc513664f4300f0fbce4fe0",
+          "mae": 1.05846842,
+          "cosine_distance": 0.0019561395,
+          "text": -0.5427322,
+          "waifu": 2.9996133
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "50483884a08cefc727db16836e13bcec165d72a1e505af3c08a6bd3f6b05f333",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3860712,
+          "waifu": 2.359931
+        },
+        {
+          "view": 1,
+          "sha256": "f0dad168e740024f18032f354eacc3501736df11ba4bd1729fb87c7dd4d43989",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5425816,
+          "waifu": 2.1411967
+        },
+        {
+          "view": 2,
+          "sha256": "76c0537f2c7219330695db6a1e6ac415e5659ddd4320b6c54a1f1481504978a8",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.4810429,
+          "waifu": 3.075
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "6fb55810dc3f3c86fb3650c4befc84aa8e302d29933743da366a1add448db826",
+          "mae": 1.09927734,
+          "cosine_distance": 0.0007628373,
+          "text": -0.3363352,
+          "waifu": 2.144978
+        },
+        {
+          "view": 1,
+          "sha256": "e7e644f3e9197b7e8bc7f18ef30140b5e1daac0317f53b5c7614c648b4360da0",
+          "mae": 0.92394287,
+          "cosine_distance": 0.00131731,
+          "text": -0.5891733,
+          "waifu": 1.8584877
+        },
+        {
+          "view": 2,
+          "sha256": "619ff18cbd606a0b13d428ca7d6372e49f2969ab7cc513664f4300f0fbce4fe0",
+          "mae": 1.05846842,
+          "cosine_distance": 0.0019561395,
+          "text": -0.5427322,
+          "waifu": 2.9996133
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "37bf3400d0c9d343f1c10aec93b36bcf9d8be4e5fa0556ea152ca3b7eb773acf",
+          "mae": 0.89555257,
+          "cosine_distance": 0.0005466683,
+          "text": -0.3542929,
+          "waifu": 2.2976203
+        },
+        {
+          "view": 1,
+          "sha256": "4b46a85416202ab06ec51c64a27db7ca83aa3ecc058e6b330cb71ae291cf6112",
+          "mae": 0.75895671,
+          "cosine_distance": 0.0009284875,
+          "text": -0.6231346,
+          "waifu": 1.8544323
+        },
+        {
+          "view": 2,
+          "sha256": "ace9f0c3eef0f891939454dee283ed740aadeb76e44f0df6f6159d1ca4f72355",
+          "mae": 0.85761475,
+          "cosine_distance": 0.0011503037,
+          "text": -0.5071259,
+          "waifu": 3.0055683
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "1a73c5915c22e802696de99529e75e976fd3b6d587e136fa739f73abb76c81ae",
+          "mae": 9.39541423,
+          "cosine_distance": 0.0115448037,
+          "text": -0.7126293,
+          "waifu": 1.7771219
+        },
+        {
+          "view": 1,
+          "sha256": "9e3bd0626c0dd1ae8a134e3449f57a7dbe428092c7456ee2cdc5cfdbaad4c1ab",
+          "mae": 10.65128988,
+          "cosine_distance": 0.0117132106,
+          "text": -0.2467594,
+          "waifu": 1.8023307
+        },
+        {
+          "view": 2,
+          "sha256": "6563d5cbcb63ba3425b6716fd90dca2bc5e5f9cb2f99c3c77a77af254a2f40ac",
+          "mae": 7.30376546,
+          "cosine_distance": 0.0067503797,
+          "text": -0.7048588,
+          "waifu": 2.9440422
+        }
+      ]
+    },
+    "hair01": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "c43a762935c00bbac593aad385e1311ddb78487c6839b460523a53eb10ebc1a9",
+          "mae": 0.54224284,
+          "cosine_distance": 0.0003852398,
+          "text": -0.4223166,
+          "waifu": 2.8071342
+        },
+        {
+          "view": 1,
+          "sha256": "c218d22e4a0b62ceaa166ab75e1a42b7c9f2631b3f431b82cde8263dea216857",
+          "mae": 0.35408366,
+          "cosine_distance": 0.0003544064,
+          "text": -0.5906334,
+          "waifu": 3.0617323
+        },
+        {
+          "view": 2,
+          "sha256": "526c9063641dd1c07a7dafd14e9fe19cc16306d5a7c4dc321eb103216e5afc00",
+          "mae": 0.47746094,
+          "cosine_distance": 0.0003792857,
+          "text": -0.5787039,
+          "waifu": 3.1908598
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "93a98149d6b4eab8c6811939c1bdd05cc43aa54bef3e88fd9228b0da3d7fc1f7",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3863611,
+          "waifu": 2.6934004
+        },
+        {
+          "view": 1,
+          "sha256": "beaa0117429b48e5f8232a519ce2484dc18e8e062419c597201088553fb5fd12",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.581789,
+          "waifu": 3.0773654
+        },
+        {
+          "view": 2,
+          "sha256": "2b9b4dc8a906a5c5ec9aaf20ce2f52d4df305762c1035783c2aa19e6d92a124a",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.5268364,
+          "waifu": 3.1998742
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "c43a762935c00bbac593aad385e1311ddb78487c6839b460523a53eb10ebc1a9",
+          "mae": 0.54224284,
+          "cosine_distance": 0.0003852398,
+          "text": -0.4223166,
+          "waifu": 2.8071342
+        },
+        {
+          "view": 1,
+          "sha256": "c218d22e4a0b62ceaa166ab75e1a42b7c9f2631b3f431b82cde8263dea216857",
+          "mae": 0.35408366,
+          "cosine_distance": 0.0003544064,
+          "text": -0.5906334,
+          "waifu": 3.0617323
+        },
+        {
+          "view": 2,
+          "sha256": "526c9063641dd1c07a7dafd14e9fe19cc16306d5a7c4dc321eb103216e5afc00",
+          "mae": 0.47746094,
+          "cosine_distance": 0.0003792857,
+          "text": -0.5787039,
+          "waifu": 3.1908598
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "139a07396de7122bb2719c161bf19e8b522ddaa92e6dd7833992315ad9b4ddde",
+          "mae": 0.40127197,
+          "cosine_distance": 0.000251627,
+          "text": -0.4102106,
+          "waifu": 2.7771163
+        },
+        {
+          "view": 1,
+          "sha256": "d9f27aa3e51b6730cd98d6b1b654c262820fbc2912d65cf5261573c896c8b6d6",
+          "mae": 0.25816081,
+          "cosine_distance": 0.0001485815,
+          "text": -0.5841446,
+          "waifu": 3.0319407
+        },
+        {
+          "view": 2,
+          "sha256": "3a8a2105b6098312b2e37d74de3221d20bd24891987f4abdb1dfc37881b83406",
+          "mae": 0.35674642,
+          "cosine_distance": 0.0002877131,
+          "text": -0.5409212,
+          "waifu": 3.1879647
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "0bb09be0038ae5179c54caf0ccd9a28fc4857b3c8a368256f8da36fb8786a934",
+          "mae": 5.7362679,
+          "cosine_distance": 0.0079948085,
+          "text": -0.707696,
+          "waifu": 3.267112
+        },
+        {
+          "view": 1,
+          "sha256": "c0d5f8101d90bb02444e01995efeea3e93302af3d9deaa617850b7801021a2f7",
+          "mae": 6.39746257,
+          "cosine_distance": 0.0175601932,
+          "text": -0.2306051,
+          "waifu": 3.0475099
+        },
+        {
+          "view": 2,
+          "sha256": "0d363be4d23ec22a549c461fc97e4bb7a3f148b94efa7cb8dab5d8a20d473d7a",
+          "mae": 4.25081787,
+          "cosine_distance": 0.0042370908,
+          "text": -0.6859112,
+          "waifu": 3.3033412
+        }
+      ]
+    },
+    "eyes02": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "e261cd7b7373493412e734dca5d29952363c909e5c12931a7af0d6dd24e15ce2",
+          "mae": 0.50096191,
+          "cosine_distance": 0.0010578312,
+          "text": 0.0250225,
+          "waifu": 1.9436092
+        },
+        {
+          "view": 1,
+          "sha256": "8a1446ab9e8a48e0119785562d03e342741b7890cfc9e67f2511e422dafb7f13",
+          "mae": 0.43240967,
+          "cosine_distance": 0.0008354015,
+          "text": -0.0327873,
+          "waifu": 2.3709304
+        },
+        {
+          "view": 2,
+          "sha256": "9099def8267223936b41b82d243b0f6e6b2c65901b4a0d167382970341c13b8e",
+          "mae": 0.48398682,
+          "cosine_distance": 0.0013929604,
+          "text": -0.1983032,
+          "waifu": 2.1797867
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "f302711ce7c0a29707bf3e1ce214b8e8bff404a114dfcd075bb1cf6c7902f547",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.1193399,
+          "waifu": 2.1002398
+        },
+        {
+          "view": 1,
+          "sha256": "3f40c1377cb6c0fa9a124bd5d9c07823e9fb50e33de75945d748241262051d16",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0056696,
+          "waifu": 2.3310292
+        },
+        {
+          "view": 2,
+          "sha256": "9a8bd016b5e2047c5459a7f050704a2db4c6e087d7aaa534ae3d448b33df457a",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.1058731,
+          "waifu": 2.2570417
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "e261cd7b7373493412e734dca5d29952363c909e5c12931a7af0d6dd24e15ce2",
+          "mae": 0.50096191,
+          "cosine_distance": 0.0010578312,
+          "text": 0.0250225,
+          "waifu": 1.9436092
+        },
+        {
+          "view": 1,
+          "sha256": "8a1446ab9e8a48e0119785562d03e342741b7890cfc9e67f2511e422dafb7f13",
+          "mae": 0.43240967,
+          "cosine_distance": 0.0008354015,
+          "text": -0.0327873,
+          "waifu": 2.3709304
+        },
+        {
+          "view": 2,
+          "sha256": "9099def8267223936b41b82d243b0f6e6b2c65901b4a0d167382970341c13b8e",
+          "mae": 0.48398682,
+          "cosine_distance": 0.0013929604,
+          "text": -0.1983032,
+          "waifu": 2.1797867
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "f307f249f852992d644b128538a498101b3da4c06f00f2d61047a097d3c73769",
+          "mae": 0.22958415,
+          "cosine_distance": 0.0001510186,
+          "text": 0.1006165,
+          "waifu": 1.9500269
+        },
+        {
+          "view": 1,
+          "sha256": "3cd6e66933d7d3aa8ee38897d4e69b18fc604819a45cd5f719ee6fbac301e94a",
+          "mae": 0.20111816,
+          "cosine_distance": 0.0001097015,
+          "text": 0.0131245,
+          "waifu": 2.2940989
+        },
+        {
+          "view": 2,
+          "sha256": "74b51b835f107265926d81238d8c44deb47d8db821f05a8c34f4357f30a831fe",
+          "mae": 0.22821126,
+          "cosine_distance": 0.0002240358,
+          "text": -0.1224155,
+          "waifu": 2.1467342
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "2f60863fef028d26e78e4b3caa41836f8e1b3ee10ce68775235c76c4b7e3afe5",
+          "mae": 8.80085531,
+          "cosine_distance": 0.0142757145,
+          "text": -0.1116905,
+          "waifu": 2.3055177
+        },
+        {
+          "view": 1,
+          "sha256": "b67cf04ccf4e82cf5c57637eef644d39e9e5257ff866b67c9156608fbf970f7a",
+          "mae": 9.80631917,
+          "cosine_distance": 0.0090743921,
+          "text": 0.1483288,
+          "waifu": 2.1368589
+        },
+        {
+          "view": 2,
+          "sha256": "eaa75fe29e55b4795113405d816e3612dfb35fa65e1895c3a0689739cbbb778f",
+          "mae": 7.46305908,
+          "cosine_distance": 0.0063923163,
+          "text": -0.2113028,
+          "waifu": 2.1979995
+        }
+      ]
+    },
+    "hair02": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "5235763d1b33ee81f1af4057993f2c14b2c0ce72ee49a06e5f09129537dafc4e",
+          "mae": 0.006757,
+          "cosine_distance": 1.7514e-06,
+          "text": -0.1222725,
+          "waifu": 1.6317549
+        },
+        {
+          "view": 1,
+          "sha256": "cd30277c9a6fa1f406545f0833d323ae64b56adfaf4d02634beff6336178e0b0",
+          "mae": 0.53591227,
+          "cosine_distance": 0.0007581916,
+          "text": 0.0484867,
+          "waifu": 2.1786189
+        },
+        {
+          "view": 2,
+          "sha256": "e59af92e68765ead3dde4f7ef55b2fab48d1e7bb82ed87475ed3331fe692c70e",
+          "mae": 0.11096761,
+          "cosine_distance": 0.0001142349,
+          "text": -0.1059675,
+          "waifu": 2.9470105
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "2df43fb5f78ff22a41f3994f7e269d7b8953d9d13649a2f92ab99d0998cdb03f",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1205397,
+          "waifu": 1.634761
+        },
+        {
+          "view": 1,
+          "sha256": "8d704701c6e4f8d70b0fb909c3686758f46bccf250e0a43fed44e6449d30fb06",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0811062,
+          "waifu": 2.1419368
+        },
+        {
+          "view": 2,
+          "sha256": "d6a8da70d48e28f75fdaf35245fdddd2fc02c57b93dde6ccae6d08e3a5b57f74",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.1073294,
+          "waifu": 2.9575994
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "a0b4618c5f498712c522d8cf08258f16508c80a2fece45e8df5c8b1aecf7219e",
+          "mae": 0.00662923,
+          "cosine_distance": 1.6818e-06,
+          "text": -0.1223135,
+          "waifu": 1.630399
+        },
+        {
+          "view": 1,
+          "sha256": "c832cc0066e44859d3c33d8fcba95f98fb87eea6ac9297c087ccd90a97b44124",
+          "mae": 0.451486,
+          "cosine_distance": 0.000713784,
+          "text": 0.0602818,
+          "waifu": 2.1652303
+        },
+        {
+          "view": 2,
+          "sha256": "ee784348674ccdd29fbb446598412a5111ad0fc2e3e04af4be705e63c4003b60",
+          "mae": 0.08060059,
+          "cosine_distance": 7.49501e-05,
+          "text": -0.1083412,
+          "waifu": 2.93555
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "72f35e854357aa9f2e0bb6a074536598b912c543df7294b15da0bc19ed410aa6",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1205397,
+          "waifu": 1.6347611
+        },
+        {
+          "view": 1,
+          "sha256": "d272ae4f1233dd780355df4d23c2853447bca48083bcfc6aa1a8391d481fc7cf",
+          "mae": 0.08581217,
+          "cosine_distance": 6.9689e-05,
+          "text": 0.0899258,
+          "waifu": 2.1391823
+        },
+        {
+          "view": 2,
+          "sha256": "12349faf6cc4c33f766e337226b2b9e0c4b67629ef62d7ca1b180847673931f4",
+          "mae": 0.00034098,
+          "cosine_distance": 1.281e-07,
+          "text": -0.1071777,
+          "waifu": 2.9562004
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "2f7776e79956202c5f8602c965ce473debbb1607970899821baf3a701f46af30",
+          "mae": 5.53811361,
+          "cosine_distance": 0.0098704065,
+          "text": -0.4336367,
+          "waifu": 1.7336259
+        },
+        {
+          "view": 1,
+          "sha256": "e59adab5f88d625559ed573aee4a1e090f8ba4ab43026e1a9e377dd8c8f1164e",
+          "mae": 5.98647624,
+          "cosine_distance": 0.0093595213,
+          "text": 0.1402092,
+          "waifu": 2.1763358
+        },
+        {
+          "view": 2,
+          "sha256": "be48bd63d97dd7a702a845f68820a562e36b41240b9cf0e77c7ab36bbfe754e5",
+          "mae": 4.76582926,
+          "cosine_distance": 0.0067799477,
+          "text": -0.3349638,
+          "waifu": 2.8198013
+        }
+      ]
+    },
+    "eyes03": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "dfab3cda5c9ca9b6b22c460edd43a2aa2957562729108d6ca3840a8f50e478a2",
+          "mae": 1.21874268,
+          "cosine_distance": 0.0013009515,
+          "text": -0.4245167,
+          "waifu": 2.4907665
+        },
+        {
+          "view": 1,
+          "sha256": "9e1b690b471c7ae906e8aae1ea9aad888882b043e6c76972ce8ca99f23724c4f",
+          "mae": 0.98897461,
+          "cosine_distance": 0.0021066568,
+          "text": -0.4937649,
+          "waifu": 2.6617012
+        },
+        {
+          "view": 2,
+          "sha256": "5fbe114eb046dd062ada88c080ad4c3ce12a0a6a3e0116d580ddfd6bb009cc33",
+          "mae": 1.20379801,
+          "cosine_distance": 0.0013840368,
+          "text": -0.1982889,
+          "waifu": 3.1142409
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "98107f643935d175fbc75f92b86d8fa892c3e8a678006f30afdd0afb264cce4f",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3731928,
+          "waifu": 2.3662832
+        },
+        {
+          "view": 1,
+          "sha256": "b055c9b9b33c20ca28d1fd52dfd2850cb98c3ed6efd27fe5f57eef71878f6576",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4215012,
+          "waifu": 2.933835
+        },
+        {
+          "view": 2,
+          "sha256": "378a149b178b6ddf2f0ce709eb81edd72887bcad97f956193f4e10bf9cc33c36",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.18085,
+          "waifu": 3.140415
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "1c1745c00ad71fcb1d3e677fffc15ee44d863eab06fbc6cde39dc471a0401a1f",
+          "mae": 0.62661051,
+          "cosine_distance": 0.0008634724,
+          "text": -0.4565201,
+          "waifu": 2.3253534
+        },
+        {
+          "view": 1,
+          "sha256": "a8d358bb4c5a003fe77c9785d6be75c232de9af26893c990883680c457961a11",
+          "mae": 0.53582031,
+          "cosine_distance": 0.00107401,
+          "text": -0.4614773,
+          "waifu": 2.8069344
+        },
+        {
+          "view": 2,
+          "sha256": "f959362fd156dac30b2c6650ea4236032fb56883785adc45655a53493bc409ac",
+          "mae": 0.59922201,
+          "cosine_distance": 0.0008741615,
+          "text": -0.1586466,
+          "waifu": 3.0907493
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "067d19b01a20d7a2b0f00cc4022ca268a091bb5a493dde55d5527ce44ee97660",
+          "mae": 0.06107503,
+          "cosine_distance": 2.87076e-05,
+          "text": -0.373765,
+          "waifu": 2.3545809
+        },
+        {
+          "view": 1,
+          "sha256": "0db57d0e8b90da73e494a62289618af140a4359628eeee7ba63699fccd65c237",
+          "mae": 0.05221029,
+          "cosine_distance": 2.48394e-05,
+          "text": -0.4212055,
+          "waifu": 2.9334075
+        },
+        {
+          "view": 2,
+          "sha256": "c3e589e01e9867204c7f9b525a2986979249a2104cad9103f5117b19c122cb0b",
+          "mae": 0.06395671,
+          "cosine_distance": 2.72436e-05,
+          "text": -0.1853476,
+          "waifu": 3.1248291
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "ecd0696527ff69b7c7dcbb81b181a8277222e9601c0a198320d1607d86b0d5a0",
+          "mae": 6.06774089,
+          "cosine_distance": 0.00709562,
+          "text": -0.5260143,
+          "waifu": 2.6664958
+        },
+        {
+          "view": 1,
+          "sha256": "c0ecfb12940390fc5a3b6115997f5bf2f549214c451269ad61094b7f1e0cba67",
+          "mae": 6.5273291,
+          "cosine_distance": 0.0138184203,
+          "text": -0.2148342,
+          "waifu": 2.9567962
+        },
+        {
+          "view": 2,
+          "sha256": "639bd046a075e3658cf0d2629c52f3e8585aadc14c4aee295d10398036d0c3ad",
+          "mae": 5.03643473,
+          "cosine_distance": 0.0047629504,
+          "text": -0.3105774,
+          "waifu": 3.146354
+        }
+      ]
+    },
+    "hair03": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "290ffbe923082e97be018c791477c03d926199158e4e5219f0b5c067372c658c",
+          "mae": 0.37635742,
+          "cosine_distance": 0.001263412,
+          "text": -0.4942122,
+          "waifu": 1.0285337
+        },
+        {
+          "view": 1,
+          "sha256": "cec91825c69d8d5e2517a5853a9e0162b4f1225eaaf68f3c6466751198f2715d",
+          "mae": 0.37446289,
+          "cosine_distance": 0.000797448,
+          "text": -0.2363157,
+          "waifu": 3.2529585
+        },
+        {
+          "view": 2,
+          "sha256": "6652d632e66a569bc59a96c73474014f55cb10636d8fcda7a25296176e4b4857",
+          "mae": 0.35595785,
+          "cosine_distance": 0.0010373238,
+          "text": -0.4400997,
+          "waifu": 2.8126409
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "7e8dba31200329b615a1fbc16fecef9e052a687e07a259fb57c38f5754981452",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5653028,
+          "waifu": 1.1350787
+        },
+        {
+          "view": 1,
+          "sha256": "418445cdd8046fa1afe394404041420f9e012f5bda1286119988200c72730f5b",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.185811,
+          "waifu": 2.7846293
+        },
+        {
+          "view": 2,
+          "sha256": "4dad173c65762a6ac8dcf440326c5eed285f0eee8a50a40023b170674101b355",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.429986,
+          "waifu": 2.7774384
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "290ffbe923082e97be018c791477c03d926199158e4e5219f0b5c067372c658c",
+          "mae": 0.37635742,
+          "cosine_distance": 0.001263412,
+          "text": -0.4942122,
+          "waifu": 1.0285337
+        },
+        {
+          "view": 1,
+          "sha256": "cec91825c69d8d5e2517a5853a9e0162b4f1225eaaf68f3c6466751198f2715d",
+          "mae": 0.37446289,
+          "cosine_distance": 0.000797448,
+          "text": -0.2363157,
+          "waifu": 3.2529585
+        },
+        {
+          "view": 2,
+          "sha256": "6652d632e66a569bc59a96c73474014f55cb10636d8fcda7a25296176e4b4857",
+          "mae": 0.35595785,
+          "cosine_distance": 0.0010373238,
+          "text": -0.4400997,
+          "waifu": 2.8126409
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "2432943fe7bafb6296466beed0cb6ca6663190e3fa51b88d7d2523deb6c5b434",
+          "mae": 0.32072184,
+          "cosine_distance": 0.0006048023,
+          "text": -0.5234146,
+          "waifu": 1.0588694
+        },
+        {
+          "view": 1,
+          "sha256": "63c134e79057e42479bc2af1382ffde66d4c37710c0980b46e9898d15f237471",
+          "mae": 0.32594564,
+          "cosine_distance": 0.0005028543,
+          "text": -0.1901989,
+          "waifu": 3.4094131
+        },
+        {
+          "view": 2,
+          "sha256": "41049e649c8b2383261703734c84b12548a4720a13c071fc183342adffedc4a9",
+          "mae": 0.29626872,
+          "cosine_distance": 0.0006193566,
+          "text": -0.4073238,
+          "waifu": 2.7359822
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "d375e263737cafd6a7113fa40d44004589889b0e3a4f29a3985467cfffb6724d",
+          "mae": 8.87444987,
+          "cosine_distance": 0.0098310933,
+          "text": -0.6613588,
+          "waifu": 0.7813224
+        },
+        {
+          "view": 1,
+          "sha256": "f0f2aa69c8178eae21e52fc7aecd290e1f90e1faf84486ca1ab18f4798701923",
+          "mae": 9.18243164,
+          "cosine_distance": 0.0111873967,
+          "text": -0.0844326,
+          "waifu": 2.6229134
+        },
+        {
+          "view": 2,
+          "sha256": "8ab2bb48c864631fcb47971aca3bf618e6a58e3091606ca38047ecaf847749f5",
+          "mae": 6.76533773,
+          "cosine_distance": 0.0074214744,
+          "text": -0.7754841,
+          "waifu": 2.9991899
+        }
+      ]
+    },
+    "eyes04": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "b0db28ed9623b67d444519f894c981886ee05cfcb8da5fc844629644f37ca247",
+          "mae": 1.34626383,
+          "cosine_distance": 0.0022554194,
+          "text": -0.0171795,
+          "waifu": 0.9534318
+        },
+        {
+          "view": 1,
+          "sha256": "a31fe3f1beafa58d1f9638d07ddfde3b279d4a8a4e6b0277c7c22b2def99ed54",
+          "mae": 1.2654362,
+          "cosine_distance": 0.0053002325,
+          "text": -0.2045527,
+          "waifu": 1.2557549
+        },
+        {
+          "view": 2,
+          "sha256": "70a4da7f96fd53e29ff55027d530d3ac37d7c53a44bb56004c89a56a2e32f55f",
+          "mae": 1.36016357,
+          "cosine_distance": 0.0034393435,
+          "text": -0.1064138,
+          "waifu": 2.0554991
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "1c7b1a1dc30676fcacd177abcad12c96af2ad45dd12d5b25d9bb094176aa2e5e",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.0547199,
+          "waifu": 0.9852695
+        },
+        {
+          "view": 1,
+          "sha256": "ec7f364196c6d71eff086b3fd4fa660ab8588f88fa9abf7e233d6612443cacc1",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0819178,
+          "waifu": 1.3923979
+        },
+        {
+          "view": 2,
+          "sha256": "d33cf9276fbd49aa85b048de01ecf3c26a586186251c2f870a7dbd86a7d18d6c",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0037346,
+          "waifu": 2.0540223
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "e8b1809c33d6af828016404ab75f70d970f8554676295ac437f4bc8e4ac17488",
+          "mae": 0.67467448,
+          "cosine_distance": 0.0015748102,
+          "text": 0.0010185,
+          "waifu": 1.0254512
+        },
+        {
+          "view": 1,
+          "sha256": "ef8945260ab9cda8539dbfd38515d489d90c1479a16d15002f1e2635ec81e0e5",
+          "mae": 0.65850586,
+          "cosine_distance": 0.0029853085,
+          "text": -0.1129751,
+          "waifu": 1.3829411
+        },
+        {
+          "view": 2,
+          "sha256": "675865be1d829bf6eaa88a1917862220496db6b611f3575d748143382b89b51d",
+          "mae": 0.70086344,
+          "cosine_distance": 0.0031588566,
+          "text": -0.0667562,
+          "waifu": 2.0691876
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "49b4261404ecf5f056a17dd9e8e4a7ea050efadc2714c16a27b2ded6f563d37a",
+          "mae": 0.06126221,
+          "cosine_distance": 2.55326e-05,
+          "text": 0.0449524,
+          "waifu": 1.062928
+        },
+        {
+          "view": 1,
+          "sha256": "d932308fe441de3296db4f0d1c0849fa5eaf5e704d78a1f5d695cdd4c6e5e2a9",
+          "mae": 0.06223226,
+          "cosine_distance": 9.11651e-05,
+          "text": -0.0951977,
+          "waifu": 1.3983309
+        },
+        {
+          "view": 2,
+          "sha256": "41f211236145fe3f4461027c9c25963e9b5b4cd9187fd5382770512c48467fa3",
+          "mae": 0.06302165,
+          "cosine_distance": 2.84531e-05,
+          "text": -0.0153799,
+          "waifu": 2.1113081
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "4aff725718f3d0f774c2d18d1f0bd18c83ea257635a7b34c697ac8d40d182006",
+          "mae": 9.16982829,
+          "cosine_distance": 0.0126930149,
+          "text": -0.1912699,
+          "waifu": 0.8654692
+        },
+        {
+          "view": 1,
+          "sha256": "9cc53ac8858db7b937c887047bf16d7786de3cd3f6410345795d3b583bb07ff0",
+          "mae": 9.3212028,
+          "cosine_distance": 0.0144409027,
+          "text": -0.0948677,
+          "waifu": 1.240649
+        },
+        {
+          "view": 2,
+          "sha256": "ac4a8af9648dd209bfc93076ee27eb8a64b543cf76dea89cbce62c06dc284ec6",
+          "mae": 7.72321696,
+          "cosine_distance": 0.0056176961,
+          "text": -0.0131245,
+          "waifu": 1.8869181
+        }
+      ]
+    },
+    "hair04": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "4a9cc854eb1a808314a13611447ee436abd5abf6a5527566e560a6417e9c6ac0",
+          "mae": 1.05219238,
+          "cosine_distance": 0.0009518781,
+          "text": 0.0204659,
+          "waifu": 1.2675035
+        },
+        {
+          "view": 1,
+          "sha256": "3437b7dc9025a6bcb01611baed26a835c1ae3446a986cfef889233daca50ff2e",
+          "mae": 1.81443929,
+          "cosine_distance": 0.0012440246,
+          "text": -0.2291746,
+          "waifu": 1.3625343
+        },
+        {
+          "view": 2,
+          "sha256": "af3cdd036cc8e8d04f9e3e4a9ee0a66e4cc5f179b1e208f3c09dd5898770cdcc",
+          "mae": 1.1790682,
+          "cosine_distance": 0.0010036269,
+          "text": -0.2224655,
+          "waifu": 1.8801265
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "32f70a2aee00049a6718bcea34e9ea967b76f2ddcdfe9538cd4fde67e3cebe2f",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0470009,
+          "waifu": 1.3335932
+        },
+        {
+          "view": 1,
+          "sha256": "c1d3d025d96c1c835d281a1d6dcdc8185b415966706a7ec4454114256ceb2cac",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2282333,
+          "waifu": 1.3414781
+        },
+        {
+          "view": 2,
+          "sha256": "00b1b655af15150fe92042ad791e3c7b7dd94eda72266241d03beef753aed738",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2715578,
+          "waifu": 1.3141843
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "8b2f7e8bc589d9169279cc28f6dc611106b151560e2bda2fe685e1cee318120e",
+          "mae": 0.9605249,
+          "cosine_distance": 0.0002170383,
+          "text": -0.0430422,
+          "waifu": 1.412923
+        },
+        {
+          "view": 1,
+          "sha256": "6668ca1d941732a7572849ff463cc0a25da4b46d539ca50bfc749b58980f0e1b",
+          "mae": 1.10112223,
+          "cosine_distance": 0.000182773,
+          "text": -0.246645,
+          "waifu": 1.3320894
+        },
+        {
+          "view": 2,
+          "sha256": "c8e6e4b4aaa0934a0acbe0c6acdb1424cd430796df0c38fd542aa49d2d4e03f2",
+          "mae": 0.9926473,
+          "cosine_distance": 0.0003689849,
+          "text": -0.2397871,
+          "waifu": 1.6683649
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "12028046f80385ad71353c55cc84b47c9c67401b52ade246b81c1934bda0da3e",
+          "mae": 0.10945312,
+          "cosine_distance": 1.81133e-05,
+          "text": -0.0407457,
+          "waifu": 1.3370609
+        },
+        {
+          "view": 1,
+          "sha256": "2d4e1dc490a5fa5c0674f2112c0d675d96c03219b99c6cd9d4361b2012c9aec4",
+          "mae": 0.14497803,
+          "cosine_distance": 1.21578e-05,
+          "text": -0.2277813,
+          "waifu": 1.3434882
+        },
+        {
+          "view": 2,
+          "sha256": "687094a80d7f82211ceae19f4d85b2c4f505d084937319bf8aed77920c336761",
+          "mae": 0.11512126,
+          "cosine_distance": 1.33462e-05,
+          "text": -0.2678328,
+          "waifu": 1.3172798
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "4ca8dab5363a0d6179ffbfb6adadd5c10b6ea62b96ac08031238651ac0f9a593",
+          "mae": 15.56652751,
+          "cosine_distance": 0.0070239241,
+          "text": -0.1676245,
+          "waifu": 2.2040503
+        },
+        {
+          "view": 1,
+          "sha256": "3970c515a7e8cb205baf11b1ce2432446f93a5cfc3456c8be658e1d52b92dbfb",
+          "mae": 16.91594076,
+          "cosine_distance": 0.009266423,
+          "text": 0.1528063,
+          "waifu": 1.2738904
+        },
+        {
+          "view": 2,
+          "sha256": "081203f51a33fb01b3a59d6b28ed6faed7f6f2d3193007256531bd88bedabc94",
+          "mae": 11.64513997,
+          "cosine_distance": 0.007792007,
+          "text": -0.5157318,
+          "waifu": 2.5994852
+        }
+      ]
+    },
+    "eyes05": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "495be833fae955f00ebd9e2ded7dcd0b9b1a78225c871b24ea10c6d2ff51ebdc",
+          "mae": 0.99446859,
+          "cosine_distance": 0.0008305709,
+          "text": -0.1793451,
+          "waifu": 2.5750983
+        },
+        {
+          "view": 1,
+          "sha256": "aa1a1a7f4650129b8c083114509a59ff21b02e2004450752897af52818e75513",
+          "mae": 0.91306478,
+          "cosine_distance": 0.0006197504,
+          "text": -0.4265003,
+          "waifu": 2.313252
+        },
+        {
+          "view": 2,
+          "sha256": "ea16984426e3f7dc462fc33f179f897d6905d754ae3c80d35692fbb747620b59",
+          "mae": 1.03853923,
+          "cosine_distance": 0.0005681847,
+          "text": -0.5204229,
+          "waifu": 3.0431595
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "3a9b6f29f0bc4d977061a2c5b66badf981d36545b71cec68f8ac0bfbf973b51d",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.1421175,
+          "waifu": 2.1864448
+        },
+        {
+          "view": 1,
+          "sha256": "3a5f1c51ce0db19d052726682cadc5040c6706ccf24a0be2a508822d45f2ea31",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4801893,
+          "waifu": 2.3456197
+        },
+        {
+          "view": 2,
+          "sha256": "e5a6f28490a2346c13c4f80016b898e88e4b14e723bb323dd26b3746d7bac016",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5151367,
+          "waifu": 3.0461946
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "04beb207b18edfb06dec1bbababc5d413147bcfdfbb35d03d7570621933cd16d",
+          "mae": 0.02288411,
+          "cosine_distance": 5.04222e-05,
+          "text": -0.1394024,
+          "waifu": 2.1975064
+        },
+        {
+          "view": 1,
+          "sha256": "b3bb7ceed7baa871c08c9e831c4019fcba5e391ff4fe9ca9ad8ebe140b1e1ce0",
+          "mae": 0.01979655,
+          "cosine_distance": 3.3114e-06,
+          "text": -0.4776907,
+          "waifu": 2.3676748
+        },
+        {
+          "view": 2,
+          "sha256": "0d4d775059b6a9289de08c6aa410ddbc706fdae158730868cb051acd3b7772b8",
+          "mae": 0.02434977,
+          "cosine_distance": 2.2515e-06,
+          "text": -0.5130339,
+          "waifu": 3.0461566
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "b00e527b42e2f1098a9dbeffb5e3eb9c684d830aa4d9739f94559e58ae5d662b",
+          "mae": 0.02733073,
+          "cosine_distance": 2.38513e-05,
+          "text": -0.1423006,
+          "waifu": 2.2148263
+        },
+        {
+          "view": 1,
+          "sha256": "0eb073891157eb76a2f28ebcb6b0f8fb1e56a4b4a85ddd29177800cb4a938495",
+          "mae": 0.02793294,
+          "cosine_distance": 4.7856e-06,
+          "text": -0.471077,
+          "waifu": 2.3698475
+        },
+        {
+          "view": 2,
+          "sha256": "3f38d85d275ebc0d29ace1371d3537ab701381dccdc2f06118ce9ab65179b70a",
+          "mae": 0.02728597,
+          "cosine_distance": 3.0207e-06,
+          "text": -0.5178185,
+          "waifu": 3.0465901
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "3b952c4ffb78e0b578cf9b908b51a88590f2beb5b03d2a9a5dc1f5a5866ace25",
+          "mae": 5.25129801,
+          "cosine_distance": 0.0076686174,
+          "text": -0.4181948,
+          "waifu": 2.9396338
+        },
+        {
+          "view": 1,
+          "sha256": "cf460d11826ca86b5750e7664d4656b6ba56b84a0f96f0909f1ecb9b1df862fa",
+          "mae": 5.84411621,
+          "cosine_distance": 0.0115237576,
+          "text": -0.3404617,
+          "waifu": 2.8806794
+        },
+        {
+          "view": 2,
+          "sha256": "b1ad3e104bbddef8ce0df4a0c4d14dd3a97b6053dff4c63f1c73c734d2779aa5",
+          "mae": 3.94753825,
+          "cosine_distance": 0.0031404449,
+          "text": -0.5887899,
+          "waifu": 3.1462905
+        }
+      ]
+    },
+    "hair05": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "1b6677114f8e1e43212444182eca4cadbf18104a2cf7a26760a9cda244f0142f",
+          "mae": 0.56732259,
+          "cosine_distance": 0.0010613636,
+          "text": -0.5549936,
+          "waifu": 2.1337943
+        },
+        {
+          "view": 1,
+          "sha256": "33fd680f334468c903123705501b3958c1ce097be2ba9f04466ae383de47faac",
+          "mae": 0.5710734,
+          "cosine_distance": 0.0016249869,
+          "text": -0.4280148,
+          "waifu": 2.2563279
+        },
+        {
+          "view": 2,
+          "sha256": "d0f3a050583bb86b61a1a5ec6397931bfd77d8d44d69c69729567f51ed5c7004",
+          "mae": 0.6767627,
+          "cosine_distance": 0.002188683,
+          "text": -0.5252266,
+          "waifu": 2.7101068
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "05c1ab074fd10f09b756028c1a0b154607e703f9ab9385b43dd927abd80a9eaa",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.7089281,
+          "waifu": 1.8352306
+        },
+        {
+          "view": 1,
+          "sha256": "100bf8655c158ab48798b511443907b3fd4810b159beb8e091dd2f68185ca5d2",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.4383135,
+          "waifu": 2.0518646
+        },
+        {
+          "view": 2,
+          "sha256": "376e43e24aedef866b44348544d6695b8bbc782f0aee83af2d056970817a1a5b",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5174789,
+          "waifu": 2.6075501
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "e0be9e0d511c4cbb7b18e1a166d12c5a5ba9c0691f753b080445a2ddb9fd1983",
+          "mae": 0.47597738,
+          "cosine_distance": 0.0015470564,
+          "text": -0.5492315,
+          "waifu": 2.1693597
+        },
+        {
+          "view": 1,
+          "sha256": "932c8cb6ba233990d4422e417f622b6e65db8491db19d0ef40df65a2e89fe1f1",
+          "mae": 0.44376221,
+          "cosine_distance": 0.0020369379,
+          "text": -0.3445883,
+          "waifu": 2.1804082
+        },
+        {
+          "view": 2,
+          "sha256": "670a7b3a7222456fa092e4bf6a30087304e3c80543547266376263534c52a6cd",
+          "mae": 0.52928223,
+          "cosine_distance": 0.0021369384,
+          "text": -0.4524393,
+          "waifu": 2.8187184
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "2b74f382aa9c4301c9159e1dd25a5bfa96d6bff9d839a98caa3c9b6327efb82b",
+          "mae": 0.14664958,
+          "cosine_distance": 0.0012574907,
+          "text": -0.5973768,
+          "waifu": 2.1032557
+        },
+        {
+          "view": 1,
+          "sha256": "fb2b963adb4312e1177a9b6a29e486925663777be8602b101d0a92af607824ea",
+          "mae": 0.16067627,
+          "cosine_distance": 0.0015445981,
+          "text": -0.2986012,
+          "waifu": 2.0622764
+        },
+        {
+          "view": 2,
+          "sha256": "9c7cd59e99736dea5db76c3951d2b431247f79f5888e7ef061634c5343d784bb",
+          "mae": 0.14212158,
+          "cosine_distance": 0.0019612156,
+          "text": -0.4572983,
+          "waifu": 2.7308352
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "3564c0243589b284fdb30825d66eac681d2eb894e06703762a96e5f8a58f0311",
+          "mae": 5.82712891,
+          "cosine_distance": 0.0132555038,
+          "text": -0.7796822,
+          "waifu": 2.465488
+        },
+        {
+          "view": 1,
+          "sha256": "9f4d64be6f5283a841e59bc8b041fcf749edaf79faee25b60917532bbcfa2a40",
+          "mae": 5.88146891,
+          "cosine_distance": 0.0061828231,
+          "text": -0.1056385,
+          "waifu": 1.7671435
+        },
+        {
+          "view": 2,
+          "sha256": "b59418635cd61d78b5a12b6755dc77014b097c25d53d546f3af19bce2e9e1247",
+          "mae": 4.94560628,
+          "cosine_distance": 0.0078208098,
+          "text": -0.612793,
+          "waifu": 2.92395
+        }
+      ]
+    },
+    "eyes06": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "f40dc17dfed6dad621b030f5ba9b59924e3cb9572f001d95a21df4af27b4ad3a",
+          "mae": 0.54334066,
+          "cosine_distance": 0.0004137247,
+          "text": 0.1433868,
+          "waifu": 1.0681204
+        },
+        {
+          "view": 1,
+          "sha256": "97d76eb2ee19ce2e2669c0477b3770051465bc203483aa5ab3d8494374b90ae6",
+          "mae": 0.50639893,
+          "cosine_distance": 0.0009508817,
+          "text": -0.2396774,
+          "waifu": 1.6111369
+        },
+        {
+          "view": 2,
+          "sha256": "729449476dcaf1dea3da626af1a62eb7880a95751d59997fa1d72a16a83a4a3e",
+          "mae": 0.51154053,
+          "cosine_distance": 0.0010190743,
+          "text": -0.0853987,
+          "waifu": 2.7001855
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "729e861f3f7e2812654f83012542a53ca4659de59f3a8673dbbe80a09ac9a9a1",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.1462364,
+          "waifu": 0.9122546
+        },
+        {
+          "view": 1,
+          "sha256": "0b32fb322b8226acb1f427cee1afade2be8e86fe8b2d822b67c3e4a93a6b2052",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1578503,
+          "waifu": 1.3528298
+        },
+        {
+          "view": 2,
+          "sha256": "610484aba868d23b47ddf94d6ed06ea94cdb6e8e402defab7a27f494bc4c5e68",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.0463076,
+          "waifu": 2.4614606
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "f40dc17dfed6dad621b030f5ba9b59924e3cb9572f001d95a21df4af27b4ad3a",
+          "mae": 0.54334066,
+          "cosine_distance": 0.0004137247,
+          "text": 0.1433868,
+          "waifu": 1.0681204
+        },
+        {
+          "view": 1,
+          "sha256": "97d76eb2ee19ce2e2669c0477b3770051465bc203483aa5ab3d8494374b90ae6",
+          "mae": 0.50639893,
+          "cosine_distance": 0.0009508817,
+          "text": -0.2396774,
+          "waifu": 1.6111369
+        },
+        {
+          "view": 2,
+          "sha256": "729449476dcaf1dea3da626af1a62eb7880a95751d59997fa1d72a16a83a4a3e",
+          "mae": 0.51154053,
+          "cosine_distance": 0.0010190743,
+          "text": -0.0853987,
+          "waifu": 2.7001855
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "078a9088cd57c6112d3265f7fcb4bb425abc7eb34d859d13d03d1adbba4edccd",
+          "mae": 0.33987793,
+          "cosine_distance": 0.0001535488,
+          "text": 0.1623335,
+          "waifu": 0.9861163
+        },
+        {
+          "view": 1,
+          "sha256": "9b98ac4183d7df5a6a6ab6f8c91f5cf2e3444593ea8b7ce9121dfa92b94182f9",
+          "mae": 0.32167562,
+          "cosine_distance": 0.0003150785,
+          "text": -0.1715956,
+          "waifu": 1.3782129
+        },
+        {
+          "view": 2,
+          "sha256": "1b47f452835770c02fd40f712fffede748c385bcc1ac0a8ee32c46b52d217716",
+          "mae": 0.31659017,
+          "cosine_distance": 0.0002582914,
+          "text": -0.0943298,
+          "waifu": 2.6154845
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "ccb6ebce3f83006bcb093d1d3d3a093a76d5941de8a0a763fb294607df1917c4",
+          "mae": 8.84990479,
+          "cosine_distance": 0.0108565721,
+          "text": -0.1129007,
+          "waifu": 1.6178122
+        },
+        {
+          "view": 1,
+          "sha256": "e6dfd62c53bbf49de4417beee323adbce5d598eb0a013e20018673288899912e",
+          "mae": 9.96668132,
+          "cosine_distance": 0.0108823184,
+          "text": -0.0808411,
+          "waifu": 1.9017746
+        },
+        {
+          "view": 2,
+          "sha256": "063d82d7bf98f0fdc5df5f04eb6f3dd45fd839049210e9d4e57f3d864ab2a553",
+          "mae": 6.85369385,
+          "cosine_distance": 0.0062460735,
+          "text": -0.3151855,
+          "waifu": 2.6892216
+        }
+      ]
+    },
+    "hair06": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "772859f3ae4c9551f0333a2073dc39a849934c4a83275fa8aad6823303123a8f",
+          "mae": 0.74640055,
+          "cosine_distance": 0.0002733036,
+          "text": 0.1117907,
+          "waifu": 1.4785476
+        },
+        {
+          "view": 1,
+          "sha256": "f9965cd20a7cfd3c3e8513440699857ae8ee912e5dbe198cf178b20ae701c0c3",
+          "mae": 0.76477214,
+          "cosine_distance": 0.0002063838,
+          "text": -0.2308931,
+          "waifu": 1.9616531
+        },
+        {
+          "view": 2,
+          "sha256": "5f02bceffe9642ecb10da7878b4012df19cd9060329c589489b7c5ce94b52ade",
+          "mae": 0.84683187,
+          "cosine_distance": 0.000738352,
+          "text": -0.3080225,
+          "waifu": 1.6440837
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "44001579e135e36e5f5477d165d4f04db1506a8737fb76866c3e033e8a7c9050",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.0638113,
+          "waifu": 1.4868305
+        },
+        {
+          "view": 1,
+          "sha256": "0143d1ec1a957ac46bbe18c45baec536b2205b81f074d52116d7146ce5f136d5",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2427626,
+          "waifu": 1.8537457
+        },
+        {
+          "view": 2,
+          "sha256": "9a176eb70255f9faaa72b3c4c689f58b6b9d2f756f5a1cef3520c5c9c8aeb377",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2986164,
+          "waifu": 1.6197574
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "66d2f09b166da8b199201de4ea90bf4278c85456281991d94bca06d8f594b9f5",
+          "mae": 0.66235758,
+          "cosine_distance": 0.0002737051,
+          "text": 0.1004906,
+          "waifu": 1.431607
+        },
+        {
+          "view": 1,
+          "sha256": "a6acf7c2db738b72f8a1a507acb4319727732d8de84c599e76245851ae900f49",
+          "mae": 0.64297689,
+          "cosine_distance": 0.0001694665,
+          "text": -0.2166719,
+          "waifu": 1.8938394
+        },
+        {
+          "view": 2,
+          "sha256": "8c8299ee7d055426ccebead4500c428c641bdaafd0ef6dd01a25b18168cb8c48",
+          "mae": 0.77485758,
+          "cosine_distance": 0.0005906004,
+          "text": -0.2955875,
+          "waifu": 1.6269047
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "b539186ae31d2bacb823fb8b1fb2c5ae0b5efc06f8a97b0e9975cff13dfec8e0",
+          "mae": 0.05886393,
+          "cosine_distance": 1.39521e-05,
+          "text": 0.064723,
+          "waifu": 1.4937731
+        },
+        {
+          "view": 1,
+          "sha256": "66602dfa9ec0ad2f5f89b17b16094b6e707e7837f9c4d2e73a095bfb57b94e3e",
+          "mae": 0.06879476,
+          "cosine_distance": 1.34954e-05,
+          "text": -0.2422256,
+          "waifu": 1.8519336
+        },
+        {
+          "view": 2,
+          "sha256": "aad90b0f17bbf76b9382530aa9ba2e6d0f25e97db72adb418903adc613286de2",
+          "mae": 0.06479492,
+          "cosine_distance": 8.3931e-06,
+          "text": -0.3034487,
+          "waifu": 1.629153
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "ff6500e5b91ff4d3149b4599a914a638c85df439b384c33f6c2570ce828470ea",
+          "mae": 15.44789469,
+          "cosine_distance": 0.0142328853,
+          "text": -0.153614,
+          "waifu": 1.6989335
+        },
+        {
+          "view": 1,
+          "sha256": "f433caead51e4307f9a5462ccbc726fd4844cb502acad1d2abb4faff0e376508",
+          "mae": 15.03174561,
+          "cosine_distance": 0.0083494107,
+          "text": 0.2285967,
+          "waifu": 1.3480046
+        },
+        {
+          "view": 2,
+          "sha256": "a1ba3f3fb971159f80f50d4da82249ccf97ddf42fba3464db87ca77908cf2037",
+          "mae": 13.39746501,
+          "cosine_distance": 0.0052672798,
+          "text": -0.5098515,
+          "waifu": 1.9827878
+        }
+      ]
+    },
+    "eyes07": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "d684c45ff62bd202e6aba4cd7aa2eb7c440246b79f27d2b9170dd07639e4ce60",
+          "mae": 1.27605387,
+          "cosine_distance": 0.0024631594,
+          "text": -0.2306528,
+          "waifu": 2.3774545
+        },
+        {
+          "view": 1,
+          "sha256": "c8feb5793fe7ed06c0b6550a1d7a52514ca4f8af11e454ce83eeb5c6c48e281c",
+          "mae": 1.12381104,
+          "cosine_distance": 0.0041676088,
+          "text": -0.3718815,
+          "waifu": 2.1877084
+        },
+        {
+          "view": 2,
+          "sha256": "887aca26412c398587d98c4ec0e260a247f1197d90ab7ca050fc63d9e6cee8f9",
+          "mae": 1.31394857,
+          "cosine_distance": 0.0017509162,
+          "text": -0.4932146,
+          "waifu": 2.8693054
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "309526603c0234d8a5e45e41aca338c65ddd67d2cbcf0e88d09646f0ed555940",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1823988,
+          "waifu": 1.6062514
+        },
+        {
+          "view": 1,
+          "sha256": "b278aa458f7cd88b4f7cb48668c787b10194e92f4b5a603f400159cdfd1bd62a",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1861677,
+          "waifu": 1.5433663
+        },
+        {
+          "view": 2,
+          "sha256": "dc354cf5825e891ecaec193e8f98491ea9211be975aaac2bbf91f0c596752e63",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.4012461,
+          "waifu": 2.5642087
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "cad8bd3dfcb9392577ccab028414f1f0d824238fc6bc3776e0988f7702d10344",
+          "mae": 1.20502116,
+          "cosine_distance": 0.0017259974,
+          "text": -0.2413673,
+          "waifu": 2.5324476
+        },
+        {
+          "view": 1,
+          "sha256": "cad7d095eddcf343005a32dc83bda011276c3fde4089f2ca9fadc5e33d895984",
+          "mae": 1.07019613,
+          "cosine_distance": 0.0034998912,
+          "text": -0.3693342,
+          "waifu": 2.2722149
+        },
+        {
+          "view": 2,
+          "sha256": "a57ded9af58ada11549dd01be686c31ef25bda3695bfc1ebe7c1a7ac56ac5d91",
+          "mae": 1.2219165,
+          "cosine_distance": 0.001539439,
+          "text": -0.5065136,
+          "waifu": 3.051193
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "203b89788b050c023ee1b443adaed18d0bfd135c4fca8c07308f7cd020ca1c9e",
+          "mae": 0.05284505,
+          "cosine_distance": 1.07453e-05,
+          "text": -0.1796198,
+          "waifu": 1.6285672
+        },
+        {
+          "view": 1,
+          "sha256": "fa056ebf67770f056bdc95a98775b958513f0c387d098e39999ff20e82129b2a",
+          "mae": 0.04650391,
+          "cosine_distance": 0.0001002975,
+          "text": -0.1754684,
+          "waifu": 1.5352271
+        },
+        {
+          "view": 2,
+          "sha256": "2f1dafcdc18d3bd032910bb368a964a6958e6ef43ab954e510ace6d9d5684a5e",
+          "mae": 0.0533138,
+          "cosine_distance": 2.25185e-05,
+          "text": -0.3870363,
+          "waifu": 2.5835962
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "cd7dcd3ea298c442045b53d7fa508db4b0670e862c56348856adc91a0749df11",
+          "mae": 9.53121419,
+          "cosine_distance": 0.0151778962,
+          "text": -0.4844866,
+          "waifu": 2.016777
+        },
+        {
+          "view": 1,
+          "sha256": "c8ee5275bdf3665379217dac13735c767db1e1709e7b31e999ec5685eac32032",
+          "mae": 10.57983317,
+          "cosine_distance": 0.009951773,
+          "text": -0.1467266,
+          "waifu": 2.410255
+        },
+        {
+          "view": 2,
+          "sha256": "b72cbacd70feae7ac39afa1e5808e97345c3ad63ad32c8e8aa87d9599ba4d8f0",
+          "mae": 7.46047445,
+          "cosine_distance": 0.009868685,
+          "text": -0.6443958,
+          "waifu": 2.8591712
+        }
+      ]
+    },
+    "hair07": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "46741e457f0fad1e13e98d4f932fdf7306e880b3fa90c9953317d2d0598d6ef5",
+          "mae": 1.48643392,
+          "cosine_distance": 0.0019786563,
+          "text": -0.1983757,
+          "waifu": 1.9711087
+        },
+        {
+          "view": 1,
+          "sha256": "a03437df8745dc85a36edf083e1dc27e24ecb99d8afa97554e4620c1222275c6",
+          "mae": 2.18740153,
+          "cosine_distance": 0.0015218046,
+          "text": -0.2880325,
+          "waifu": 2.2581244
+        },
+        {
+          "view": 2,
+          "sha256": "82412f1c6d7eff0356a103254e9475dab17aa04989966e271fb1440acff585f6",
+          "mae": 1.68208415,
+          "cosine_distance": 0.0023259706,
+          "text": -0.2325764,
+          "waifu": 2.1476455
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "3f2a235bf5ef56aa746366ef19c718e0348153ddcdd92d8823014c9c04cf51f7",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3132286,
+          "waifu": 1.9330913
+        },
+        {
+          "view": 1,
+          "sha256": "8da69687e2d02641a77c9edcbba9c29fbbc595c7a6117b479a970dbeb7811c8b",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2962732,
+          "waifu": 2.3510034
+        },
+        {
+          "view": 2,
+          "sha256": "df0a54dd10f99e8fd29b77d518303d877aee4853a8a1375574f2a482b9a9af82",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3547106,
+          "waifu": 2.1546252
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "bc6138d43978d69f3b4e9b241a10d746cd25665c0f23189b8beeed47b06d2f48",
+          "mae": 1.24061849,
+          "cosine_distance": 0.0005701102,
+          "text": -0.3094883,
+          "waifu": 1.9335108
+        },
+        {
+          "view": 1,
+          "sha256": "a0fe710b2882c89b6f43c559aea1782ecd75581a3309f609500f08a17ee38c7e",
+          "mae": 1.4579069,
+          "cosine_distance": 0.0010008605,
+          "text": -0.2985382,
+          "waifu": 2.3991277
+        },
+        {
+          "view": 2,
+          "sha256": "48c141697095cf49fdda5d1f56dfd18a20970a5881dd5f73b3a50092cc312218",
+          "mae": 1.25562337,
+          "cosine_distance": 0.0005437529,
+          "text": -0.3342533,
+          "waifu": 2.1998038
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "20be288eb70150580896f77308788234c9508de10afcdad76c36d6d31c652e95",
+          "mae": 0.03321208,
+          "cosine_distance": 5.2028e-06,
+          "text": -0.3134584,
+          "waifu": 1.9281437
+        },
+        {
+          "view": 1,
+          "sha256": "d8aeae91ea6377a8c8a9ce2ca6e2565a6128fdf793c9afd79c2f7e0d884e5115",
+          "mae": 0.03700439,
+          "cosine_distance": 9.9415e-06,
+          "text": -0.2903929,
+          "waifu": 2.3563943
+        },
+        {
+          "view": 2,
+          "sha256": "f7e0241ed56d240502eba23ba490ddb284fff0b4ef2d52fd79407e34948f9718",
+          "mae": 0.03689209,
+          "cosine_distance": 7.1842e-06,
+          "text": -0.3544378,
+          "waifu": 2.1629558
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "864ce0e7e522825a13c1e909e47386771f09d1244abe40f1f30229530813554f",
+          "mae": 15.43787191,
+          "cosine_distance": 0.0078977451,
+          "text": -0.6380539,
+          "waifu": 2.7861025
+        },
+        {
+          "view": 1,
+          "sha256": "d86f92cbaa05e58280e35ef9d4b8a8f49021ddeda837153f538f618b22746d79",
+          "mae": 16.1986499,
+          "cosine_distance": 0.0093228109,
+          "text": -0.1010342,
+          "waifu": 1.3508973
+        },
+        {
+          "view": 2,
+          "sha256": "293a0fac5c439d23564137ce6eec83082744f85335298692d1afcaac7c83b57f",
+          "mae": 12.7240918,
+          "cosine_distance": 0.0109192011,
+          "text": -0.4753475,
+          "waifu": 2.2907438
+        }
+      ]
+    },
+    "eyes08": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "55286626cd569f37a6f18d181c42eb65e02bbeb6e3ebac924239cd8510523a51",
+          "mae": 1.43792969,
+          "cosine_distance": 0.0013615395,
+          "text": -0.1722288,
+          "waifu": 1.5624067
+        },
+        {
+          "view": 1,
+          "sha256": "c7c9d6ee690d8d2a50c2789fd0fcdaebf3c402fab8b7f8810dc63f161d3d9868",
+          "mae": 1.14039469,
+          "cosine_distance": 0.0032081176,
+          "text": -0.2922516,
+          "waifu": 2.6426198
+        },
+        {
+          "view": 2,
+          "sha256": "bc00a80693228735e0fa6c70b71311b8e221e5d971e92f5bf0fd164814e32503",
+          "mae": 1.36574463,
+          "cosine_distance": 0.0018176767,
+          "text": 0.076911,
+          "waifu": 3.1333899
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "138e91ad303befb268cbd4b2231fe3d1434d9d78e9250b9c7d31bc840104873a",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2623682,
+          "waifu": 1.5758566
+        },
+        {
+          "view": 1,
+          "sha256": "56c19a90f54bb366001c53fde0fb2183c5d02954684d9d6e79bf6e23e2b9ecaa",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3680868,
+          "waifu": 2.3490648
+        },
+        {
+          "view": 2,
+          "sha256": "1e81a25e409dcd99ad80c42a28fa2f3567bce2abc04c01135053d236261e44ca",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1232214,
+          "waifu": 3.0981357
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "55286626cd569f37a6f18d181c42eb65e02bbeb6e3ebac924239cd8510523a51",
+          "mae": 1.43792969,
+          "cosine_distance": 0.0013615395,
+          "text": -0.1722288,
+          "waifu": 1.5624067
+        },
+        {
+          "view": 1,
+          "sha256": "c7c9d6ee690d8d2a50c2789fd0fcdaebf3c402fab8b7f8810dc63f161d3d9868",
+          "mae": 1.14039469,
+          "cosine_distance": 0.0032081176,
+          "text": -0.2922516,
+          "waifu": 2.6426198
+        },
+        {
+          "view": 2,
+          "sha256": "bc00a80693228735e0fa6c70b71311b8e221e5d971e92f5bf0fd164814e32503",
+          "mae": 1.36574463,
+          "cosine_distance": 0.0018176767,
+          "text": 0.076911,
+          "waifu": 3.1333899
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "e114daf1b638b2471095f06066a2f0fd7a1b5de64ea6d01aadecbbdc86c4a0be",
+          "mae": 1.28178792,
+          "cosine_distance": 0.0012073522,
+          "text": -0.1777592,
+          "waifu": 1.5883143
+        },
+        {
+          "view": 1,
+          "sha256": "ecb5ab430823c8f39b23d6b6dd85f97daf6bfd3a64085cd0da358d9bff46dd93",
+          "mae": 1.01654378,
+          "cosine_distance": 0.0020671263,
+          "text": -0.3294373,
+          "waifu": 2.5874949
+        },
+        {
+          "view": 2,
+          "sha256": "dadfa9b49fa078fe5b093729976586a590d1edcf584c0d88554609d7e20379f4",
+          "mae": 1.20806315,
+          "cosine_distance": 0.0010945944,
+          "text": 0.0333195,
+          "waifu": 3.1052101
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "f3e7a51f7e31e9fbe79f5b9671f8a3a6c77429a37d4e1a5b7e549038e8b9395a",
+          "mae": 6.85541911,
+          "cosine_distance": 0.0089961883,
+          "text": -0.2362585,
+          "waifu": 1.7734002
+        },
+        {
+          "view": 1,
+          "sha256": "5c8701cbbcf44cb485933d61d93064f16ca5fd9708b788c9c25d7a250c8334ee",
+          "mae": 7.33238851,
+          "cosine_distance": 0.0085065804,
+          "text": -0.199542,
+          "waifu": 2.6549137
+        },
+        {
+          "view": 2,
+          "sha256": "a5231cacddbff08df0bc59f405ac7131be160ce58ca983252148228900b67ad3",
+          "mae": 5.8377181,
+          "cosine_distance": 0.0075972436,
+          "text": -0.0160589,
+          "waifu": 3.102567
+        }
+      ]
+    },
+    "hair08": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "eb8cdd0345b8854264ca99cffc34035d819aa6d025a92eb0fe8783d0fdf08e85",
+          "mae": 0.02827067,
+          "cosine_distance": 9.7474e-06,
+          "text": 0.208353,
+          "waifu": 1.0527967
+        },
+        {
+          "view": 1,
+          "sha256": "9f140e8a8a8dcc174fd278a62b13a2037ba6435327990306c6633cd713443190",
+          "mae": 0.35633301,
+          "cosine_distance": 0.0006226174,
+          "text": -0.0489702,
+          "waifu": 1.1517335
+        },
+        {
+          "view": 2,
+          "sha256": "91a2100fa52ff74eef4ba99284928ab7b944980855db4bf92af94845d5c17e6a",
+          "mae": 0.10423828,
+          "cosine_distance": 6.4638e-05,
+          "text": -0.0627289,
+          "waifu": 1.5395268
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "e4b76f49ce23491ee3e5c0cad5c58ab32aeccb830f2cea0feee7c3d1398c7953",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.210146,
+          "waifu": 1.0555015
+        },
+        {
+          "view": 1,
+          "sha256": "84d6a1a018e8e5d8702e3295eeb72256af646c61526b82ed752cc8e1ac851637",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.0182428,
+          "waifu": 1.2365501
+        },
+        {
+          "view": 2,
+          "sha256": "c90ea9ecbafc1a5d75b68d008f5e892e374264a6dbbb074e53e4c905db5d3160",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.070982,
+          "waifu": 1.5255089
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "eb8cdd0345b8854264ca99cffc34035d819aa6d025a92eb0fe8783d0fdf08e85",
+          "mae": 0.02827067,
+          "cosine_distance": 9.7474e-06,
+          "text": 0.208353,
+          "waifu": 1.0527967
+        },
+        {
+          "view": 1,
+          "sha256": "9f140e8a8a8dcc174fd278a62b13a2037ba6435327990306c6633cd713443190",
+          "mae": 0.35633301,
+          "cosine_distance": 0.0006226174,
+          "text": -0.0489702,
+          "waifu": 1.1517335
+        },
+        {
+          "view": 2,
+          "sha256": "91a2100fa52ff74eef4ba99284928ab7b944980855db4bf92af94845d5c17e6a",
+          "mae": 0.10423828,
+          "cosine_distance": 6.4638e-05,
+          "text": -0.0627289,
+          "waifu": 1.5395268
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "eb8cdd0345b8854264ca99cffc34035d819aa6d025a92eb0fe8783d0fdf08e85",
+          "mae": 0.02827067,
+          "cosine_distance": 9.7474e-06,
+          "text": 0.208353,
+          "waifu": 1.0527967
+        },
+        {
+          "view": 1,
+          "sha256": "9f140e8a8a8dcc174fd278a62b13a2037ba6435327990306c6633cd713443190",
+          "mae": 0.35633301,
+          "cosine_distance": 0.0006226174,
+          "text": -0.0489702,
+          "waifu": 1.1517335
+        },
+        {
+          "view": 2,
+          "sha256": "91a2100fa52ff74eef4ba99284928ab7b944980855db4bf92af94845d5c17e6a",
+          "mae": 0.10423828,
+          "cosine_distance": 6.4638e-05,
+          "text": -0.0627289,
+          "waifu": 1.5395268
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "7c94c52894c83fe15e90eb585a71b53ce0163d75831a261e5ee3e3b7e759195f",
+          "mae": 15.16508301,
+          "cosine_distance": 0.0095556424,
+          "text": -0.0530376,
+          "waifu": 1.2707269
+        },
+        {
+          "view": 1,
+          "sha256": "72b8314809e6cc8a1aef7b5acc5397278481722e0d01e9388992a69fa5371300",
+          "mae": 14.62307699,
+          "cosine_distance": 0.0087710351,
+          "text": 0.194912,
+          "waifu": 1.0310341
+        },
+        {
+          "view": 2,
+          "sha256": "febe9b94a6ed4f08f6a587afdc555eabe867d8907fa5aa5744ae1f5a5ccd0c93",
+          "mae": 12.65961019,
+          "cosine_distance": 0.0110626594,
+          "text": -0.1697645,
+          "waifu": 1.7252748
+        }
+      ]
+    },
+    "eyes09": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "014c2197d26095e4920e2d520bdfab94da78523c4d54dace50e2ea2ec1d26ae6",
+          "mae": 0.60477946,
+          "cosine_distance": 0.0004771791,
+          "text": -0.3068314,
+          "waifu": 2.0267253
+        },
+        {
+          "view": 1,
+          "sha256": "849f4181ebbb33490f089dd225a19bde14192527eb9ac2f7c95d30f15c5c4dd0",
+          "mae": 0.58670573,
+          "cosine_distance": 0.0005818532,
+          "text": -0.4812527,
+          "waifu": 2.5168853
+        },
+        {
+          "view": 2,
+          "sha256": "42a5bd76a3d28c00c504e0bf2f698602913f55054ebdc042f116a2b44f49c734",
+          "mae": 0.64207926,
+          "cosine_distance": 0.0003313003,
+          "text": -0.4494438,
+          "waifu": 2.6036279
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "83c45f4c40495d17ee00e2e69cce054ed9d112fa8aa60dba9d6c13fd0e23a0c2",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2962847,
+          "waifu": 2.1961277
+        },
+        {
+          "view": 1,
+          "sha256": "da5ecf1e3b64b77a83b7532e6437880a4dd9db8fe687a49b57baa142e393b354",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3978376,
+          "waifu": 2.4989486
+        },
+        {
+          "view": 2,
+          "sha256": "2beb67b5b11d67d8257bf8fa1831e275f917d1760c01f8c161af5fe31cf13147",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4484882,
+          "waifu": 2.6930928
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "2e4bbae31c2fd172eaf0c5db61817b592a343c2b6576311923cf7981d9cd7c5d",
+          "mae": 0.34659993,
+          "cosine_distance": 0.0002399911,
+          "text": -0.3170948,
+          "waifu": 2.1410694
+        },
+        {
+          "view": 1,
+          "sha256": "c4a46d781b945b29fb700c8b45a592c9c12953f35b0cc4c3e2a6a0377fd577ff",
+          "mae": 0.33439046,
+          "cosine_distance": 0.0001634848,
+          "text": -0.4442883,
+          "waifu": 2.5310161
+        },
+        {
+          "view": 2,
+          "sha256": "dafb7226804a772e1c62aa6722ad73a46a8a44126b0c982c7eeddc0c9dbc26a8",
+          "mae": 0.36380371,
+          "cosine_distance": 0.0001546577,
+          "text": -0.4411993,
+          "waifu": 2.6745915
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "e7b9bc87931344afd9de36351bc000c1f0e9a99a8df40c09e68cd08ee2180902",
+          "mae": 0.39566243,
+          "cosine_distance": 0.0003139664,
+          "text": -0.3233814,
+          "waifu": 2.1426203
+        },
+        {
+          "view": 1,
+          "sha256": "e778c4b76e25c2f5160576063891eded08cba898810dd1a50808332794eead61",
+          "mae": 0.3845402,
+          "cosine_distance": 0.0002414119,
+          "text": -0.4615583,
+          "waifu": 2.5373566
+        },
+        {
+          "view": 2,
+          "sha256": "820329da3c7e40f595dca59649efc545b1504d5dd39808e642050bde4f627587",
+          "mae": 0.41648682,
+          "cosine_distance": 0.0001844264,
+          "text": -0.443387,
+          "waifu": 2.659692
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "8eb146db0cbb5afcd38e41cf4aad6a12f04f37dcf3de48db557ce40db33df328",
+          "mae": 8.73245524,
+          "cosine_distance": 0.0100065451,
+          "text": -0.3811178,
+          "waifu": 2.2040915
+        },
+        {
+          "view": 1,
+          "sha256": "864a70e9e03fc32a40718a62b231c6217f9ae54ecd6668c4275d76945b14cac9",
+          "mae": 9.21196452,
+          "cosine_distance": 0.0086221419,
+          "text": -0.3654165,
+          "waifu": 2.3974907
+        },
+        {
+          "view": 2,
+          "sha256": "bf09a015afcf78e0abdd0ec07ed2d5781661506d4173bbcb0f6dcf4e55f3e41d",
+          "mae": 7.45141764,
+          "cosine_distance": 0.0053013138,
+          "text": -0.5780334,
+          "waifu": 2.6553559
+        }
+      ]
+    },
+    "hair09": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "443c1d09cc26a6b13f64dd4155e8baaaf23f6985fa817f4696ed857c8f8f2c30",
+          "mae": 0.45428711,
+          "cosine_distance": 0.0007756767,
+          "text": -0.5705185,
+          "waifu": 2.6064963
+        },
+        {
+          "view": 1,
+          "sha256": "c7071b72afc0562a26a1ea0ae2ef612d630c6f18bdd1ae9521b1d802d5aff47c",
+          "mae": 0.24385498,
+          "cosine_distance": 0.0012882199,
+          "text": -0.3888531,
+          "waifu": 2.9635072
+        },
+        {
+          "view": 2,
+          "sha256": "ad33921e588ae97b4e6351b87841f97d74c5246aad0c7c0ce4cd5a14d2b2ad8a",
+          "mae": 0.41394857,
+          "cosine_distance": 0.0009133509,
+          "text": -0.637949,
+          "waifu": 3.0810361
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "7780f9a43f99b5a633baf093bdabcfc682ae62b0f55df70ae77d3b1391bc8f9a",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5881519,
+          "waifu": 2.3877063
+        },
+        {
+          "view": 1,
+          "sha256": "8dac52bff7ce1dfb6a3b178782f44af6fbb45a5d87474b74b371e859061ca158",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4383059,
+          "waifu": 2.9623733
+        },
+        {
+          "view": 2,
+          "sha256": "668973913aef2fabbb721163c0a730ee58ce7e29185ee5cde1937840e40a3516",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.6785374,
+          "waifu": 3.0804861
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "443c1d09cc26a6b13f64dd4155e8baaaf23f6985fa817f4696ed857c8f8f2c30",
+          "mae": 0.45428711,
+          "cosine_distance": 0.0007756767,
+          "text": -0.5705185,
+          "waifu": 2.6064963
+        },
+        {
+          "view": 1,
+          "sha256": "c7071b72afc0562a26a1ea0ae2ef612d630c6f18bdd1ae9521b1d802d5aff47c",
+          "mae": 0.24385498,
+          "cosine_distance": 0.0012882199,
+          "text": -0.3888531,
+          "waifu": 2.9635072
+        },
+        {
+          "view": 2,
+          "sha256": "ad33921e588ae97b4e6351b87841f97d74c5246aad0c7c0ce4cd5a14d2b2ad8a",
+          "mae": 0.41394857,
+          "cosine_distance": 0.0009133509,
+          "text": -0.637949,
+          "waifu": 3.0810361
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "5a1ee4498990cd8fd18566cf1c6cf16fcd050f1d41211ec7923421de3599c226",
+          "mae": 0.39589111,
+          "cosine_distance": 0.0004480929,
+          "text": -0.573061,
+          "waifu": 2.5780666
+        },
+        {
+          "view": 1,
+          "sha256": "09860dcd466869522b75784caa8826c3f2f0dd4d2e1e4a632f2bdaf788c7f1af",
+          "mae": 0.21848796,
+          "cosine_distance": 0.0008752974,
+          "text": -0.4048576,
+          "waifu": 2.9477515
+        },
+        {
+          "view": 2,
+          "sha256": "e1b3ba36816ee100204ecc83f7c613fa354dcb188d3f0e48d5329d6b49cf9878",
+          "mae": 0.36239095,
+          "cosine_distance": 0.0006450651,
+          "text": -0.6292305,
+          "waifu": 3.0832212
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "3b588ac3d4ab8f3e9f8513713c53ccc714e2a705d0989959faf337a72d2e6ed7",
+          "mae": 5.85883219,
+          "cosine_distance": 0.0127908192,
+          "text": -0.8836422,
+          "waifu": 3.0191824
+        },
+        {
+          "view": 1,
+          "sha256": "57c598c326e19476ab8a174afae2a59a767916a62549681c001391091dcd074b",
+          "mae": 6.12885824,
+          "cosine_distance": 0.0097284595,
+          "text": -0.0169439,
+          "waifu": 2.9691041
+        },
+        {
+          "view": 2,
+          "sha256": "24a6c5165e36d2f07a16ced17711a310821aa58562c8cce81296ecc6f3c9b183",
+          "mae": 4.43925618,
+          "cosine_distance": 0.0054242156,
+          "text": -0.9729328,
+          "waifu": 3.1923246
+        }
+      ]
+    },
+    "eyes10": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "fac53dde468f47cc567fccb41fe2126a866987a3c0184da7c7c8bd377cd1e9fc",
+          "mae": 0.71492188,
+          "cosine_distance": 0.0017795497,
+          "text": -0.2582893,
+          "waifu": 0.9852994
+        },
+        {
+          "view": 1,
+          "sha256": "9ce3eeacd2761fb3c4f9789bb6f8bd41eb0d8535f6f69f120b81062eb586e3ba",
+          "mae": 0.70806966,
+          "cosine_distance": 0.001715156,
+          "text": -0.0927849,
+          "waifu": 1.3802521
+        },
+        {
+          "view": 2,
+          "sha256": "928b575aaadfff09e4936d97806efb1a6db9ea7f6e07cef7de0b8746bb30e574",
+          "mae": 0.73887044,
+          "cosine_distance": 0.0046268864,
+          "text": -0.1425877,
+          "waifu": 2.6315126
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "d04edd79ea45888e0889534fcebb3de05b49cf9c500fb26efddefcd6d30401cc",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3026037,
+          "waifu": 1.0760045
+        },
+        {
+          "view": 1,
+          "sha256": "868fc69ebd004a19c0ee65a3783bbd5e8dfc34225a582b7f403d406f182c581c",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2609005,
+          "waifu": 1.3849638
+        },
+        {
+          "view": 2,
+          "sha256": "e5986c270ef0b01f3ece4fabe9117727c0bb595058e96695391b98e5c6c48c20",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1883688,
+          "waifu": 2.8022354
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "fac53dde468f47cc567fccb41fe2126a866987a3c0184da7c7c8bd377cd1e9fc",
+          "mae": 0.71492188,
+          "cosine_distance": 0.0017795497,
+          "text": -0.2582893,
+          "waifu": 0.9852994
+        },
+        {
+          "view": 1,
+          "sha256": "9ce3eeacd2761fb3c4f9789bb6f8bd41eb0d8535f6f69f120b81062eb586e3ba",
+          "mae": 0.70806966,
+          "cosine_distance": 0.001715156,
+          "text": -0.0927849,
+          "waifu": 1.3802521
+        },
+        {
+          "view": 2,
+          "sha256": "928b575aaadfff09e4936d97806efb1a6db9ea7f6e07cef7de0b8746bb30e574",
+          "mae": 0.73887044,
+          "cosine_distance": 0.0046268864,
+          "text": -0.1425877,
+          "waifu": 2.6315126
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "1df57a4a89caa99fcb6ac2a97cc01cc6f460fb375e0870d8076af9c5b3d59f6f",
+          "mae": 0.4684318,
+          "cosine_distance": 0.0006816826,
+          "text": -0.2875986,
+          "waifu": 1.1029626
+        },
+        {
+          "view": 1,
+          "sha256": "343fbe14136afe99f8544d86b7ad4783e4b2dbe4fc97e8fdae189cb3e5cbc69a",
+          "mae": 0.4778833,
+          "cosine_distance": 0.0004886312,
+          "text": -0.2227592,
+          "waifu": 1.3991761
+        },
+        {
+          "view": 2,
+          "sha256": "d5601952c3711dc783c9581e1628162711836d546b66e0767f0272a453ced0cb",
+          "mae": 0.47783936,
+          "cosine_distance": 0.0013590929,
+          "text": -0.1352854,
+          "waifu": 2.8409672
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "074759338402ea44c47f4e0597cbedc2933aa7e73dc4213be12e73450c51bba7",
+          "mae": 9.05788493,
+          "cosine_distance": 0.0075834101,
+          "text": -0.3257513,
+          "waifu": 0.1028725
+        },
+        {
+          "view": 1,
+          "sha256": "fdcc76d0dcba03ac4526c43005bf5aab63a59ae9ecc9a585007c172ca83166d8",
+          "mae": 9.34121501,
+          "cosine_distance": 0.0092398536,
+          "text": 0.1444845,
+          "waifu": 1.3696148
+        },
+        {
+          "view": 2,
+          "sha256": "0155d1bb18aeaadd5a6e7be17df405592912a3ddc711e5648260b34456d3b2d8",
+          "mae": 8.06154378,
+          "cosine_distance": 0.0124557382,
+          "text": -0.4186115,
+          "waifu": 2.2571547
+        }
+      ]
+    },
+    "hair10": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "404d222dd2b4d24a54e7dc5b19c7b3af18abd66d4465be317ac13f89755bb743",
+          "mae": 0.34881673,
+          "cosine_distance": 0.0003330163,
+          "text": -0.17626,
+          "waifu": 1.8949019
+        },
+        {
+          "view": 1,
+          "sha256": "effcb951c60fc6b699f47fcf9a438803bdd98dcb49f020bff0909da5b3840edc",
+          "mae": 0.72791341,
+          "cosine_distance": 0.0028973486,
+          "text": -0.1884432,
+          "waifu": 1.7021368
+        },
+        {
+          "view": 2,
+          "sha256": "e02e97808649783f8ece9f3b5230a93f8911100d3ec1efa621c6cd7596e42948",
+          "mae": 0.51972656,
+          "cosine_distance": 0.0005063253,
+          "text": -0.3955631,
+          "waifu": 2.9593463
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "93b1fdfdedd4367c1ffa5d50d680ab6dfd824872873813f8ae3b2558a512eaec",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.2250614,
+          "waifu": 1.8440645
+        },
+        {
+          "view": 1,
+          "sha256": "f6c09a8feb8a865031f3747f769647aa43a1a5fff71e0a3f0ca8880526baac05",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.1945372,
+          "waifu": 1.6334692
+        },
+        {
+          "view": 2,
+          "sha256": "2ed5584464fa0e4c0484464d1b00af32a9aa54b43761f95a08b845d3af3a5f43",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3969975,
+          "waifu": 2.970118
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "9cffd879fd5751f4d437811a049e4aeafc037459533361cd2788b78efabc7e6e",
+          "mae": 0.27361247,
+          "cosine_distance": 0.0002623819,
+          "text": -0.2313232,
+          "waifu": 1.7689407
+        },
+        {
+          "view": 1,
+          "sha256": "23086ce70d4301289fb3d22e7ca9f301b5904fe052ca2342d8758fa0a526ce42",
+          "mae": 0.60274821,
+          "cosine_distance": 0.0021027703,
+          "text": -0.2042789,
+          "waifu": 1.7605753
+        },
+        {
+          "view": 2,
+          "sha256": "55e1d95897dd51a042fc5e8d073e8f180dc8c777e63c29f6e52ca303af69d5c8",
+          "mae": 0.41121012,
+          "cosine_distance": 0.0007130082,
+          "text": -0.3905678,
+          "waifu": 2.9856999
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "07903e08bc174a0e445f420db839b4b89c6865f11c91b53e414f63e244e3213c",
+          "mae": 0.03216309,
+          "cosine_distance": 2.5793e-05,
+          "text": -0.2225122,
+          "waifu": 1.8232898
+        },
+        {
+          "view": 1,
+          "sha256": "29f563f0fddd715f69dc09716bef7634398f81aa66b4ade2b318d0d02a8d4c63",
+          "mae": 0.03156494,
+          "cosine_distance": 1.65485e-05,
+          "text": -0.1907063,
+          "waifu": 1.6318719
+        },
+        {
+          "view": 2,
+          "sha256": "1f36e504add636d261b914b9b3c6a5ca0c1c94cff257c97d3bfc53c639f6e779",
+          "mae": 0.02422852,
+          "cosine_distance": 4.16737e-05,
+          "text": -0.3939981,
+          "waifu": 2.9806719
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "23dcfad9218b07a32028d0779fca82df443f1d0839a0c7a03dc571e4ec3b4f20",
+          "mae": 5.53194661,
+          "cosine_distance": 0.008887954,
+          "text": -0.5080853,
+          "waifu": 1.9860607
+        },
+        {
+          "view": 1,
+          "sha256": "da3fbe9d521b9cbbd3cfcbb50a625334e0ef0c877363ebc1e6d9cff57ed8e04f",
+          "mae": 6.60767822,
+          "cosine_distance": 0.009239335,
+          "text": -0.1195307,
+          "waifu": 1.7427993
+        },
+        {
+          "view": 2,
+          "sha256": "0feb90cf6ec44003b1f15dcee05fb0c4584cd4ca70378449898bad0dc3aa6094",
+          "mae": 4.38785075,
+          "cosine_distance": 0.0038262012,
+          "text": -0.5097542,
+          "waifu": 3.2518389
+        }
+      ]
+    },
+    "eyes11": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "4706793ff8d749905b24094b5bc3a821f22f4f19b49477f642912f8718f1386b",
+          "mae": 0.73820719,
+          "cosine_distance": 0.001841477,
+          "text": -0.5562048,
+          "waifu": 2.0813754
+        },
+        {
+          "view": 1,
+          "sha256": "11aab70a3fce331f5475889409b4c88e54546232c4638d4f87257ee5f76088e1",
+          "mae": 0.84466553,
+          "cosine_distance": 0.0018689697,
+          "text": -0.5755062,
+          "waifu": 1.8578032
+        },
+        {
+          "view": 2,
+          "sha256": "9531a4a5a2bec92ef1f955dfc3c5d47c966279044c6406cdc0f1e59ecca1dc34",
+          "mae": 0.79782145,
+          "cosine_distance": 0.0020071706,
+          "text": -0.6949968,
+          "waifu": 3.0699658
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "ceb68b618646a8f2d4560effa85ab1798a2fa86fe5152445a1f873575af6d3fe",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.5855913,
+          "waifu": 1.9106274
+        },
+        {
+          "view": 1,
+          "sha256": "358d1de3e542fd7267371e3a87faf7a67e0bcc08db8e1afd216765d108d77682",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5703602,
+          "waifu": 1.5266879
+        },
+        {
+          "view": 2,
+          "sha256": "e48c4715565e805151e24fffa07e1937a88f24c495c1a7dda6051dc135908764",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.7417717,
+          "waifu": 2.9518092
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "4706793ff8d749905b24094b5bc3a821f22f4f19b49477f642912f8718f1386b",
+          "mae": 0.73820719,
+          "cosine_distance": 0.001841477,
+          "text": -0.5562048,
+          "waifu": 2.0813754
+        },
+        {
+          "view": 1,
+          "sha256": "11aab70a3fce331f5475889409b4c88e54546232c4638d4f87257ee5f76088e1",
+          "mae": 0.84466553,
+          "cosine_distance": 0.0018689697,
+          "text": -0.5755062,
+          "waifu": 1.8578032
+        },
+        {
+          "view": 2,
+          "sha256": "9531a4a5a2bec92ef1f955dfc3c5d47c966279044c6406cdc0f1e59ecca1dc34",
+          "mae": 0.79782145,
+          "cosine_distance": 0.0020071706,
+          "text": -0.6949968,
+          "waifu": 3.0699658
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "09d3ecccb31a3dbbe64ac126ff9eebd8b1e0f373e950d203fb9b50253c87fecc",
+          "mae": 0.40915039,
+          "cosine_distance": 0.0001755962,
+          "text": -0.5878639,
+          "waifu": 1.9832172
+        },
+        {
+          "view": 1,
+          "sha256": "0ae324b4a57c35d5869b709108a4e257dca41dc2bea0e3509898ea079c230153",
+          "mae": 0.45253092,
+          "cosine_distance": 0.0003209607,
+          "text": -0.5417881,
+          "waifu": 1.5376333
+        },
+        {
+          "view": 2,
+          "sha256": "3318fdf574a1aa1c05ec7457c0e16838d6b9a26057090563b08d5abee8500f03",
+          "mae": 0.42534261,
+          "cosine_distance": 0.0002709214,
+          "text": -0.7470226,
+          "waifu": 2.9510221
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "3c5f664e9582e352d3a1014d09d5feb790378d41349bf627e3ce0579a9c2aa1d",
+          "mae": 6.10599121,
+          "cosine_distance": 0.0125465605,
+          "text": -0.7779608,
+          "waifu": 2.0612581
+        },
+        {
+          "view": 1,
+          "sha256": "e3a4e64bc352d60dc632abeeef00a4d195fb997d92a7b6949128424411283572",
+          "mae": 6.2879834,
+          "cosine_distance": 0.0095211828,
+          "text": -0.4680691,
+          "waifu": 1.6086184
+        },
+        {
+          "view": 2,
+          "sha256": "5db369260c05c6b4fa3d21e5ab2dead26a7734db80e3c9491750cd214dc1a5ae",
+          "mae": 5.18780111,
+          "cosine_distance": 0.0096040653,
+          "text": -0.787529,
+          "waifu": 2.9497392
+        }
+      ]
+    },
+    "hair11": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "04a5134938fb650f6ed94c8906f7c24ecf74f1933c102d2dcdf9074e177872c8",
+          "mae": 0.76840332,
+          "cosine_distance": 0.0009080822,
+          "text": -0.1856575,
+          "waifu": 2.4804878
+        },
+        {
+          "view": 1,
+          "sha256": "2dedd92c4c363c2ef9eaf58c8e27d7b0c11dcb2e45e885c6031ebd5c59e9514e",
+          "mae": 0.96495687,
+          "cosine_distance": 0.0010691748,
+          "text": -0.1837149,
+          "waifu": 1.6964004
+        },
+        {
+          "view": 2,
+          "sha256": "fd610fe3778023a12bffb8e433eb3ce586956e3633fc3da980b4cf1b340d55e0",
+          "mae": 0.85869873,
+          "cosine_distance": 0.0012627079,
+          "text": -0.5526609,
+          "waifu": 2.4977415
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "f1ebba7ab5f36a78abe6973b1f84109bd0587f74a8d5883170eb0e5a2d1b2d25",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0807886,
+          "waifu": 2.5724211
+        },
+        {
+          "view": 1,
+          "sha256": "c2425ed61e516856c4738464ab2ee7a985fe2a17e47bd2ff5ac43f4c49f16806",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2326851,
+          "waifu": 1.6100757
+        },
+        {
+          "view": 2,
+          "sha256": "44b81033ad4bb532496466ea7c13e6bb3ba0bbb4c4ce4b3850c24efe3ad1a1da",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4646931,
+          "waifu": 2.4643686
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "2aebbec0676a4bde434b696951e6ec26b702ec7349e1f758f93695bdf5e5ff8a",
+          "mae": 0.74645996,
+          "cosine_distance": 0.0009009727,
+          "text": -0.1813488,
+          "waifu": 2.3923233
+        },
+        {
+          "view": 1,
+          "sha256": "0c8d3c48eea1d26c01efbd39ae920a7c2c0b6b5fb8c749f514f095c4474e6d72",
+          "mae": 0.93124674,
+          "cosine_distance": 0.00089794,
+          "text": -0.1815538,
+          "waifu": 1.756716
+        },
+        {
+          "view": 2,
+          "sha256": "560243fe4128d6f556b5c013d0c37ab93cfe3fe5371e8bf5a3d88ef24ed1b7af",
+          "mae": 0.8235612,
+          "cosine_distance": 0.0009598317,
+          "text": -0.541647,
+          "waifu": 2.4525771
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "71a7152998fa0a92618e0c31061c3c6378c98c97c770508feba276cc39f6b567",
+          "mae": 0.72647624,
+          "cosine_distance": 0.0006490041,
+          "text": -0.1639462,
+          "waifu": 2.4898365
+        },
+        {
+          "view": 1,
+          "sha256": "1ba7353261ca81c4d5cf2e3bf2ab5b6069b52d21c1e63d88ebc46199a9683b54",
+          "mae": 0.89815023,
+          "cosine_distance": 0.0009088488,
+          "text": -0.1751928,
+          "waifu": 1.6930658
+        },
+        {
+          "view": 2,
+          "sha256": "b20730bd73a33686b77c4debdc496d380d6182107f2cb183d264429f4e520a58",
+          "mae": 0.81430176,
+          "cosine_distance": 0.0013175901,
+          "text": -0.5423317,
+          "waifu": 2.44502
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "b602078a372f20dfc7487c0929d6b283a9b4ee3164825fe80104e9f37d9840e9",
+          "mae": 15.10666748,
+          "cosine_distance": 0.0069458882,
+          "text": -0.4681406,
+          "waifu": 2.8981669
+        },
+        {
+          "view": 1,
+          "sha256": "a2708d93d2cbe67237bbac9f004f1c42a0c1fb0a96dbfc9eefb865b73e5a0170",
+          "mae": 16.22841878,
+          "cosine_distance": 0.0085469332,
+          "text": 0.152051,
+          "waifu": 1.4130141
+        },
+        {
+          "view": 2,
+          "sha256": "fb49dad9a14b941870277e0ee905d093b40d4eaca5c43eb5cc8ac1af1c358634",
+          "mae": 11.40917725,
+          "cosine_distance": 0.0066763593,
+          "text": -0.6687222,
+          "waifu": 3.0381806
+        }
+      ]
+    },
+    "eyes12": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "03c6e37954336d32ab66415b1ca68bc52d90c0d36184f19f1d05297eb1d78d22",
+          "mae": 1.35164469,
+          "cosine_distance": 0.0034071556,
+          "text": -0.04706,
+          "waifu": 0.4955242
+        },
+        {
+          "view": 1,
+          "sha256": "e9c6c4fdbd3b4c5ea9582b2ec62a16af85c9e339c16015c53d94ab51123c6356",
+          "mae": 1.27265788,
+          "cosine_distance": 0.002025845,
+          "text": 0.0310755,
+          "waifu": 2.5597367
+        },
+        {
+          "view": 2,
+          "sha256": "75b7ec685e93ac2fb5704b4eb229bd35875b334dbe6b1717e78e9b64df0719a4",
+          "mae": 1.33388509,
+          "cosine_distance": 0.0036752717,
+          "text": -0.1639166,
+          "waifu": 2.6161768
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "87c85861cb684874ac0c04aef720108e7939be03c4366bc538cebec1e61174f7",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0582829,
+          "waifu": 0.6916034
+        },
+        {
+          "view": 1,
+          "sha256": "59c07f8b765c605be50b2c82a50d9344327836d6283a393c0f0147b40a105943",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0753355,
+          "waifu": 2.3229854
+        },
+        {
+          "view": 2,
+          "sha256": "78a4a79782061470025ade854f76d61a0f5ae86f746b17a1937c6a63695c40a9",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0272226,
+          "waifu": 2.4237809
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "17ac1d3646ca2097808cb313080360afedb71f141fb8d45c1bf326613dd8d0ae",
+          "mae": 0.80785156,
+          "cosine_distance": 0.0019419608,
+          "text": -0.0091133,
+          "waifu": 0.4741971
+        },
+        {
+          "view": 1,
+          "sha256": "dd867bc6ae07be956cf1b7df59484861412c5ca77faa62cb5d5394aa921a9bb5",
+          "mae": 0.78792236,
+          "cosine_distance": 0.0016703687,
+          "text": 0.0806704,
+          "waifu": 2.5199089
+        },
+        {
+          "view": 2,
+          "sha256": "ddaae73e747127f01ca546d01a8344e3f03d4eb2232365038ac9f9ab085b0267",
+          "mae": 0.8158846,
+          "cosine_distance": 0.0027506471,
+          "text": -0.1234398,
+          "waifu": 2.5501983
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "ebd07c631404d065673be609c898f35c44cbddfabf98afa065f563a7060c497a",
+          "mae": 0.81131673,
+          "cosine_distance": 0.0014914086,
+          "text": -0.0310621,
+          "waifu": 0.5495001
+        },
+        {
+          "view": 1,
+          "sha256": "fe8325b70147f831597af5003618635673c7bbac516899cd7d0375636ceaf108",
+          "mae": 0.76740641,
+          "cosine_distance": 0.0008056019,
+          "text": -0.0098715,
+          "waifu": 2.3205771
+        },
+        {
+          "view": 2,
+          "sha256": "5b240bcbd7521d7910fde2bbcb2aa4e653ebd841d1a19c6ba419b865bf694deb",
+          "mae": 0.78678467,
+          "cosine_distance": 0.0014671773,
+          "text": -0.0551662,
+          "waifu": 2.6669056
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "6f32ba9ee7ee7938b02903d3789a6a678a0de2395d3dfe268bbc19593a7dbcc1",
+          "mae": 9.45087891,
+          "cosine_distance": 0.0134875119,
+          "text": -0.10462,
+          "waifu": 0.235994
+        },
+        {
+          "view": 1,
+          "sha256": "e62ae3776f4e5602dd762051c9226b4b21208ace1cd2202c2284202348244836",
+          "mae": 10.16397542,
+          "cosine_distance": 0.0113838207,
+          "text": 0.3322716,
+          "waifu": 2.7175508
+        },
+        {
+          "view": 2,
+          "sha256": "001970fd9f945b426d452ce0aef78fa38cfc715b96324cbdf0dcb0a126efabb7",
+          "mae": 7.28468587,
+          "cosine_distance": 0.0099361305,
+          "text": -0.4705925,
+          "waifu": 2.0808384
+        }
+      ]
+    },
+    "hair12": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "8e38a92ead87dd374a612606fd98e121f5dfccf9c1461369128f01b67d970b9b",
+          "mae": 0.4727124,
+          "cosine_distance": 0.0004903025,
+          "text": 0.0418892,
+          "waifu": 0.4000939
+        },
+        {
+          "view": 1,
+          "sha256": "7617224d9454f95ea1f9a5a9944dcb32693d3bb22d9479cafc6389ea8887c9d7",
+          "mae": 0.351993,
+          "cosine_distance": 0.0002597482,
+          "text": 0.0315561,
+          "waifu": 2.0834212
+        },
+        {
+          "view": 2,
+          "sha256": "ce3de4043c33113cb29ac2b079010e63fd4a8f29e37f99030236ab0d2e5c3a6d",
+          "mae": 0.46236165,
+          "cosine_distance": 0.0002646426,
+          "text": 0.0247383,
+          "waifu": 1.8606735
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "47e83c558f9dbb975cd3a7ac0ab9e2d1019cc3ae32eb9d00ffa141be9c367523",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.0922565,
+          "waifu": 0.456021
+        },
+        {
+          "view": 1,
+          "sha256": "c7bef46e07b8022e2266a8357c8cf8049a7eabf2661165b4098b924a5295a7f1",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0120029,
+          "waifu": 2.2404857
+        },
+        {
+          "view": 2,
+          "sha256": "b03af565a2f6a79e495518cd981debdf24ab70c4eb153e0529b3970055004ae3",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0549936,
+          "waifu": 1.8019035
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "137b619243f74d8e8dcd4e74eb516f1eb30ba1292f3494a3ce19f0b824bacdbf",
+          "mae": 0.36654704,
+          "cosine_distance": 0.0002719159,
+          "text": 0.0974712,
+          "waifu": 0.4323229
+        },
+        {
+          "view": 1,
+          "sha256": "6af1bbd00234bf1cd92024ba54bd1c106280c9ab60b2fec242c38a38d266d0b6",
+          "mae": 0.24906087,
+          "cosine_distance": 8.29871e-05,
+          "text": 0.0314112,
+          "waifu": 2.2669511
+        },
+        {
+          "view": 2,
+          "sha256": "2f7f79f885faa1dab359cc547d0cddd027061bd5bbb0d12f67d10dea737650a1",
+          "mae": 0.34003988,
+          "cosine_distance": 0.0001641388,
+          "text": 0.0612764,
+          "waifu": 1.6495001
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "8f8e9999da5d34ab803fc83d2715efa74f4a95d65bbb10cf7c8f11710caefb1a",
+          "mae": 0.02667399,
+          "cosine_distance": 3.6636e-06,
+          "text": 0.0958939,
+          "waifu": 0.4461068
+        },
+        {
+          "view": 1,
+          "sha256": "ee987edb4a6c76245b5127237d8e801d62dc0afa0002f36059fd239380312d39",
+          "mae": 0.01075846,
+          "cosine_distance": 1.4834e-06,
+          "text": 0.0130348,
+          "waifu": 2.2649579
+        },
+        {
+          "view": 2,
+          "sha256": "f7a00f355c63a2a51e91300e4301d6a97538403203179a537380d611aafe0554",
+          "mae": 0.02154297,
+          "cosine_distance": 2.4016e-06,
+          "text": 0.0555305,
+          "waifu": 1.7679653
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "868e0f74c0b154c6f91902c4628ba77afb61677a06a5b51bd804f150d56bd37d",
+          "mae": 8.58369059,
+          "cosine_distance": 0.0101192155,
+          "text": -0.0415878,
+          "waifu": 0.6522025
+        },
+        {
+          "view": 1,
+          "sha256": "eb627c2c6353530d768f34d00d676728f12e3003ce4452ce3a84d531f07ec12e",
+          "mae": 9.53455485,
+          "cosine_distance": 0.0076954233,
+          "text": 0.1117191,
+          "waifu": 2.5224519
+        },
+        {
+          "view": 2,
+          "sha256": "39f8d4f4b1273e93e7f8dbadbe8549a7510158399685ccd493395c933d2c900e",
+          "mae": 6.69213379,
+          "cosine_distance": 0.006761215,
+          "text": -0.0423756,
+          "waifu": 2.2575407
+        }
+      ]
+    },
+    "eyes13": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "0e575cd2aae22e97f55c86a2f313a86071052d762ed40b51be8250e0647bb770",
+          "mae": 0.95018799,
+          "cosine_distance": 0.0010763273,
+          "text": -0.3136225,
+          "waifu": 1.8804284
+        },
+        {
+          "view": 1,
+          "sha256": "f602b9fdfa5b418fa58b42478ff48a0c294d12c7190e2471e9a4f7f536a1ee1f",
+          "mae": 0.88019694,
+          "cosine_distance": 0.0007548885,
+          "text": -0.4736986,
+          "waifu": 2.1359043
+        },
+        {
+          "view": 2,
+          "sha256": "9f1e8d4196d64dcfffa32e7bd5f1b5637772def3eba65bb21950a3fbc824c3c5",
+          "mae": 0.98429687,
+          "cosine_distance": 0.0009174608,
+          "text": -0.3685589,
+          "waifu": 2.437778
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "089b2288b66152db061475b1c06e51f19f108efac9326d3a4702e732c2a1b6d8",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2654314,
+          "waifu": 1.8484116
+        },
+        {
+          "view": 1,
+          "sha256": "667ffbcf11963f9a9e186768074d1be4321c662d6969f1235862baa13b2dd4c1",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4133759,
+          "waifu": 2.2939553
+        },
+        {
+          "view": 2,
+          "sha256": "22fc6929e1e86653b73389ab23d4a550515e9731c85187acd0586b940afcbff6",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3906231,
+          "waifu": 2.6124096
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "2dbb71d97674a86271312d2d41c126ff1d6c8744148bbf46ef006b6ba382748d",
+          "mae": 0.06087321,
+          "cosine_distance": 1.44967e-05,
+          "text": -0.2676601,
+          "waifu": 1.8558227
+        },
+        {
+          "view": 1,
+          "sha256": "702395a497d75c0ec436cf47de9e5a5f2408a7c9a9f1b05659adb9a1d0a1634b",
+          "mae": 0.0563265,
+          "cosine_distance": 1.05481e-05,
+          "text": -0.4137869,
+          "waifu": 2.3021076
+        },
+        {
+          "view": 2,
+          "sha256": "8ca0dfe103480a68c6f553128d16fdb4ef4acefc25678b5de6e1b0d860edd86a",
+          "mae": 0.06125977,
+          "cosine_distance": 1.6934e-05,
+          "text": -0.3887787,
+          "waifu": 2.5978763
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "06c04710d18a82404924ee152108cc6d581a4ea2093d26b90f8eaffad6b5d618",
+          "mae": 0.0106429,
+          "cosine_distance": 2.4384e-06,
+          "text": -0.2640944,
+          "waifu": 1.8469607
+        },
+        {
+          "view": 1,
+          "sha256": "8b24cea513945c671bd7ba986e820ccb98d45452034f6f9fd2c8264474808d20",
+          "mae": 0.01030355,
+          "cosine_distance": 6.456e-07,
+          "text": -0.4141083,
+          "waifu": 2.2921443
+        },
+        {
+          "view": 2,
+          "sha256": "ac1b85dd063d93b5b420566aeb288b9fc0c994e1ef84fda0179c1ce9e2cfd1bb",
+          "mae": 0.01045085,
+          "cosine_distance": 2.3834e-06,
+          "text": -0.3881025,
+          "waifu": 2.6071057
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "f29616ee5fe78e44cd3c395176da4b2537dcb66ca83c4fd56dce4bd9a6f96315",
+          "mae": 8.16638509,
+          "cosine_distance": 0.0085242857,
+          "text": -0.4676676,
+          "waifu": 1.5276467
+        },
+        {
+          "view": 1,
+          "sha256": "deb04b1675ddb8d1d3e9db22be67669b148c367360b8402f57102ff8453db068",
+          "mae": 9.27256266,
+          "cosine_distance": 0.0071221809,
+          "text": -0.4140291,
+          "waifu": 2.0123379
+        },
+        {
+          "view": 2,
+          "sha256": "3e43e9876404bf101eac4bc472dc4e5162d5275b370730e68ea6e741aca431ff",
+          "mae": 6.36383057,
+          "cosine_distance": 0.0029198443,
+          "text": -0.4986143,
+          "waifu": 2.5818286
+        }
+      ]
+    },
+    "hair13": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "184c3fb1f001579c82434233b6b33ee13e3a665f2045f1b7781cc1cb685b0e50",
+          "mae": 1.07714193,
+          "cosine_distance": 0.0006311368,
+          "text": -0.0998478,
+          "waifu": 2.1127806
+        },
+        {
+          "view": 1,
+          "sha256": "8a74628ff52cb92037a371bf15d70c5e5d81e9dfe927a30ca0bad2452b6d1925",
+          "mae": 1.12395589,
+          "cosine_distance": 0.0010068225,
+          "text": -0.3546944,
+          "waifu": 2.0218332
+        },
+        {
+          "view": 2,
+          "sha256": "e4b322126662d405e9547812e588fc9d826b0904b731cea6b232f0af5c2051a6",
+          "mae": 0.98615316,
+          "cosine_distance": 0.0009858232,
+          "text": -0.3680887,
+          "waifu": 2.9979143
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "5484c521dd35eb3c2fbfb014dd8d9d2b9d6df3db8fd6d57431845bbcf3ece3b4",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1236258,
+          "waifu": 2.008594
+        },
+        {
+          "view": 1,
+          "sha256": "2698150c3240dbed62f2246138796934d39af13c9a78bd48eba66cb856620138",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3868351,
+          "waifu": 2.2888684
+        },
+        {
+          "view": 2,
+          "sha256": "2527f516eb0c7f1f513fc9023af7d53b308c03f7eec937ea0f223d9333134845",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.4040956,
+          "waifu": 2.8167498
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "dcead41a1eefa8f81d7d3e605868b849c087682408d33bf487969f7bca3a08db",
+          "mae": 0.03472493,
+          "cosine_distance": 3.1447e-06,
+          "text": -0.1186762,
+          "waifu": 2.0223715
+        },
+        {
+          "view": 1,
+          "sha256": "5b1b83ae4ecb8d57c81de8e95c3cb7a0fdd09dbfa33236c66dbbaba401d2b41f",
+          "mae": 0.03267822,
+          "cosine_distance": 3.6048e-06,
+          "text": -0.3874998,
+          "waifu": 2.295465
+        },
+        {
+          "view": 2,
+          "sha256": "3246c19a52416f8e7a47e9c6a94f2917eed4d0046200bf69ba196497a5a79308",
+          "mae": 0.0360848,
+          "cosine_distance": 4.4523e-06,
+          "text": -0.4049311,
+          "waifu": 2.7812393
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "a05be0276bada08dbb60221ad21ab26ebb2f710487101f0614ab25d5ae898b5d",
+          "mae": 0.03472493,
+          "cosine_distance": 3.1447e-06,
+          "text": -0.1186762,
+          "waifu": 2.0223737
+        },
+        {
+          "view": 1,
+          "sha256": "fcdefef83e7c544081e7ecdd7a9906d2e20c1f9c587e7759f52e22e2c4445fde",
+          "mae": 0.03267822,
+          "cosine_distance": 3.6048e-06,
+          "text": -0.3874998,
+          "waifu": 2.2954636
+        },
+        {
+          "view": 2,
+          "sha256": "d3f16011aff553be7b78576537d18a581515b3ea33a47c3a1d455a3ea44287eb",
+          "mae": 0.0360848,
+          "cosine_distance": 4.4523e-06,
+          "text": -0.4049311,
+          "waifu": 2.7812393
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "48b16a0dd2ca8fa5e073f21b5aa1245f5752a7da585020175964d3d4d9fd63b4",
+          "mae": 14.30022135,
+          "cosine_distance": 0.0069179956,
+          "text": -0.296505,
+          "waifu": 2.4277189
+        },
+        {
+          "view": 1,
+          "sha256": "4c50c1bc97de917c6dab280c44a5c44f02255b4979beb5564c5e061961a90621",
+          "mae": 16.84399089,
+          "cosine_distance": 0.0084392875,
+          "text": -0.1536579,
+          "waifu": 2.1963711
+        },
+        {
+          "view": 2,
+          "sha256": "f4a46235b7f4a299ca89784d997e76f4c044ce3094ff4d21ff3a99fd8ca24710",
+          "mae": 10.94318441,
+          "cosine_distance": 0.004466881,
+          "text": -0.5583372,
+          "waifu": 3.1116152
+        }
+      ]
+    },
+    "eyes14": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "504633951fbda6478ad5ee2123f3a0ed83988a2a08d549a2258bf38c1b38649c",
+          "mae": 0.56390869,
+          "cosine_distance": 0.0006944247,
+          "text": 0.1182117,
+          "waifu": 1.9435812
+        },
+        {
+          "view": 1,
+          "sha256": "0024d88af169a94f3c7e4208837397a76006b46552b95cfaab6a1f5b966714a2",
+          "mae": 0.49558757,
+          "cosine_distance": 0.0013592949,
+          "text": -0.2385712,
+          "waifu": 2.5567293
+        },
+        {
+          "view": 2,
+          "sha256": "74fc82d5f49d27780911b2941dac4d6d56f8464c0f5a3d78ce59f9ef34b83ee8",
+          "mae": 0.53706706,
+          "cosine_distance": 0.0016102787,
+          "text": 0.0750332,
+          "waifu": 2.9195664
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "041990d3fcbd47599c195435255c747786f74b194b5f8141f7c9cda45fecf303",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.1473093,
+          "waifu": 2.0419636
+        },
+        {
+          "view": 1,
+          "sha256": "2fd6867b2d759f67e079a61c9f37f8c15247e53e57951ab3b427b35e834ef947",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1680174,
+          "waifu": 2.3993838
+        },
+        {
+          "view": 2,
+          "sha256": "148efe5c6738197a6f9e433b9a75600fa26c4c789fd3e021248a3ff4b95de6bb",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0439482,
+          "waifu": 3.0604084
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "504633951fbda6478ad5ee2123f3a0ed83988a2a08d549a2258bf38c1b38649c",
+          "mae": 0.56390869,
+          "cosine_distance": 0.0006944247,
+          "text": 0.1182117,
+          "waifu": 1.9435812
+        },
+        {
+          "view": 1,
+          "sha256": "0024d88af169a94f3c7e4208837397a76006b46552b95cfaab6a1f5b966714a2",
+          "mae": 0.49558757,
+          "cosine_distance": 0.0013592949,
+          "text": -0.2385712,
+          "waifu": 2.5567293
+        },
+        {
+          "view": 2,
+          "sha256": "74fc82d5f49d27780911b2941dac4d6d56f8464c0f5a3d78ce59f9ef34b83ee8",
+          "mae": 0.53706706,
+          "cosine_distance": 0.0016102787,
+          "text": 0.0750332,
+          "waifu": 2.9195664
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "c57e994bc3ee011e74a9626c028c599e4aa6028cfaba95d26277551b70fbbd7a",
+          "mae": 0.46989258,
+          "cosine_distance": 0.0005764617,
+          "text": 0.0995007,
+          "waifu": 1.8520352
+        },
+        {
+          "view": 1,
+          "sha256": "4ba51b9567d3a40bfb027fcd53487e14af5de51268a23c268083d3f4b66d21b4",
+          "mae": 0.41457682,
+          "cosine_distance": 0.0012149022,
+          "text": -0.2579288,
+          "waifu": 2.4897559
+        },
+        {
+          "view": 2,
+          "sha256": "256b621ce0b911bda485a7e0a6a4576742385cda00c758f8c838b6238cac0494",
+          "mae": 0.4546167,
+          "cosine_distance": 0.0006633321,
+          "text": 0.058917,
+          "waifu": 2.9778314
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "4ecdfe7050e26ed183e9a229c3d06fa14666d798e012a473043844e9266ea3cd",
+          "mae": 5.82782959,
+          "cosine_distance": 0.0113126853,
+          "text": -0.1435423,
+          "waifu": 2.7466128
+        },
+        {
+          "view": 1,
+          "sha256": "a2808a61010e2d923ce0bde14f190c5e6ab25b914f08585edcabae2a6257afce",
+          "mae": 6.59909017,
+          "cosine_distance": 0.0117418059,
+          "text": -0.07411,
+          "waifu": 2.9414623
+        },
+        {
+          "view": 2,
+          "sha256": "c31c15ca2f730754f40f840ee854c3807b33f2d6f49b43560bda321a54858edb",
+          "mae": 4.54058268,
+          "cosine_distance": 0.0049869931,
+          "text": -0.0967712,
+          "waifu": 3.2377937
+        }
+      ]
+    },
+    "hair14": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "4d2d5bf33373849b136fddbfcf83802b5a841255b306ab23ebafb36a5a4bafee",
+          "mae": 0.10585205,
+          "cosine_distance": 9.44563e-05,
+          "text": 0.1642799,
+          "waifu": 1.5977969
+        },
+        {
+          "view": 1,
+          "sha256": "dc5faffb39fc96ebc415f5fa0a41b76ea6950a65e6bea4a1003a66502a48bbb7",
+          "mae": 0.21044596,
+          "cosine_distance": 0.0001443235,
+          "text": -0.2747478,
+          "waifu": 2.8863907
+        },
+        {
+          "view": 2,
+          "sha256": "856398ba87b2576de5faf79d827e594875cc9288c166cc6a6420760099cd9da4",
+          "mae": 0.16693848,
+          "cosine_distance": 0.0001231351,
+          "text": 0.053709,
+          "waifu": 2.6747899
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "963a05ce9c82abb78a7011922014da68e33ef7364d7e90085765d640c5a2c554",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.1622782,
+          "waifu": 1.7345788
+        },
+        {
+          "view": 1,
+          "sha256": "3d0cb6a57373eca998b503ad0adb1314fadf19e47f97b005544100319c233e04",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2600498,
+          "waifu": 2.9111817
+        },
+        {
+          "view": 2,
+          "sha256": "a83f5d6da6e50c8ab99a40cf074274a1d7abdeafa0ccfa7750107b4108e4dfa4",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0610781,
+          "waifu": 2.7181895
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "5e03e6b2c6c3d9b6cda0c5d61a0a50913984b6d28b052154b76d73cc8c36a6d3",
+          "mae": 0.07684245,
+          "cosine_distance": 6.89979e-05,
+          "text": 0.1558504,
+          "waifu": 1.6637545
+        },
+        {
+          "view": 1,
+          "sha256": "c25418871edbac0cd43ec2b82b3bf7c5dcf8d05b869976b06ba3bac93f05169e",
+          "mae": 0.11611572,
+          "cosine_distance": 0.0001043809,
+          "text": -0.2539854,
+          "waifu": 2.8843956
+        },
+        {
+          "view": 2,
+          "sha256": "2d89731c3cc688eca5b78447447f58f9f5df49583c4129ca93c90a497bf0ba09",
+          "mae": 0.10659912,
+          "cosine_distance": 5.39858e-05,
+          "text": 0.076623,
+          "waifu": 2.7151923
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "a8f4ff106d1463cad8c18e965d0246d274d469505b1cad44b4219ff1f71a76d8",
+          "mae": 0.02882487,
+          "cosine_distance": 2.87462e-05,
+          "text": 0.1538801,
+          "waifu": 1.7276597
+        },
+        {
+          "view": 1,
+          "sha256": "c777d675bbb0a59cc17c59f55abba86edb0e4033f9adfcbdc414129005ea8d1e",
+          "mae": 0.078986,
+          "cosine_distance": 2.2499e-05,
+          "text": -0.2540941,
+          "waifu": 2.9067125
+        },
+        {
+          "view": 2,
+          "sha256": "1ccc2066bfe87182541e38222666e7b104d623bd8b3fa5f77755d0e7e9917b42",
+          "mae": 0.04064535,
+          "cosine_distance": 1.63047e-05,
+          "text": 0.0702019,
+          "waifu": 2.7481842
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "67a39d4402bd32562d29930171ae5e109c0d3b60cb723ac721040eef0fafce37",
+          "mae": 5.37609375,
+          "cosine_distance": 0.0071081077,
+          "text": -0.0940313,
+          "waifu": 2.4273973
+        },
+        {
+          "view": 1,
+          "sha256": "521cd0b782d13ede1d9218da938ec90713b380d8979972e51c86aa73eb451de6",
+          "mae": 6.2089388,
+          "cosine_distance": 0.0110822056,
+          "text": -0.1186876,
+          "waifu": 2.8537903
+        },
+        {
+          "view": 2,
+          "sha256": "15d96e046e18b8d2eb52ec6e2f38b11690b5435e23804a45f8e27a047910c0b9",
+          "mae": 4.08455078,
+          "cosine_distance": 0.0035436091,
+          "text": -0.0402327,
+          "waifu": 3.0278685
+        }
+      ]
+    },
+    "eyes15": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "54c5c8ed14f9e2f43d9ecc32c9c01f6af43e601788e821aa4b07fe92b573ce76",
+          "mae": 0.99187826,
+          "cosine_distance": 0.0018245185,
+          "text": -0.284215,
+          "waifu": 1.879582
+        },
+        {
+          "view": 1,
+          "sha256": "78b90f990cefd8a4fb6a43a9d8541204bb6767fe9ea1b74b54d5bc09b542d851",
+          "mae": 0.98616618,
+          "cosine_distance": 0.001583322,
+          "text": -0.326993,
+          "waifu": 1.4794853
+        },
+        {
+          "view": 2,
+          "sha256": "8579b896051e230b3fed0e8e655a1275da2aa2f799991aa4c5b054ebe8d5f8c3",
+          "mae": 1.04204102,
+          "cosine_distance": 0.0016379715,
+          "text": -0.4585152,
+          "waifu": 2.5263574
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "071bcc7ab6f25b88a2eafdf6824bb123fb153fbfec4e663d2e228ee4c0e99a15",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3744974,
+          "waifu": 2.3744125
+        },
+        {
+          "view": 1,
+          "sha256": "3fab776e959f6c56375d46d9a21942396b60038d8fa353b7cb5363daeea086b6",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.3974457,
+          "waifu": 1.7703801
+        },
+        {
+          "view": 2,
+          "sha256": "5e5bda848c31f65102cfa4ca70fee53a35f581a5c31acda2386a7134c999411b",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.5616503,
+          "waifu": 2.6805413
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "54c5c8ed14f9e2f43d9ecc32c9c01f6af43e601788e821aa4b07fe92b573ce76",
+          "mae": 0.99187826,
+          "cosine_distance": 0.0018245185,
+          "text": -0.284215,
+          "waifu": 1.879582
+        },
+        {
+          "view": 1,
+          "sha256": "78b90f990cefd8a4fb6a43a9d8541204bb6767fe9ea1b74b54d5bc09b542d851",
+          "mae": 0.98616618,
+          "cosine_distance": 0.001583322,
+          "text": -0.326993,
+          "waifu": 1.4794853
+        },
+        {
+          "view": 2,
+          "sha256": "8579b896051e230b3fed0e8e655a1275da2aa2f799991aa4c5b054ebe8d5f8c3",
+          "mae": 1.04204102,
+          "cosine_distance": 0.0016379715,
+          "text": -0.4585152,
+          "waifu": 2.5263574
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "c89d03e9c4883cde877d7d2117113d94389cf05b4cdb9a9537ae12c097123bd4",
+          "mae": 0.51638672,
+          "cosine_distance": 0.0005391363,
+          "text": -0.3048935,
+          "waifu": 2.3414929
+        },
+        {
+          "view": 1,
+          "sha256": "26ba659edc7fe3f9b1c8d0fff7eef5fcae9fc1b2f5096e89a1f414bf5df03c15",
+          "mae": 0.50196777,
+          "cosine_distance": 0.0005061796,
+          "text": -0.344945,
+          "waifu": 1.806087
+        },
+        {
+          "view": 2,
+          "sha256": "4e96041bee0688d7d348702b709cab321b666e17aab7368d6d9ecffc89e46a80",
+          "mae": 0.51478271,
+          "cosine_distance": 0.0004460069,
+          "text": -0.5105286,
+          "waifu": 2.5533004
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "4bebb8132b595668e19251d9407e513f584fe9b462fe4377df7a5fe61ac66948",
+          "mae": 9.59166016,
+          "cosine_distance": 0.0122564829,
+          "text": -0.4591265,
+          "waifu": 1.5441337
+        },
+        {
+          "view": 1,
+          "sha256": "12ee22514ef6a3ffe61ed8b586cdfbd17a80dee63e3130f102699160a9e00360",
+          "mae": 9.7163029,
+          "cosine_distance": 0.0090027541,
+          "text": -0.2145805,
+          "waifu": 1.6132238
+        },
+        {
+          "view": 2,
+          "sha256": "20f9f0a19f7f2494d041f9adf090f9d03174679608856e5d616aea093c0e712b",
+          "mae": 8.35622965,
+          "cosine_distance": 0.0072439115,
+          "text": -0.6613493,
+          "waifu": 2.5136123
+        }
+      ]
+    },
+    "hair15": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "11b860e1335a93c5833ce75878ed0157569c8e4bdf7eeff6039b620e147d4f92",
+          "mae": 1.07698568,
+          "cosine_distance": 0.0018883025,
+          "text": -0.3312445,
+          "waifu": 2.0361676
+        },
+        {
+          "view": 1,
+          "sha256": "924952c2f8d3c8804fe07931e87bb37dc22a8df69ce4f17cc2a7822875332747",
+          "mae": 0.93126628,
+          "cosine_distance": 0.0009853162,
+          "text": -0.2537384,
+          "waifu": 2.6421542
+        },
+        {
+          "view": 2,
+          "sha256": "8ad9767895582acde0b170d5dd6b1e0be2e734b1e3d0dc244f2ca845f8e5fdce",
+          "mae": 1.08117106,
+          "cosine_distance": 0.0023118752,
+          "text": -0.3917809,
+          "waifu": 2.5043941
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "92c42ddac50542fca16e1bc26b1d5f140d2a80f51aca551d9b0fa05d85efe50e",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4176474,
+          "waifu": 1.9889905
+        },
+        {
+          "view": 1,
+          "sha256": "6e4a5bdd47f2cb20c74642d89b2bc75d975c710d35cb2513b1bcee11d8769c78",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2846184,
+          "waifu": 2.6248674
+        },
+        {
+          "view": 2,
+          "sha256": "e45657af46eeb20e166594c7f3f8528fd065c60a3a1dbfa614161ef44f05b51b",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.514122,
+          "waifu": 2.847177
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "11b860e1335a93c5833ce75878ed0157569c8e4bdf7eeff6039b620e147d4f92",
+          "mae": 1.07698568,
+          "cosine_distance": 0.0018883025,
+          "text": -0.3312445,
+          "waifu": 2.0361676
+        },
+        {
+          "view": 1,
+          "sha256": "924952c2f8d3c8804fe07931e87bb37dc22a8df69ce4f17cc2a7822875332747",
+          "mae": 0.93126628,
+          "cosine_distance": 0.0009853162,
+          "text": -0.2537384,
+          "waifu": 2.6421542
+        },
+        {
+          "view": 2,
+          "sha256": "8ad9767895582acde0b170d5dd6b1e0be2e734b1e3d0dc244f2ca845f8e5fdce",
+          "mae": 1.08117106,
+          "cosine_distance": 0.0023118752,
+          "text": -0.3917809,
+          "waifu": 2.5043941
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "b46cad957fe123ac2ee23ab9e4da32c812fb57ea2a9b5129bec635c97c894bf8",
+          "mae": 1.04138509,
+          "cosine_distance": 0.0017295316,
+          "text": -0.3323202,
+          "waifu": 2.0229406
+        },
+        {
+          "view": 1,
+          "sha256": "e1b76bba9fa2a18e0b713614e92d50adcb0b96a15198b60fa183c83def102d22",
+          "mae": 0.90813232,
+          "cosine_distance": 0.0007394942,
+          "text": -0.2765837,
+          "waifu": 2.6631312
+        },
+        {
+          "view": 2,
+          "sha256": "54cb932265838daf96317e94f7921f465923e3c5a70134d5af8b573a097767c4",
+          "mae": 1.03375488,
+          "cosine_distance": 0.001645321,
+          "text": -0.3874464,
+          "waifu": 2.5877943
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "748397c9450491fa49d12bf14a816bd463eb0f432fee446a36cb62b181f01fc6",
+          "mae": 15.65786458,
+          "cosine_distance": 0.0082197286,
+          "text": -0.5455475,
+          "waifu": 3.0314219
+        },
+        {
+          "view": 1,
+          "sha256": "5669e2731720a3faacd2f4bfa6ba2e99d659ca3645fdcfe726d73a9311684cec",
+          "mae": 16.45239827,
+          "cosine_distance": 0.0122772372,
+          "text": -0.0169821,
+          "waifu": 1.3921974
+        },
+        {
+          "view": 2,
+          "sha256": "ea937e33a6d2435daf3e1c1bddf6b44f0af2972c865365650efbe6cec8542e74",
+          "mae": 13.09803792,
+          "cosine_distance": 0.0074308344,
+          "text": -0.4961033,
+          "waifu": 3.8212099
+        }
+      ]
+    },
+    "eyes16": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "eeb013d520bce1c55f7a54009e60d54a0a1cf3dba8debaf351741e711fb68502",
+          "mae": 0.9966984,
+          "cosine_distance": 0.0030793825,
+          "text": 0.043334,
+          "waifu": 0.3036306
+        },
+        {
+          "view": 1,
+          "sha256": "7ba0bd645921dfaf71abd1fdfbf2bdfc907ba9178066bc611f75a8f7ac3ee1bf",
+          "mae": 1.01973796,
+          "cosine_distance": 0.0012538854,
+          "text": -0.0554924,
+          "waifu": 2.2233994
+        },
+        {
+          "view": 2,
+          "sha256": "5d8d7c0d5dcbddcc74e2c9e0b79ece3e4624d207e3fa67f7ac9e5ef1db1266e4",
+          "mae": 1.03608236,
+          "cosine_distance": 0.0019305787,
+          "text": -0.2277412,
+          "waifu": 2.0922329
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "994ee14b91f7a8d6e3df748978f2834f5d2d098d686a133513a7ad401da202af",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1148996,
+          "waifu": 0.5422807
+        },
+        {
+          "view": 1,
+          "sha256": "6f54e2d48ccf6547c7976787ce7420dabfd233a660992b1412102580d39c8eaa",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1553774,
+          "waifu": 2.2028186
+        },
+        {
+          "view": 2,
+          "sha256": "d9316d4130ef380438118070994ff33d1593add25e2ea2b78946cb6aec74df49",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.2822056,
+          "waifu": 2.2803645
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "93caee8aa70069844568358b0422001c94dcec6767241d10bae56d24dc2c2866",
+          "mae": 0.90722575,
+          "cosine_distance": 0.0034791883,
+          "text": 0.049469,
+          "waifu": 0.4563863
+        },
+        {
+          "view": 1,
+          "sha256": "bb5c2a4c72c8a834479dc836b2b86146934b1ffa5fff80478c018bfe1682b572",
+          "mae": 0.90503011,
+          "cosine_distance": 0.0012211378,
+          "text": -0.1498098,
+          "waifu": 2.1098549
+        },
+        {
+          "view": 2,
+          "sha256": "82543e706d1c86d1f9c6a7f5e6340beb56f38b8216ba8c8f6ce1c33367eff855",
+          "mae": 0.9292513,
+          "cosine_distance": 0.0015813574,
+          "text": -0.2254028,
+          "waifu": 2.0870671
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "eeb013d520bce1c55f7a54009e60d54a0a1cf3dba8debaf351741e711fb68502",
+          "mae": 0.9966984,
+          "cosine_distance": 0.0030793825,
+          "text": 0.043334,
+          "waifu": 0.3036306
+        },
+        {
+          "view": 1,
+          "sha256": "7ba0bd645921dfaf71abd1fdfbf2bdfc907ba9178066bc611f75a8f7ac3ee1bf",
+          "mae": 1.01973796,
+          "cosine_distance": 0.0012538854,
+          "text": -0.0554924,
+          "waifu": 2.2233994
+        },
+        {
+          "view": 2,
+          "sha256": "5d8d7c0d5dcbddcc74e2c9e0b79ece3e4624d207e3fa67f7ac9e5ef1db1266e4",
+          "mae": 1.03608236,
+          "cosine_distance": 0.0019305787,
+          "text": -0.2277412,
+          "waifu": 2.0922329
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "8d0f1927ebb24e42c5aaa2f3bf26c40603115efe1edf3a186661d4bc83726bbc",
+          "mae": 6.4689266,
+          "cosine_distance": 0.0100244281,
+          "text": -0.2080507,
+          "waifu": 1.1447649
+        },
+        {
+          "view": 1,
+          "sha256": "b0ae41c4a99ebee93d680703c620e6bcedfa9d1270227044b9ded589f7332fe4",
+          "mae": 6.82900146,
+          "cosine_distance": 0.011426362,
+          "text": 0.0697279,
+          "waifu": 2.4564793
+        },
+        {
+          "view": 2,
+          "sha256": "6204ee73cb76f40b9e69fb80bbf841f00fecab638e17c2a4ccaaa502a2629208",
+          "mae": 5.08104736,
+          "cosine_distance": 0.0072351782,
+          "text": -0.3905258,
+          "waifu": 2.8603535
+        }
+      ]
+    },
+    "hair16": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "25d7f79d72e475c25dd9c5b687c5e69965274abc1d39164918ae3b508e1fcbc8",
+          "mae": 0.87224528,
+          "cosine_distance": 0.0011121319,
+          "text": 0.0692415,
+          "waifu": 2.0631618
+        },
+        {
+          "view": 1,
+          "sha256": "bdd27982b63a93f4d08037eca3e36dc40afba0f8cb844c544455d266511714b0",
+          "mae": 0.93690023,
+          "cosine_distance": 0.0007589462,
+          "text": -0.1755543,
+          "waifu": 1.4466968
+        },
+        {
+          "view": 2,
+          "sha256": "988f13564bb575f300345063f4494a11e17562418422cdcc11377778b3acd202",
+          "mae": 0.9214502,
+          "cosine_distance": 0.0013507813,
+          "text": -0.4294558,
+          "waifu": 2.7103152
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "efb53b6c4ca7b9b897ab79039906661b91c04db5dc184bcaf58ba7a7e11f305b",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0718155,
+          "waifu": 2.2021546
+        },
+        {
+          "view": 1,
+          "sha256": "11cd41d9848f5d33cae0e3610712f3adda43433206d9c12c9b6e1451c80ba554",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.284481,
+          "waifu": 1.4527136
+        },
+        {
+          "view": 2,
+          "sha256": "fa8b59870dc99f26062ff68dd6030ca8ce58ebba31453cdc7e690ed6fe65067c",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.473444,
+          "waifu": 2.609704
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "981780427501a6cb7c8ffeb8296486bf4088084da513f78d7c7eb516170a7c2c",
+          "mae": 0.84403076,
+          "cosine_distance": 0.0006895672,
+          "text": 0.0480566,
+          "waifu": 2.1694741
+        },
+        {
+          "view": 1,
+          "sha256": "4553541810cba05511bce9d3093824880645e58f08e92e0449cfa79e4a02d020",
+          "mae": 0.94475505,
+          "cosine_distance": 0.0003889298,
+          "text": -0.2567406,
+          "waifu": 1.5313058
+        },
+        {
+          "view": 2,
+          "sha256": "047aabe4892d40181b8751acbbb4d878e98f0ce35daafd29382bde4761aa2017",
+          "mae": 0.89746257,
+          "cosine_distance": 0.0008436916,
+          "text": -0.4306755,
+          "waifu": 2.7864065
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "fdc228c29f0e0f8942c6d0e1521fd26b1e8f140af91e6e026b61d8758c3b079e",
+          "mae": 0.80387858,
+          "cosine_distance": 0.0009980811,
+          "text": 0.0309982,
+          "waifu": 2.1468034
+        },
+        {
+          "view": 1,
+          "sha256": "1a16345f45eb270da1147e2da88927e49163ed9c5eccbc6c057a9e79d3d38a78",
+          "mae": 0.79425456,
+          "cosine_distance": 0.0004800013,
+          "text": -0.2151289,
+          "waifu": 1.4788191
+        },
+        {
+          "view": 2,
+          "sha256": "5cba609b4f5de6b807868ccb9dba9777176813714779ced4e1d1ef8eabbf04db",
+          "mae": 0.83637126,
+          "cosine_distance": 0.0009025506,
+          "text": -0.4140272,
+          "waifu": 2.7154775
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "cc4c1e3119af4d51c4d4ca1f98b0506662526b1bb73ba611dfbe102ba5855643",
+          "mae": 15.0743457,
+          "cosine_distance": 0.0083655065,
+          "text": -0.2435951,
+          "waifu": 2.7574444
+        },
+        {
+          "view": 1,
+          "sha256": "82933615284c11c6096c53ed83e70dfbb13ae92aae45de1c5e04ea1d9629f3cc",
+          "mae": 17.79335693,
+          "cosine_distance": 0.0087831194,
+          "text": 0.0202751,
+          "waifu": 1.4300265
+        },
+        {
+          "view": 2,
+          "sha256": "b7643f69d3187baa0a341e8734dda55d3b8a04dbe2a6c3f7f6956561891513d6",
+          "mae": 11.46293783,
+          "cosine_distance": 0.0045916314,
+          "text": -0.4359808,
+          "waifu": 2.9397464
+        }
+      ]
+    },
+    "eyes17": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "285975b46c9487abc3ff96504e90723ee7c1831ce61fd4e94959037316b52062",
+          "mae": 1.14691325,
+          "cosine_distance": 0.0010219294,
+          "text": -0.3776884,
+          "waifu": 2.4252329
+        },
+        {
+          "view": 1,
+          "sha256": "39c53d650d29bd95ee8879a88dd3a1b5ede47d116954487e83d29a88f3ea97e0",
+          "mae": 1.15115479,
+          "cosine_distance": 0.0015559316,
+          "text": -0.51052,
+          "waifu": 1.8277967
+        },
+        {
+          "view": 2,
+          "sha256": "271a27568999906f7c9935338c0258ac34fc0020c6b3f5f08df2bcc5c58e23bc",
+          "mae": 1.14789551,
+          "cosine_distance": 0.0008333172,
+          "text": -0.3325901,
+          "waifu": 2.5485377
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "95e4a319f2ff7b1d48ae156acde7811823265f4f575ffbbfc775728dfcaa7416",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3065977,
+          "waifu": 2.4751387
+        },
+        {
+          "view": 1,
+          "sha256": "2fd2e72ab2a642cb0fdec8078251efd4bad323435a0b5bda78f62180a35a6acb",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4924326,
+          "waifu": 1.8563825
+        },
+        {
+          "view": 2,
+          "sha256": "f02851520622bffb0c4a7d28d69e42ef1c224c50e7cae261573dd72e4b2e05dd",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3597631,
+          "waifu": 2.6406584
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "70bf4c4162f92bc73a8e1390deb63ae880cc34ffa74b82979ead2a628103f40f",
+          "mae": 0.09105632,
+          "cosine_distance": 2.46445e-05,
+          "text": -0.3035488,
+          "waifu": 2.517554
+        },
+        {
+          "view": 1,
+          "sha256": "99f5a6d75f832687ec6c654611c7fc61b334702ff2715140d663c06cec8e8f30",
+          "mae": 0.09175944,
+          "cosine_distance": 2.96275e-05,
+          "text": -0.4974308,
+          "waifu": 1.8369875
+        },
+        {
+          "view": 2,
+          "sha256": "4027ab5bf2c024fac15f7531adf204e0537a178984744f0d7e836f8844f0c3ce",
+          "mae": 0.09574626,
+          "cosine_distance": 3.69665e-05,
+          "text": -0.3620644,
+          "waifu": 2.6276743
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "09fefe104c69dc15f39cb11e25e8d9fdabb58b938a3a86b53e46bf5e2235b45d",
+          "mae": 0.03728516,
+          "cosine_distance": 2.20004e-05,
+          "text": -0.3124981,
+          "waifu": 2.4643834
+        },
+        {
+          "view": 1,
+          "sha256": "a708a6d49f400bd142b516bad92871e3b5da128fb453b62783be5a0c2b0e2299",
+          "mae": 0.03661947,
+          "cosine_distance": 7.6985e-06,
+          "text": -0.4874029,
+          "waifu": 1.8505517
+        },
+        {
+          "view": 2,
+          "sha256": "b88d9d0c3304a4f1d407b2d0cdf2fdaf3df6674fcbcb4b51e8595a65aeee632c",
+          "mae": 0.04105794,
+          "cosine_distance": 7.3373e-06,
+          "text": -0.3664341,
+          "waifu": 2.6546571
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "cc2fc7c2e975328063511b254d129c0a214a6206e4e7839cad6c4aea1a1b9b0d",
+          "mae": 5.47621745,
+          "cosine_distance": 0.0098887433,
+          "text": -0.5838928,
+          "waifu": 2.1935289
+        },
+        {
+          "view": 1,
+          "sha256": "431e44357e026cace318fc7a70ee4aeb6c8ff71866405a0485ce9dac4ed98057",
+          "mae": 5.5419873,
+          "cosine_distance": 0.0075258038,
+          "text": -0.4250183,
+          "waifu": 1.3536623
+        },
+        {
+          "view": 2,
+          "sha256": "b5ace684a42b9c49c6966345cbd4eaeee59b10b50b1db614485fa8a8dc03dbb9",
+          "mae": 4.50888021,
+          "cosine_distance": 0.0063933612,
+          "text": -0.5840378,
+          "waifu": 2.445689
+        }
+      ]
+    },
+    "hair17": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "fd0d1b7b1711e302f9f4b099bce5fee784713e70ffbcc8d300eb135d64f7e240",
+          "mae": 0.78615316,
+          "cosine_distance": 0.0007586718,
+          "text": -0.2560835,
+          "waifu": 1.4478531
+        },
+        {
+          "view": 1,
+          "sha256": "50056cd67c51a97b3e13ed57564d63ffa9d8fbc92f733d93ca0661509e1de895",
+          "mae": 0.91722168,
+          "cosine_distance": 0.0010577175,
+          "text": -0.4218311,
+          "waifu": 1.9257257
+        },
+        {
+          "view": 2,
+          "sha256": "aa267ce699b750efa48da60ac882f884cc9f4799261cec8f5c6edadf84cce38a",
+          "mae": 0.81979329,
+          "cosine_distance": 0.0013418659,
+          "text": -0.2973089,
+          "waifu": 2.2958889
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "4b31c92093365a41083804adaad090093b76700d22d2cda114db17f17b2f0860",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3257761,
+          "waifu": 1.5116446
+        },
+        {
+          "view": 1,
+          "sha256": "36968b69b5e13fad9fcd3ef891dd66b4b973f9691acd0ce6e98aec0769b8e01d",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4049454,
+          "waifu": 1.9850086
+        },
+        {
+          "view": 2,
+          "sha256": "d280a9ff734557c27c6f9727787b7de0fc322c598e8e57ec30da75d1542870d7",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.299674,
+          "waifu": 2.4305131
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "c3996091a089ba9eaf64040d6dd3a56d50aa8fdec2206bcb5aa51dabc90ac7ea",
+          "mae": 0.6426652,
+          "cosine_distance": 0.0006460739,
+          "text": -0.2742262,
+          "waifu": 1.4655979
+        },
+        {
+          "view": 1,
+          "sha256": "9ad0d590ea9aad1ef7128b43c0976505d37cc4415cb9e0ded6616cbee5631ecc",
+          "mae": 0.70038005,
+          "cosine_distance": 0.0004755209,
+          "text": -0.4186268,
+          "waifu": 1.9345585
+        },
+        {
+          "view": 2,
+          "sha256": "5425767150bbb4843f075907f23c4e72d1e2541633a6ccf746393aae04e7c633",
+          "mae": 0.63475179,
+          "cosine_distance": 0.0009481146,
+          "text": -0.2849703,
+          "waifu": 2.3318422
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "fd76915e1b37d87af086fbb82a85d4aaf214de50505fbed00ad458e8f0abfd0e",
+          "mae": 0.20199463,
+          "cosine_distance": 7.09451e-05,
+          "text": -0.3103523,
+          "waifu": 1.5185863
+        },
+        {
+          "view": 1,
+          "sha256": "a84738063fb5487cf5976ca14d660f13c46774efdbc2b7bbb2c5757336654921",
+          "mae": 0.10428874,
+          "cosine_distance": 2.82941e-05,
+          "text": -0.3998251,
+          "waifu": 1.9932963
+        },
+        {
+          "view": 2,
+          "sha256": "01612c06372ed8ef4b62227a6508a353055a9d7c1d182a356995b40e8ad8c306",
+          "mae": 0.16893392,
+          "cosine_distance": 2.3837e-05,
+          "text": -0.3026266,
+          "waifu": 2.4657345
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "52cc8bc42f0b238ca4db0750c84e6d461f136c5f51d7db19a24cfc32c961c45d",
+          "mae": 14.68825358,
+          "cosine_distance": 0.0064798564,
+          "text": -0.4333143,
+          "waifu": 1.7308044
+        },
+        {
+          "view": 1,
+          "sha256": "1d4aa7b10a422e80aa85d8fe2cad0b3a3972aaef28975ee4ce62a0b02603a392",
+          "mae": 16.25088379,
+          "cosine_distance": 0.0076429414,
+          "text": -0.1447868,
+          "waifu": 1.1785657
+        },
+        {
+          "view": 2,
+          "sha256": "053c78cb83a7152ee80f705c24980288add163123f4a38820970935035bdbeb2",
+          "mae": 11.84028646,
+          "cosine_distance": 0.0037200363,
+          "text": -0.4260693,
+          "waifu": 2.8608427
+        }
+      ]
+    },
+    "eyes18": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "8c4dddea6e31862d3c3a3fc8c9068d02f616ffc193d4c0eb350db3858886df91",
+          "mae": 0.89053223,
+          "cosine_distance": 0.0016810692,
+          "text": -0.1200209,
+          "waifu": 1.043051
+        },
+        {
+          "view": 1,
+          "sha256": "ce8b3a61683c7ef9065103af0802b8a08057871b4ecadcbf80d75f77f3d9b162",
+          "mae": 0.79032308,
+          "cosine_distance": 0.0016568455,
+          "text": -0.4571552,
+          "waifu": 1.6872455
+        },
+        {
+          "view": 2,
+          "sha256": "50fd80d5a49832084243fc46b2dca5885696fb1eb4c34855e2bae1629e5151db",
+          "mae": 0.90333984,
+          "cosine_distance": 0.0015299182,
+          "text": 0.1088161,
+          "waifu": 1.8018618
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "b7ff74720d5a4cef3d94ee8c236395b1ca3ff635b2d48ecd9f5133fc165d4619",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.083005,
+          "waifu": 1.2691293
+        },
+        {
+          "view": 1,
+          "sha256": "a586e54d81fd1b4a0a780232d8789f142720f5c47da969715bd2440450c37c90",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3445702,
+          "waifu": 1.8698522
+        },
+        {
+          "view": 2,
+          "sha256": "987304746b093dff7b99d5bdb3b879cc8688a9955119900b4e0048dc977320e3",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.1258297,
+          "waifu": 1.5118357
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "8c4dddea6e31862d3c3a3fc8c9068d02f616ffc193d4c0eb350db3858886df91",
+          "mae": 0.89053223,
+          "cosine_distance": 0.0016810692,
+          "text": -0.1200209,
+          "waifu": 1.043051
+        },
+        {
+          "view": 1,
+          "sha256": "ce8b3a61683c7ef9065103af0802b8a08057871b4ecadcbf80d75f77f3d9b162",
+          "mae": 0.79032308,
+          "cosine_distance": 0.0016568455,
+          "text": -0.4571552,
+          "waifu": 1.6872455
+        },
+        {
+          "view": 2,
+          "sha256": "50fd80d5a49832084243fc46b2dca5885696fb1eb4c34855e2bae1629e5151db",
+          "mae": 0.90333984,
+          "cosine_distance": 0.0015299182,
+          "text": 0.1088161,
+          "waifu": 1.8018618
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "8c4dddea6e31862d3c3a3fc8c9068d02f616ffc193d4c0eb350db3858886df91",
+          "mae": 0.89053223,
+          "cosine_distance": 0.0016810692,
+          "text": -0.1200209,
+          "waifu": 1.043051
+        },
+        {
+          "view": 1,
+          "sha256": "ce8b3a61683c7ef9065103af0802b8a08057871b4ecadcbf80d75f77f3d9b162",
+          "mae": 0.79032308,
+          "cosine_distance": 0.0016568455,
+          "text": -0.4571552,
+          "waifu": 1.6872455
+        },
+        {
+          "view": 2,
+          "sha256": "50fd80d5a49832084243fc46b2dca5885696fb1eb4c34855e2bae1629e5151db",
+          "mae": 0.90333984,
+          "cosine_distance": 0.0015299182,
+          "text": 0.1088161,
+          "waifu": 1.8018618
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "806d5d76d863528625a204ebe72b4a0d6755e75fc8ff70d2a789980c4718d722",
+          "mae": 15.0912321,
+          "cosine_distance": 0.0101149522,
+          "text": -0.1883669,
+          "waifu": 1.1882123
+        },
+        {
+          "view": 1,
+          "sha256": "c844c6438669589a5153614e360968014eadf13c94a6d72ca198f9f99c6a91cb",
+          "mae": 17.00656331,
+          "cosine_distance": 0.0078719863,
+          "text": -0.0685358,
+          "waifu": 1.2341161
+        },
+        {
+          "view": 2,
+          "sha256": "0483d814c562eaf8da02b6b0447ad846b21ce3af2d278b6d920f1d59260084c9",
+          "mae": 12.59354004,
+          "cosine_distance": 0.0055503974,
+          "text": -0.0894165,
+          "waifu": 2.4212451
+        }
+      ]
+    },
+    "hair18": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "fa6d336da77521dccbbf7e8350f9e9fcc3dfd5954397f592184b8a5b81561fda",
+          "mae": 0.37256429,
+          "cosine_distance": 0.0003085218,
+          "text": -0.0124321,
+          "waifu": 1.9456155
+        },
+        {
+          "view": 1,
+          "sha256": "d942e685821fa4b72099f7293d39ca27409bb539206c3e88a2c62f455ad3f9d1",
+          "mae": 0.31016439,
+          "cosine_distance": 0.000136904,
+          "text": -0.2348938,
+          "waifu": 2.8603652
+        },
+        {
+          "view": 2,
+          "sha256": "5e2b4c972b8c6e6c85cfee8b9a7f01413765f22a4d1fad03cfe0e98c23ff38c9",
+          "mae": 0.38394938,
+          "cosine_distance": 0.0002981562,
+          "text": -0.152626,
+          "waifu": 2.62995
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "b673d7da0eb52c790c89bd3e964b414ec0f5deaa6ce923d23e3d1a287f86ed77",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0441408,
+          "waifu": 1.8609388
+        },
+        {
+          "view": 1,
+          "sha256": "108dfe0d44dd717de36e66d13be1a7fa559b529171440010479e9417271cd8dc",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2426939,
+          "waifu": 2.7892022
+        },
+        {
+          "view": 2,
+          "sha256": "1066fb35bc031d883865c120781b251cd77daad6319735b70ca6237d808427d1",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.13902,
+          "waifu": 2.5895417
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "25fc8a9a5332b6df102b8411e1cd566f41601ac077164c36c5d4e27288689515",
+          "mae": 0.3430127,
+          "cosine_distance": 0.000240717,
+          "text": -0.0231142,
+          "waifu": 1.933696
+        },
+        {
+          "view": 1,
+          "sha256": "0f90481531c74aabb75cf22f913c1c57ea80a4eb3c5828e60df323f74a439143",
+          "mae": 0.29772054,
+          "cosine_distance": 0.0001646147,
+          "text": -0.2242422,
+          "waifu": 2.8346992
+        },
+        {
+          "view": 2,
+          "sha256": "72f106b1febb783637eb3747280aee9ed6170511b3c8c7918ecbe77bc11c26b4",
+          "mae": 0.35653727,
+          "cosine_distance": 0.0003003327,
+          "text": -0.1450024,
+          "waifu": 2.6197495
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "4dc243653b70ac74760a3d095c931f0e519a90fc9c565c571865e9137c15e46f",
+          "mae": 0.01493571,
+          "cosine_distance": 1.8832e-06,
+          "text": -0.0445938,
+          "waifu": 1.8676456
+        },
+        {
+          "view": 1,
+          "sha256": "9115178325dbdc533174a7a832a248c4dfc806d60ff630ebee8deeec25f0f083",
+          "mae": 0.01152507,
+          "cosine_distance": 1.3891e-06,
+          "text": -0.240983,
+          "waifu": 2.7896221
+        },
+        {
+          "view": 2,
+          "sha256": "81c20ade2866a35e9ba27e4a154393d83b7aaacd8b8ce24bf2c7ac0921469bc5",
+          "mae": 0.01289876,
+          "cosine_distance": 2.1256e-06,
+          "text": -0.1414928,
+          "waifu": 2.5867443
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "9630a16c1319c49392164614984ea9d0ff3499ba98986532b79a3546ecced1ad",
+          "mae": 5.68175374,
+          "cosine_distance": 0.0097008099,
+          "text": -0.2107115,
+          "waifu": 2.0344772
+        },
+        {
+          "view": 1,
+          "sha256": "d14e5bebde6d4e3edde58627be4ec45f78ce0157e045dda5384461cb3437a34b",
+          "mae": 6.05631429,
+          "cosine_distance": 0.0078418534,
+          "text": -0.1378422,
+          "waifu": 2.7315867
+        },
+        {
+          "view": 2,
+          "sha256": "2e1ef38d801ed40553c54b72c94bc89a8458a1e8b8ba0d1d8b281246f89da089",
+          "mae": 4.88929525,
+          "cosine_distance": 0.0070163695,
+          "text": -0.3742943,
+          "waifu": 2.855186
+        }
+      ]
+    },
+    "eyes19": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "24439738f93c119803abfe750baeae3add0b70d42c96357abcf2038406d9b43a",
+          "mae": 0.74484375,
+          "cosine_distance": 0.0010622217,
+          "text": -0.1134624,
+          "waifu": 1.524446
+        },
+        {
+          "view": 1,
+          "sha256": "c72ddc49e254cfd5e8e9365e8b1250d13945c2bb4fff3de3e8d51488c49c9908",
+          "mae": 0.58200114,
+          "cosine_distance": 0.0017068522,
+          "text": -0.2336607,
+          "waifu": 2.0875492
+        },
+        {
+          "view": 2,
+          "sha256": "59f43f4fe7d746b9ed017f31c580608455e5476efc8d58fbd3f6e70725bc288b",
+          "mae": 0.73594482,
+          "cosine_distance": 0.0017524356,
+          "text": -0.2224531,
+          "waifu": 3.0513496
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "0f8de0797f79161ec2666a215ae0ae68f591f19638972206f80c01a7ce18102f",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0497875,
+          "waifu": 1.6068187
+        },
+        {
+          "view": 1,
+          "sha256": "7eb1c45c3c7350cf2e4d268aa2607a24874763253ae9ad12d922aeaceca8e35d",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.0686703,
+          "waifu": 1.9659432
+        },
+        {
+          "view": 2,
+          "sha256": "d5266d12ec295eab381061d93e683f7e95171a62f416d3b5aa279d9fb75ec8a2",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1488676,
+          "waifu": 3.0601995
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "57dea9d675aea49dec77be8b50769b356966e72dee7ad901fba935b6f06b53a3",
+          "mae": 0.61386475,
+          "cosine_distance": 0.0009042734,
+          "text": -0.1280088,
+          "waifu": 1.5471363
+        },
+        {
+          "view": 1,
+          "sha256": "3ee28c64a6c2e2227318f8eb09ac48cd907af303fbf5a4dd84097ced443fffca",
+          "mae": 0.48700684,
+          "cosine_distance": 0.0016091084,
+          "text": -0.2435055,
+          "waifu": 2.0426764
+        },
+        {
+          "view": 2,
+          "sha256": "f1b34e6b9eeff077267f1e3af2f326ee550193debac86e1ed3f3f2f9208595a8",
+          "mae": 0.6034554,
+          "cosine_distance": 0.0018234631,
+          "text": -0.2272224,
+          "waifu": 3.0502744
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "9e40a983650bc996e3bc0a890612d4645081ad0fe770f63c7493543e834f2834",
+          "mae": 0.07147461,
+          "cosine_distance": 1.98262e-05,
+          "text": -0.045661,
+          "waifu": 1.6750554
+        },
+        {
+          "view": 1,
+          "sha256": "b5582f157ae44603dc57eb77a9ce4d87b5164f3e27406e65fd727252195456eb",
+          "mae": 0.05484294,
+          "cosine_distance": 2.77865e-05,
+          "text": -0.0634995,
+          "waifu": 1.963033
+        },
+        {
+          "view": 2,
+          "sha256": "6f1a56e9a85772b879cfb8d91a79d572a913c9abb19d0bffe5c443edaae880c6",
+          "mae": 0.06303711,
+          "cosine_distance": 2.80384e-05,
+          "text": -0.1521654,
+          "waifu": 3.0617473
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "86236f3aa88557c29ffd4306dc791df541d1b5bd09601e642504d9aae5f1a0de",
+          "mae": 15.10747314,
+          "cosine_distance": 0.0080075184,
+          "text": -0.3874445,
+          "waifu": 1.8489254
+        },
+        {
+          "view": 1,
+          "sha256": "756672b3ae7190f984ed89eda4b28441be419afcd42a02d9e266e4f69fa17672",
+          "mae": 17.51072754,
+          "cosine_distance": 0.0080179598,
+          "text": -0.1737318,
+          "waifu": 1.6206349
+        },
+        {
+          "view": 2,
+          "sha256": "07f884126688d285bfcbfc755feea525731985ab9d7187a2447395d3818a6182",
+          "mae": 11.50975749,
+          "cosine_distance": 0.0044649538,
+          "text": -0.1517229,
+          "waifu": 3.2348528
+        }
+      ]
+    },
+    "hair19": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "3dc2f9c50f22c2d925dfea650224ecc3267252274f9846eb60267a4c330e9877",
+          "mae": 0.62175781,
+          "cosine_distance": 0.0004393555,
+          "text": -0.7197981,
+          "waifu": 2.9963021
+        },
+        {
+          "view": 1,
+          "sha256": "69366898414675a0837596db1a00c7b33aebee26759599b65bfc65d48db78d0a",
+          "mae": 0.61831055,
+          "cosine_distance": 0.00084282,
+          "text": -0.5129728,
+          "waifu": 2.9067392
+        },
+        {
+          "view": 2,
+          "sha256": "e825eac612093c77b2a515a5f053f7bfdbf38bc1cdf58cbae1b43b31b687dcef",
+          "mae": 0.55812988,
+          "cosine_distance": 0.0006660644,
+          "text": -0.7258711,
+          "waifu": 3.1745374
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "66085260620e0bd083fa00b367426e0a30889f16295dc7725fec536a9fe48c72",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.7393274,
+          "waifu": 2.9193041
+        },
+        {
+          "view": 1,
+          "sha256": "f68455e45a74c4182e963d77a9eb5b84243fe1e958b848874db68544dd3d0b6e",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5577145,
+          "waifu": 2.7555406
+        },
+        {
+          "view": 2,
+          "sha256": "b60f201293f430b9ea910eee6c8978735c30dd87f123364b1d982af999b8d7ca",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.7445698,
+          "waifu": 3.1454523
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "3dc2f9c50f22c2d925dfea650224ecc3267252274f9846eb60267a4c330e9877",
+          "mae": 0.62175781,
+          "cosine_distance": 0.0004393555,
+          "text": -0.7197981,
+          "waifu": 2.9963021
+        },
+        {
+          "view": 1,
+          "sha256": "69366898414675a0837596db1a00c7b33aebee26759599b65bfc65d48db78d0a",
+          "mae": 0.61831055,
+          "cosine_distance": 0.00084282,
+          "text": -0.5129728,
+          "waifu": 2.9067392
+        },
+        {
+          "view": 2,
+          "sha256": "e825eac612093c77b2a515a5f053f7bfdbf38bc1cdf58cbae1b43b31b687dcef",
+          "mae": 0.55812988,
+          "cosine_distance": 0.0006660644,
+          "text": -0.7258711,
+          "waifu": 3.1745374
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "be6beeb7543e05df5217500a2712b892e79acf2f9547b910a99e0289387c75a4",
+          "mae": 0.01827881,
+          "cosine_distance": 4.35e-06,
+          "text": -0.7416468,
+          "waifu": 2.9258635
+        },
+        {
+          "view": 1,
+          "sha256": "f24bed28752330cc321b8460cfa8e631981f75bfc8f87711e8b26ec6c7c1c206",
+          "mae": 0.01610677,
+          "cosine_distance": 4.6906e-06,
+          "text": -0.5556488,
+          "waifu": 2.7436335
+        },
+        {
+          "view": 2,
+          "sha256": "c317c20bf316fa3a5edae0ac89d9c6a56237b19454c9f82e0d3066d16686ea78",
+          "mae": 0.01667155,
+          "cosine_distance": 4.3627e-06,
+          "text": -0.751071,
+          "waifu": 3.1451027
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "38fa97c9db5cab6687e1a6a7994d775383ae65b98c526e72fa1be8c676d65c3a",
+          "mae": 5.80278239,
+          "cosine_distance": 0.008696068,
+          "text": -1.0203886,
+          "waifu": 3.0972998
+        },
+        {
+          "view": 1,
+          "sha256": "3c6f1b60d33d5130187bcf275b012eb75e47dd8fc5aaaedae4b2c43435e6bf94",
+          "mae": 6.27460693,
+          "cosine_distance": 0.0117154651,
+          "text": -0.3274612,
+          "waifu": 2.8930535
+        },
+        {
+          "view": 2,
+          "sha256": "e5223808fdf8f82af43cb4161a99b62b67e603d0aa7acdbd347385fd78a372c8",
+          "mae": 4.42840088,
+          "cosine_distance": 0.0050594962,
+          "text": -0.9780626,
+          "waifu": 3.2438235
+        }
+      ]
+    },
+    "eyes20": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "171cd3cbb1ced10c42fb738982be6711e8dab0a7d48e139e5179da9da90c56ea",
+          "mae": 1.25278402,
+          "cosine_distance": 0.0008651488,
+          "text": 0.1673508,
+          "waifu": 1.8071102
+        },
+        {
+          "view": 1,
+          "sha256": "a534221f070f904b47e1d3cb93456f9ee9d1ca1137c3a55b4d52b1c03afe339f",
+          "mae": 1.09832031,
+          "cosine_distance": 0.0008620481,
+          "text": -0.4038134,
+          "waifu": 1.7065399
+        },
+        {
+          "view": 2,
+          "sha256": "8496ed34ec44efd39361ba528c3c2151a92782f57e96e3b58196a77b62704f31",
+          "mae": 1.25966553,
+          "cosine_distance": 0.0017878086,
+          "text": 0.0748892,
+          "waifu": 2.4870872
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "04771fc63d2ce8db5b3d6c1ed815f5515d74e18b8c110832758c8dad82b88c4d",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.1496973,
+          "waifu": 1.7757777
+        },
+        {
+          "view": 1,
+          "sha256": "23e0cf20bda905f992b8f2cac00d1f31066bbdd281b059e5f2dd98b83eb0a6fe",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4478254,
+          "waifu": 1.469129
+        },
+        {
+          "view": 2,
+          "sha256": "dfb8a9bb08587a3b679258f78a9cd6cb3ae436d1b345a0a3e68aa0bd88b896a6",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.1114817,
+          "waifu": 2.7318907
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "171cd3cbb1ced10c42fb738982be6711e8dab0a7d48e139e5179da9da90c56ea",
+          "mae": 1.25278402,
+          "cosine_distance": 0.0008651488,
+          "text": 0.1673508,
+          "waifu": 1.8071102
+        },
+        {
+          "view": 1,
+          "sha256": "a534221f070f904b47e1d3cb93456f9ee9d1ca1137c3a55b4d52b1c03afe339f",
+          "mae": 1.09832031,
+          "cosine_distance": 0.0008620481,
+          "text": -0.4038134,
+          "waifu": 1.7065399
+        },
+        {
+          "view": 2,
+          "sha256": "8496ed34ec44efd39361ba528c3c2151a92782f57e96e3b58196a77b62704f31",
+          "mae": 1.25966553,
+          "cosine_distance": 0.0017878086,
+          "text": 0.0748892,
+          "waifu": 2.4870872
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "b04ed7db3fcfec654adf05b9db4f2799bbee918cdd42988a6865e284c217d961",
+          "mae": 0.88029378,
+          "cosine_distance": 0.0005428542,
+          "text": 0.144248,
+          "waifu": 1.8628168
+        },
+        {
+          "view": 1,
+          "sha256": "8e14c82628e318684876a9856d74de11f2f48b04fc45efb163a961ccdcd68214",
+          "mae": 0.76973389,
+          "cosine_distance": 0.0005929575,
+          "text": -0.4376211,
+          "waifu": 1.7822928
+        },
+        {
+          "view": 2,
+          "sha256": "f3f8eb11fcc47c82bfa6a7f879b4cfc1e081ebbb2fb62c59ea5b05da943599a7",
+          "mae": 0.87967041,
+          "cosine_distance": 0.0010321588,
+          "text": 0.0584688,
+          "waifu": 2.631578
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "2a908a6b4986c0a3d7ddc3d7c7add916a90c51ffa59c99c0273666c210c33667",
+          "mae": 16.09241292,
+          "cosine_distance": 0.008486104,
+          "text": -0.0681944,
+          "waifu": 2.7966652
+        },
+        {
+          "view": 1,
+          "sha256": "39fd6f18582d5b770acdc2e4d9bd300318e0d6e91de56d0fd70fb4f8f766fde9",
+          "mae": 18.31632406,
+          "cosine_distance": 0.0087361357,
+          "text": -0.059206,
+          "waifu": 1.4038131
+        },
+        {
+          "view": 2,
+          "sha256": "2582e9224721585c5a7ee9a2f379c0d5cdbb7215f75e27c159e66f4738f3be83",
+          "mae": 12.02456055,
+          "cosine_distance": 0.0051618608,
+          "text": -0.0114374,
+          "waifu": 2.7725208
+        }
+      ]
+    },
+    "hair20": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "740115602b9ac227a53f5061a0e89da37a6fb53dd3ca0431d1d85e1f7bc328d8",
+          "mae": 0.00923665,
+          "cosine_distance": 9.6609e-06,
+          "text": 0.0969648,
+          "waifu": 1.9764791
+        },
+        {
+          "view": 1,
+          "sha256": "a4574315e0de626b6870a73a3763c968d8d5ad848034a6dec9e37b55ea3229a1",
+          "mae": 0.70604329,
+          "cosine_distance": 0.0011242402,
+          "text": 0.0548048,
+          "waifu": 2.7649522
+        },
+        {
+          "view": 2,
+          "sha256": "e390b25faac0307a72e9d05a502bd2ffee591e03088f4c478f46893c91acd003",
+          "mae": 0.06260417,
+          "cosine_distance": 4.85343e-05,
+          "text": 0.0615215,
+          "waifu": 2.5453994
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "16a4fa2d2e86d226d2c29429c0fe5e04417a88fd56e2df647482b2b6a04171b0",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0944328,
+          "waifu": 1.9787302
+        },
+        {
+          "view": 1,
+          "sha256": "7e9d4aa34ceac8ececc4a768140b700a6ed79357bf88c3fd7f436f620a8e90b5",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0379534,
+          "waifu": 2.5331137
+        },
+        {
+          "view": 2,
+          "sha256": "28d29f84c56bf89fb640c5f874edbde8abff7640f81f5fca6a622337a99acbd4",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0670004,
+          "waifu": 2.5069389
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "740115602b9ac227a53f5061a0e89da37a6fb53dd3ca0431d1d85e1f7bc328d8",
+          "mae": 0.00923665,
+          "cosine_distance": 9.6609e-06,
+          "text": 0.0969648,
+          "waifu": 1.9764791
+        },
+        {
+          "view": 1,
+          "sha256": "a4574315e0de626b6870a73a3763c968d8d5ad848034a6dec9e37b55ea3229a1",
+          "mae": 0.70604329,
+          "cosine_distance": 0.0011242402,
+          "text": 0.0548048,
+          "waifu": 2.7649522
+        },
+        {
+          "view": 2,
+          "sha256": "e390b25faac0307a72e9d05a502bd2ffee591e03088f4c478f46893c91acd003",
+          "mae": 0.06260417,
+          "cosine_distance": 4.85343e-05,
+          "text": 0.0615215,
+          "waifu": 2.5453994
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "740115602b9ac227a53f5061a0e89da37a6fb53dd3ca0431d1d85e1f7bc328d8",
+          "mae": 0.00923665,
+          "cosine_distance": 9.6609e-06,
+          "text": 0.0969648,
+          "waifu": 1.9764791
+        },
+        {
+          "view": 1,
+          "sha256": "a4574315e0de626b6870a73a3763c968d8d5ad848034a6dec9e37b55ea3229a1",
+          "mae": 0.70604329,
+          "cosine_distance": 0.0011242402,
+          "text": 0.0548048,
+          "waifu": 2.7649522
+        },
+        {
+          "view": 2,
+          "sha256": "e390b25faac0307a72e9d05a502bd2ffee591e03088f4c478f46893c91acd003",
+          "mae": 0.06260417,
+          "cosine_distance": 4.85343e-05,
+          "text": 0.0615215,
+          "waifu": 2.5453994
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "07b4dea38789d8e6fe9d6f567b2644977ce5f92bd54fd625c6b8de14b30eb549",
+          "mae": 5.36198486,
+          "cosine_distance": 0.0084404163,
+          "text": -0.0751476,
+          "waifu": 1.9888563
+        },
+        {
+          "view": 1,
+          "sha256": "13ad5c46d78c8b42148a751193703cb2451c53df619e4e7ece0b3d5402193396",
+          "mae": 6.29297689,
+          "cosine_distance": 0.0081753134,
+          "text": 0.10569,
+          "waifu": 2.1586962
+        },
+        {
+          "view": 2,
+          "sha256": "98f69d18f99a1c45240f21e1719f9fd6cfe15f1278451924cc57ee5817a2daf6",
+          "mae": 4.55424072,
+          "cosine_distance": 0.0060277825,
+          "text": 0.0782442,
+          "waifu": 2.6248469
+        }
+      ]
+    },
+    "eyes21": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "9a30eaa8673e6f789e51b52dc0dfac0762989bff1b8b51bf586c0a8b3b8b1592",
+          "mae": 1.02752035,
+          "cosine_distance": 0.0006903702,
+          "text": -0.4774485,
+          "waifu": 2.8866291
+        },
+        {
+          "view": 1,
+          "sha256": "6a5c9140897a616099439f8ae670a6a9d029fd961333a110c1d3fbacc106bdf9",
+          "mae": 1.01851481,
+          "cosine_distance": 0.00097802,
+          "text": -0.3488016,
+          "waifu": 2.2823677
+        },
+        {
+          "view": 2,
+          "sha256": "319bd48aa3599f62ede1084fdfba1b5ea51b291995eab73db39a5805f8ee5429",
+          "mae": 1.09862467,
+          "cosine_distance": 0.0016939649,
+          "text": -0.5434284,
+          "waifu": 3.1803641
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "231cd559c58cd8644d5234e11d91e1c80cdae8edba6e5772cfd8444f5fe38d46",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4963875,
+          "waifu": 3.0056603
+        },
+        {
+          "view": 1,
+          "sha256": "bd86656d7d9234054aae2130dfb7a9e1ba8e9bab8744cf668663aaa776989a44",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4268246,
+          "waifu": 2.3353894
+        },
+        {
+          "view": 2,
+          "sha256": "677f6578c448c1ce9a276c4982c0b43f89aaa643dbdfdd660b602501eba1a0de",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.5756397,
+          "waifu": 3.2403173
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "95aa95e3a559d517861d624c21f769e0b344100cb5f58cfbf0629f2ce9b3c988",
+          "mae": 0.10101318,
+          "cosine_distance": 2.57547e-05,
+          "text": -0.4918146,
+          "waifu": 2.9988587
+        },
+        {
+          "view": 1,
+          "sha256": "f24df6749f229d3c818bc67469a651d8c251603391d14d797bbbc2bcb5c11df8",
+          "mae": 0.09500977,
+          "cosine_distance": 3.08953e-05,
+          "text": -0.4098454,
+          "waifu": 2.3447757
+        },
+        {
+          "view": 2,
+          "sha256": "1f2f7e380f194f8252e5549025a144ba11203c69127c094f335e2362b9a80367",
+          "mae": 0.10843424,
+          "cosine_distance": 2.72292e-05,
+          "text": -0.5657206,
+          "waifu": 3.2370913
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "2dc7559f5a66f85295af86456f4271303e650d83a2f5826872754dda621f833d",
+          "mae": 0.01563314,
+          "cosine_distance": 3.0805e-06,
+          "text": -0.4992504,
+          "waifu": 3.0005972
+        },
+        {
+          "view": 1,
+          "sha256": "d08ae966c840c942bc915bc4dd9c0a78448b7347f66d3c7a48d7b246e2640835",
+          "mae": 0.01967285,
+          "cosine_distance": 1.33717e-05,
+          "text": -0.4190798,
+          "waifu": 2.3234911
+        },
+        {
+          "view": 2,
+          "sha256": "65c8457ab8dd8c9d6e6484968ef03a6f1964a87820053462324feb04a95638e8",
+          "mae": 0.01782145,
+          "cosine_distance": 5.4494e-06,
+          "text": -0.5721378,
+          "waifu": 3.2440612
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "68e132272482f33653851b84731ee6e7d4a25ea5d0c00efbf57a72dd42fbe656",
+          "mae": 5.63149577,
+          "cosine_distance": 0.0089092778,
+          "text": -0.7412415,
+          "waifu": 3.1353381
+        },
+        {
+          "view": 1,
+          "sha256": "08603d4ee3a2bb9d60cc1fa4412729be41c2592ef0f5efa4bdfed32ddf5bd61f",
+          "mae": 5.55462646,
+          "cosine_distance": 0.0079553067,
+          "text": -0.3394785,
+          "waifu": 1.8473567
+        },
+        {
+          "view": 2,
+          "sha256": "f861dea3db1f6a0a4920896f4d127c5feb6662d78bfc219e8069469e972a50a6",
+          "mae": 4.58258708,
+          "cosine_distance": 0.0037302377,
+          "text": -0.6469316,
+          "waifu": 3.8975332
+        }
+      ]
+    },
+    "hair21": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "7fe7cb00437f886f7dc3b92267e500fc826163b7c5e468c2149b756477c9bb7d",
+          "mae": 0.2872819,
+          "cosine_distance": 0.0002076058,
+          "text": 0.0112171,
+          "waifu": 1.3138268
+        },
+        {
+          "view": 1,
+          "sha256": "7e17cae82ebef7a395aa8913356433b029aef71dc5484be91de84c7ce8b655b8",
+          "mae": 0.31373291,
+          "cosine_distance": 0.0003279312,
+          "text": -0.2349033,
+          "waifu": 2.4223289
+        },
+        {
+          "view": 2,
+          "sha256": "b38040f7e5a1378770943d65e3c5c01546f3ad09834da1c12d689f9a54acbcc8",
+          "mae": 0.27515218,
+          "cosine_distance": 0.0001952165,
+          "text": -0.3469038,
+          "waifu": 1.880371
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "63f3fceeb5a6dddaab230c97de5ef6f907df70123b5a5eaa2f4f5262151666f2",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.0370398,
+          "waifu": 1.3013152
+        },
+        {
+          "view": 1,
+          "sha256": "e61d47a0f2ab9e9937e04f8678582593589019b0c9993fedf002862ca4532c94",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.2249746,
+          "waifu": 2.3036544
+        },
+        {
+          "view": 2,
+          "sha256": "a480af441bd37039926e51cb7ab74183133f178def2db9ca787395c0c80f7727",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.3016806,
+          "waifu": 1.843165
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "7fe7cb00437f886f7dc3b92267e500fc826163b7c5e468c2149b756477c9bb7d",
+          "mae": 0.2872819,
+          "cosine_distance": 0.0002076058,
+          "text": 0.0112171,
+          "waifu": 1.3138268
+        },
+        {
+          "view": 1,
+          "sha256": "7e17cae82ebef7a395aa8913356433b029aef71dc5484be91de84c7ce8b655b8",
+          "mae": 0.31373291,
+          "cosine_distance": 0.0003279312,
+          "text": -0.2349033,
+          "waifu": 2.4223289
+        },
+        {
+          "view": 2,
+          "sha256": "b38040f7e5a1378770943d65e3c5c01546f3ad09834da1c12d689f9a54acbcc8",
+          "mae": 0.27515218,
+          "cosine_distance": 0.0001952165,
+          "text": -0.3469038,
+          "waifu": 1.880371
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "03c16289f573ee9d529ccb4a3451e8a212cbdcc5765a8000fda5db623d1aa105",
+          "mae": 0.20821777,
+          "cosine_distance": 6.54556e-05,
+          "text": 0.0242443,
+          "waifu": 1.3067909
+        },
+        {
+          "view": 1,
+          "sha256": "5bf49ba9ad5676301f9394c65a63c90d7cf2883fc324a97f20cd6d85c2d3f153",
+          "mae": 0.19314941,
+          "cosine_distance": 0.0001198025,
+          "text": -0.1956635,
+          "waifu": 2.4202533
+        },
+        {
+          "view": 2,
+          "sha256": "ef7ce9391276cafa2bc367875c5b7f2ceba1be3ade41c3a51c910ba5cca46b38",
+          "mae": 0.2057902,
+          "cosine_distance": 5.71862e-05,
+          "text": -0.3105726,
+          "waifu": 1.8655665
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "15cc04650d7134cad3b1e9f20f623f1192dc9b431ce14a94a888c687dae00d2a",
+          "mae": 14.98484131,
+          "cosine_distance": 0.0083303632,
+          "text": -0.3984337,
+          "waifu": 1.6219345
+        },
+        {
+          "view": 1,
+          "sha256": "fcd317d493ec86a532f06ccba6cd3382e85f7e49cddbb7908c6c4963e97d308c",
+          "mae": 15.3331193,
+          "cosine_distance": 0.0065265679,
+          "text": 0.0080128,
+          "waifu": 1.5961807
+        },
+        {
+          "view": 2,
+          "sha256": "3837ac85ca345c53ec10a11dfc3c0a932f0ec4d94d576bcf11e5a6d0099e14d8",
+          "mae": 12.93729329,
+          "cosine_distance": 0.0097041903,
+          "text": -0.6728296,
+          "waifu": 2.3470497
+        }
+      ]
+    },
+    "eyes22": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "20d34b83813dbcf7669b4fec81e1b612fdf1a9da963737688c99202733467650",
+          "mae": 0.9203125,
+          "cosine_distance": 0.0012075926,
+          "text": 0.1544352,
+          "waifu": 0.6623548
+        },
+        {
+          "view": 1,
+          "sha256": "3e35d4008fb68a4123e8bf0d299f84a9356ababc1bf89516266f27f919cdb741",
+          "mae": 0.88387695,
+          "cosine_distance": 0.0014045422,
+          "text": 0.003005,
+          "waifu": 1.1412041
+        },
+        {
+          "view": 2,
+          "sha256": "c9e3fea096f0b80735ed55401b52f95a79166dc08643c5dfb7940b65c2418a31",
+          "mae": 0.94536214,
+          "cosine_distance": 0.0009360043,
+          "text": -0.0250168,
+          "waifu": 2.5751092
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "67597e034f3295da21cbe2c5e88b55ac67324ee39cc39bd82c2a691e8772e6b6",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.2086058,
+          "waifu": 0.3783726
+        },
+        {
+          "view": 1,
+          "sha256": "d1b76c53768524af5892d6413cc89bdc21993fb00fad0939e1123853283fcf1c",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.155365,
+          "waifu": 0.7856705
+        },
+        {
+          "view": 2,
+          "sha256": "711c57e55ee31cefb0ed88e721992a95871a106b36e7802b0b805aa7ad8e11c9",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.029521,
+          "waifu": 2.4271536
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "20d34b83813dbcf7669b4fec81e1b612fdf1a9da963737688c99202733467650",
+          "mae": 0.9203125,
+          "cosine_distance": 0.0012075926,
+          "text": 0.1544352,
+          "waifu": 0.6623548
+        },
+        {
+          "view": 1,
+          "sha256": "3e35d4008fb68a4123e8bf0d299f84a9356ababc1bf89516266f27f919cdb741",
+          "mae": 0.88387695,
+          "cosine_distance": 0.0014045422,
+          "text": 0.003005,
+          "waifu": 1.1412041
+        },
+        {
+          "view": 2,
+          "sha256": "c9e3fea096f0b80735ed55401b52f95a79166dc08643c5dfb7940b65c2418a31",
+          "mae": 0.94536214,
+          "cosine_distance": 0.0009360043,
+          "text": -0.0250168,
+          "waifu": 2.5751092
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "cde0792693b8c4ec4e2079eb2e03005728ab9f75aae0d84902df15ffdb40327d",
+          "mae": 0.32051839,
+          "cosine_distance": 0.0002678965,
+          "text": 0.1679964,
+          "waifu": 0.4670707
+        },
+        {
+          "view": 1,
+          "sha256": "1cda491b6520f598d1d0ab82fa040b070d73165c82867982dbb92d08b9c54468",
+          "mae": 0.31617269,
+          "cosine_distance": 0.0002206768,
+          "text": 0.1056137,
+          "waifu": 0.8657956
+        },
+        {
+          "view": 2,
+          "sha256": "02406c916d0c7ea927ab7afceeb04576b3b40c028158fcdb6eb6a862cf6a2df6",
+          "mae": 0.30854411,
+          "cosine_distance": 6.57287e-05,
+          "text": 0.039753,
+          "waifu": 2.5227709
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "ea54d761e567db4a958d0d072860e4a4ae318f06655544217d6b2a624561cc44",
+          "mae": 9.46641357,
+          "cosine_distance": 0.01146088,
+          "text": 0.1626225,
+          "waifu": 1.0978183
+        },
+        {
+          "view": 1,
+          "sha256": "9c053c7d26858e87a7c89caa8e1ebcfdd36d62e0db185b87b0a9947e98ab70a7",
+          "mae": 10.19346273,
+          "cosine_distance": 0.0111776194,
+          "text": -0.0507298,
+          "waifu": 1.2255517
+        },
+        {
+          "view": 2,
+          "sha256": "41fa948f7efaea25d49ff729af06480584effd7d7b5b675ded95a760bf8c0ae2",
+          "mae": 7.3569873,
+          "cosine_distance": 0.0068247163,
+          "text": -0.1516895,
+          "waifu": 2.4276462
+        }
+      ]
+    },
+    "hair22": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "b0d41121aa215ab32e6102ffac668ca2f18dd5de006ad7c9fc1ea6dd8aca3fd7",
+          "mae": 0.3465625,
+          "cosine_distance": 0.000326663,
+          "text": 0.0362673,
+          "waifu": 1.4479599
+        },
+        {
+          "view": 1,
+          "sha256": "adfb3dad9006b4a2ab1108ca0ea18c3f35eba41bea36951cacb10bb56afa39bb",
+          "mae": 0.26208089,
+          "cosine_distance": 0.0001958184,
+          "text": -0.3140955,
+          "waifu": 1.7693208
+        },
+        {
+          "view": 2,
+          "sha256": "23b1a7059a4b97bd7ce3b8134516ff330b9f7182199fd3a66a3b3980e70d9caf",
+          "mae": 0.34479248,
+          "cosine_distance": 0.0002048069,
+          "text": -0.1240234,
+          "waifu": 2.9133816
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "abc2db52c5f1fb78e124e1bcedf5fee50930905485110bee4e0a9b5c548b6ee4",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": 0.0394535,
+          "waifu": 1.3405453
+        },
+        {
+          "view": 1,
+          "sha256": "37e1ada546f6be9bb0c904bdf66fc2d4b67a3033801bb580541c26cc691dd576",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.3160086,
+          "waifu": 1.7644782
+        },
+        {
+          "view": 2,
+          "sha256": "14823195b6476ea22efee87ef853fed00ca410139d4f807b758e24974c477e6c",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.0867481,
+          "waifu": 2.7792096
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "b0d41121aa215ab32e6102ffac668ca2f18dd5de006ad7c9fc1ea6dd8aca3fd7",
+          "mae": 0.3465625,
+          "cosine_distance": 0.000326663,
+          "text": 0.0362673,
+          "waifu": 1.4479599
+        },
+        {
+          "view": 1,
+          "sha256": "adfb3dad9006b4a2ab1108ca0ea18c3f35eba41bea36951cacb10bb56afa39bb",
+          "mae": 0.26208089,
+          "cosine_distance": 0.0001958184,
+          "text": -0.3140955,
+          "waifu": 1.7693208
+        },
+        {
+          "view": 2,
+          "sha256": "23b1a7059a4b97bd7ce3b8134516ff330b9f7182199fd3a66a3b3980e70d9caf",
+          "mae": 0.34479248,
+          "cosine_distance": 0.0002048069,
+          "text": -0.1240234,
+          "waifu": 2.9133816
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "0f3318f37ed4de0de51b9c28c472a378373dc87f5444c1f6087097b93181e82f",
+          "mae": 0.05695231,
+          "cosine_distance": 2.30275e-05,
+          "text": 0.0398788,
+          "waifu": 1.3505603
+        },
+        {
+          "view": 1,
+          "sha256": "280f8a5c568683840cb2a845da94bd9479df4bf16fd1dee1b0f567c5cfa8675d",
+          "mae": 0.04373861,
+          "cosine_distance": 1.08926e-05,
+          "text": -0.3215342,
+          "waifu": 1.7417821
+        },
+        {
+          "view": 2,
+          "sha256": "297b1206d5068b61a266a0ad52d63bddffc346dc6f5721c5b6c37ce202bc8716",
+          "mae": 0.04334554,
+          "cosine_distance": 5.8234e-06,
+          "text": -0.093379,
+          "waifu": 2.7858975
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "84750274b713ce691c9d6544abcfb74c1601c81d7c6f0375d8031eeaf579c18b",
+          "mae": 5.42034505,
+          "cosine_distance": 0.0072807426,
+          "text": -0.3110428,
+          "waifu": 2.8591571
+        },
+        {
+          "view": 1,
+          "sha256": "5382656dcc96a64dae106ad272482c63f19b3da7c40ed8ad6b1f7350a33f7ee7",
+          "mae": 6.25387858,
+          "cosine_distance": 0.0098241347,
+          "text": -0.0317469,
+          "waifu": 2.4783106
+        },
+        {
+          "view": 2,
+          "sha256": "80a3466aaad6971e8093a39c353740d70f86d777bb6d0fcadf79cbce5ab5d302",
+          "mae": 4.23858724,
+          "cosine_distance": 0.0045511007,
+          "text": -0.2250834,
+          "waifu": 3.2244024
+        }
+      ]
+    },
+    "eyes23": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "99b0eaba9f7eccf51f7f82ed467f07ed6c0f53286f19846de9b0614d4d476729",
+          "mae": 1.08007568,
+          "cosine_distance": 0.0023879404,
+          "text": -0.2288713,
+          "waifu": 2.6384876
+        },
+        {
+          "view": 1,
+          "sha256": "d46cac25455e3ce0d9f712862dec09ad1d4ae32f67d02a62055275571d20ae83",
+          "mae": 0.97551107,
+          "cosine_distance": 0.0023125468,
+          "text": -0.3899336,
+          "waifu": 2.598619
+        },
+        {
+          "view": 2,
+          "sha256": "eb8af3d09b3355d3319261a2e9843f6f6e90fa788b7c25fe166ed1841959d8cd",
+          "mae": 1.06921631,
+          "cosine_distance": 0.0018339457,
+          "text": -0.1752062,
+          "waifu": 3.0170484
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "16b16a501f287cfb09a0d58dc547be6e1b8dba4da3190e8e6620687526c2ca0e",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.2057123,
+          "waifu": 2.4950917
+        },
+        {
+          "view": 1,
+          "sha256": "edb9bc124b8d07618e12f6f3ed0d6deff8ef05de23f25fc46272d38a258a90ef",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4080725,
+          "waifu": 2.5749104
+        },
+        {
+          "view": 2,
+          "sha256": "fdacd39a8caa08e413d387aaa12c28cdc0891929f235606015901443be9a42e5",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.4496241,
+          "waifu": 2.3431444
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "99b0eaba9f7eccf51f7f82ed467f07ed6c0f53286f19846de9b0614d4d476729",
+          "mae": 1.08007568,
+          "cosine_distance": 0.0023879404,
+          "text": -0.2288713,
+          "waifu": 2.6384876
+        },
+        {
+          "view": 1,
+          "sha256": "d46cac25455e3ce0d9f712862dec09ad1d4ae32f67d02a62055275571d20ae83",
+          "mae": 0.97551107,
+          "cosine_distance": 0.0023125468,
+          "text": -0.3899336,
+          "waifu": 2.598619
+        },
+        {
+          "view": 2,
+          "sha256": "eb8af3d09b3355d3319261a2e9843f6f6e90fa788b7c25fe166ed1841959d8cd",
+          "mae": 1.06921631,
+          "cosine_distance": 0.0018339457,
+          "text": -0.1752062,
+          "waifu": 3.0170484
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "d6e1ff9658d8292f730b08cc83e4f81f04a47133744038ca94c52832d75f541b",
+          "mae": 0.46096924,
+          "cosine_distance": 0.0001830781,
+          "text": -0.2393694,
+          "waifu": 2.3731577
+        },
+        {
+          "view": 1,
+          "sha256": "8c08700a656eb6a682d26391a8667e1543c3e952f3108d52e2ddde95c9645a65",
+          "mae": 0.40544678,
+          "cosine_distance": 0.0002208325,
+          "text": -0.4327774,
+          "waifu": 2.538017
+        },
+        {
+          "view": 2,
+          "sha256": "f061abb836450b72d3b8e6d3e4e061c5e5c5eb6da184985ab96283c51ce89e4d",
+          "mae": 0.43208984,
+          "cosine_distance": 0.000150842,
+          "text": -0.4274912,
+          "waifu": 2.4329612
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "ed52f75c74f6ca05593af2f0e7980c6c1aa8b0a6fd7f1065ed9e2f2fd8736bd5",
+          "mae": 15.53130697,
+          "cosine_distance": 0.0124170024,
+          "text": -0.4854507,
+          "waifu": 2.8162348
+        },
+        {
+          "view": 1,
+          "sha256": "f226deb025eac9e62d761b39c467db9b8b8c68b2a143a51b8b6ee37a8930b5e4",
+          "mae": 17.38099935,
+          "cosine_distance": 0.0146152278,
+          "text": -0.0494623,
+          "waifu": 2.3628378
+        },
+        {
+          "view": 2,
+          "sha256": "db58b1b8ec9b89b05737190a0b5b4dd501e9ce21dbc5970a5b23c392245f905b",
+          "mae": 11.60337891,
+          "cosine_distance": 0.0060915073,
+          "text": -0.4495325,
+          "waifu": 3.0600331
+        }
+      ]
+    },
+    "hair23": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "10d226a25dcf5f3d3be380edb0d3bde047cf474e2fc27a9dd2d1bd77c98d0292",
+          "mae": 0.38750163,
+          "cosine_distance": 0.0003761136,
+          "text": -0.410078,
+          "waifu": 2.9517963
+        },
+        {
+          "view": 1,
+          "sha256": "7bf5f330fd0ba7e622c1014aa6fc494bb8caa6a3183bcfb3dfbc0990251ddf99",
+          "mae": 0.57612386,
+          "cosine_distance": 0.0010713933,
+          "text": -0.466424,
+          "waifu": 2.473897
+        },
+        {
+          "view": 2,
+          "sha256": "564d6aee46c6d46c4b9c5f8d459555172559e20d377fe0cdb37efa91f7c6a18b",
+          "mae": 0.55282959,
+          "cosine_distance": 0.0009316314,
+          "text": -0.635561,
+          "waifu": 3.2082438
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "3d1c115c71e7df3a5165597f9f4ea9ae96691900b29293c1db793b3700ab3998",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.3908482,
+          "waifu": 2.9657693
+        },
+        {
+          "view": 1,
+          "sha256": "f4c505ac4a9c387929196c7ccf3a6198d685a7435dd47ab7ad18fac7aa3c1017",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.5263929,
+          "waifu": 2.2433066
+        },
+        {
+          "view": 2,
+          "sha256": "6bbe4ad3f1c9b9a2b65b5c031830e2bac33050d02b4e3266514b615108fbfe08",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.6480818,
+          "waifu": 3.1840143
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "10d226a25dcf5f3d3be380edb0d3bde047cf474e2fc27a9dd2d1bd77c98d0292",
+          "mae": 0.38750163,
+          "cosine_distance": 0.0003761136,
+          "text": -0.410078,
+          "waifu": 2.9517963
+        },
+        {
+          "view": 1,
+          "sha256": "7bf5f330fd0ba7e622c1014aa6fc494bb8caa6a3183bcfb3dfbc0990251ddf99",
+          "mae": 0.57612386,
+          "cosine_distance": 0.0010713933,
+          "text": -0.466424,
+          "waifu": 2.473897
+        },
+        {
+          "view": 2,
+          "sha256": "564d6aee46c6d46c4b9c5f8d459555172559e20d377fe0cdb37efa91f7c6a18b",
+          "mae": 0.55282959,
+          "cosine_distance": 0.0009316314,
+          "text": -0.635561,
+          "waifu": 3.2082438
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "efefa97493d39c45d5b4be3a82dc4fd05c02828025f739ef3b3ed7dfe5a762d6",
+          "mae": 0.08007243,
+          "cosine_distance": 0.0001396746,
+          "text": -0.4095259,
+          "waifu": 2.9921601
+        },
+        {
+          "view": 1,
+          "sha256": "d6c3e5b8805b5e63802d006a48b94221458ec08d60d5a19a475114aed508f108",
+          "mae": 0.04594482,
+          "cosine_distance": 8.33324e-05,
+          "text": -0.5331764,
+          "waifu": 2.2866833
+        },
+        {
+          "view": 2,
+          "sha256": "aef25ac8681f14736552f948278125f9a54bc6a4cd0e26698d299d24ea0995f6",
+          "mae": 0.07608398,
+          "cosine_distance": 8.40343e-05,
+          "text": -0.6170664,
+          "waifu": 3.2030458
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "c7b6b81ce4ba069fb55757321e6d83c11f4f1ef8ada5c73c752c079c4e22d1d6",
+          "mae": 5.75851237,
+          "cosine_distance": 0.0107296321,
+          "text": -0.6989603,
+          "waifu": 3.0203817
+        },
+        {
+          "view": 1,
+          "sha256": "74e830b533d7f48819934057e31706fcb23f04ad4d1d040c55a2d353d13a6ece",
+          "mae": 6.43389811,
+          "cosine_distance": 0.0092396153,
+          "text": -0.5633659,
+          "waifu": 2.6947386
+        },
+        {
+          "view": 2,
+          "sha256": "1cf0ae43a0df5d0941101126d2d6348cedc1ef9367006637976b38efb75f7377",
+          "mae": 4.47105387,
+          "cosine_distance": 0.0052932665,
+          "text": -0.852747,
+          "waifu": 3.2245715
+        }
+      ]
+    },
+    "eyes24": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "ee3019f8a5eaec6885bf0a4ef2410071a3cc505d6716d333d7983bdc7867411f",
+          "mae": 1.04557129,
+          "cosine_distance": 0.0042393048,
+          "text": -0.0605268,
+          "waifu": 1.8674233
+        },
+        {
+          "view": 1,
+          "sha256": "82afc79e74d37434170af97b2111f9db7d2ced152f0707c9ca51a191e34b6a04",
+          "mae": 1.09271159,
+          "cosine_distance": 0.0022876661,
+          "text": -0.0020256,
+          "waifu": 1.9684472
+        },
+        {
+          "view": 2,
+          "sha256": "7a61f59ea480732b43a69b07c6ac0ce26dc5f98c2c118afa387894aca74a32e3",
+          "mae": 1.14893636,
+          "cosine_distance": 0.0026601107,
+          "text": -0.1634102,
+          "waifu": 2.5257993
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "8d4944f68f585e8cabd3de08dbf9ec1a9f345db989c487282512d436796912b3",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.1775427,
+          "waifu": 1.7180815
+        },
+        {
+          "view": 1,
+          "sha256": "276221863fd1d20af81e5a1cfcb417b3bbea4aa8eeaefc60cc8753e2acf13c9b",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.0873041,
+          "waifu": 1.7494798
+        },
+        {
+          "view": 2,
+          "sha256": "a31e2ed0c0bc0eee4301560d5c4e0fecbfc33bf5b20b197c63f3c66789dce9c6",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1816874,
+          "waifu": 2.1737981
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "ee3019f8a5eaec6885bf0a4ef2410071a3cc505d6716d333d7983bdc7867411f",
+          "mae": 1.04557129,
+          "cosine_distance": 0.0042393048,
+          "text": -0.0605268,
+          "waifu": 1.8674233
+        },
+        {
+          "view": 1,
+          "sha256": "82afc79e74d37434170af97b2111f9db7d2ced152f0707c9ca51a191e34b6a04",
+          "mae": 1.09271159,
+          "cosine_distance": 0.0022876661,
+          "text": -0.0020256,
+          "waifu": 1.9684472
+        },
+        {
+          "view": 2,
+          "sha256": "7a61f59ea480732b43a69b07c6ac0ce26dc5f98c2c118afa387894aca74a32e3",
+          "mae": 1.14893636,
+          "cosine_distance": 0.0026601107,
+          "text": -0.1634102,
+          "waifu": 2.5257993
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "a6ca08653e71fbe6fc032e8aa5888f6b5ec991cdf7fb5891fdb1d3492fb17d84",
+          "mae": 0.91452799,
+          "cosine_distance": 0.0034543172,
+          "text": -0.069581,
+          "waifu": 1.8502951
+        },
+        {
+          "view": 1,
+          "sha256": "46b57e7aaf93aa816914bbf59cf8ed7fa41ec349cc6945ba2cda2f4ac52e0d9c",
+          "mae": 0.96638265,
+          "cosine_distance": 0.0020966284,
+          "text": -0.0269184,
+          "waifu": 1.9909487
+        },
+        {
+          "view": 2,
+          "sha256": "d6ec6f1526781ed13983515b80f36ca54f76a09d1c9145ebdacb9a1db0883127",
+          "mae": 1.00584066,
+          "cosine_distance": 0.0019433251,
+          "text": -0.1928844,
+          "waifu": 2.4697244
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "d3338977ebe412f7b9445c37cbf67efe8a978aad93ef09d3d1675ce2b2c94be4",
+          "mae": 6.50162354,
+          "cosine_distance": 0.0126930224,
+          "text": -0.385498,
+          "waifu": 2.0929446
+        },
+        {
+          "view": 1,
+          "sha256": "522e6e538506b1a870e2c030fb4430f3c8d41860723c214c828874a325a64790",
+          "mae": 6.51219889,
+          "cosine_distance": 0.0080485673,
+          "text": -0.0179996,
+          "waifu": 1.5539241
+        },
+        {
+          "view": 2,
+          "sha256": "9cf33f77ff4c1bd1b1953008b2e5f0265e820f8a61ab6774f62adad85710bfce",
+          "mae": 5.70622152,
+          "cosine_distance": 0.0068530793,
+          "text": -0.198947,
+          "waifu": 2.5561545
+        }
+      ]
+    },
+    "hair24": {
+      "base": [
+        {
+          "view": 0,
+          "sha256": "659519a0d6b917456428d4ac8c46efa913adf7c0524d6597220794a593c0f988",
+          "mae": 0.44896973,
+          "cosine_distance": 0.0002731874,
+          "text": 0.2444124,
+          "waifu": 0.7606995
+        },
+        {
+          "view": 1,
+          "sha256": "aebdbd359e95201902f31d6728504f9aab1cb7398047a2fc82d8bd7ccf600f6b",
+          "mae": 0.34191081,
+          "cosine_distance": 0.0003068885,
+          "text": -0.1710939,
+          "waifu": 2.225668
+        },
+        {
+          "view": 2,
+          "sha256": "d206efe4ae2f1da6c46e736be6bf2fce42ced94cf9fe082537169bfa6c7497bf",
+          "mae": 0.42322103,
+          "cosine_distance": 0.0003385961,
+          "text": -0.2475767,
+          "waifu": 2.4114964
+        }
+      ],
+      "goal": [
+        {
+          "view": 0,
+          "sha256": "b37e8b762633efdde5ad80000091d48318783924ef8c2a0141b26488f9d6b674",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": 0.2199526,
+          "waifu": 0.78203
+        },
+        {
+          "view": 1,
+          "sha256": "fc28c817c64fa11f78202158d0985c9ac4c49166b5c3d93d6f30f3ab30152a95",
+          "mae": 0.0,
+          "cosine_distance": 0,
+          "text": -0.1703978,
+          "waifu": 2.3998196
+        },
+        {
+          "view": 2,
+          "sha256": "753749567e491c828e3dfcd94dff26ed1764a81908cf13c36003c6235221cf79",
+          "mae": 0.0,
+          "cosine_distance": 0.0,
+          "text": -0.2757759,
+          "waifu": 2.625921
+        }
+      ],
+      "baseline": [
+        {
+          "view": 0,
+          "sha256": "8472c095314d4984fd59b9ade8591ac77a840f65f0e04b8c4848129e0fd3ce33",
+          "mae": 0.42128581,
+          "cosine_distance": 0.0002178606,
+          "text": 0.2351828,
+          "waifu": 0.8186477
+        },
+        {
+          "view": 1,
+          "sha256": "462bde76ec848bdfb6856e02e4088cd444b0a727aee1f6cca1381c0804027009",
+          "mae": 0.23524821,
+          "cosine_distance": 0.0001512118,
+          "text": -0.1841326,
+          "waifu": 2.3172243
+        },
+        {
+          "view": 2,
+          "sha256": "d3a853f34db65b17c3b4c67da1261f96d591eee01898c999cfe0edebfd3f1342",
+          "mae": 0.3749528,
+          "cosine_distance": 0.0002376978,
+          "text": -0.2677794,
+          "waifu": 2.6507409
+        }
+      ],
+      "shape": [
+        {
+          "view": 0,
+          "sha256": "7cd603886973ef8e2cf02d339988893b2b396a288a0ee496e6100a8da598692e",
+          "mae": 0.01540446,
+          "cosine_distance": 2.5367e-06,
+          "text": 0.2178249,
+          "waifu": 0.7876687
+        },
+        {
+          "view": 1,
+          "sha256": "1561863403bb9febf206cde1e2adfbc64edeb2d20c17ced122fea4a72e2bac2c",
+          "mae": 0.00903646,
+          "cosine_distance": 6.935e-07,
+          "text": -0.1709013,
+          "waifu": 2.3995731
+        },
+        {
+          "view": 2,
+          "sha256": "c2a1d4b889425f146f1f3318800edc4929f83621a35d6285cc1cb31040ac4151",
+          "mae": 0.01330648,
+          "cosine_distance": 1.3078e-06,
+          "text": -0.2760983,
+          "waifu": 2.6285043
+        }
+      ],
+      "lighting": [
+        {
+          "view": 0,
+          "sha256": "745f22ae4551c3ad753e0b2c2ebd2c7b8991995a97bee039d1ca117f31d11a77",
+          "mae": 8.627382,
+          "cosine_distance": 0.0122071074,
+          "text": -0.0170803,
+          "waifu": 1.3599238
+        },
+        {
+          "view": 1,
+          "sha256": "150d71e407ef221fa22b037eb515d78f0b9c23c53945464a82e9a4e1f5eeaf29",
+          "mae": 9.59132161,
+          "cosine_distance": 0.0066696148,
+          "text": 0.0523787,
+          "waifu": 1.8031688
+        },
+        {
+          "view": 2,
+          "sha256": "2e953a9e3c6204aae129e6f51b7f9b46a320412094345e5cbd575a5e44ce0fab",
+          "mae": 6.63015706,
+          "cosine_distance": 0.0058984428,
+          "text": -0.2522497,
+          "waifu": 2.9044518
+        }
+      ]
+    }
+  }
+}

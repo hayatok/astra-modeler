@@ -1,0 +1,156 @@
+{
+  "inputs": {
+    "fringe.mask.png": "72828c05f240d1bc559da5b181d41e7c051011510b3dc06c2bd45c5a9bc1dd1a",
+    "fringe.valid.png": "0223ca486addd0b9c619f0ae54f74844e29361516aa1d5cc45c0aead61b6fa59",
+    "fringe.model.png": "bad59ade84911ba17fb167d8a37607ea4b1119201e44b0127cc096bf82e5721f",
+    "hairline.mask.png": "1ced29786665b6eb6020516a524a0bf940b7002fff823f0e17e920fa46b1dd4f",
+    "hairline.valid.png": "4b34c7b035984a9fb78cb6f77bbb917be947c105cd91c6ff4270c2dfcb95834e",
+    "hairline.model.png": "d351a3caa584449632b39cf0812563231c97e07c8cb7dc2c7f6c443b6c26b51f"
+  },
+  "source": "c76a0bd073b151de2161212a495563eda9701eab06866714e26e784817d5cb62",
+  "base": {
+    "selection": "base",
+    "center_px": {
+      "fringe": 5.360561159450234,
+      "hairline": 9.746119151215181
+    },
+    "mean_center_px": 7.55334,
+    "contour_px": {
+      "fringe": 7.140933601510612,
+      "hairline": 9.909720417826122
+    },
+    "mean_contour_px": 8.525327,
+    "iou": {
+      "fringe": 0.8135371618223876,
+      "hairline": 0.837542915047112
+    },
+    "mean_iou": 0.82554
+  },
+  "prior": {
+    "selection": "r1-quarter",
+    "center_px": {
+      "fringe": 4.300223841294561,
+      "hairline": 9.533486165150244
+    },
+    "mean_center_px": 6.916855,
+    "contour_px": {
+      "fringe": 6.5967280492293945,
+      "hairline": 9.793390811362938
+    },
+    "mean_contour_px": 8.195059,
+    "iou": {
+      "fringe": 0.8264576738486674,
+      "hairline": 0.8395155300216769
+    },
+    "mean_iou": 0.832987,
+    "loss": 0.0,
+    "stability": 9,
+    "patch": {
+      "hair": {
+        "locks": {
+          "Crest": {
+            "tip": [
+              0.001216,
+              0,
+              0.012316
+            ]
+          },
+          "Wispy": {
+            "tip": [
+              -0.002987,
+              0,
+              0.00149
+            ]
+          }
+        }
+      }
+    },
+    "report": "c594845cbf073dc553b1a965f0d2f5c177a05e2795dec5c5362df36cdece4986",
+    "attempts": {
+      "r1-full": [
+        "rig_hierarchy_changed"
+      ],
+      "r1-half": [
+        "rig_hierarchy_changed"
+      ],
+      "r1-quarter": []
+    },
+    "blocked": []
+  },
+  "new": {
+    "selection": "r1-reduced",
+    "center_px": {
+      "fringe": 2.78231506057945,
+      "hairline": 9.263779799398774
+    },
+    "mean_center_px": 6.023047,
+    "contour_px": {
+      "fringe": 5.395330445697617,
+      "hairline": 9.520832789445194
+    },
+    "mean_contour_px": 7.458082,
+    "iou": {
+      "fringe": 0.8461417816813049,
+      "hairline": 0.8424247033769394
+    },
+    "mean_iou": 0.844283,
+    "loss": 0.0,
+    "stability": 9,
+    "patch": {
+      "hair": {
+        "locks": {
+          "Crest": {
+            "tip": [
+              -0.003773,
+              0.0,
+              0.01426
+            ],
+            "width": 0.8925,
+            "bend": [
+              0.002492,
+              0.0,
+              0.0
+            ]
+          },
+          "Parting": {
+            "tip": [
+              -0.017511,
+              0.0,
+              0.004313
+            ],
+            "width": 1.029377,
+            "bend": [
+              0.014745,
+              0.0,
+              0.0
+            ]
+          },
+          "Wispy": {
+            "tip": [
+              -0.002309,
+              0.0,
+              0.008436
+            ],
+            "width": 0.8925,
+            "bend": [
+              -0.000805,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "report": "c1a47060dba2b3bd6447ad6ae410d7ddcd1a62d59259f78a296efd026903fdd9",
+    "attempts": {
+      "r1-full": [
+        "rig_hierarchy_changed"
+      ],
+      "r1-reduced": [],
+      "r1-tips": [
+        "rig_hierarchy_changed"
+      ]
+    },
+    "blocked": []
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "by_change": {
+    "eyes": {
+      "position": {
+        "n": 6,
+        "median": [
+          2.487485,
+          0.177239,
+          0.065279
+        ],
+        "ai": [
+          0,
+          6,
+          0
+        ]
+      },
+      "form": {
+        "n": 6,
+        "median": [
+          2.10591,
+          2.10591,
+          0.951276
+        ],
+        "ai": [
+          5,
+          1,
+          0
+        ]
+      },
+      "both": {
+        "n": 12,
+        "median": [
+          3.162975,
+          2.756927,
+          1.003533
+        ],
+        "ai": [
+          10,
+          2,
+          0
+        ]
+      }
+    },
+    "hair": {
+      "position": {
+        "n": 6,
+        "median": [
+          3.120618,
+          2.87119,
+          1.32867
+        ],
+        "ai": [
+          4,
+          2,
+          0
+        ]
+      },
+      "form": {
+        "n": 6,
+        "median": [
+          5.816757,
+          5.688727,
+          0.23198
+        ],
+        "ai": [
+          5,
+          1,
+          0
+        ]
+      },
+      "both": {
+        "n": 12,
+        "median": [
+          7.406524,
+          5.088285,
+          1.799573
+        ],
+        "ai": [
+          7,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "contour_by_choice": {
+    "shape": {
+      "shape": 31,
+      "tie": 8,
+      "baseline": 2
+    },
+    "tie": {
+      "shape": 0,
+      "tie": 5,
+      "baseline": 0
+    },
+    "baseline": {
+      "shape": 0,
+      "tie": 2,
+      "baseline": 0
+    }
+  },
+  "disagreements": [
+    {
+      "case": "eyes01",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes08",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes09",
+      "closer": "baseline",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes13",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes16",
+      "closer": "baseline",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes17",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "eyes21",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "hair01",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "hair11",
+      "closer": "shape",
+      "choice": "baseline"
+    },
+    {
+      "case": "hair14",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "hair15",
+      "closer": "shape",
+      "choice": "tie"
+    },
+    {
+      "case": "hair16",
+      "closer": "shape",
+      "choice": "baseline"
+    }
+  ]
+}

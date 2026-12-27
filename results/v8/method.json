@@ -1,0 +1,42 @@
+{
+  "comparison": "0.7.0",
+  "prior_zip_sha256": "8f7babc854081f0cd48efbb1a42b5f21153738828d128e61aa7063e97f83282a",
+  "trial_seed": 807631,
+  "pilot_seed": 32059,
+  "stress_seed": 612167,
+  "controls": {
+    "baseline": 1,
+    "extended": 3,
+    "shape": 1
+  },
+  "method": {
+    "tests/shape/cases.py": "d385c96d97cd4b26d52ab7a74b03faa61cd6c50b5eea89c59a26b601a8b59653",
+    "tests/shape/project.py": "cb606892543911f60f4054f8edc9c6cf4336718332b7cc07d57ffa88473e35cd",
+    "docs/v8/protocol-ja.md": "5819547989796b6350f9fc53a19fb012388fa4b8bc31b306fc42e5102776a11e",
+    "astra_modeler/commands.py": "d48d42f6885085fb4ff09d50c25777f02d5c0d70c6fb3f5e3f7e1e9ea394b1da",
+    "astra_modeler/fit/shape.py": "07539a6f4eb15423737227ac842a3b3a3c587b3301109fdbe3d3cc2c15062525",
+    "astra_modeler/fit/worker.py": "f6e8a754819278c04ffc749ec7d746e1cd2aa3ffdf78108b62c8b88f4f846e8f",
+    "astra_modeler/fit/guide.py": "4798bd892c946c8b6dd21615703c98eb18772f3caf54aed51984c6a97db76b71",
+    "astra_modeler/fit/session.py": "d0bf7edde4a22e12e3107dc2aa048b93349a5d151d1a8ec5b0f62dce6d2ef159",
+    "astra_modeler/fit/backend.py": "87f78f90ca7bdecb19f113b803cb20d360ebfd5e77c7d6f9d8fd178baed26334",
+    "astra_modeler/fit/capture.py": "6059853c2741511818e469a1d148d1365ec06118b34f412cae36fbd27bc93e11",
+    "astra_modeler/fit/decision.py": "bca21360d3c9ef02dfee921c1e9b0db2e09097ecc92d79465e6109ae1c7aead7",
+    "astra_modeler/fit/proposal.py": "e5436ac9ead9db9419b0384da775a4bdd07ce8e35d8a258e17e5c6b095041131",
+    "astra_modeler/fit/scope.py": "7d4fe44af27243e5836689482e57289a0367238bd78f959860fe2d37c43325fc",
+    "astra_modeler/fit/measure.py": "236764960238df2bc300cc215fd4ed04aca44f535c333f8d34eb78907cefad56",
+    "astra_modeler/fit/polygon.py": "7a76a1f4f5ec546909774ad703859ea15496c750c5f207ad5c845821e9c5d8cc",
+    "astra_modeler/fit/contour.py": "501c688a3ffe53703f14c6ee6ad6505ff32847b2b8eef5ca72b999388e7aed5c",
+    "astra_modeler/fit/vision.py": "c5eed9f48fd47dd41d69c86d43025ea3579ef9c76b411489b0521b3b57c9f039",
+    "docs/v8/secondary-ja.md": "223da01a1a2da7f9df358bae62b8e18b3be5218ff87e1cb0ff66f596f811bf93",
+    "tests/shape/score.py": "5c202e667e9ba9befb5e1a3a50771ef7909d758483f3dfbc380decc445f310f4",
+    "tests/shape/render.py": "f5882c5cef7ecaef254a7435a29a66c82923a5fdaf491d57b29a6287e305a54a",
+    "tests/shape/perception.py": "ae0340198782f3511e5b21c18c9cec3e3107ee41d56d3c205333956087289af5",
+    "docs/v8/stress-ja.md": "2cb0880baf36c0622840e59bd6206d0c5cd491f555dbec847c1a1d1dc6f67173",
+    "tests/shape/stress.py": "2e54a7cd2983e24b8a349e2e14aad748d481a01512207fe9ef8af8a690be3326",
+    "tests/shape/ballots.py": "198fc25f27e82a876edcc6474ef3e9249d709aefffdcf1433f7a07bdb3001045"
+  },
+  "runner": {
+    "1": "0f5cbf326f811099d573be9ee312cf41a57e9ab9a66fadf36974ac059dbbf6ee",
+    "3": "6d3b21f8921057d3429086dc5af1f73242360a32dd611925678ff5d639f547a7"
+  }
+}

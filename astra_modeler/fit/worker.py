@@ -133,30 +133,41 @@ def main():
     specs = config["specs"]
     backend = OpenCV(cv2)
     with np.load(root / "input.npz", allow_pickle=False) as data:
-        result, masks = batch(specs, data, backend)
-        for i, t in enumerate(specs):
-            row = result[t["id"]]
-            if row["status"] != "measured":
-                continue
-            target, valid = masks[f"target{i}"], data[f"valid{i}"]
-            model = data[f"model{i}"] & valid
-            row["defects"] = defects(cv2, target, model, valid, t["tolerance"])
-            if f"locks{i}" in data:
-                row["flow"] = tracks(
-                    cv2,
-                    model,
-                    target,
-                    valid,
-                    data[f"locks{i}"],
-                    float(data[f"scale{i}"].item()),
-                    backend.outline,
-                )
-        if config["stability"]:
+        if config.get("shape"):
+            from contour import solve
+
+            result, masks = solve(cv2, specs, data), {}
+        else:
+            result, masks = batch(specs, data, backend)
             for i, t in enumerate(specs):
-                if t.get("role") != "report":
-                    result[t["id"]]["shifts"] = perturbations(
-                        t, data[f"valid{i}"], masks[f"target{i}"], data[f"model{i}"], cv2, backend, measure
+                row = result[t["id"]]
+                if row["status"] != "measured":
+                    continue
+                target, valid = masks[f"target{i}"], data[f"valid{i}"]
+                model = data[f"model{i}"] & valid
+                row["defects"] = defects(cv2, target, model, valid, t["tolerance"])
+                if f"locks{i}" in data:
+                    row["flow"] = tracks(
+                        cv2,
+                        model,
+                        target,
+                        valid,
+                        data[f"locks{i}"],
+                        float(data[f"scale{i}"].item()),
+                        backend.outline,
                     )
+            if config["stability"]:
+                for i, t in enumerate(specs):
+                    if t.get("role") != "report":
+                        result[t["id"]]["shifts"] = perturbations(
+                            t,
+                            data[f"valid{i}"],
+                            masks[f"target{i}"],
+                            data[f"model{i}"],
+                            cv2,
+                            backend,
+                            measure,
+                        )
     np.savez(root / "targets.npz", **masks)
     info = dict(reports=result, version=cv2.__version__, numpy=np.__version__)
     (root / "result.json").write_text(json.dumps(info, allow_nan=False), encoding="utf-8")

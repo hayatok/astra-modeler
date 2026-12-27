@@ -1,0 +1,1100 @@
+{
+  "summary": {
+    "eyes": {
+      "rough": {
+        "n": 12,
+        "base": {
+          "mean": 2.98617,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 12,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 2.78631,
+          "improved": 3,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 9,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 1.83524,
+          "improved": 11,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 1,
+          "max_harm": 0.0
+        },
+        "wins": 11,
+        "losses": 0
+      },
+      "rough_null": {
+        "n": 6,
+        "base": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "wins": 0,
+        "losses": 0
+      },
+      "exact_null": {
+        "n": 6,
+        "base": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "hair": {
+      "rough": {
+        "n": 12,
+        "base": {
+          "mean": 21.73694,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 12,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 21.29876,
+          "improved": 6,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 12.78386,
+          "improved": 12,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 0,
+          "max_harm": 0.0
+        },
+        "wins": 12,
+        "losses": 0
+      },
+      "rough_null": {
+        "n": 6,
+        "base": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "wins": 0,
+        "losses": 0
+      },
+      "exact_null": {
+        "n": 6,
+        "base": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "prior": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "new": {
+          "mean": 0.0,
+          "improved": 0,
+          "harmed": 0,
+          "harmed_half": 0,
+          "held": 6,
+          "max_harm": 0.0
+        },
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  },
+  "cases": {
+    "eyes": [
+      {
+        "case": "eyes01",
+        "disturbed": true,
+        "base": {
+          "error": 2.082662
+        },
+        "prior": {
+          "error": 2.082662,
+          "selection": "base",
+          "report": "5b58ff201d96019f666a6912ee78bf4e6439c960c72aa3ac448dc4b8959bb80e",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.849661,
+          "selection": "r1-anchored",
+          "report": "6de8ef5a2bbe7514f07a601777e7099b96b59f274f628fcc887b09300bb07433",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes02",
+        "disturbed": true,
+        "base": {
+          "error": 2.997878
+        },
+        "prior": {
+          "error": 2.997878,
+          "selection": "base",
+          "report": "027838ef1492df88f573d38579a055818381d8c8ed6e9fa6d97c4c29ccda18a8",
+          "blocked": []
+        },
+        "new": {
+          "error": 2.26581,
+          "selection": "r1-small",
+          "report": "86ebeeb8f4701e433a8f0790a1aa653ca5c26fc7135fea271356f6122dade52c",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes03",
+        "disturbed": true,
+        "base": {
+          "error": 3.722171
+        },
+        "prior": {
+          "error": 3.722171,
+          "selection": "base",
+          "report": "3d69f6c946c4c0252ae99eb031e02858d3009b3b349a4d4fef79ac147fcafe31",
+          "blocked": []
+        },
+        "new": {
+          "error": 3.317109,
+          "selection": "r1-small",
+          "report": "4acb3aeab8515a1a720191ace358a1dd609bd54837fdb55c2b463bc98d4d857d",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes04",
+        "disturbed": true,
+        "base": {
+          "error": 2.593016
+        },
+        "prior": {
+          "error": 2.593016,
+          "selection": "base",
+          "report": "3ee438f387fcb312cd6c4d14d90b4250ac929913986bb9ffdf1ffd55e59fded5",
+          "blocked": []
+        },
+        "new": {
+          "error": 2.108596,
+          "selection": "r1-reduced",
+          "report": "d50a5d8b09de6dcaba03a0857acaa4ec38d83a9a4e1aa23de5ee2f700e03555b",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes05",
+        "disturbed": true,
+        "base": {
+          "error": 2.865436
+        },
+        "prior": {
+          "error": 1.809005,
+          "selection": "r1-half",
+          "report": "082cce8a96e762f4f7c0f88a444707ec023e9ae67b50661f5872b4b2d2ec8ecb",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.473518,
+          "selection": "r1-anchored",
+          "report": "f39560eabdd0b9770dab0e8c0a86867dded650cb79585966eadaf080249c8a2f",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes06",
+        "disturbed": true,
+        "base": {
+          "error": 2.444632
+        },
+        "prior": {
+          "error": 2.444632,
+          "selection": "base",
+          "report": "35f7673eb76824b7b3f9641a6ac0cc3612016a57568c75c32a362f1ebd0901f5",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.776179,
+          "selection": "r1-reduced",
+          "report": "d18d1f2dd1b1fbf62af4d01b14e6eda77c682cf0f5957cfb67e000d8113d86f4",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes07",
+        "disturbed": true,
+        "base": {
+          "error": 2.691876
+        },
+        "prior": {
+          "error": 2.691876,
+          "selection": "base",
+          "report": "291c08398d9d110b0b0391a893056a5e7b30408afa8cc856fd2b4cc41f3fced9",
+          "blocked": []
+        },
+        "new": {
+          "error": 2.088308,
+          "selection": "r1-reduced",
+          "report": "0485882eda825c27f716e982939a83ef3e1852eca6356c09c9144bad59ce36d1",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes08",
+        "disturbed": true,
+        "base": {
+          "error": 3.937832
+        },
+        "prior": {
+          "error": 3.316019,
+          "selection": "r1-half",
+          "report": "de897538797c224c7031cdf767456ca9378f60de254095f19d04546aed5d3f91",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.689109,
+          "selection": "r1-anchored",
+          "report": "b8f4fed5bb2c25186adcad1c9b501f651deb545b703bec744d4849e78ea22f39",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes09",
+        "disturbed": true,
+        "base": {
+          "error": 1.803947
+        },
+        "prior": {
+          "error": 1.803947,
+          "selection": "base",
+          "report": "f040a664e8d8a9e6c1cd44a541432f9e0524f3ca2173949fa5f22be0d5c67cd3",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.494937,
+          "selection": "r1-anchored",
+          "report": "cab562512e7d7919caae49bd2429f34dfed3eddf606b1926744ce29b99292bd0",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes10",
+        "disturbed": true,
+        "base": {
+          "error": 2.217353
+        },
+        "prior": {
+          "error": 2.217353,
+          "selection": "base",
+          "report": "654adfd0a11d19299ae9e45b0204d6571e760800378187bb016eb8bebcd5f9c4",
+          "blocked": []
+        },
+        "new": {
+          "error": 2.217353,
+          "selection": "base",
+          "report": "3736a9318ed9a552e2509bb7dffae245940085c0ade8f8e5db7ab98245423593",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes11",
+        "disturbed": true,
+        "base": {
+          "error": 4.91121
+        },
+        "prior": {
+          "error": 4.191189,
+          "selection": "r1-full",
+          "report": "107f37d6a129f8434b81a3b5faf8e360fcb565fc82ffee908b9f0fc2aa6bbbfd",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.330197,
+          "selection": "r1-reduced",
+          "report": "407425cd5df0b85de79583c7f8e6971378af3ffaa504d437ddebf19df49183d5",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes12",
+        "disturbed": true,
+        "base": {
+          "error": 3.565985
+        },
+        "prior": {
+          "error": 3.565985,
+          "selection": "base",
+          "report": "27aab7dbb7807683fbf417ed0bc1bb7ac5d224672a58bd2797e4a31f56848f45",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.412058,
+          "selection": "r1-anchored",
+          "report": "9644a5168acd90956f8dfaf00f356fdf9a72454fa425e40fce3913a5bf687572",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes13",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "ba9c2cedf22ee83827fc17e06e9a16c6ef6032feaebc30381c8736c07d5df73c",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "bc10d980b71667062e4f99f1fa50f821ee0387652abe7b35464a4e18e288055d",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes14",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "ad4b4e582a535ab679597739a8721f65922ea862fba4b8f5164c3fd2c2b86ff5",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "bdd9073aa97fd97078e67a9d8ecf5e77ade0f2520c3729ae1375a77bac3d79d9",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes15",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "71214b7e8fc6ec548628f104b94114efd7d611f1d547be9820fb995339ff831d",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "3c8cba1685210ef532a56cfc4f1f163f6739ecab7bcfa8c7ceb53b8939e86a96",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes16",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "65d7c9f11d4868aee3a102a55808549c553f95ee2c51d29b5019733b7679872f",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "1bb2d58eec834e5d43b42b80253a7c2f1184c5cf639e7bc5ff4ea1e7c3a2358f",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes17",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "7cb42db2d15f8f0cd898ce4f4ba28c8fe9d1058d98d2c1c45ded57024a4cc5ce",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "1e0c26d992b0bef0d57b4d8c634c7dfa39ff7379ac3388b6983830e224e5fade",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes18",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "24f3a5a17fb6e31339ed67b6adad5d0d428c7ce88488f0fd15323586ed41c19f",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e5223523284148c43bd78b97c2df80b0eab0c7c2056527529fdcf1c8ff90bbcf",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes19",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "11d69b0bd0ba1c35fe1da3b47107ce756957910767cb92fa1273b19d30881aa1",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "53e71becaddb465d07cfa76eb32180cba9724065a25c9652abd0ac07393cebea",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes20",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e42dd0ceceb9003bd3a60f70eccc0e88bb08dd3cbe1fdc0a6d01086a33305a87",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e9d5121ba3a7c741a889e302f2ef134a1a66c22f702c34278566f9f37a19f5d2",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes21",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "425f2c9add8aa8de332d2a45141a686962a4ec2c92e8a60c133d5208d3b1ba8a",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "06ab1d8760a9e9e9d08586717d8b4e98d224a220cd4bae934d3ad31ffdcf1eca",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes22",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "251f53ac5d0963817b976e8791a2ec3ee36348fade2b6033de4366d5500290cd",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "bbe6e76ae052baee092f92904f4da12938e6a2bbc2150a8feefd48f0645af0cf",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes23",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "065ab5ed21d7a7fb9158d4845dc79d4635500c2775960478830ac846fa0c1654",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e91ad308fa28c9c8270ec5c6e8860c4f4351e6278f420abeb027188ae1e70def",
+          "blocked": []
+        }
+      },
+      {
+        "case": "eyes24",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "d0dc45649522dc5b8d5033ce0c3293a181f7360e6df36c01fa747333eb32a663",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "396d0dd5fc875f404e0cd6ae5cb6e165ddfb6a317d73bead6b21f5cdcc8c5275",
+          "blocked": []
+        }
+      }
+    ],
+    "hair": [
+      {
+        "case": "hair01",
+        "disturbed": true,
+        "base": {
+          "error": 5.208104
+        },
+        "prior": {
+          "error": 5.208104,
+          "selection": "base",
+          "report": "8c66200397686d417047d2c985ef6f52b2c6afcfade6b6c52ed969fae8f2cb58",
+          "blocked": []
+        },
+        "new": {
+          "error": 4.925628,
+          "selection": "r1-small",
+          "report": "ad8ae108bbce51751d5671155c30ea6bf29836daf787f8198035452f5d1a56ee",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair02",
+        "disturbed": true,
+        "base": {
+          "error": 174.620094
+        },
+        "prior": {
+          "error": 174.620094,
+          "selection": "base",
+          "report": "65fbd72b760968994a4351e7ef733704d7facfb07b9af048a0c4a1ab9cb75da7",
+          "blocked": []
+        },
+        "new": {
+          "error": 132.329176,
+          "selection": "r1-full",
+          "report": "21e4fd6d48c66e8ac39035626f8786ccf866b3c2429541eb5ad0e4eceddef777",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair03",
+        "disturbed": true,
+        "base": {
+          "error": 4.950781
+        },
+        "prior": {
+          "error": 4.950781,
+          "selection": "base",
+          "report": "e57b49d92a3d0457ddb0af6694f4065db911b43701f7a8879626348412b753ad",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.948311,
+          "selection": "r1-full",
+          "report": "05468bcbd9b653e026f5ca5d1e7b0f335a51acd6e53a701ce1cd43fc078e1264",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair04",
+        "disturbed": true,
+        "base": {
+          "error": 3.501412
+        },
+        "prior": {
+          "error": 3.422722,
+          "selection": "r1-half",
+          "report": "6c5f7177ce9c4dc810e4674b711fcd0ae0af42b728ea7b2b7c734ffe2f871836",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.948313,
+          "selection": "r1-full",
+          "report": "f87a3608cb2b2faf62dd230185fd4f9f73256fb8370949101126168af6bd3c1f",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair05",
+        "disturbed": true,
+        "base": {
+          "error": 3.671149
+        },
+        "prior": {
+          "error": 2.920318,
+          "selection": "r1-RightArc-half",
+          "report": "6f56a36644fd5d2193de683b3aa25670b9cd5b219a5bd8649dc244c855412203",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.835008,
+          "selection": "r1-full",
+          "report": "053d0804cddd96e786a27460ce02c8b445066c95c10ed088df6be4bb0ee19fce",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair06",
+        "disturbed": true,
+        "base": {
+          "error": 3.174352
+        },
+        "prior": {
+          "error": 2.901661,
+          "selection": "r1-full",
+          "report": "e874d5c692e56c32a905f742f85e2162aeadde2fc879f44a7ba6050fb0a0f8d7",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.224397,
+          "selection": "r1-full",
+          "report": "e626b3979d4624485fc6811c481a7942c7998137829aeb8b12a6a4a6325e3153",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair07",
+        "disturbed": true,
+        "base": {
+          "error": 10.466352
+        },
+        "prior": {
+          "error": 10.466352,
+          "selection": "base",
+          "report": "0b1b404903609c055bbe278ce546396b427952c6ee13d648dc329f7af0465a2f",
+          "blocked": []
+        },
+        "new": {
+          "error": 7.877985,
+          "selection": "r1-small",
+          "report": "5537461ce75dd1e5a1d2bd0578920a896168420ec27e33459b51aa2e1e1f6183",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair08",
+        "disturbed": true,
+        "base": {
+          "error": 4.21976
+        },
+        "prior": {
+          "error": 2.313072,
+          "selection": "r1-full",
+          "report": "dc553d9628d7b6a06dc902c79a42a2fa2aced59c5dd0ff15543a5f3dfb43d570",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.687246,
+          "selection": "r1-full",
+          "report": "418d7049ac7b43a0c79a574e6133c6fdf39b702c98913f324e9fefb5a5b21d90",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair09",
+        "disturbed": true,
+        "base": {
+          "error": 4.281031
+        },
+        "prior": {
+          "error": 4.281031,
+          "selection": "base",
+          "report": "a1b426855f5787d3003001f9203ddc1f22db2777f1b0430d0da3427dc389a409",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.967499,
+          "selection": "r1-reduced",
+          "report": "122e70a17902b7afbbfef42393456ab98d43b54b73d7e2b8a4d7aabcb67ed062",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair10",
+        "disturbed": true,
+        "base": {
+          "error": 37.373762
+        },
+        "prior": {
+          "error": 37.247161,
+          "selection": "r1-LeftArc-half",
+          "report": "e49a4639fab51326ecf3fb5835a709b5b60de90cdebe97e05fdc9ac32627b352",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.66872,
+          "selection": "r1-full",
+          "report": "728ba2b2e180f5a60f0ea57001f1b1d8bfe929f990b2f09b9e2cd0bb708fb1bd",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair11",
+        "disturbed": true,
+        "base": {
+          "error": 3.804893
+        },
+        "prior": {
+          "error": 3.804893,
+          "selection": "base",
+          "report": "3e54ba6198af7a1f137ba8ed5cdedfe1bf9d2297a7bb9a651d8566ee12009280",
+          "blocked": []
+        },
+        "new": {
+          "error": 1.121355,
+          "selection": "r1-full",
+          "report": "5e53d1f0eb394365bc85273fcc625395285b7dffe29091613bb4e93a52860185",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair12",
+        "disturbed": true,
+        "base": {
+          "error": 5.571593
+        },
+        "prior": {
+          "error": 3.448967,
+          "selection": "r1-full",
+          "report": "222293bc0bd1535f5512a7a4cfa41c6a4f2566b6ec890625d242ea92e43d6647",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.872712,
+          "selection": "r1-full",
+          "report": "bc149ffd38b88afb517435876abff83245f78d76e688c71b7e78e46e80b6618c",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair13",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "f012eeeb76a8d991b9f151dabdb9813ad293cd27a807886b0bb0916df0488b2f",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "5aa78c06b379bb14fa21d12c188f75b4265eb75067c013f94b1bf6fe107a5d4e",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair14",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "b205d7c0488e550354e4f1cc73db1dcb53a1955c886a0129ef685b22d91311d1",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "8181a1806c1eddb9bb93791835eb9a0387ad8b392623db6545f738000656c7c9",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair15",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "2f608878df3c14d127c01a761d2a5c5fa04abc070d5f81aee54cbf2467223178",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "b144453dcf90db5b0d6d2206f1f4e1838d6e3203b25e50b8c16dd7f354e2215c",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair16",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "ad002b7b4eaa6f306ab1c2d1e3afa78dde1aa0fff8ccbfaa18e6b85137e5b888",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e7f5e142be7047bbe93648c119057e00cb5c5fb13dedbefe069c37a7fbed166d",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair17",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "40c034790c870ebed86aeb39f1e41fb242c7fe4ad717e30675ab87532d6145a1",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "0b7e9897646d8f469f900f0d8fe74cf123c648868de52a8080c8c6ca6b3318a5",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair18",
+        "disturbed": true,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "5e69c08b47f37274a7ebed51e475437d89aae24d0eee952b75b90266db74a059",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "557b37decbbd50d0df6de9d6a38c106fc87402798579f5316a9a604bcf989182",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair19",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "9dfb2c42cefb5c7ff953caab1fe99359a33ed8bf54a977565096d2dd6f5863c1",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "f2e3e4df7f52c3d9c51102a1b750e39c4a34fc3bedf9e12079cdc1a5227b39fb",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair20",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "c144fdc42f1664e8acd5574b6ff3b2e02a6368cc88974c98199c1df6a4c9fea9",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "33b5114c748ec44430ef43a775ce6e54ac91b7e3eedf9a5be0ab3d76ec4c413c",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair21",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "cc97901ef80bb9ff56820f9f91a9bc64ef8b4f98f3b41bf3a0ae38892b1caa7c",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "77f39a3ad3575f1126873a7ba0958ca04a1d2595a701858d7602c8c78dff0c30",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair22",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "c4fbc2aa168a85ac7dd587e162ced1712f78d9e7a25b6edea9090f86a4fe49a2",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "33c1171182bcff686e258b35ea200a7345665dc1f22717cbe2fd6b6431037c31",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair23",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "750764d3c610e21549ca66d4d13ae965adc019fc2c398629192c9d8ac4df80cf",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "8fbee57f91e40c211c92cb6f8cede2a6e18f2f10dc904473af36454893925191",
+          "blocked": []
+        }
+      },
+      {
+        "case": "hair24",
+        "disturbed": false,
+        "base": {
+          "error": 0.0
+        },
+        "prior": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "e3e8edafc8c466ecf269aaf67c57129826379a58db8f0b20a0207dcb7b7620e9",
+          "blocked": []
+        },
+        "new": {
+          "error": 0.0,
+          "selection": "base",
+          "report": "a63c7b4dc2414cdc6bb31214a859c0ecf23d458272ac63d13b8f2e6078d0caea",
+          "blocked": []
+        }
+      }
+    ]
+  }
+}

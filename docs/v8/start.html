@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data: 'self';base-uri 'none';form-action 'none'">
+<title>Astra Modeler 0.8.0 · 目と前髪を設定画に合わせる</title>
+<style>
+:root{--ink:#142e36;--sea:#006b63;--soft:#506369;--line:#d1dbd6;--tint:#e2f2ed;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.85 system-ui,"Yu Gothic UI","Hiragino Sans",sans-serif;background:#f7f7f2;color:var(--ink)}
+header{background:white;border-bottom:1px solid var(--line)}header div,main,footer{width:min(94%,1020px);margin:auto}
+header div,.row,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header div{height:62px}header b{letter-spacing:.03em}header a{margin-left:auto}
+h1,h2,p,h3,figure{margin:0}
+h1{line-height:1.36;font-size:clamp(26px,4.8vw,43px);letter-spacing:.015em;text-wrap:balance}
+h2{font-size:clamp(20px,3vw,27px);line-height:1.4;margin-bottom:10px}h3{font-size:17px;margin:0 0 4px}
+.intro{margin:39px 0 25px}.intro p{max-width:49em;margin:12px 0 15px}
+.tag{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:.1em;color:var(--sea);display:inline-block;margin-bottom:8px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{font-size:14px;text-decoration:none;display:inline-block;background:white;border:1px solid #94b5ad;border-radius:9px;padding:7px 14px;font-weight:650}
+nav a:first-child{border-color:var(--sea);background:var(--sea);color:white}
+a:hover{filter:brightness(.8)}a:focus-visible{outline:3px solid #d1732c}
+section{padding:29px 0;border-top:1px solid var(--line)}
+img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption,small{font-size:13px;color:var(--soft)}figcaption{margin-top:7px}
+figure{margin:17px 0 7px}.lead{margin-bottom:29px}
+ol{padding-inline-start:1.5em;margin:12px 0}li+li{margin-top:7px}
+li::marker{color:var(--sea);font-weight:700}
+aside,article{background:white;padding:17px 21px;border:1px solid var(--line);border-radius:12px}
+aside{margin:14px 0 0;background:var(--tint);border:none}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+code{word-break:break-all;background:#ebefec;padding:1px 4px;border-radius:4px;font:14px/1.4 ui-monospace,monospace}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--ink);color:#f2fff8;padding:16px;border-radius:12px;font:13px/1.7 monospace}
+details{margin:10px 0}summary{font-weight:650;cursor:pointer;color:var(--sea)}
+footer{padding:17px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media(max-width:720px){body{font-size:15px}.columns{grid-template-columns:1fr}header div{height:54px}header a{font-size:13px}nav{gap:8px}nav a{padding:6px 10px}section{padding:21px 0}.intro{margin-top:20px}}
+@media print{body{background:white;color:black}article,figure,aside,pre{break-inside:avoid}a{color:black}}
+</style></head><body>
+<header><div><svg aria-hidden="true" viewBox="0 0 34 34" width="30" height="30"><rect rx="9" width="34" height="34" fill="#172f37"/><path d="M5 26 16 6l5 9-3 4-2-4-6 11z" fill="#8ce1c8"/><path d="m14 26 9-10 6 10h-5l-2-3-2 3" fill="#fff"/></svg><b>Astra Modeler</b><small>0.8.0</small><a href="#install">導入へ</a></div></header>
+<main>
+<div class="intro"><span class="tag">REFERENCE FIT　/　FIRST STEPS</span>
+<h1>目と前髪を設定画に合わせる</h1>
+<p>設定画のどこに合わせたいかを指定すると、Astra が形を少しずつ変えて候補を作ります。元のモデルを残して複数の角度から確認し、使う案を自分で選べます。</p>
+<nav><a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Examples-ja.html">設定画とモデルを比較する</a>
+<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Review-ja.html">版名を伏せて比べる</a>
+<a href="https://github.com/hayatok/astra-modeler/releases/tag/v0.8.0">配布ファイル一覧</a></nav>
+</div>
+<figure class="lead"><img src="comparison.png" alt="左にライラの設定画、中央に旧版の結果、右に輪郭補正した目を同じ縮尺で表示"><figcaption>ライラの目。上のリンクから HTML を保存してブラウザで開くと、輪郭や斜めからの見た目も比較できます。</figcaption></figure>
+<section id="install"><span class="tag">01　/　SETUP</span><h2>Blender で準備する</h2>
+<ol>
+<li>制作中のファイルと旧版の ZIP を保管します。Blender 4.3 以降で <b>Preferences → Get Extensions → Install from Disk</b> を選び、<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/astra_modeler-0.8.0.zip">astra_modeler-0.8.0.zip</a> を展開せずに指定します。</li>
+<li>3D ビューのオブジェクトモードで <b>N → Astra → Astra • Reference Fit</b> を開きます。<b>Output</b> は書き込み可能な場所を指定します。基本の計測だけなら <b>Built-in → Examples → Try Lyra</b> ですぐに試せます。</li>
+<li>輪郭から3D形状を合わせるには、Blender の外に OpenCV 用の Python を用意します。下の例は Python 3.12 を使います。最後に出力される実行ファイルの絶対パスを、アドオン設定の <b>OpenCV Python</b> に貼り付けます。</li>
+</ol>
+<details><summary>Windows で仮想環境を作る</summary>
+<pre>py -3.12 -m venv .astra-cv
+.\.astra-cv\Scripts\python.exe -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86
+.\.astra-cv\Scripts\python.exe -c "import sys; print(sys.executable)"</pre></details>
+<details><summary>macOS または Linux で仮想環境を作る</summary>
+<pre>python3.12 -m venv .astra-cv
+.astra-cv/bin/python -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86
+.astra-cv/bin/python -c "import sys; print(sys.executable)"</pre></details>
+<aside><b>Backend → OpenCV → Test OpenCV worker</b> で起動を確認します。計測や提案は手元で実行します。学習済みモデル、API キー、外部への画像送信は不要です。</aside>
+</section>
+<section><span class="tag">02　/　FRONT HAIR</span><h2>同梱の前髪で試す</h2>
+<ol>
+<li>新しいシーンで <b>Reference Fit → Examples → Lyra Hair</b> を選びます。<b>Project</b> に表示されたファイルと同じフォルダに <code>courier.json</code> があります。<b>Astra Studio → Best recipe</b> でこのファイルを指定し、未使用のキャラクター名を入力して <b>Build separate copy</b> を押します。</li>
+<li><b>Reference Fit</b> に戻り、原型のキャラクター名を確認して <b>Measure</b> で測ります。<b>Pick in 3D</b> で毛束をクリックすると、動かす対象を切り替えられます。M で設定画と差分を切り替え、Enter で確定します。</li>
+<li>作例と同じ比較では、許可された3本を <b>All</b> で選びます。<b>Fit contours in 3D</b> と <b>Check ±1 px</b> をオンにし、<b>Max rounds</b> を1にして <b>Suggest</b> を実行します。毛先だけを動かしたい場合は <b>Track tips only</b> を選べます。</li>
+<li><b>Open report folder</b> の <code>index.html</code> を開きます。前髪の幅や流れ、髪に隠れる虹彩の量、リグの構成を比べます。<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Hair-ja.html">前髪の計測例を開く</a></li>
+</ol>
+</section>
+<section><span class="tag">03　/　EYES</span><h2>左右の目をなぞる</h2>
+<p><b>Lyra Eyes</b> は虹彩を中心に測るガイドです。まぶたの形や目尻まで調整するには、同じプロジェクトで <b>Ref IDs</b> に <code>face</code> を指定し、<b>New guide → Open guide folder</b> から作成画面を開きます。</p>
+<figure><img loading="lazy" src="guide.png" alt="ガイド作成画面で目の開口部をまつげの内側に沿ってなぞる"><figcaption>右目と左目はキャラクター基準です。緑色の範囲が白目、虹彩、ハイライトを含む開口部です。</figcaption></figure>
+<div class="columns">
+<article><h3>1組目は虹彩</h3><p>部位を「目」にします。右の虹彩を選び、測定範囲をドラッグします。「輪郭をなぞる」で点を順に置き、最後に「この範囲を追加」を押します。左の虹彩にも繰り返します。</p></article>
+<article><h3>2組目は開口部</h3><p>右の開口部を選び、「同じ目の測定範囲を使う」で範囲を再利用します。白目を含め、まつげの内側をなぞります。左も同様に登録し、4領域がそろったらガイドを保存します。</p></article>
+</div>
+<p style="margin-top:14px">保存した JSON を <b>Fit guide</b> に指定して計測し、前髪と同じ手順で補正を試します。<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/lyra-eye-contours.json">ライラ用のガイド JSON</a> と <a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Shape-ja.html">目の計測レポート</a> も利用できます。</p>
+</section>
+<section><span class="tag">04　/　REVIEW</span><h2>斜めから確認して、使う案だけ反映する</h2>
+<p><b>Send plan to Studio → Render comparison</b> で候補の見た目を比較します。採用する候補を指定して <b>Apply checked choice</b> を実行し、制作中のモデルとは別名で保存します。原型、マスク、対象の毛束を変えた場合は再計測します。</p>
+<aside>先に仕上げたシーンで <b>Recheck finish → Use as finish baseline</b> を実行しておくと、補正後も同じ条件で比較できます。<b>Recheck after creating stage</b> で仕上げ後の再評価を有効にできます。<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Finish-ja.html">線とリグを付けた比較例</a></aside>
+<p style="margin-top:14px">候補が残らなければ、先にカメラや範囲を見直します。輪郭誤差が小さくても、元のキャラクターらしさや好みに合うかは、レンダーで確認してください。</p>
+</section>
+</main>
+<footer>表示されている画像はこのファイルに含まれます。リンク先を開くときはインターネット接続が必要です。　<a href="https://github.com/hayatok/astra-modeler/blob/v0.8.0/astra_modeler/FIT-ja.md">詳しい使い方</a>　·　<a href="https://github.com/hayatok/astra-modeler/blob/v0.8.0/docs/v8/reproduce-ja.md">検証手順</a></footer>
+</body></html>

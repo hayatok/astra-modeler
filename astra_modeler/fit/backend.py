@@ -78,9 +78,18 @@ class Backend:
     def run(self, specs, arrays):
         if not self.python:
             return batch(specs, arrays, Native)
+        return self._worker(dict(specs=specs, stability=self.stability), arrays)
+
+    def solve(self, specs, arrays):
+        if not self.python:
+            raise ValueError("Shape fitting needs the OpenCV backend")
+        result, _ = self._worker(dict(specs=specs, shape=True), arrays)
+        return result
+
+    def _worker(self, config, arrays):
         with tempfile.TemporaryDirectory(prefix="astra-fit-") as tmp:
             root = Path(tmp)
-            dump(root / "specs.json", dict(specs=specs, stability=self.stability))
+            dump(root / "specs.json", config)
             np.savez(root / "input.npz", **arrays)
             try:
                 process = subprocess.run(

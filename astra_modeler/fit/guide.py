@@ -22,6 +22,7 @@ from ..spec import (
     unique,
 )
 from ..studio.options import PARTS
+from .polygon import trace
 from .scope import DEFAULT, FRINGE
 
 
@@ -194,13 +195,16 @@ class Guide:
             iris_visible=number(limits.get("iris_visible", 0.75), 0.5, 1, "iris_visible"),
             visibility_loss=number(limits.get("visibility_loss", 0.05), 0, 0.25, "visibility_loss"),
         )
-        self.adjust = choices(config.get("adjust", ["spacing", "eye_height"]), 3, "eye controls")
+        available = ("spacing", "eye_height", "gaze", "iris", "openness", "eyes", "tilt")
+        self.adjust = choices(
+            config.get("adjust", ["spacing", "eye_height"]), len(available), "eye controls"
+        )
         if (
             ("adjust" in config and self.part != "eyes")
-            or any(k not in ("spacing", "eye_height", "gaze") for k in self.adjust)
+            or any(k not in available for k in self.adjust)
             or len(set(self.adjust)) != len(self.adjust)
         ):
-            raise ValueError("Choose distinct eye controls: spacing, eye_height or gaze")
+            raise ValueError("Choose distinct eye controls from " + ", ".join(available))
         self.locks = choices(config.get("locks", list(DEFAULT)), len(FRINGE), "fringe locks")
         if (
             ("locks" in config and self.part != "hair")
@@ -278,6 +282,12 @@ class Guide:
             source = item["source"]
             if isinstance(source, dict) and "mask" in source:
                 self.masks[item["id"]], target["mask_sha256"] = annotated_mask(local, source, view, roi)
+            elif isinstance(source, dict) and "polygon" in source:
+                keys(source, ("polygon",), location="traced contour")
+                mask = trace(seeds(source["polygon"], box, valid), valid.shape) & valid
+                if mask.sum() < target["min_pixels"]:
+                    raise ValueError("The traced contour is too small for this target")
+                self.masks[item["id"]] = mask
             else:
                 target["source"] = color_source(source, box, valid)
             self.valid[item["id"]] = valid

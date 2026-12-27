@@ -87,7 +87,7 @@ def form(scene, action, *, fixed=False):
             ]
         )
     if action == "suggest":
-        values.append(s.flow)
+        values.extend([s.flow, s.shape])
     return fingerprint(values)
 
 
@@ -262,8 +262,13 @@ def _options(scene, action, task):
                 inputs += ["--plan", local(s.plan)]
             if action == "suggest":
                 inputs += ["--suggest", "--rounds", str(s.rounds)]
-                if s.backend == "opencv" and s.flow:
-                    inputs.append("--flow")
+                if s.backend == "opencv":
+                    if s.shape and s.flow:
+                        raise ValueError("Choose one suggestion method")
+                    if s.shape:
+                        inputs.append("--shape")
+                    elif s.flow:
+                        inputs.append("--flow")
         args = [command, _snapshot(task, scene), *inputs]
     if action in ("plan", "suggest", "demo"):
         if s.stability and s.backend == "opencv":
@@ -439,19 +444,8 @@ def after_stage(context, original, destination):
     if not source.guide or not source.project:
         return
     s = destination.astra_fit
-    for key in (
-        "project",
-        "guide",
-        "lock",
-        "corrections",
-        "backend",
-        "stability",
-        "flow",
-        "preserve",
-        "finish_base",
-        "study",
-    ):
-        setattr(s, key, getattr(source, key))
+    pick.copy_inputs(source, s)
+    s.finish_base, s.study = source.finish_base, source.study
     if source.available:
         s.guide_key, s.available, s.move = source.guide_key, source.available, tuple(source.move)
     destination.astra.folder = original.astra.folder

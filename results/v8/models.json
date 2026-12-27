@@ -1,0 +1,43 @@
+{
+  "python": "3.12.14",
+  "platform": "linux-x86_64-cpu",
+  "threads": 3,
+  "batch": 8,
+  "modules": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.3",
+    "protobuf": "7.37.1"
+  },
+  "models": {
+    "siglip2-base-patch16-224": "google/siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "clip-vit-large-patch14": "openai/clip-vit-large-patch14@32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "waifu-scorer-v3": "Eugeoter/waifu-scorer-v3@c2a747fd61d310a90e9cbbf8fc590c522f234424"
+  },
+  "prompts": [
+    "a photo of a cute anime character.",
+    "a photo of an anime character."
+  ],
+  "files": {
+    "clip-vit-large-patch14/config.json": "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a",
+    "clip-vit-large-patch14/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+    "clip-vit-large-patch14/model.safetensors": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb",
+    "clip-vit-large-patch14/preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+    "clip-vit-large-patch14/special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+    "clip-vit-large-patch14/tokenizer.json": "a83e0809aa4c3af7208b2df632a7a69668c6d48775b3c3fe4e1b1199d1f8b8f4",
+    "clip-vit-large-patch14/tokenizer_config.json": "deef455e52fa5e8151e339add0582e4235f066009601360999d3a9cda83b1129",
+    "clip-vit-large-patch14/vocab.json": "3f0c4f7d2086b61b38487075278ea9ed04edb53a03cbb045b86c27190fa8fb69",
+    "siglip2-base-patch16-224/config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+    "siglip2-base-patch16-224/model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+    "siglip2-base-patch16-224/preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+    "siglip2-base-patch16-224/special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+    "siglip2-base-patch16-224/tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+    "siglip2-base-patch16-224/tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+    "siglip2-base-patch16-224/tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8",
+    "waifu-scorer-v3/model.safetensors": "7def1b66314e318d9b045ff225fd51bb83bfbca855b12b2e213a5483efe37efd"
+  }
+}

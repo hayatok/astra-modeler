@@ -1,0 +1,1351 @@
+{
+  "seed": 807631,
+  "cases": {
+    "eyes": [
+      {
+        "case": "eyes01",
+        "base": {
+          "distances": [
+            0.0049375665,
+            0.0054512227,
+            0.0050848951,
+            0.0054502764
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "92d8400589557fb3fe825b5ecb9efcd46cb9f55e794f6fc5651a3a374884194f",
+          "distances": [
+            0.0049375665,
+            0.0054512227,
+            0.0050848951,
+            0.0054502764
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "027c9028cceff184bfda5d18b2d916cbd3ff011f47b04ef38eecacdf9db7bb69",
+          "distances": [
+            0.0037949626,
+            0.0041010055,
+            0.0039146277,
+            0.0041002936
+          ]
+        }
+      },
+      {
+        "case": "eyes02",
+        "base": {
+          "distances": [
+            0.002129688,
+            0.002647938,
+            0.0020321197,
+            0.0026483242
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "3c3c2816b3122240442e7ba923ba3c64baa8fed1e5ebe519806ac59912590194",
+          "distances": [
+            0.002129688,
+            0.002647938,
+            0.0020321197,
+            0.0026483242
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored",
+          "report": "42f4d4c1521b4694224a332390994c976cb9d3909f2b35b1c049f162a927802e",
+          "distances": [
+            0.000639235,
+            0.0009708586,
+            0.0006058555,
+            0.0009707317
+          ]
+        }
+      },
+      {
+        "case": "eyes03",
+        "base": {
+          "distances": [
+            0.0046953573,
+            0.0054286654,
+            0.0046854886,
+            0.0054283151
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "1cd9006aaac9e2bb34507f8413d0717036fd6914c45f25dcf45382f835252dbb",
+          "distances": [
+            0.0019804769,
+            0.003132486,
+            0.0019704642,
+            0.0031313175
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "402c5b6ef50d524cdbda6556b7557f47e7e1e6f56d6b63077c80bec81c68c65f",
+          "distances": [
+            0.0001424402,
+            0.000276702,
+            0.000143081,
+            0.000276668
+          ]
+        }
+      },
+      {
+        "case": "eyes04",
+        "base": {
+          "distances": [
+            0.0087658162,
+            0.0062347446,
+            0.0090650751,
+            0.0062331605
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "61166e49c1b946d3b0f030b510f720478c884d6604831aee64c576b3e866ce8f",
+          "distances": [
+            0.005406435,
+            0.0048859105,
+            0.0054663768,
+            0.0048855931
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "61b7c5c8ea66c8e1d2515e2a9d047661ff7bc66ef048551ec19fb8dab917b9a8",
+          "distances": [
+            0.0002732398,
+            0.0003601983,
+            0.0002839155,
+            0.0003602067
+          ]
+        }
+      },
+      {
+        "case": "eyes05",
+        "base": {
+          "distances": [
+            0.0036575165,
+            0.0031467721,
+            0.0037180489,
+            0.0031470799
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "93222b6f4f9159b34df525e3c512f70dfa857b4e905fb1f89efa9538bd78a3f2",
+          "distances": [
+            5.47171e-05,
+            5.00778e-05,
+            5.63363e-05,
+            5.00884e-05
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "3bdba0c6502f3091b609a6725bdd286b4979c4cc5bf71759fbaecbe2c18865c8",
+          "distances": [
+            9.93862e-05,
+            7.7943e-05,
+            0.0001005245,
+            7.79427e-05
+          ]
+        }
+      },
+      {
+        "case": "eyes06",
+        "base": {
+          "distances": [
+            0.0015114498,
+            0.0037113552,
+            0.0015144316,
+            0.0037099945
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "5d4891c0751d1aac521c917e2d70d48eef8d0fbffac97f19afe52513ab9f3a8a",
+          "distances": [
+            0.0015114498,
+            0.0037113552,
+            0.0015144316,
+            0.0037099945
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "d5a332790cd0153470786527551ff461720a8c1c5dc607dc9ec5b2bbb58b496e",
+          "distances": [
+            0.0008596381,
+            0.0019992837,
+            0.000861349,
+            0.0019991368
+          ]
+        }
+      },
+      {
+        "case": "eyes07",
+        "base": {
+          "distances": [
+            0.0070834744,
+            0.0066089579,
+            0.0073069107,
+            0.006607128
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "7558bbeb50429e3f75efd147d1314752bebad415f5bfd8c3625b86b2764f2406",
+          "distances": [
+            0.0065504892,
+            0.0059881847,
+            0.0066646955,
+            0.0059888737
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "cd1a5530ea70eedf24dafa072b4a8c7bbafd246834bbdb8cda09ea4f0efe2e52",
+          "distances": [
+            0.0001813679,
+            0.0002095138,
+            0.0001839834,
+            0.0002095255
+          ]
+        }
+      },
+      {
+        "case": "eyes08",
+        "base": {
+          "distances": [
+            0.0061532729,
+            0.0058646156,
+            0.0062061371,
+            0.0058650853
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "787a9b81cd5b286aee2a3e7d90005900b8ad7089edbeb1e10fb50d200f0967fb",
+          "distances": [
+            0.0061532729,
+            0.0058646156,
+            0.0062061371,
+            0.0058650853
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "0e974d454c5dce3d0ccc1cf7b92152de1008a258d3f9a7a83add3b63af70540c",
+          "distances": [
+            0.0051557053,
+            0.0048922221,
+            0.0051935535,
+            0.0048918623
+          ]
+        }
+      },
+      {
+        "case": "eyes09",
+        "base": {
+          "distances": [
+            0.0023066755,
+            0.0021151307,
+            0.0023665217,
+            0.0021153827
+          ]
+        },
+        "prior": {
+          "selection": "r1-half",
+          "report": "2d47fa4af8a5df8413f2fbd4df0a01366a4571159e88ca110e549c6dc1475ad8",
+          "distances": [
+            0.0012172746,
+            0.0011106137,
+            0.0012483359,
+            0.0011112003
+          ]
+        },
+        "new": {
+          "selection": "r1-small",
+          "report": "d197555ae8742a7b5c8099338a8ccee9c856c20827e7106c0004224ab93e6102",
+          "distances": [
+            0.0014176843,
+            0.0012925066,
+            0.0014535188,
+            0.0012931352
+          ]
+        }
+      },
+      {
+        "case": "eyes10",
+        "base": {
+          "distances": [
+            0.0056811042,
+            0.0046180791,
+            0.0054128929,
+            0.0046177575
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "55a6ff64860dae605999eae1575888009eb1150f31a34a529b319cef9227814f",
+          "distances": [
+            0.0056811042,
+            0.0046180791,
+            0.0054128929,
+            0.0046177575
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored-small",
+          "report": "e46f4608ca27ea64492be54c38fa64591ad6dff8caa84a0a71f9a7fd59fb3fda",
+          "distances": [
+            0.0035131068,
+            0.0023981263,
+            0.0033604923,
+            0.002398261
+          ]
+        }
+      },
+      {
+        "case": "eyes11",
+        "base": {
+          "distances": [
+            0.0028583012,
+            0.0039607187,
+            0.0028864393,
+            0.0039607094
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "fac95230874f6a02681cb56e1a7bac0b3a71c7fb0446980951614ff4e5291954",
+          "distances": [
+            0.0028583012,
+            0.0039607187,
+            0.0028864393,
+            0.0039607094
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored",
+          "report": "ca2dd7810c8218560e9c2fb5399bcfcc0aff1438b85759930094634801d742c7",
+          "distances": [
+            0.0015645966,
+            0.0012702022,
+            0.0016472111,
+            0.0012700087
+          ]
+        }
+      },
+      {
+        "case": "eyes12",
+        "base": {
+          "distances": [
+            0.0144017632,
+            0.0069309417,
+            0.0145830422,
+            0.0069292419
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "87de77d6e507642d69161ab29e16b3bd9e0216290cbbd4b2da81b5c699d1a445",
+          "distances": [
+            0.01196911,
+            0.0042472805,
+            0.0119749487,
+            0.0042479305
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "d36d2efcfde770fb3f571e142c169bb327b7058f04269c49506ac1022227abf3",
+          "distances": [
+            0.0085305275,
+            0.0037238976,
+            0.0086945364,
+            0.0037226961
+          ]
+        }
+      },
+      {
+        "case": "eyes13",
+        "base": {
+          "distances": [
+            0.0039286887,
+            0.0036515055,
+            0.0039184239,
+            0.0036523956
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "6b773fcd7d233ff794ade33bb2703aafb6826e1cc02257ae2e963c270048b471",
+          "distances": [
+            0.0001937561,
+            0.0001487138,
+            0.000193458,
+            0.0001487022
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "59012ea4cbfad2bfc25a08f5fac6a93c3af4dc05dde49d4e5bedcea35a672f97",
+          "distances": [
+            3.91343e-05,
+            2.47933e-05,
+            3.90498e-05,
+            2.48006e-05
+          ]
+        }
+      },
+      {
+        "case": "eyes14",
+        "base": {
+          "distances": [
+            0.0016168308,
+            0.0033716201,
+            0.001654757,
+            0.0033716581
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "6b9fa2ba4ee129c3656744c69f0a848f51516936bae011ad32398e82a36cb3c9",
+          "distances": [
+            0.0016168308,
+            0.0033716201,
+            0.001654757,
+            0.0033716581
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored-small",
+          "report": "4fe2ec9302aa8381fabfa32b7089893664858db7ed0df91dff081282b888a131",
+          "distances": [
+            0.0012139939,
+            0.0026727657,
+            0.0012474585,
+            0.0026723653
+          ]
+        }
+      },
+      {
+        "case": "eyes15",
+        "base": {
+          "distances": [
+            0.007335511,
+            0.0036791709,
+            0.007371448,
+            0.0036785728
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "cdad3894f22c9bf00b78536c7735c8f97b7e165443d52cbdce251921e0791100",
+          "distances": [
+            0.007335511,
+            0.0036791709,
+            0.007371448,
+            0.0036785728
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "a90e47a0006a39a6968fd27cd4a2baa0b9aa542680fabf0a2e4d12e3e7e9cc2e",
+          "distances": [
+            0.0027444563,
+            0.0015580227,
+            0.0027634276,
+            0.001557553
+          ]
+        }
+      },
+      {
+        "case": "eyes16",
+        "base": {
+          "distances": [
+            0.0063502201,
+            0.0061062319,
+            0.0063220747,
+            0.0061059572
+          ]
+        },
+        "prior": {
+          "selection": "r1-half",
+          "report": "9e1875aa435cc3de47b989456e3ab16071c8c62b6779881b8bf85493c5b9f307",
+          "distances": [
+            0.0062393083,
+            0.0055956635,
+            0.0062717798,
+            0.0055951898
+          ]
+        },
+        "new": {
+          "selection": "base",
+          "report": "b5b01e60685fd8294908069509a6d0a872638bcb75c134effd403c5c80636948",
+          "distances": [
+            0.0063502201,
+            0.0061062319,
+            0.0063220747,
+            0.0061059572
+          ]
+        }
+      },
+      {
+        "case": "eyes17",
+        "base": {
+          "distances": [
+            0.0045207538,
+            0.0046328077,
+            0.0044795692,
+            0.0046322457
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "b36bf7b578876e2c9e6264293e6ddbee6165bf4cecc43e168dcdf51cd59d9415",
+          "distances": [
+            0.0002464142,
+            0.0002365538,
+            0.000243838,
+            0.000236543
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "570712551f3150b9f265249abaec62fe0392c400809eec4c4c9d54ed8bef2b0a",
+          "distances": [
+            0.0001047271,
+            0.0001491376,
+            0.0001072422,
+            0.000149129
+          ]
+        }
+      },
+      {
+        "case": "eyes18",
+        "base": {
+          "distances": [
+            0.0097305186,
+            0.0044552297,
+            0.0095943946,
+            0.0044542113
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "2c9550f509b82ecc41bc2b201041034a49e77ec77bbe2de68c9666c7223223f9",
+          "distances": [
+            0.0097305186,
+            0.0044552297,
+            0.0095943946,
+            0.0044542113
+          ]
+        },
+        "new": {
+          "selection": "base",
+          "report": "9a38e8468af5039a26c6dc08c222c0cb6410e2f9d9ff479fdf9dfa6336ce4f8a",
+          "distances": [
+            0.0097305186,
+            0.0044552297,
+            0.0095943946,
+            0.0044542113
+          ]
+        }
+      },
+      {
+        "case": "eyes19",
+        "base": {
+          "distances": [
+            0.0029964669,
+            0.0034736909,
+            0.0028675999,
+            0.0034738754
+          ]
+        },
+        "prior": {
+          "selection": "r1-half",
+          "report": "d209f42da1dcdae175562b11f48726ea154a63ea92f7aba0eb18e937029362a0",
+          "distances": [
+            0.0021384327,
+            0.0031730932,
+            0.0020400963,
+            0.0031733492
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "e8711ed82467c22e822cbba00d13079affb1da1b60f0308b7ef1545b7cd93673",
+          "distances": [
+            0.0001443059,
+            0.0002847106,
+            0.0001417766,
+            0.0002847344
+          ]
+        }
+      },
+      {
+        "case": "eyes20",
+        "base": {
+          "distances": [
+            0.0048482339,
+            0.0052756649,
+            0.0048065021,
+            0.0052756455
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "0fa9021835b1c08891fc1b93e5624ee0bec206f6cb8c281af1f36b38960799db",
+          "distances": [
+            0.0048482339,
+            0.0052756649,
+            0.0048065021,
+            0.0052756455
+          ]
+        },
+        "new": {
+          "selection": "r1-small",
+          "report": "2b90ac8bf298e73504739d0e333bc47ecc16ea309f5cb47acd5eba98566ae471",
+          "distances": [
+            0.0030468074,
+            0.0032532242,
+            0.0030196122,
+            0.0032534047
+          ]
+        }
+      },
+      {
+        "case": "eyes21",
+        "base": {
+          "distances": [
+            0.0039841824,
+            0.0039429787,
+            0.0039988409,
+            0.0039435524
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "90c110d3e67468e523fcd621c7522dbce564a228bcd105fdda87904caeb02e94",
+          "distances": [
+            0.0002728403,
+            0.0002675513,
+            0.0002739553,
+            0.0002675664
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "9f991ade6dd907c31551e4fff2730b161096f65ac9fe84cb3879913965a95176",
+          "distances": [
+            4.17752e-05,
+            6.80206e-05,
+            4.29797e-05,
+            6.79803e-05
+          ]
+        }
+      },
+      {
+        "case": "eyes22",
+        "base": {
+          "distances": [
+            0.0049045655,
+            0.0041442821,
+            0.0049453237,
+            0.0041440801
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "c8dd80cdf6916a66fb996dfdd1c272032118c3247729cedf23c0ae9ccb480652",
+          "distances": [
+            0.0049045655,
+            0.0041442821,
+            0.0049453237,
+            0.0041440801
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored",
+          "report": "cd5d3ad7080125d089f2afa3f22955de377eef41c2099bd20a42ffa78fd411ca",
+          "distances": [
+            0.0009828279,
+            0.0011774617,
+            0.0010131138,
+            0.0011773704
+          ]
+        }
+      },
+      {
+        "case": "eyes23",
+        "base": {
+          "distances": [
+            0.0046878877,
+            0.0052980968,
+            0.0046579819,
+            0.005297725
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "4ddb468825d509813a28cf2e0f22cfa48155887f63d5ca87e109237f41d38482",
+          "distances": [
+            0.0046878877,
+            0.0052980968,
+            0.0046579819,
+            0.005297725
+          ]
+        },
+        "new": {
+          "selection": "r1-anchored",
+          "report": "c31c1133a4a2040f576ac64f5decdacd5cbb19498bb51e4c456686f93f41e7a7",
+          "distances": [
+            0.0011279305,
+            0.0009432974,
+            0.0010964308,
+            0.0009430821
+          ]
+        }
+      },
+      {
+        "case": "eyes24",
+        "base": {
+          "distances": [
+            0.0071816707,
+            0.0075072717,
+            0.0071101998,
+            0.007508444
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "6474b3ff3077a4c18f920e01a37ff69cbad172c64717d2d82cfa8dea6082529a",
+          "distances": [
+            0.0071816707,
+            0.0075072717,
+            0.0071101998,
+            0.007508444
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "bb79a0945c38a5a459823477585e74253656391ecb7e035a7420be1cf28f5cb7",
+          "distances": [
+            0.0060723053,
+            0.006366992,
+            0.0060178379,
+            0.0063682767
+          ]
+        }
+      }
+    ],
+    "hair": [
+      {
+        "case": "hair01",
+        "base": {
+          "distances": [
+            0.0041775008
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "cca9a790607b2f2625d51c041aa3f87d2550b4d9092d72f671e958b98c990670",
+          "distances": [
+            0.0041775008
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "5fe88bb3ef1d192062e861d6426890d1fb6b9257685ad606a072143b7cccd427",
+          "distances": [
+            0.0028466475
+          ]
+        }
+      },
+      {
+        "case": "hair02",
+        "base": {
+          "distances": [
+            0.0113453853
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "b6872e4f78d506051319753c0f6f1aa0aaf4ebd5c679ca09e1c0eb4741d5d95e",
+          "distances": [
+            0.0107419463
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "1aee737383a45a823843e5d710c257c65b2ac5e4a9157268f48f660991751d54",
+          "distances": [
+            0.0070894593
+          ]
+        }
+      },
+      {
+        "case": "hair03",
+        "base": {
+          "distances": [
+            0.0106395075
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "ed680efcc26b62914700eec703f013a68f9ba534db7b290c1f7529625534c783",
+          "distances": [
+            0.0106395075
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "b252d30957b25d42b8cde3d4c43e99c9faecbb5ac84206f6f641f80e6819cac1",
+          "distances": [
+            0.0082363036
+          ]
+        }
+      },
+      {
+        "case": "hair04",
+        "base": {
+          "distances": [
+            0.0166972384,
+            0.015684317
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "2cf3bb7116c7efeb296d623edbb052255c13f9b7e7523a731c432d97dcb8b294",
+          "distances": [
+            0.0117671595,
+            0.009160286
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "3242f0d7093ae99f7ce64bbc37aab4e4022d9a48ef4ddb3455a2bf99ae3ad572",
+          "distances": [
+            0.0010117621,
+            0.0014307317
+          ]
+        }
+      },
+      {
+        "case": "hair05",
+        "base": {
+          "distances": [
+            0.0054112774,
+            0.0045554908
+          ]
+        },
+        "prior": {
+          "selection": "r1-half",
+          "report": "fda854af1c9724b87ed6d89bee694fb4c46b66fa07bf46760440f3fd04f9e606",
+          "distances": [
+            0.0029548032,
+            0.005672355
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "13ad3e870cc2ba6213e16e0f6bb515486063eb1a74f6e87478382c399df688b9",
+          "distances": [
+            6.47897e-05,
+            0.0037223504
+          ]
+        }
+      },
+      {
+        "case": "hair06",
+        "base": {
+          "distances": [
+            0.0085862425,
+            0.0101233099
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "c04ca987189435fae54e239ae7ee85127e6bc8480f223b1d8c91585d5410ee7e",
+          "distances": [
+            0.0073158238,
+            0.0098351557
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "d2b32fc6296c6aad594bb2f971052d8333716e18cdead58db693ef030c8843a7",
+          "distances": [
+            0.0005312915,
+            0.0001231666
+          ]
+        }
+      },
+      {
+        "case": "hair07",
+        "base": {
+          "distances": [
+            0.0205705089
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "2f95fec0d294ee84c9b9762999f57d98c86d4366afa3fff649680b4dc9a6b697",
+          "distances": [
+            0.0146880153
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "2ddabf7aeead70572ab0d7df2fc28901fc9dd9288ecbe8c8fc1d6edacbf1d573",
+          "distances": [
+            0.0001737243
+          ]
+        }
+      },
+      {
+        "case": "hair08",
+        "base": {
+          "distances": [
+            0.0088673661
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "a15be369df731b5aea2345dc01e1b6e5d01b31602e55146ead571c901893a90a",
+          "distances": [
+            0.0088673661
+          ]
+        },
+        "new": {
+          "selection": "base",
+          "report": "c466ca8d0a8cd8a654c7d8c9fcd9f3a4b872561eedab3d56b6ab4937e636b02c",
+          "distances": [
+            0.0088673661
+          ]
+        }
+      },
+      {
+        "case": "hair09",
+        "base": {
+          "distances": [
+            0.0059369221
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "0fbbcd006d48b40444aa087747c18c7ce9d34ef2211450623d73da86b3b71a2b",
+          "distances": [
+            0.0059369221
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "37de7cafb9b7de60125ff0849a2b59b4ea8ec3ca9b520be83dbb8056a1a44ce3",
+          "distances": [
+            0.0049251113
+          ]
+        }
+      },
+      {
+        "case": "hair10",
+        "base": {
+          "distances": [
+            0.0116493191,
+            0.0110598661
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "0926859b67998b4f9f1403ea1cd8bd58ef42a45b4f19cf815ea01cb45f88ff02",
+          "distances": [
+            0.0110676805,
+            0.0104583052
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "f82771a0fdd8306fd8920e10c2371f1a159b283cec2f50ec3731990374a0633e",
+          "distances": [
+            0.000606398,
+            0.0009100283
+          ]
+        }
+      },
+      {
+        "case": "hair11",
+        "base": {
+          "distances": [
+            0.0112020169,
+            0.0116068342
+          ]
+        },
+        "prior": {
+          "selection": "r1-RightArc-half",
+          "report": "c922d2eaeefbe2bd15aa28ad9d99f9d1cbf0b180c568187883de23d0d3c3ae42",
+          "distances": [
+            0.0104565352,
+            0.0116068342
+          ]
+        },
+        "new": {
+          "selection": "r1-small",
+          "report": "f8ffd17fb919b974ed48c16628dade0f6b4c2f243e14f5c9772c71134519e195",
+          "distances": [
+            0.0098932863,
+            0.0102975017
+          ]
+        }
+      },
+      {
+        "case": "hair12",
+        "base": {
+          "distances": [
+            0.0062882091,
+            0.0121155033
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "e044ff6ecd25800b4a5ea27543c23222ca882ace53e705a8e6a629966d829318",
+          "distances": [
+            0.0061421594,
+            0.0098439506
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "e69d267977aae7231e6f946fa700c5889c537d2341a8c03c88286660427adcc1",
+          "distances": [
+            4.00743e-05,
+            0.0006518863
+          ]
+        }
+      },
+      {
+        "case": "hair13",
+        "base": {
+          "distances": [
+            0.0057332719
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "6c67b7ad7d59232a5b09c351bc7883296b2e95741cec0ae9b08108a8b557424f",
+          "distances": [
+            9.06609e-05
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "329b66efae98b4e87ce6ed1a74cc8ff0080a8086c51901df9bbdc313358e44cd",
+          "distances": [
+            9.06609e-05
+          ]
+        }
+      },
+      {
+        "case": "hair14",
+        "base": {
+          "distances": [
+            0.0090160961
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "daf897e495e9fc31462e26a49f101401ba470122107a68e8488c9da93d2f1972",
+          "distances": [
+            0.0080661427
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "91d77b5911456d9f71d73f5ee087e97e06debcbe212d498f2a807fa9a3e682e6",
+          "distances": [
+            0.0032837506
+          ]
+        }
+      },
+      {
+        "case": "hair15",
+        "base": {
+          "distances": [
+            0.018331821
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "7594417c344b25681994bf7fad809b0dc95d80f2539dc56c9d740a141235cf46",
+          "distances": [
+            0.018331821
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "69fc83603ebe95fd05a88f0c92f2eb5d64f75c552c01e7527192535e99df41c1",
+          "distances": [
+            0.0152372016
+          ]
+        }
+      },
+      {
+        "case": "hair16",
+        "base": {
+          "distances": [
+            0.0173325361,
+            0.0080374815
+          ]
+        },
+        "prior": {
+          "selection": "r1-half",
+          "report": "0a67157dcbb5d62df1f5d84842f7171cb32c6bc2db9268a237b05bfcdad997fc",
+          "distances": [
+            0.0146225711,
+            0.0072884842
+          ]
+        },
+        "new": {
+          "selection": "r1-small",
+          "report": "e6c56ad70707872e1d7aca989d8553b4c13a18d30f8e84269e6080d7cdffdc5a",
+          "distances": [
+            0.0113270211,
+            0.0052245421
+          ]
+        }
+      },
+      {
+        "case": "hair17",
+        "base": {
+          "distances": [
+            0.0071766463,
+            0.0066329402
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "1a9192e360ed87f11fd6b3dd8c1965d27ce22199434c33a17e53f1289507e37a",
+          "distances": [
+            0.0012364407,
+            0.0066329402
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "b83398fe3702c219d15aa182d473cd9f90186d06f78f6161945fe923e59ea8fb",
+          "distances": [
+            7.81916e-05,
+            0.0038748948
+          ]
+        }
+      },
+      {
+        "case": "hair18",
+        "base": {
+          "distances": [
+            0.0095287503,
+            0.0098679537
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "8bed65107b03209388e8472b5f22c64789c3d500632d520871ef4a7245f5e87d",
+          "distances": [
+            0.0091900765,
+            0.0095501598
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "d130221925fa5c7244bc36cf9893144d6bca19cd5214dde16c7e528c8b172096",
+          "distances": [
+            0.0001510114,
+            4.10718e-05
+          ]
+        }
+      },
+      {
+        "case": "hair19",
+        "base": {
+          "distances": [
+            0.0113521186
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "27089cb24735c6033b175d47cf6964e64b54fa8c1fe6d0b7906a271579357eb1",
+          "distances": [
+            0.0113521186
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "a8a62cce4dc9048c681a34273aed9dad7fc8f061d60497126db0aa43c5d1b35a",
+          "distances": [
+            9.53458e-05
+          ]
+        }
+      },
+      {
+        "case": "hair20",
+        "base": {
+          "distances": [
+            0.0191240076
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "4276445d80f27c21b1f2399745ae969a810264c38b7368e8a877297645af3e6e",
+          "distances": [
+            0.0191240076
+          ]
+        },
+        "new": {
+          "selection": "base",
+          "report": "a79fdd48fd8817c0f4a20852007e77dd5c83b163bb7234985317e028ca3a8a5c",
+          "distances": [
+            0.0191240076
+          ]
+        }
+      },
+      {
+        "case": "hair21",
+        "base": {
+          "distances": [
+            0.0033287859
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "3c9ac462e6529f42117d86e2cdd11dbceb5aaf5e824928898d0c9b54f8212af4",
+          "distances": [
+            0.0033287859
+          ]
+        },
+        "new": {
+          "selection": "r1-reduced",
+          "report": "5ba889f693727832ef8967c65ccbadd466763bd935ea29befeba7c86a0876950",
+          "distances": [
+            0.0020590733
+          ]
+        }
+      },
+      {
+        "case": "hair22",
+        "base": {
+          "distances": [
+            0.0129013545,
+            0.0104253007
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "5f68f404c385a625d1de4bba1f8f37b4fe7fc83fb82c822e9c81661a7e98c5e4",
+          "distances": [
+            0.0129013545,
+            0.0104253007
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "ab5f7d36f3b1e83150965d53cff4866ddbd079b9b7114750659892f85cef1350",
+          "distances": [
+            0.0019468903,
+            0.0015612078
+          ]
+        }
+      },
+      {
+        "case": "hair23",
+        "base": {
+          "distances": [
+            0.0160516499,
+            0.0091544542
+          ]
+        },
+        "prior": {
+          "selection": "base",
+          "report": "d314f956d30b6f32956a2fc69ca1207d58edc54001f344704f2b0fc119efc052",
+          "distances": [
+            0.0160516499,
+            0.0091544542
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "0f8029e8f76e39986cf9d6bc0d94c5077539d8bfa3d7f4cfc87ade2c78f06a8c",
+          "distances": [
+            0.0003476717,
+            0.0009504872
+          ]
+        }
+      },
+      {
+        "case": "hair24",
+        "base": {
+          "distances": [
+            0.0190583468,
+            0.0105320377
+          ]
+        },
+        "prior": {
+          "selection": "r1-full",
+          "report": "b50b7e388d5e6427ffd4c2f07e6bd8df2914bac6ebd8ccac97ef2aa5d83e26aa",
+          "distances": [
+            0.0097519909,
+            0.0088829257
+          ]
+        },
+        "new": {
+          "selection": "r1-full",
+          "report": "2741e653ab3d537d48554a9bf22dd73f6d08fd25268af327fe873d408e380f15",
+          "distances": [
+            6.20935e-05,
+            0.0001869102
+          ]
+        }
+      }
+    ]
+  },
+  "summary": {
+    "eyes": {
+      "n": 24,
+      "mean": [
+        0.0049725536,
+        0.0039288322,
+        0.0022175065
+      ],
+      "median": [
+        0.0050184672,
+        0.0047599929,
+        0.0013970316
+      ],
+      "lower": 20,
+      "higher": 3,
+      "tied": 1
+    },
+    "hair": {
+      "n": 24,
+      "mean": [
+        0.0108026179,
+        0.0094303955,
+        0.0041477618
+      ],
+      "median": [
+        0.0109924464,
+        0.0099169205,
+        0.0019350566
+      ],
+      "lower": 21,
+      "higher": 0,
+      "tied": 3
+    }
+  }
+}

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Open a real 0.6 project after updating in place, then go back in a separate profile."""
+"""Exercise the Studio and Reference Fit upgrade paths, then reopen a copy with the old build."""
 
 import hashlib
 import shutil
@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tests" / "studio"))
 from install import isolated
 
 BASE = ROOT / "dist/astra_modeler-0.6.0.zip"
+PREVIOUS = ROOT / "dist/astra_modeler-0.7.0.zip"
 SAMPLE = ROOT / "results/v6/Lyra-Studio.blend"
 VERIFY = """
 import bpy, addon_utils, sys, tomllib
@@ -93,10 +94,61 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+KEEP = """
+s=bpy.context.scene.astra_fit
+assert hasattr(s, "shape")==updated
+if not updated:
+    assert bpy.ops.astra.fit(action="hair")=={"FINISHED"}
+    assert bpy.ops.astra.fit_locks(action="only", key="Wispy")=={"FINISHED"}
+    s.backend="opencv"
+    s.stability=True
+    s.flow=True
+    s.rounds=2
+    bpy.ops.wm.save_as_mainfile(filepath=str(Path.cwd()/"old-settings.blend"),relative_remap=False)
+else:
+    assert not s.shape
+    assert s.guide.endswith("hair.json")
+    assert Path(bpy.path.abspath(s.guide)).is_file()
+    assert s.backend=="opencv" and s.stability and s.rounds==2
+    assert s.flow and sum(s.move)==1
+    import importlib
+    pick=importlib.import_module(name+".fit.pick")
+    assert pick.selection(s)==["Wispy"]
+    s.shape=True
+    assert s.shape and not s.flow and pick.selection(s)==["Wispy"]
+    print("FIT MIGRATION PASS")
+"""
+
+
+def upgrade_fit(zip_path, current):
+    with isolated() as (home, call):
+        copy = home / "old-settings.blend"
+        call("--command", "extension", "install-file", "-r", "user_default", "-e", PREVIOUS)
+        call(
+            SAMPLE,
+            "--python-exit-code",
+            "1",
+            "--python-expr",
+            'expected="0.7.0"\nupdated=False\n' + VERIFY + KEEP,
+        )
+        original = sha(copy)
+        call("--command", "extension", "install-file", "-r", "user_default", "-e", zip_path)
+        result = call(
+            copy,
+            "--python-exit-code",
+            "1",
+            "--python-expr",
+            f"expected={current!r}\nupdated=True\n" + VERIFY + KEEP,
+        )
+        assert "FIT MIGRATION PASS" in result and original == sha(copy), result[-1200:]
+        print("FIT MIGRATION PASS", current, flush=True)
+
+
 def run(zip_path):
     with zipfile.ZipFile(zip_path) as z:
         current = tomllib.loads(z.read("blender_manifest.toml").decode())["version"]
     before = sha(SAMPLE)
+    upgrade_fit(zip_path, current)
     for versions in (((BASE, "0.6.0"), (zip_path, current)), ((BASE, "0.6.0"),)):
         with isolated() as (home, call):
             model = home / "保管した作例 Lyra.blend"

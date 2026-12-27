@@ -18,6 +18,13 @@ scene.astra.folder=str(folder)
 assert bpy.ops.astra.fit(action="hair")=={"FINISHED"}
 assert hasattr(bpy.ops.astra,"fit_pick") and bpy.ops.astra.fit_locks(action="only",key="Wispy")=={"FINISHED"}
 assert sum(scene.astra_fit.move)==1 and not scene.astra_fit.after_finish and not scene.astra_fit.flow
+assert not scene.astra_fit.shape
+scene.astra_fit.shape=True
+scene.astra_fit.flow=True
+assert not scene.astra_fit.shape and scene.astra_fit.flow
+scene.astra_fit.shape=True
+assert scene.astra_fit.shape and not scene.astra_fit.flow
+scene.astra_fit.shape=False
 assert bpy.ops.astra.fit_locks(action="clear")=={"FINISHED"}
 assert bpy.ops.astra.fit(action="author")=={"FINISHED"}
 assert Path(scene.astra_fit.editor,"index.html").is_file()
