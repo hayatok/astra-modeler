@@ -119,24 +119,71 @@ dialog button{float:right;margin:0 0 8px 8px}
 #changes thead th{text-align:right}#changes thead th:first-child{text-align:left}
 #changes td:first-child{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #changes p{margin-top:5px;overflow-wrap:anywhere}
+
+body{line-break:strict;overflow-wrap:anywhere}
+header{margin-bottom:16px}
+#overview{margin:0 0 14px;border-left:4px solid #607684;padding:14px 18px;line-height:1.7}
+#overview.good{border-left-color:var(--teal)}
+#overview.hold{border-left-color:#bc651d}
+#overview h2{font-size:17px}
+#overview p{font-size:14px;color:#254151;margin-top:4px;text-wrap:pretty}
+#overview p:empty{display:none}
+#overview #next{color:#455a70;font-size:13px}
+#choiceHelp{margin:0 0 8px;line-height:1.7;font-size:13px}
+#choiceHelp:empty{display:none}
+#variants b{display:inline-block;padding-left:6px;font-size:11px}
+nav button.good b{color:#036456}
+nav button.hold b{color:#915017}
+#variants button{white-space:normal;overflow-wrap:anywhere}
+#post .post-scroll,#views{font-variant-numeric:tabular-nums}
+#post p{line-height:1.75}
+#post td:last-child{min-width:210px}
+#why,#tips,#visibilityHelp{line-height:1.75;font-size:13px}
+#why{color:#384b5c}
+#decision.hold{background:#fffaf4}
+#metrics .focus td{font-weight:650}
+#role{overflow-wrap:anywhere}
+#angles .post-scroll{max-height:370px}
+#angleNote{margin:8px 0}
+#changes td,#all td{overflow-wrap:anywhere}
+#visibility,#pieces,#changes,#all,#decision{min-width:0}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad6208;outline-offset:3px}
+@media(max-width:650px){
+ main{padding:13px 10px}h1{font-size:19px}
+ .brand{font-size:14px}.row{gap:7px}
+ #overview{padding:12px 13px}#overview h2{font-size:16px}
+ .toolbar,.toolbar>label,#variants{width:100%;min-width:0}
+ #variants button{min-height:35px;padding:6px 9px;font-size:12px}
+ #region{flex:1;min-width:0}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ aside,article,section,#all,#decision,.toolbar select{min-width:0}
+ #all table{table-layout:fixed}
+ #all th,#all td{padding:6px 2px}
+ #all button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+ .frame{overflow-wrap:anywhere}
+}
 </style></head>
 <body><main>
 <header>
  <div class="row"><span class="mark" aria-hidden="true">✧</span><span class="brand">Astra Modeler</span><span class="soft">/</span><h1>Reference Fit</h1></div>
  <div class="row"><span id="part"></span><small id="engine"></small></div>
 </header>
+<p id="choiceHelp"></p>
 <div class="toolbar"><nav id="variants" aria-label="候補"></nav>
 <label>計測部位<select id="region"></select></label></div>
+<section id="overview" aria-live="polite">
+<h2 id="headline"></h2><p id="finding"></p><p id="next"></p>
+</section>
 <section id="post" hidden></section>
 <div class="stage">
  <div class="row"><h2>同じカメラでの比較</h2><span class="soft" id="camera"></span><div class="spacer"></div><label><input type="checkbox" id="boxes" checked>測定範囲</label></div>
  <div id="frames"></div>
  <div id="wipe" hidden>
-  <div class="row"><h2>選んだ範囲を拡大</h2><span class="soft">画像を左右にドラッグして比較</span><span id="wipeName" class="soft"></span></div>
+  <div class="row"><h2>選んだ範囲を拡大</h2><span class="soft">境界を左右に動かすと、補正前と補正案を見比べられます。</span><span id="wipeName" class="soft"></span></div>
   <div id="strip" aria-hidden="true"><div id="before"></div><div id="after"></div><i id="cut"></i></div>
   <div class="row"><span>補正前</span><input type="range" id="compare" aria-label="補正前と補正後の境界" min="0" max="100" value="50"><span>補正案</span></div>
  </div>
- <p>画像を選ぶと拡大できます。3D 側は頂点色と簡易照明による形状プレビューです。シェーダーや透明表現は省略しています。</p>
+ <p>画像を選ぶと拡大図が開きます。Astra はモデルの形を頂点色と簡易照明で示します。シェーダーと透明度は最終レンダーで確認できます。</p>
 </div>
 <dialog id="large"><button id="dismiss">閉じる</button><img alt="選択した画像"></dialog>
 <div class="grid"><article>
@@ -149,7 +196,7 @@ dialog button{float:right;margin:0 0 8px 8px}
  <div id="locations" hidden><div class="row"><h2>局所差分</h2><span class="soft">OpenCV</span></div>
  <div id="zoneList"></div><p id="zoneNote"></p></div>
  <details id="edit"><summary>設定画のマスクを修正</summary>
- <p>「塗る」か「消す」を選び、画像をドラッグします。除外部分は変更できません。表示中の数値は計測時のままです。保存後に補正ファイルを指定して再計測してください。</p>
+ <p>「塗る」か「消す」を選んで画像をドラッグすると、ブラウザーがマスクを修正します。除外部分と現在の計測値は変わりません。「修正を保存」で出力した JSON を Blender の「修正マスク」（Mask edits）に指定し、「ずれを測る」（Measure）を押すと、Astra が数値を更新します。</p>
  <div class="row brush" id="tools"><button id="off" aria-pressed="true">確認</button><button id="add">塗る</button><button id="remove">消す</button><label>半径<input type="range" id="size" min="1" max="30" value="4"><output id="radius">4 px</output></label></div>
  <div class="row brush"><button id="undo">ひとつ戻す</button><button id="reset">この部位を戻す</button><button id="download" class="primary">修正を保存</button></div>
  <div class="row brush"><button id="original">修正前</button><button id="delta">変更箇所</button><button id="revised">修正後</button></div>
@@ -168,7 +215,7 @@ dialog button{float:right;margin:0 0 8px 8px}
  <p id="visibilityHelp"></p></section>
  <section><h2>差分がある位置の部品</h2><div id="pieces"></div><details><summary>造形パラメーターと測定条件</summary><pre id="patch"></pre></details></section>
 </aside></div>
-<footer><span id="stamp"></span><span>ローカル表示　·　設定画の切り抜きと測定値を含みます</span></footer>
+<footer><span id="stamp"></span><span>このファイルには設定画の切り抜きと測定値が含まれます。</span></footer>
 </main>
 <script>
 "use strict";
@@ -184,28 +231,123 @@ const signed=(n,k=2)=>n==null?"—":Math.abs(n)<.5*10**-k?fmt(0,k):(n>0?"+":"")+
 const partName={eyes:"目",hair:"髪",face:"顔",costume:"衣装",body:"体",detail:"装飾",finish:"仕上げ"};
 const roleName={fit:"調整",guard:"悪化を監視",report:"検証専用"};
 const reason={
- "shape_projection_changed":"簡略投影が実メッシュと一致しません。形状やポーズを確認してください。",
- "invalid_shape_probe":"小さなパラメーター変更で形が作れません。調整項目を絞ってください。",
- "no_shape_response":"輪郭の有効な変化を確認できません。左右のマスクや、選んだ毛束の露出を確認してください。",
- "no_eligible_step":"次の補正案は検査を通過しませんでした。",
- "base_blocked":"元の形やマスクを確認してから再計測してください。",
- "no_consistent_flow":"追跡点が不足、移動量が微小、またはビュー間で移動方向が不一致",
- "rig_unavailable":"ボーン構成の確認に失敗","rig_hierarchy_changed":"ボーン名または親子関係が変わるため保留",
- "shift_sensitive":"1 px の位置ずれで結論が変化","iris_occluded":"隠れている虹彩の重心は判定を保留","target_clipped":"設定画の対象が計測範囲に接触", "model_clipped":"モデルが計測範囲に接触",
- "target_no_boundary":"設定画の内部に輪郭なし","model_no_boundary":"投影の内部に輪郭なし",
- "target_too_small":"設定画の抽出面積が不足","model_too_small":"投影面積が不足",
- "need_paired_iris_centers":"同じビューに両目の虹彩が必要です","no_consistent_fringe_step":"前髪の下端の対応が不足しています",
- "unmeasurable":"計測保留","no_gain":"改善幅が基準未満","checks_failed":"形状検査に未通過項目あり",
- "regression":"ずれが拡大","overlap_loss":"重なりが低下","visibility_loss":"虹彩の露出低下","visibility_missing":"虹彩の見え方を判定できません",
- "blocked":"比較元を要確認","no_eye_step":"目の移動案なし","at_control_limit":"調整範囲の上限","repeated_recipe":"同一レシピ"
+ shape_projection_changed:"簡略投影と実際のメッシュの輪郭が一致しません。",
+ invalid_shape_probe:"Astra は指定されたパラメーターの試し変形でメッシュを組み立てられませんでした。",
+ no_shape_response:"Astra は変更量を求めるために必要な輪郭の変化を検出できませんでした。",
+ no_eligible_step:"最終回に作った候補の中に、判定条件を満たす案はありませんでした。",
+ base_blocked:"Astra は原型の計測または形状検査を完了できませんでした。",
+ no_consistent_flow:"追跡点の不足、微小な変位、または視点間の矛盾があり、Astra は毛先の移動方向を確定できませんでした。",
+ rig_unavailable:"Astra はボーン構成を確認できませんでした。",
+ rig_hierarchy_changed:"候補のボーン名か親子関係が原型と異なります。",
+ shift_sensitive:"Astra が設定画を 1 px ずらすと、一部の条件で候補が基準を満たしません。",
+ iris_occluded:"虹彩が隠れているため、Astra は重心の判定を保留しました。",
+ target_clipped:"設定画の対象が測定枠の端に接しています。",
+ model_clipped:"投影したモデルが測定枠の端に接しています。",
+ target_no_boundary:"設定画の測定枠の中に輪郭が見つかりません。",
+ model_no_boundary:"モデルの測定枠の中に輪郭が見つかりません。",
+ target_too_small:"設定画から抽出した面積が計測に必要な画素数を下回っています。",
+ model_too_small:"モデルの投影面積が計測に必要な画素数を下回っています。",
+ need_paired_iris_centers:"Astra が目の位置を調整するには、同じ設定画の左右の虹彩が必要です。",
+ no_consistent_fringe_step:"Astra は前髪の下端で十分な対応点を見つけられませんでした。",
+ unmeasurable:"Astra はこの範囲を測れませんでした。",
+ no_gain:"調整対象の改善量が採用基準に届きませんでした。",
+ checks_failed:"一部の形状検査が不合格または判定保留になりました。",
+ regression:"設定画とのずれが許容幅を超えて増えました。",
+ overlap_loss:"設定画とモデルの重なりが許容幅を超えて減りました。",
+ visibility_loss:"髪などが隠す虹彩の割合が、許容幅を超えて増えました。",
+ visibility_missing:"Astra は虹彩の可視率を比較できませんでした。",
+ blocked:"比較元の計測または検査に未解決の項目があります。",
+ no_eye_step:"Astra は目の位置を変える案を作れませんでした。",
+ at_control_limit:"変更量がパラメーターの上限に達しました。",
+ repeated_recipe:"同じ設定の候補がすでにあります。"
 };
-function explain(v){const [tag,...tail]=v.split(":");return [reason[tag]||tag,...tail].join("　")}
+function regionName(t){
+ const match=Array.isArray(t.match)?t.match:[t.match];
+ const iris=match.find(x=>/^Face\.[LR]\.Eye\.Iris$/.test(x||""));
+ if(iris)return (iris[5]==="R"?"右目":"左目")+(match.some(x=>x.includes(".Sclera"))?"の開口部":"の虹彩");
+ if(match.length===1&&match[0]==="Hair.*")return "髪";
+ if(match.length===1&&match[0]==="Face.Head")return "顔";
+ return "";
+}
+function targetLabel(t){
+ const label=regionName(t);
+ return label?label+"（"+t.id+"）":t.id;
+}
+function explain(v){
+ const [tag,...tail]=v.split(":"),key=tail.join(":"),note=reason[tag]||tag;
+ if(!key)return note;
+ const angle=key.match(/^\(\s*(-?[\d.]+),\s*(-?[\d.]+),\s*['"]([LR])['"]\)$/);
+ if(angle)return (angle[3]==="R"?"右目":"左目")+"（水平 "+angle[1]+"°、仰角 "+angle[2]+"°）　"+note;
+ const t=r.targets.find(x=>x.id===key);
+ return (t?targetLabel(t):key)+"　"+note
+}
+function overview(item,t,s,b){
+ const eligible=r.candidates.filter(x=>x.eligible),all=r.candidates.length-1;
+ const fail=item.blocked.length||(!paired&&active&&!item.eligible);
+ const panel=$("overview");
+ panel.className=fail?"hold":item.eligible?"good":"";
+ const key=t.goal+"_px",metric=t.goal==="center"?"重心のずれ":"輪郭誤差";
+ const name=regionName(t)||"「"+t.id+"」";
+ const measure=()=>{
+    const label=name+"の"+metric+"は";
+    if(s[key]==null)return label+"測定できませんでした。";
+    if(!active||b[key]==null)return label+" "+fmt(s[key])+" px です。";
+    const before=fmt(b[key]),after=fmt(s[key]);
+    if(before===after)return label+(paired?"比較前と比較後":"原型とこの候補")+"で、どちらも "+after+" px です。";
+    return label+" "+before+" px から "+after+" px に"+(s[key]<b[key]?"縮まりました。":"増えました。");
+ };
+ const raw=[...new Set([...item.blocked,...item.reasons,...(s.issues||[])])];
+ const tags=raw.map(x=>x.split(":")[0]);
+ const has=(...keys)=>keys.some(k=>tags.includes(k));
+ let h="",finding=measure(),next="";
+ if(r.recheck){
+    const p=r.recheck,stage=p.against==="stage",m=p.targets[t.id],ref=stage?m.baseline:m.recipe;
+    panel.className=p.status==="review"?"hold":"";
+    h=stage?"Astra が変更前後の仕上がりを比較しました":"Astra が原型と仕上がりを比較しました";
+    if(ref&&ref[key]!=null&&m.finished[key]!=null){
+       const gain=ref[key]-m.finished[key];
+       finding=name+"の"+metric+"は、"+(stage?"変更前の仕上げ":"原型")+"で "+fmt(ref[key])+" px、"+(stage?"変更後の仕上げ":"仕上げ")+"で "+fmt(m.finished[key])+" px です。";
+       if(fmt(ref[key])!==fmt(m.finished[key])&&Math.abs(gain)>=.005)finding+="この部位の"+metric+"は "+fmt(Math.abs(gain))+" px "+(gain>0?"小さくなりました。":"大きくなりました。");
+    }else finding=name+"は比較に必要な計測値がそろっていません。";
+    next=p.status==="review"?"Astra が確認事項を表に示しました。比較条件に違いがあると、その違いも数値に影響します。":"「線なし」と「仕上げ」の差から、輪郭線の影響を確認できます。";
+ }else if(paired){
+    h=active?"画面には比較後のモデルが表示されています":"画面には比較前のモデルが表示されています";
+    next="Astra は同じ設定画とマスクで2つの形を測りました。表の変化量は、比較後の値から比較前の値を引いた結果です。";
+ }else if(fail){
+    h=active?"Astra はこの候補を保留しました":"原型の計測または検査に確認が必要です";
+    const detail=raw.find(x=>/^(visibility_loss|visibility_missing|regression|overlap_loss|rig_hierarchy_changed|shift_sensitive)/.test(x))||raw[0];
+    if(detail)finding+=" "+explain(detail);
+    if(has("visibility_loss","visibility_missing","iris_occluded"))next="「髪に隠れずに見える虹彩」の表で、目が隠れる方向を確認できます。正面の輪郭が近づいても、別の角度で目が隠れると候補は保留になります。";
+    else if(has("shift_sensitive"))next="切り抜きの位置とまぶたや前髪の境界を見直すと、位置ずれの原因を絞れます。";
+    else if(has("rig_hierarchy_changed","rig_unavailable"))next="「判定の詳細」にボーンの検査結果があります。変更量を小さくすると、元の構成を保てる場合があります。";
+    else if(has("regression","overlap_loss"))next="下の部位別の表で、どの部分のずれが増えたかを確認できます。";
+    else if(has("checks_failed"))next="候補フォルダーの inspection.json に、Astra が検査した部品と判定結果があります。";
+    else if(has("no_gain"))next="この候補は元の形を十分に改善していません。原型は変更されていません。";
+    else next="「抽出」と「輪郭」で、余白と対象の欠けを確認できます。測定枠を直した場合は、制作者は Blender の「ずれを測る」（Measure）で再計測できます。";
+ }else if(active&&item.eligible){
+    h="この候補は Studio で比較できます";
+    next="制作者が「通過案を Studio に送る」（Send plan to Studio）を押すと、Studio で通過した候補を比較できます。制作者が「採用案を原型に反映」（Apply checked choice）を押すまで、原型は変わりません。";
+ }else if(all){
+    h=eligible.length?all+" 案のうち "+eligible.length+" 案が検査を通過しました":"今回の "+all+" 案はすべて保留です";
+    panel.className=eligible.length?"good":"hold";
+    next=eligible.length?"上の「通過」と表示された候補を選ぶと、補正前後の画像と変更量が表示されます。":"上の候補を選ぶと、Astra が保留した理由と確認箇所が表示されます。原型は変わっていません。";
+ }else if(reason[r.stop]){
+    h="Astra は補正案の作成を見送りました";panel.className="hold";
+    finding+=" "+reason[r.stop];
+    next=r.part==="eyes"?"同じ設定画で左右の虹彩が正しく囲まれているかを「抽出」で確認できます。":"「輪郭」で前髪の境界を確認し、Blender の「前髪の毛束」（Fringe locks）でその範囲に見える毛束を選べます。";
+ }else{
+    h=r.stage?"Astra が仕上げシーンを計測しました":"Astra が原型を計測しました";
+    next="「抽出」は設定画から選んだ領域を、「輪郭」は絵とモデルの境界を示します。モデルの形は変わっていません。";
+ }
+ if(t.role==="report")finding+=" Astra はこの部位を参考用に計測し、候補の合否には使いません。";
+ text("headline",h);text("finding",finding);text("next",next);
+}
 function scene(t){
  const i=t.ref,c=r.frames[i].camera,[x,y,w,h]=t.roi;
  txtCamera();
  function txtCamera(){
-   let view=typeof c.view==="string"?c.view:"yaw "+(c.view.yaw||0)+"°　pitch "+(c.view.pitch||0)+"°　roll "+(c.view.roll||0)+"°";
-   text("camera",i+"　·　"+view+"　·　"+fmt(c.scale,1)+" px/unit")
+   let view=typeof c.view==="string"?({front:"正面",back:"背面",right:"右側面",left:"左側面",top:"真上",bottom:"真下"})[c.view]||c.view:"水平 "+(c.view.yaw||0)+"°　仰角 "+(c.view.pitch||0)+"°　傾き "+(c.view.roll||0)+"°";
+   text("camera",i+"　·　"+view+"　·　"+fmt(c.scale,1)+" px / 1ワールド単位")
  }
  const frames=$("frames");frames.replaceChildren();
  const wipe=$("wipe");
@@ -258,7 +400,7 @@ function summary(){
  table.append(row);
  r.targets.forEach((t,i)=>{
    const tr=make("tr","",i===index?"focus":""),key=t.goal+"_px";
-   const button=make("button",t.id);
+   const button=make("button",targetLabel(t));
    button.onclick=()=>{index=i;region.value=i;load()};
    const cell=make("td","");cell.append(button);
    const old=base.targets[t.id][key],v=r.candidates[paired?1:active].targets[t.id][key];
@@ -266,22 +408,22 @@ function summary(){
    tr.append(cell,make("td",t.goal==="center"?"重心":"輪郭"),make("td",fmt(old)),make("td",fmt(v)),make("td",signed(d),d==null||Math.abs(d)<.005?"":d<0?"pos":"neg"));
    table.append(tr)
  });
- el.append(make("h2","部位ごとのずれ（px）"),table,make("p","部位名で表示を切り替えられます。画角と尺度が異なるビューは個別に確認してください。"))
+ el.append(make("h2","部位ごとのずれ（px）"),table,make("p","部位名を選ぶと、その部分の画像に切り替わります。画角や倍率が異なる場合、同じ画素数でも実際のずれは異なります。"))
 }
 
 const labelsPost={
- distance_regression:"距離が許容外まで悪化",overlap_regression:"IoU が許容外まで低下",
- distance_f1_disagree:"距離と F1 の方向が不一致",distance_iou_disagree:"距離と IoU の方向が不一致",
- iris_loss:"虹彩の可視率低下",iris_hidden:"虹彩が消失",unmeasurable:"測定不可",
- unmeasurable_baseline:"比較元の測定不可",unmeasurable_recipe:"原型の測定不可",unmeasurable_original:"変更前の原型の測定不可",
- reversed_contour_px:"輪郭誤差の変化が逆転",reversed_center_px:"重心誤差の変化が逆転",
- reversed_iou:"IoU の変化が逆転",reversed_f1:"F1 の変化が逆転",
- viewport_render_differ:"表示とレンダーの設定差あり",baseline_viewport_render_differ:"比較元で表示とレンダーの設定差あり",
- multiple_rigs:"複数のリグ",pose_changed:"ポーズまたは表情が変化",layer_changed:"ビューレイヤーが変化",
- ink_changed:"輪郭線の構成・幅が変化",rigs_changed:"ボーン構成が変化",frame_changed:"フレームが変化",
- style_changed:"仕上げ方式が変化",baseline_context_unknown:"比較元にリグや線幅の記録なし",
- proposal_held:"元の提案は保留",rig_plan_mismatch:"予定したリグと一致せず",recipe_failed:"原型の検査に要確認項目あり",
- backend_changed:"計測環境が変化",subframe_changed:"サブフレームが変化",source_transform_changed:"原型の配置が変化"
+ distance_regression:"誤差が許容幅を超えて増えました。",overlap_regression:"重なりが許容幅を超えて減りました。",
+ distance_f1_disagree:"誤差と輪郭 F1 のうち片方だけが改善しました。",distance_iou_disagree:"誤差と重なりのうち片方だけが改善しました。",
+ iris_loss:"虹彩の可視率が下がりました。",iris_hidden:"虹彩が完全に隠れました。",unmeasurable:"Astra はこの部位を測れませんでした。",
+ unmeasurable_baseline:"比較元の測定値がありません。",unmeasurable_recipe:"原型の測定値がありません。",unmeasurable_original:"変更前の原型の測定値がありません。",
+ reversed_contour_px:"輪郭誤差の増減が仕上げ後に逆転しました。",reversed_center_px:"重心のずれの増減が仕上げ後に逆転しました。",
+ reversed_iou:"重なりの増減が仕上げ後に逆転しました。",reversed_f1:"輪郭 F1 の増減が仕上げ後に逆転しました。",
+ viewport_render_differ:"作業画面とレンダーの表示設定が異なります。",baseline_viewport_render_differ:"比較元の作業画面とレンダーの表示設定が異なります。",
+ multiple_rigs:"仕上げシーンに複数のリグがあります。",pose_changed:"ポーズか表情が変わりました。",layer_changed:"ビューレイヤーが変わりました。",
+ ink_changed:"輪郭線の構成か太さが変わりました。",rigs_changed:"ボーン構成が変わりました。",frame_changed:"フレームが変わりました。",
+ style_changed:"仕上げ方法が変わりました。",baseline_context_unknown:"比較元にリグや線幅の記録がありません。",
+ proposal_held:"Astra は元の提案を保留しています。",rig_plan_mismatch:"仕上げのリグが提案時の構成と異なります。",recipe_failed:"原型の検査に未解決の項目があります。",
+ backend_changed:"計測に使った環境が変わりました。",subframe_changed:"サブフレームが変わりました。",source_transform_changed:"原型の配置が変わりました。"
 };
 function anglePanel(p,el){
  if(!p.angles?.length)return;
@@ -289,16 +431,16 @@ function anglePanel(p,el){
  const flags=p.angles.filter(v=>v.issues.length).length;
  caption.textContent="追加視点での虹彩の見え方　/　"+new Set(p.angles.map(v=>v.yaw+","+v.pitch)).size+" 方向"+(flags?"　·　要確認 "+flags+" 件":"");
  details.id="angles";details.append(caption);
- details.append(make("p","設定画の視線方向から 5° 以上離れた視点で、顔だけのときに見える虹彩のうち、仕上げ後も見える割合を測定します。顔だけで 24 画素未満なら保留。視点連動の変形は現在の状態に固定します。候補の採否には使いません。"));
+ details.append(make("p","Astra は設定画の方向から 5° 以上離れた視点で、顔だけのときに見える虹彩のうち、仕上げ後も見える割合を測ります。顔だけで 24 画素未満の場合、Astra は可視率を表示しません。この表は追加の確認用です。"));
  const scroll=make("div","","post-scroll"),table=make("table",""),head=make("tr","");
- for(const label of ["左右角 / 仰角","目","前版","線なし","仕上げ","遮蔽物（画素）","参考情報"])head.append(make("th",label));
+ for(const label of ["左右角 / 仰角","目","比較元","輪郭線なし","仕上げ","目を隠す部品（画素数）","参考情報"])head.append(make("th",label));
  table.append(head);
  const pc=x=>x==null?"—":(x*100).toFixed(1)+"%";
- const names={ink_loss:"輪郭線で露出低下",too_small:"画素不足",iris_loss:"前版より露出低下",iris_hidden:"全遮蔽"};
+ const names={ink_loss:"輪郭線で可視率が下がりました。",too_small:"画素数が不足しています。",iris_loss:"以前より可視率が下がりました。",iris_hidden:"虹彩が完全に隠れました。"};
  for(const v of p.angles){
   const tr=make("tr","");
   const blocked=Object.entries(v.blocked).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+" ("+n+")").join("、");
-  tr.append(make("td",v.yaw+"° / "+v.pitch+"°"),make("td",v.side),make("td",pc(v.before)),make("td",pc(v.without_ink)),make("td",pc(v.ratio)),make("td",blocked||"—"),make("td",v.issues.map(k=>names[k]||k).join("・")||"—",v.issues.length?"neg":""));
+  tr.append(make("td",v.yaw+"° / "+v.pitch+"°"),make("td",v.side==="R"?"右目":"左目"),make("td",pc(v.before)),make("td",pc(v.without_ink)),make("td",pc(v.ratio)),make("td",blocked||"—"),make("td",v.issues.map(k=>names[k]||k).join("・")||"—",v.issues.length?"neg":""));
   table.append(tr);
  }
  scroll.append(table);details.append(scroll);el.append(details)
@@ -310,12 +452,12 @@ function postPanel(){
  const pairedStage=p.against==="stage",pending=p.status==="review";
  const describe=key=>labelsPost[key]||key;
  const bar=make("div","","bar"),head=make("div","");
- head.append(make("h2",pairedStage?"仕上げ後の再評価　/　2 つの仕上げを比較":"仕上げ後の再評価　/　原型と仕上げを比較"),
+ head.append(make("h2","仕上げ後の再評価"),
  make("p",p.stage.scene+"　·　フレーム "+p.stage.frame+"　·　可視メッシュ "+p.stage.visible_meshes+"　·　輪郭線 "+p.stage.ink.count+"　·　ボーン "+p.stage.rigs.map(x=>x.count).join(" / ")+(p.candidate?"　·　"+p.candidate:"")));
  bar.append(head,make("span",pending?"要確認　"+p.warnings.length+" 件":"必須項目の警告なし",pending?"hold":"good"));el.append(bar);
- if(p.context_warnings.length)el.append(make("p",p.context_warnings.map(describe).join("　·　"),"advice neg"));
+ if(p.context_warnings.length)el.append(make("p",p.context_warnings.map(describe).join(" "),"advice neg"));
  const scroll=make("div","","post-scroll"),table=make("table",""),row=make("tr","");
- const labels=pairedStage?["部位","原型の前後","仕上げ前版","線なし新版","仕上げ新版","IoU の前後","F1 の前後","確認事項"]:["部位","原型","線なし","仕上げ","IoU の前後","F1 の前後","確認事項"];
+ const labels=pairedStage?["部位","原型の変更前 → 変更後","変更前の仕上げ","変更後の線なし","変更後の仕上げ","IoU の変化","F1 の変化","確認事項"]:["部位","原型","輪郭線なし","仕上げ","IoU の変化","F1 の変化","確認事項"];
  for(const label of labels)row.append(make("th",label));
  table.append(row);
  r.targets.forEach((t,i)=>{
@@ -328,14 +470,14 @@ function postPanel(){
   if(pairedStage)tr.append(make("td",dist(target.original)+" → "+dist(target.recipe)));
   tr.append(make("td",dist(prev)),make("td",dist(target.without_ink)),make("td",dist(now)),
    make("td",pc(prev.iou)+" → "+pc(now.iou)),make("td",pc(prev.f1)+" → "+pc(now.f1)),
-   make("td",(target.role==="report"?"参考　":"")+(target.issues.map(describe).join("・")||"—"),target.issues.length?"neg":""));
+   make("td",(target.role==="report"?"参考　":"")+(target.issues.map(describe).join(" ")||"—"),target.issues.length?"neg":""));
   table.append(tr);
  });
  scroll.append(table);el.append(scroll);
  const t=p.targets[r.targets[index].id],g=t.ink_effect[t.goal+"_px"];
- const hint=t.ref+" ・ "+r.targets[index].id+"　"+(t.goal==="center"?"重心":"輪郭平均")+"（px）　/　輪郭線での誤差変化 "+(g==null?"—":signed(-g)+" px")+"　/　F1 許容 "+t.tolerance+" px";
+ const hint=t.ref+" ・ "+r.targets[index].id+"　"+(t.goal==="center"?"重心のずれ":"輪郭誤差")+"（px）　"+(g==null?"Astra は輪郭線の影響を計測できませんでした。":"輪郭線を加えたときの誤差の変化は "+signed(-g)+" px です。")+" 輪郭 F1 の許容幅は "+t.tolerance+" px です。";
  el.append(make("p",hint,"detail"));
- el.append(make("p","原型はレシピの再構築。線なしは仕上げシーンで Astra の輪郭線だけを外した投影です。シェーダー・透過や好みは別途レンダーで確認します。"));
+ el.append(make("p","「原型」は Astra がレシピから作り直した形です。「線なし」は仕上げシーンから Astra の輪郭線だけを外した状態です。最終レンダーでは、材質や透明度による見え方の違いも確認できます。"));
  anglePanel(p,el);
 }
 let focusMark=null;
@@ -356,7 +498,7 @@ function locations(t,s){
        const v=$("viewport"),scale=canvas.getBoundingClientRect().width/canvas.width;
        v.scrollTo(Math.max(0,mark.at[0]*scale-v.clientWidth/2),Math.max(0,mark.at[1]*scale-v.clientHeight/2));
        text("point",label+"　("+[Math.round(mark.at[0])+t.roi[0],Math.round(mark.at[1])+t.roi[1]].join(", ")+")");
-     }else text("point","画像上を指すと部品名と座標を表示")
+     }else text("point","カーソルを画像に合わせると、部品名と座標がここに表示されます。")
    }
  }
  for(const [k,f] of vectors){
@@ -367,8 +509,8 @@ function locations(t,s){
    entry(z.kind,(z.kind==="outside"?"突出":"不足")+"　"+z.visible_piece,fmt(z.gap_px,1)+" px　"+z.area+" 画素",z)
  }
  const msg=[];
- if(zones.length)msg.push("許容幅と 1 px を超える連結領域を各 4 件まで表示。値は切り抜き・除外境界までで打ち切った最大距離です。部品名はその位置に見えるメッシュで、不足の原因とは限りません。");
- if(vectors.length)msg.push("矢印は輪郭から推定した移動量です。法線のみの場合は輪郭に沿う方向を推定しません。画面右と下が正方向です。");
+ if(zones.length)msg.push("Astra は許容幅と 1 px の両方を超える領域を各 4 件まで示します。数値は切り抜きや除外域の境界までで測った最大距離です。部品名は、その位置で手前に見えるメッシュを表します。");
+ if(vectors.length)msg.push("矢印は Astra が輪郭から推定した移動量を示します。「法線のみ」は輪郭に垂直な方向の移動だけを表します。画面右と下が正方向です。");
  text("zoneNote",msg.join(" "));
 }
 function mark(){
@@ -395,7 +537,7 @@ function shapeChanges(item){
  const note=item.shape;
  if(note&&note.probes){
    root.append(make("h2","輪郭からの形状推定"));
-   root.append(make("p",note.probes+" 回の試し投影で変化を測定。"+(note.tracked?"毛先の追跡結果から開始。":"")+"再推定を含む更新 "+note.refinements+" 回。"));
+   root.append(make("p","Astra は "+note.probes+" 回の試し投影で輪郭の動きを調べました。"+(note.tracked?"初期位置には毛先の追跡結果を使いました。":"")+"再推定を含む更新回数は "+note.refinements+" 回です。"));
  }
  if(item.changes?.length){
    const table=make("table",""),header=make("thead",""),head=make("tr","");
@@ -413,48 +555,45 @@ function shapeChanges(item){
 function info(){
  const item=r.candidates[active],t=r.targets[index],s=item.targets[t.id],b=base.targets[t.id];
  scene(t);summary();postPanel();locations(t,s);shapeChanges(item);
- text("title",t.id+"  /  "+t.ref);
+ overview(item,t,s,b);
+ text("title",targetLabel(t)+"  /  "+t.ref);
  text("role",roleName[t.role]+"　"+t.roi[2]+" × "+t.roi[3]+" px");
  const input=paired?r.inputs[active]:r;
  text("engine",(input.backend.opencv?"OpenCV "+input.backend.opencv:"Built-in")+"  ·  Blender "+input.blender);
  text("stamp","FIT  /  "+r.id.slice(0,14)+"　 ·　"+(input.stage||"Recipe")+"　"+input.source.slice(0,10));
  const good=item.eligible,fail=item.blocked.length||!paired&&active>0&&!good;
  $("decision").className=good?"good":fail?"hold":"";
- text("status",good?"Studio で確認できる候補":fail?"保留":r.stage?"保存済みステージの計測":"基準モデル");
- const count=r.candidates.filter(a=>a.eligible).length;
+ text("status",fail?"判定の詳細と保留の理由":"判定の詳細");
  const why=[...new Set([...item.blocked,...item.reasons])].map(explain);
- if(r.solver==="contour_flow")why.push("毛先を双方向に追跡し、手掛かりの少ない輪郭では法線方向を照合。奥行きは固定。");
- if(r.solver==="shape"){
-   const method=r.part==="eyes"?"左右の目の輪郭を照合":"選んだ前髪の輪郭を照合。奥行きは固定";
-   why.push("OpenCV 形状補正　"+method+"。");
-   if(!active)why.push(count+" 件の候補が通過。反映には Studio での確認が必要です。");
-   if(active&&good)why.push("角度ごとの見え方と仕上がりを確認してから反映してください。");
- }
- if(r.selected_locks)why.push("動かす毛束　"+r.selected_locks.join(" ・ "));
  if(paired){
-   text("status",active?"比較後のモデル":"比較前のモデル");
-   why.push("設定画・カメラ・抽出マスクは同一です。変化は比較後から比較前を引いた値です。");
+    why.push("2つの計測で、設定画、カメラ、抽出マスクが一致しています。");
+ }else if(r.solver==="contour_flow"){
+    why.push("Astra は毛先を双方向に追跡し、特徴が少ない輪郭では法線方向を照合しました。毛先の奥行きは固定しています。");
+ }else if(r.solver==="shape"){
+    why.push(r.part==="eyes"?"Astra の OpenCV 形状補正では、左右の目の輪郭を照合します。":"Astra の OpenCV 形状補正では、前髪の輪郭を照合します。毛束の奥行きは固定しています。");
  }
- if(!why.length)why.push(active?"必須の計測と形状検査を通過。適用前にレンダーを確認してください。":r.mode==="measure"?"計測のみ。モデルは変更されていません。":count+" 件の候補が通過しました。候補名を選ぶと差分を確認できます。");
- if(!active&&reason[r.stop])why.push(reason[r.stop]);
+ if(r.selected_locks?.length)why.push("Astra が動かせる毛束は "+r.selected_locks.join("、")+" です。");
+ if(good)why.push("この候補は必須の計測と形状検査を通過しました。");
+ if(!why.length)why.push(active?"この表は選択したモデルの計測値です。":"この表は計測時点の形を示します。Astra は元の形を変更していません。");
+ if(!active&&reason[r.stop]&&!why.includes(reason[r.stop]))why.push(reason[r.stop]);
  if(item.stability){
    const a=item.stability;
-   why.push("位置ずれの全試行で "+a.total+" 通り中 "+a.passes+" 通りが通過。設定画ごとに X・Y を 1 px の範囲でずらしました。")
+   why.push("Astra が画像ごとに設定画の位置を上下左右に最大 1 px ずらしたところ、"+a.total+" 通りのうち "+a.passes+" 通りが条件を満たしました。")
  }
  if(item.rig){
    const rg=item.rig,rd=item.rig_delta;
-   if(rg.error)why.push("リグの構成を確認できません。"+rg.error);
-   if(rg.parents)why.push("生成予定のボーン "+Object.keys(rg.parents).length+" 本　構成の維持 "+(rg.preserve?"有効":"無効"));
+   if(rg.error)why.push("Astra はリグの構成を確認できませんでした。"+rg.error);
+   if(rg.parents)why.push("Astra が生成を予定しているボーンは "+Object.keys(rg.parents).length+" 本です。構成を維持する設定は"+(rg.preserve?"有効":"無効")+"です。");
    if(rd&&rd.status==="changed"){
-     if(rd.removed.length)why.push("削除　"+rd.removed.join("、"));
-     if(rd.added.length)why.push("追加　"+rd.added.join("、"));
-     if(Object.keys(rd.reparented).length)why.push("親の変更　"+Object.keys(rd.reparented).join("、"));
+     if(rd.removed.length)why.push("候補では "+rd.removed.join("、")+" がなくなります。");
+     if(rd.added.length)why.push("候補には "+rd.added.join("、")+" が加わります。");
+     if(Object.keys(rd.reparented).length)why.push("候補では "+Object.keys(rd.reparented).join("、")+" の親ボーンが変わります。");
    }
-   if(rd&&rd.status==="same")why.push("ボーン名と親子関係は基準と一致。動きとウェイトは別途確認してください。")
+   if(rd&&rd.status==="same")why.push("ボーン名と親子関係は基準と一致します。動作とウェイトはこの検査の対象外です。")
  }
  text("why",why.join("\n"));
  const rows=$("metrics");rows.replaceChildren();
- for(const [key,name,unit] of [["center_px","重心距離",1],["contour_px","輪郭平均",1],["p95_px","輪郭 P95",1],["iou","重なり IoU",100],["f1","輪郭 F1",100]]){
+ for(const [key,name,unit] of [["center_px","重心のずれ",1],["contour_px","輪郭誤差",1],["p95_px","輪郭 P95",1],["iou","重なり IoU",100],["f1","輪郭 F1",100]]){
    const tr=make("tr","",key===t.goal+"_px"?"focus":"");
    const a=b[key],v=s[key],k=unit===100?1:2,d=a==null||v==null?null:(v-a)*unit;
    const f=x=>x==null?"—":fmt(x*unit,k)+(unit===100?"%":"");
@@ -464,11 +603,11 @@ function info(){
  let tips=s.issues.map(explain);
  if(s.iris_visibility){
     const v=s.iris_visibility,owners=Object.keys(v.blocked);
-    if(v.ratio!=null)tips.push("設定画の角度での虹彩可視率 "+fmt(v.ratio*100,1)+"%"+(owners.length?"　遮蔽 "+owners.join(", "):""))
+    if(v.ratio!=null)tips.push("設定画と同じ角度での虹彩の可視率は "+fmt(v.ratio*100,1)+"% です。"+(owners.length?owners.join("、")+" が虹彩の一部を隠しています。":""))
  }
- if(t.goal==="contour"&&s.warnings.length)tips.push("切り抜きや除外領域の境界は輪郭計算から除外。");
- if(s.delta_px&&!s.issues.length&&t.goal==="center")tips.push("設定画までの移動量　X "+signed(s.delta_px[0])+"　Y "+signed(s.delta_px[1])+" px");
- tips.push("F1 の許容距離 "+t.tolerance+" px。割合の変化はポイント表示。");
+ if(t.goal==="contour"&&s.warnings.length)tips.push("Astra は切り抜きや除外範囲の境界を輪郭の計算から外します。");
+ if(s.delta_px&&!s.issues.length&&t.goal==="center")tips.push("モデルから設定画の重心までの移動量は、右方向に "+signed(s.delta_px[0])+" px、下方向に "+signed(s.delta_px[1])+" px です。");
+ tips.push("距離は小さいほど、重なり（IoU）と輪郭 F1 は大きいほど設定画に近い値です。F1 の許容幅は "+t.tolerance+" px です。表は割合の変化をポイントで示します。");
  text("tips",tips.join("\n"));
  showViews(item);
  const list=$("pieces");list.replaceChildren();
@@ -484,7 +623,7 @@ function showViews(item){
  root.append(make("span",""));
  for(const v of columns)root.append(make("span",(v.pitch?"↑":"")+v.yaw));
  for(const side of ["L","R"]){
-   root.append(make("span",side));
+   root.append(make("span",side==="L"?"左":"右"));
    all.forEach((v,i)=>{
      if(v.side!==side)return;
      const b=base.visibility[i],d=b.ratio==null||v.ratio==null?null:v.ratio-b.ratio;
@@ -494,8 +633,8 @@ function showViews(item){
    });
  }
  const reliable=all.filter(v=>v.bare>=24&&v.ratio!=null).sort((a,b)=>a.ratio-b.ratio),worst=reliable[0];
- const angle=worst?"最も隠れる角度は "+worst.yaw+"°、上下 "+(worst.pitch||0)+"° の"+(worst.side==="R"?"右目":"左目")+"。可視率 "+fmt(100*worst.ratio,1)+"%。":"";
- text("visibilityHelp",angle+"髪なしの状態に対する可視率（%）。↑ は俯瞰 35°。元から "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
+ const angle=worst?"虹彩が最も隠れる角度は水平 "+worst.yaw+"°、仰角 "+(worst.pitch||0)+"° です。このとき"+(worst.side==="R"?"右目":"左目")+"の可視率は "+fmt(100*worst.ratio,1)+"% です。":"";
+ text("visibilityHelp",angle+"表の数値は、顔だけのときに見える虹彩を 100% とした可視率です。↑ は上方 35° を表します。Astra は "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
 }
 async function decode(uri,crop){
  const img=new Image();img.src=uri;await img.decode();
@@ -558,7 +697,7 @@ function render(){
  mark();
  $("undo").disabled=!histories.get(index)?.length;$("reset").disabled=!edits.has(index);
  $("download").disabled=!changed.size&&!touched.size;
- text("notice",changed.size?"未反映の編集　"+changed.size+" 部位。保存した JSON で再計測してください。":"");
+ text("notice",changed.size?"マスクの修正が "+changed.size+" 部位にあります。Astra は再計測後にこの修正を数値に反映します。":"");
 }
 async function load(){
  const seq=++generation;drag=null;pixels=null;
@@ -571,7 +710,7 @@ async function load(){
  const [photo,mask,valid,model,ids]=await Promise.all([decode(a.ref),decode(a.mask),decode(a.valid),decode(b.models[index]),decode(b.ids[t.ref],t.roi)]);
  if(generation!==seq)return;
  pixels={photo,original:binary(mask),valid:binary(valid),model:binary(model),ids,output:ctx.createImageData(w,h)};
- render();text("point","画像上を指すと部品名と座標を表示　·　原点 ("+x+", "+y+")")
+ render();text("point","カーソルを画像に合わせると、部品名と座標がここに表示されます。　·　原点 ("+x+", "+y+")")
 }
 function switchTo(id){
  mode=id;
@@ -664,10 +803,13 @@ for(const b of $("switch").children)b.onclick=()=>{if(b.id!=="mask"&&b.id!=="dif
 for(const b of $("tools").querySelectorAll("button"))b.onclick=()=>setTool(b.id);
 $("zoom").onchange=scale;window.addEventListener("resize",scale);
 r.candidates.forEach((item,i)=>{
- const b=make("button","",i===0||paired?"":item.eligible?"good":"hold");b.append(make("i","","d"),document.createTextNode(paired?(i===0?"比較前":"比較後"):i===0?"元の形":item.id));
+ const b=make("button","",i===0||paired?"":item.eligible?"good":"hold");
+ b.append(make("i","","d"),document.createTextNode(paired?(i===0?"比較前":"比較後"):i===0?"元の形":item.id));
+ if(!paired&&i>0)b.append(make("b",item.eligible?"通過":"保留"));
  b.onclick=()=>{active=i;load()};$("variants").append(b)
 });
-r.targets.forEach((t,i)=>{const opt=make("option",t.id+" · "+t.ref);opt.value=i;region.append(opt)});
+text("choiceHelp",paired?"比較前と比較後のボタンで、表示するモデルを切り替えられます。":r.candidates.length>1?"候補を選ぶと、Astra がその案の判定理由と補正前後の画像を表示します。":"");
+r.targets.forEach((t,i)=>{const opt=make("option",targetLabel(t)+" · "+t.ref);opt.value=i;region.append(opt)});
 region.onchange=()=>{index=+region.value;load()};
 text("part",(partName[r.part]||r.part)+(r.recheck?"　·　仕上げ検査":paired?"　·　2モデル比較":""));
 

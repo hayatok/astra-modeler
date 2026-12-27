@@ -1,91 +1,159 @@
-# Astra Modeler 0.6.0　設定画から立体と動きへ
+# Astra Surface で原型を仕上げる
 
-**Astra Surface** は、顔の凹凸を法線画像から読み取り、衣装の太さを複数の図から推定します。修正を見比べたあと、別のシーンにセル調の質感とポーズ用のリグを作れます。各工程を単独でも使えます。
+Astra Surface は、編集用の原型を残したまま、表示や動作確認に使う別のシーンを作ります。制作者が顔の法線図や衣装の三面図を持っている場合は、仕上げの前に形を調整することもできます。
 
-[ち～ぽんさんの投稿](https://x.com/gamemangaanime/status/2135703201211146331) に登場する三面図、断面、顔の法線、セル調の表現、動きの確認が発想の出発点です。計算方法、Blender のモデル、リグ、アクションは Astra 独自の実装です。投稿の映像や素材は含みません。
+この手順書では、Blender の日本語表示に合わせて操作名を示します。英語表示を使う方は、末尾の対応表で項目名を確認できます。
 
-## 1　最初の作例
+## 1　仕上げる原型を選ぶ
 
-1. **空のシーン**を用意します。オブジェクトモードで 3D ビューの N → Astra を開き、必要なら Output に新しい作業フォルダを設定します。**Astra Character → Create Lyra sample** を押し、別名で保存します。
-2. **Astra Surface → Example → Lyra • face, sections and pleats → Load example inputs** を押します。原画と、目視確認を済ませた作例用の補助図 4 枚が登録された Project と、初稿用の Surface guide を指定します。自分のプロジェクトを使う場合は両方のパスを指定します。
-3. **Run study** を押します。計算に数分かかる場合があります。元の形状はそのままです。Study フォルダの normals.png、skirt-scan.png、skirt-creases.png、report.json と、Comparison フォルダの variants.png で顔の横顔、袖やポーチの混入、裾の形を見ます。予想外の輪郭やずれがあれば例のガイドをコピーして修正します。
-4. よければ **Apply candidate** で反映し、別名で保存します。キャラクターの検査に失敗した場合は反映を取り消します。適用後も Ctrl+Z で戻せます。初稿を作らず空のシーンで手順 2 から始めると、新規作成になります。
-5. **Separate presentation scene** の名前欄に Lyra を指定し、セル調を選び、**Pose controls** と **Greeting loop** をオンにして **Make stage** を押します。**Space** で 4 秒間の挨拶を再生します。カメラを切り替え、**F12** で質感と輪郭線を確認します。ソリッド表示はポーズの確認用です。
-6. **Back to editable scene** で元の造形に戻れます。変更後はあらためて別のステージを作ります。既存ステージと編集用シーンのメッシュは独立しています。**Go to stage** は最後に作ったステージを開きます。
+制作者は [Astra Character](CHARACTER-ja.md) で原型を作るか、既存の原型のメッシュを選び、**「選択した原型を読み込む」** で名前を確認します。次に、制作者は原型の `.blend` を保存し、オブジェクトモードで **N → Astra → Astra Surface** を開きます。
 
-0.3.0 の調整済み Lyra を持っている場合は **Lyra • existing fitted figure** を選びます。顔に向きがついた作例なので顔の側面アンカーを外した設定です。通常のキャラクターの作り方は [キャラクター造形](CHARACTER-ja.md) にあります。
-
-## 2　Codex から試す
-
-以下は拡張の展開先を作業ディレクトリにした例です。スキル版は scripts/astra_modeler が同じ構成です。実際の作業では書き込み可能な別フォルダを使い、スクリプトと demo のパスを絶対パスにすると管理しやすくなります。毎回新しい出力名を使ってください。
-
-~~~bash
-python agent.py surface --project demo/surface/project.json --guide demo/surface/pleats.json -o study
-python agent.py build --recipe study/recipe.json --project study/project.json --require-pass --save Lyra.blend -o build
-python agent.py finish Lyra.blend --name Lyra --style cel --motion --save Greeting.blend --shots portrait turn --height 960 --samples 12 -o stage
-~~~
-
-最初に標準出力の proposed、blocked、checks と report.json の警告を確認します。案の生成が見送られる場合もコマンド自体は正常終了します。**proposed が true のときだけ**次に進みます。既存の Astra キャラクターからの変更は次のように比較します。
-
-~~~bash
-python agent.py surface Start.blend --project demo/surface/project.json --guide demo/surface/anchored.json -o edit
-python agent.py variants Start.blend --recipe edit/variants.json --project edit/project.json -o compare
-python agent.py choose Start.blend --source compare --id surface --require-pass --save Selected.blend -o verified
-~~~
-
-- recipe.json は新規の場合は作成用、既存のキャラクターの場合は変更用です。rebuild.json には新規構築に必要な設定が入っています。元画像のパスに依存せず、符号付き 16 ビットの顔の変位とチェックサムも保持します。
-- project.json は提案を確かめる検査用です。追加の画像を登録するときは元の資料を持つ Project を使います。
-- 同じ名前の断面調整は置換します。手で追加した別の調整は残します。顔も未補正の基準面から再計算します。再実行で変更がなければ already_applied が記録されます。
-- 既存の Astra キャラクター以外では、まず **Standalone loft** を試してください。loft.json の計測値から独立したメッシュを作る方式です。新規 loft の作成ではキャラクター検査は付きません。
-
-## 3　欲しい画像を依頼する
-
-**Request a drawing** をオンにし、Drawing、Part ID、Source IDs を設定して **Prepare request** を押します。Source IDs は承認済みの参照元をカンマで区切ります。全身のときは Part ID を空にします。**Reference requests** のキューで確認できます。アドオンによる外部送信や自動課金はありません。
-
-| 種類 | 用途 |
+| 現在の目的 | 次に制作者が行う作業 |
 |---|---|
-| turnaround | 正面、鼻先が画面左を向く側面、背面のカラー三面図 |
-| without_accessory | 指定した装飾品を外した状態の取り付け位置 |
-| base_layer | 不透明な長袖の運動着と帽子で体格を確認する三面図 |
-| normal | 顔や部品のカメラ空間 RGB 法線図 1 枚 |
-| normal_sheet | 全身または指定部品の法線三面図 |
+| 今の形に輪郭線、質感、リグを加えたい | 第4節で仕上げの設定を選びます。設定画やガイドは不要です。 |
+| 顔の凹凸や衣装の断面を資料と比べたい | 第2節で計測資料を登録し、第3節で候補を確認します。 |
+| 設定画と目や前髪の輪郭を比べたい | [Reference Fit](FIT-ja.md) でガイドを作ります。変更前の仕上がりを記録する場合は、そのガイドを指定して第4節へ進みます。 |
 
-原画だけの demo/character/project.json を使う例です。既に同等の資料があると依頼が省略されることがあります。REF_ID を requests.json の reference_requests にある id に置き換えます。画像生成に対応するエージェントには依頼文と該当する元絵を渡します。参照元を外部へ共有できるか確認してください。
+## 2　顔や衣装の計測資料を用意する
+
+制作者は画像と部位を登録したプロジェクトを **「資料JSON」** に指定します。Astra はプロジェクトから画像を読み、別のファイルである **「形状ガイド」** から形を測る条件を読みます。第6節でガイドの項目を説明します。
+
+必要な資料がないときは、制作者が **「追加の図を依頼する」** をオンにします。**「図の種類」** で図の種類、**「部品ID」** で対象の部位、**「元画像ID」** で参照元の画像 ID を指定します。全身の場合は **「部品ID」** を空にし、参照元が複数ある場合はコンマで区切ります。
+
+| **「図の種類」** の種類 | Astra が依頼文で求める資料 |
+|---|---|
+| `turnaround` | 正面、鼻先が画面左を向く側面、背面を並べたカラー三面図 |
+| `without_accessory` | 特定の装飾を外し、取り付け位置が見える図 |
+| `base_layer` | 不透明な長袖の運動着と帽子で体格を確認できる三面図 |
+| `normal` | 顔や部品の各点で面がどちらを向くかを色で表した法線図 |
+| `normal_sheet` | 全身または指定部品の法線三面図 |
+
+制作者が **「依頼文を作る」** を押すと、Astra は **「追加資料の依頼」** に依頼文を登録します。すでに同等の資料がある場合、Astra は依頼を省くことがあります。この操作で外部への画像送信や画像生成は行われません。
+
+制作者が [資料の登録手順](MANUAL-ja.md) に沿って返答を登録すると、Astra は返答を `pending`（確認待ち）として保存します。制作者は左右、向き、表情、服の形、背景色と、元の絵で見えない箇所を確認します。承認した生成補助図を構造の参考に使う場合に限り、制作者はガイドの対象図ごとに `allow_generated` を `true` にします。Astra は確認待ちの図を使いません。
+
+## 3　変更案を計測して原型と比べる
+
+1. 制作者は **「形状ガイド」** で自分のガイドを選び、**「形状を調べる」** を押します。Astra はガイドの `name` に対応する原型があればその形から、なければ指定された構成から候補を作ります。計算中に Astra は原型を書き換えません。
+2. 制作者は **「測定結果」** のフォルダーを開き、`report.json` の `blocked`、`checks`、`next` と、次の画像を確認します。
+
+   | 出力 | 制作者が確認する内容 |
+   |---|---|
+   | `normals.png` | 左から順に入力の対応領域、原型の法線、候補の法線、変位が並びます。赤寄りの部分は手前への変位です。平均角度は入力との一致度を示します。制作者は横顔の原画も使って鼻やあごを確認します。 |
+   | `confidence.png` | 暗い部分では、Astra が入力の法線を弱く反映します。制作者はその部分に髪や影が混ざっていないかを確認します。 |
+   | `scan.png` と CSV | Astra が各高さで使った輪郭を記録します。制作者は袖や装飾を衣装の外縁として拾っていないかを確認します。 |
+   | `variants.png` | 既存の原型に変更を加える場合、Astra が原型と候補を並べます。制作者は正面と側面の幅、裾の位置、身体との交差を確認します。 |
+
+3. 端の欠落、長い未観測区間、輪郭の急変、採用できる行の不足があると、Astra は変更を保留します。制作者は `requests.json` と既存の資料を調べ、必要に応じて部品だけの図を用意します。
+4. 形と検査結果が意図に合う場合、制作者は **「候補を反映」** を押して変更を反映し、`.blend` を別名で保存します。Astra は同名の断面調整だけを置き換え、別の調整を残します。顔の補正は基準面から再計算されます。
+
+## 4　別のシーンで質感と動きを確認する
+
+制作者は **「別のシーンで仕上げる」** で原型の **「名前」** を確認し、**「仕上げ」** を選びます。**「セル調」** では Astra がセル調の明暗と輪郭線を加えます。**「スタジオ」** では Astra が原型のマテリアルを使います。
+
+| 設定 | 制作者が指定する内容 | Astra が作るもの |
+|---|---|---|
+| **「線の太さ」**、**「主光源の向き」** | セル調の輪郭線の太さと主光源の向き | 線と明暗を設定したシーン。光の向きは **Astra • Cel key** でも調整できます。 |
+| **「ポーズ用のボーンを作る」** | 全身の原型にリグを付けるかどうか | 手、髪、衣装などを動かすアーマチュアと6つの表情コントロール |
+| **「あいさつを繰り返す」** | リグに挨拶の動きを付けるかどうか | 24 fps で1～96フレームの挨拶動作。97フレーム目のキーは先頭へのつながりを確認するためのものです。 |
+
+1. 変更前後の仕上がりを比べる場合、制作者は先に **「Reference Fit → 仕上げシーンの作成後に再計測」** をオンにします。制作者が **「仕上げシーンを作る」** を押すと、Astra は原型を複製し、新しい仕上げシーンに切り替えます。
+2. 制作者はカメラを選び、**F12** で最終的な色と線を確認します。手動で表情を付ける場合は **「あいさつを繰り返す」** をオフにし、`Blink`、`Bright`、`Worried`、`Serious`、`Look.L`、`Look.R` を調整します。挨拶を付けた場合、制作者は再生中の手、髪、衣装の接触を確認します。
+3. 制作者が **「原型のシーンに戻る」** を押すと、Blender は原型のシーンに戻ります。**「仕上げシーンを開く」** は作成済みの仕上げシーンを開きます。原型を変更した場合、制作者は変更後の原型から新しい仕上げシーンを作ります。
+4. 制作者は仕上げを含むファイルを別名で保存して開き直します。[Studio の保存後の点検](STUDIO-ja.md) では、複数の角度や表情をまとめて確認する方法を説明しています。
+
+## 5　コマンドラインから操作する場合
+
+以下の例では、制作者が `agent.py` のある場所に `original.blend`、`project.json`、`surface.json` を用意しています。各コマンドは新しい保存先を使います。
 
 ~~~bash
-python agent.py reference blueprint --project demo/character/project.json --kind normal --part face --ids face -o question
-python agent.py reference pack --project demo/character/project.json --queue question/requests.json --request REF_ID -o brief
-python agent.py reference add reply.png --project demo/character/project.json --queue question/requests.json --request REF_ID --id aux-face -o pending
-python agent.py reference accept aux-face --project pending/project.json --notes "原画の傾きと頬を確認。髪は使わない" -o reviewed
+python agent.py surface original.blend --project project.json --guide surface.json -o edit
 ~~~
 
-登録直後は pending です。受け入れ前に図の向き、ポーズ、顔や服の一致、隠れた所の創作、背景色を点検します。構造参考として受け入れた生成画像を使う場合も、ガイドの**対象図ごと**に allow_generated を true と指定します。確認待ちの資料はこの設定でも使用できません。原画のアンカーや法線画像の評価先に、別の生成図を正解として流用しないでください。法線図は通常の原画照合から除かれます。依頼と回答の詳しい扱いは [共通仕様](MANUAL-ja.md) にあります。
+Astra が候補を出した場合、制作者は `edit/variants.json` を次のコマンドで比較します。制作者が `surface` を採用すると決めた場合に、2行目のコマンドが変更後のファイルを作ります。
 
-## 4　自作のガイドへ置き換える
+~~~bash
+python agent.py variants original.blend --recipe edit/variants.json --project edit/project.json -o compare
+python agent.py choose original.blend --source compare --id surface --require-pass --save Selected.blend -o verified
+~~~
 
-demo/surface の JSON をコピーし、format は astra-surface-1 のまま、name に対象の名前を入れます。face と sections は少なくとも一方を指定します。生成された絵は投影法や縮尺がずれることがあります。原画を優先し、見えない場所は未確定として扱います。
+`edit/project.json` は候補の検査用です。制作者は元の資料を持つプロジェクトで追加図を管理します。`recipe.json` は新規の場合は作成用、既存の場合は更新用の指定です。`rebuild.json` には新規に組み直すための条件が入ります。
 
-### 顔
+全身の原型から動作付きのシーンを作る場合、次のコマンドがリグとキーフレームを追加します。`--rig` だけを付ければ、Astra は静止リグを作ります。
 
-- face.json の id は正面の顔を示す参照 ID です。髪やメイクのないカメラ空間法線図を使います。RGB の各成分を 0〜255 から −1〜1 に変換し、赤を画面右、緑を上、青を手前に対応させます。接空間の凹凸テクスチャには対応しません。緑が下向きなら green を down にします。
-- crop は画像左上からの [左, 上, 幅, 高さ] です。axis は切り出した図の中心軸のピクセル位置、scale は横方向の 1 単位あたりのピクセル数です。rows には [頭部ローカル Z, 図の縦座標] を下あごから頭頂に向けて昇順で指定します。目や口で中間点を足し、除外箇所は ignore に矩形のリストを指定します。
-- 信頼度の低い法線、輪郭付近の急傾斜や除外領域の重みを下げ、元の曲面を拘束にして傾きを積分します。radius で元の面を残す範囲、amount で補正量、limit で法線由来の変位の上限を調整します。左右対称の変位を皮膚と目・口の配置に反映します。
-- 横顔の原画があれば anchored.json の face.anchors で鼻やあごの奥行きを補正できます。正面を向いた頭部を想定しています。原画の向きが異なる場合は先に向きを合わせてください。
-- normals.png は左から入力の対応領域、元の法線、案の法線、変位です。赤寄りは手前への変位です。confidence.png の暗い部分は弱い拘束です。平均角度は入力への一致を表します。造形の正しさは原画や別の角度でも確認します。
+~~~bash
+python agent.py finish Selected.blend --name Character --style cel --motion --save Greeting.blend --shots portrait turn --height 960 --samples 12 -o finished
+~~~
 
-### 衣装と断面
+制作者は `--stroke` で線幅、`--light X Y Z` で光の向きを指定できます。`--shots` の候補は `front`、`turn`、`side`、`back`、`portrait`、`profile` です。使用できるカメラは構成によって異なります。
 
-- sections は部位ごとの配列です。id は項目間で重複しない名前、part はプロジェクト上の部位、span は組み立て前のローカル Z の下端と上端です。front と side が必須で、back があれば左右を反転して照合します。
-- 三面図では図ごとに crop を与えます。切り出し後の axis、baseline は横方向のゼロと高さゼロのピクセル位置で、画像外も指定できます。縦座標は baseline − Z × vertical_scale です。横方向の scale と同じ場合は vertical_scale を省略できます。正面では横軸は X、側面では Y、背面では −X です。
-- 各高さで probe を通る連続した輪郭を使います。probe には横のピクセル位置または [Z, 横位置] の配列を指定できます。skip は除外する画像の行の [開始, 終了) のリストです。scan.png と CSV で使った行を点検します。
-- diagnostic、fit、loft から 1 方式を選択します。診断用の scan-turnaround.json と scan-normal_sheet.json では袖が重なります。端の欠落、長い未観測区間、急な輪郭変化、採用率不足があると自動適用を止めます。report.json の next と requests.json を確認し、部品単独の図を依頼します。図が既にあれば利用可能な資料を再確認します。
-- scan-skirt.json は単独のスカートを調べます。surface.json は補助図を使った顔と衣装の調整、anchored.json は原画の少数の高さから大まかな形を補正する例です。count 個の制御断面を作り、fit.target と match で対象を指定します。pin_above などで影響範囲を抑えます。
-- pleats.json はさらにスカートのひだを読み取ります。creases.count は設計上の本数です。図から読める谷の位置を測り、mirror が有効なら不足分を反転して補える場合があります。fit_lining は下のタイツの張り出しを調整し、専用の検査を足します。物理的な布シミュレーションは行いません。
 
-## 5　仕上げと制約
+## 6　Surface guide を自分の資料に合わせて書く
 
-finish は cel または studio に対応します。cel の光はノードグループ **Astra • Cel key** で調整します。輪郭線の太さは --stroke、光源方向は --light X Y Z で指定します。--shots の候補は front、turn、side、back、portrait、profile です。作成対象によって使えるカメラが異なります。
+制作者はガイドの `format` に `astra-surface-1`、`name` に対象の名前を指定します。顔の `face` と断面の `sections` のうち、少なくとも一方が必要です。例えば、プロジェクトに登録した正面の顔の法線図の ID が `face-normal` なら、次の入力で対象を指定できます。
 
-全身キャラクターの **Pose controls** または --rig はアーマチュアと、Blink、Bright、Worried、Serious、Look.L、Look.R の 6 つの表情コントロールを作ります。手で表情を付けるときは Greeting loop をオフにします。--motion はリグも作り、24 fps の 1〜96 フレームに挨拶を付けます。97 は先頭につながる確認用のキーです。動きはキーフレームです。異なる体格や衣装では接触の確認と調整が必要です。
+~~~json
+{
+  "format": "astra-surface-1",
+  "name": "Character",
+  "face": {"id": "face-normal", "green": "up"}
+}
+~~~
 
-この版は Astra のキャラクター構造を使います。任意の絵から自動で衣装の構造や骨格を決定する機能、全身法線を統合して隠れた面を復元する機能、既存の外部リグの編集、UV 展開は範囲外です。仕上げに入る前に元の造形を保存し、比較用のカメラと演出用のカメラを分けておくと変化を判別しやすくなります。
+### 顔の向きと法線
+
+Astra は髪やメイクで面が隠れていない正面のカメラ空間法線図を使います。各色の0～255が方向成分の−1～1に対応します。赤は画面右、緑は上、青は手前です。制作者は緑が下向きの場合に `green` を `down` にします。接空間の凹凸用テクスチャは対象外です。
+
+1. 制作者は必要なら `crop` に元画像の左上を基準とする `[左, 上, 幅, 高さ]` を指定します。切り抜いた後の中心軸が `axis`、横方向の1単位当たりの画素数が `scale` です。
+2. 制作者は `rows` に `[頭部ローカルZ, 画像の縦座標]` をあごから頭頂へ向けて2～24点指定できます。上に進むほど Z は大きく、画像の縦座標は小さくなります。目や口の高さを追加するときも同じ順です。`ignore` は除外する矩形の一覧です。
+3. Astra は信頼度の低い法線、急な傾斜、除外域の影響を抑え、元の曲面を基準に面の傾きから変位を計算します。制作者は `radius` で元の面を残す範囲、`amount` で補正量、`limit` で変位の上限を指定できます。Astra は左右対称の変位を肌や目、口に反映します。
+4. 横顔の原画がある場合、制作者は `face.anchors` に鼻やあごの奥行きの手掛かりを追加できます。制作者は原画と頭部の向きを先にそろえます。
+
+### 衣装の幅と奥行き
+
+`sections` は最大12組の断面指定を持つ配列です。制作者は各組に重複しない `id`、プロジェクト上の部位 `part`、組み立て前のローカル Z の下端と上端 `span` を指定します。
+
+| 項目 | 制作者の指定と Astra の処理 |
+|---|---|
+| `front`、`side`、`back` | 正面と側面が必須です。背面があれば、Astra は左右を反転して照合します。三面図では制作者が図ごとに `crop` を指定します。 |
+| `axis`、`baseline` | 切り抜き後の横方向のゼロと高さゼロの画素位置です。縦座標は `baseline − Z × vertical_scale` です。縦と横の倍率が同じなら `vertical_scale` は省略できます。横軸は正面で X、側面で Y、背面で −X です。 |
+| `probe`、`skip` | Astra は各高さで `probe` を通る連続した輪郭を使います。制作者は横位置または `[Z, 横位置]` の配列を与え、`skip` に画像の行番号の区間を指定できます。区間は開始を含み、終了を含みません。 |
+| `diagnostic`、`fit`、`loft` | 制作者は各組に1方式だけを指定します。`"diagnostic":true` は計測、`fit` は対象の形状変更、`loft` は複数の断面から独立した部品を作る指定です。 |
+| `count`、`fit.target`、`match` | 制作者は制御断面の数、変形先、対象部品を指定し、`pin_above` などで影響範囲を絞ります。 |
+| `creases`、`fit_lining` | `creases.count` は設計上のひだの本数です。Astra は図から読める谷を測り、`mirror` が有効なら反転した位置も利用します。`fit_lining` は裏地の下の張り出しを調整し、検査を加えます。 |
+
+Astra は見えている断面から形を推定します。服の物理シミュレーション、隠れた面の復元、任意の外部リグの編集、UV 展開は行いません。制作者は完成前に実際のポーズと別角度の画像で接触や重なりを確認します。
+
+三面図、断面、顔の法線図を造形の手掛かりにする考え方は、[ち～ぽん氏の投稿](https://x.com/gamemangaanime/status/2135703201211146331) を参考にしています。
+
+## 付録　Blender の日本語表示と英語表示の対応
+
+以下の表では、この手順書に登場する項目を本文と同じ順番で掲載しています。左の列は日本語表示での名前、右の列は英語表示での名前です。
+
+| 日本語表示 | 英語表示 |
+|---|---|
+| 選択した原型を読み込む | Load selected |
+| 資料JSON | Project JSON |
+| 形状ガイド | Surface guide |
+| 追加の図を依頼する | Request a drawing |
+| 図の種類 | Drawing |
+| 部品ID | Part ID |
+| 元画像ID | Source IDs |
+| 依頼文を作る | Prepare request |
+| 追加資料の依頼 | Reference requests |
+| 形状を調べる | Run study |
+| 測定結果 | Study |
+| 候補を反映 | Apply candidate |
+| 別のシーンで仕上げる | Separate presentation scene |
+| 名前 | Name |
+| 仕上げ | Finish |
+| セル調 | Cel |
+| スタジオ | Studio |
+| 線の太さ | Ink width |
+| 主光源の向き | Key direction |
+| ポーズ用のボーンを作る | Pose controls |
+| あいさつを繰り返す | Greeting loop |
+| 仕上げシーンの作成後に再計測 | Recheck after creating stage |
+| 仕上げシーンを作る | Make stage |
+| 原型のシーンに戻る | Back to editable scene |
+| 仕上げシーンを開く | Go to stage |

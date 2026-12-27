@@ -24,7 +24,7 @@ EXAMPLES = (
 
 
 def verify(folder, write=False):
-    dest = folder / "astra_modeler" / "demo" / "surface"
+    dest = folder / "examples" / "inputs" / "surface"
     data = json.loads((SRC / "project.json").read_text())
     if write:
         (dest / "drawings").mkdir(exist_ok=True, parents=True)

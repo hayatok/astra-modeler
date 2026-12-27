@@ -33,7 +33,7 @@ if destination.exists() or destination.is_symlink():
 c = bpy.context
 verify.locate(c, "Lyra", None)
 row = session.source(c, "Lyra")
-if row != read(ROOT / "astra_modeler/demo/studio/lyra.json")["character"][0]:
+if row != read(ROOT / "examples/inputs/studio/lyra.json")["character"][0]:
     raise ValueError("This experiment requires the Lyra Studio sample")
 w = World(c, Project(project(row)), paint=False)
 spec = row["hair"]

@@ -47,7 +47,7 @@ def solve(row, p, guide):
 if __name__ == "__main__":
     output = Path(sys.argv[-1])
     project = Project.load(ROOT / "examples/v3/project.json")
-    row = templates.recipe()
+    row = templates.recipe("Lyra")
     with fresh(output) as folder:
         report = solve(row, project, read(ROOT / "examples/v31/anchored.json"))
         dump(folder / "report.json", report)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""End-to-end sidebar test with the shipped figure, arbitrary output and trusted OpenCV Python.
+"""End-to-end sidebar test with an external figure from the source repository, arbitrary output and trusted OpenCV Python.
 
 ASTRA_TEST_CV_PYTHON=... blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
     -P tests/fit/finished.py -- /path/to/new/output
@@ -28,7 +28,7 @@ def run(out, *, shape=False):
     src = ctx.scene
     src.astra.folder = str(out)
     c, f, a = src.astra_character, src.astra_fit, src.astra_surface
-    row = read(ROOT / "astra_modeler/demo/character/courier.json")["character"][0]
+    row = read(ROOT / "examples/inputs/character/courier.json")["character"][0]
     with Changes(ctx) as txn:
         construct(ctx, txn, [row])
         txn.commit()
@@ -39,7 +39,8 @@ def run(out, *, shape=False):
     def done(status):
         assert status == {"FINISHED"}, (status, ctx.scene.astra_fit.status)
 
-    done(op.fit(action="hair"))
+    f.project = str(ROOT / "examples/inputs/character/project.json")
+    f.guide = str(ROOT / "examples/inputs/fit/hair.json")
     f.backend, f.stability, f.after_finish = "opencv", True, True
     if shape:
         f.shape = True

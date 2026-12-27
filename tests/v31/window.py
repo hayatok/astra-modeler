@@ -24,6 +24,12 @@ def assert_ok(label, result):
     print("STEP", label, flush=True)
 
 
+def select_guide(scene, name):
+    folder = Path(__file__).resolve().parents[2] / "examples/inputs/surface"
+    scene.astra_workspace.project = str(folder / "project.json")
+    scene.astra_surface.guide = str(folder / (name + ".json"))
+
+
 def run(label, target=""):
     assert_ok(
         label + (" / " + target if target else ""),
@@ -67,7 +73,7 @@ def scenario():
     surf = c.scene.astra_surface
     w = c.scene.astra_workspace
     bpy.ops.ed.undo_push(message="Surface sample")
-    run("sample")
+    select_guide(c.scene, "pleats")
     assert Path(surf.guide).name == "pleats.json"
     run("request")
     assert not w.items and Path(w.queue).exists()
@@ -76,13 +82,11 @@ def scenario():
     surf.ids = "front,side"
     run("request")
     assert len(w.items) == 1
-    surf.example = "scan-normal_sheet"
-    run("sample")
+    select_guide(c.scene, "scan-normal_sheet")
     run("study")
     assert "occlusion" in surf.status and not surf.pending
     assert not w.items
-    surf.example = "pleats"
-    run("sample")
+    select_guide(c.scene, "pleats")
     run("study")
     assert surf.pending == "build" and "Lyra.Face.Head" not in bpy.data.objects
     path = Path(surf.last)
@@ -99,8 +103,7 @@ def scenario():
     yield 0.35
     assert char.read_character(c, "Lyra")[1]["recipe"]["skirt"]["folds"] == 14
     surf = c.scene.astra_surface
-    surf.example = "face"
-    run("sample")
+    select_guide(c.scene, "face")
     run("study")
     assert surf.pending == "choose" and (Path(surf.candidate) / "variants.png").is_file()
     assert bpy.data.objects["Lyra.Face.Head"].data.users == 1

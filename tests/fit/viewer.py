@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Optional offline UI smoke test. Run with a generated Lyra report and Playwright."""
+"""Check a generated comparison report and its controls offline with Playwright."""
 
 import argparse
 import json
@@ -26,6 +26,17 @@ with sync_playwright() as pw:
     expect(page.locator("#point")).to_contain_text("原点")
     assert page.locator("#variants button").count() == len(report["candidates"])
     post = report.get("recheck")
+    for key in ("headline", "finding", "next"):
+        assert page.locator("#" + key).inner_text().strip(), key
+    if post:
+        assert "仕上がり" in page.locator("#headline").inner_text()
+    elif report.get("mode") != "pair" and len(report["candidates"]) > 1:
+        for index, item in enumerate(report["candidates"][1:], start=1):
+            page.locator("#variants button").nth(index).click()
+            expected = "比較できます" if item["eligible"] else "保留"
+            expect(page.locator("#headline")).to_contain_text(expected)
+            assert not any(v in page.locator("#overview").inner_text() for v in ("undefined", "NaN"))
+        page.locator("#variants button").first.click()
     assert page.locator("#post").is_visible() == bool(post)
     if post:
         if post.get("angles"):

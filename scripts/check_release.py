@@ -5,11 +5,13 @@ import base64
 import hashlib
 import json
 import sys
+import zipfile
 from collections import Counter
 
 from check_fit import check_fit
 from check_shape import check_shape
-from package import DIST, EXT, ROOT, SKILL, VERSION
+from package import DIST, EXT, ROOT, SKILL, VERSION, package
+from release import files
 
 sys.path.insert(0, str(ROOT))
 RESULT = ROOT / "results/v6"
@@ -34,6 +36,16 @@ def check_hashes():
         "codex/SKILL.md",
         "dist/" + EXT.name,
         "dist/" + SKILL.name,
+        "dist/astra_modeler-0.8.0.zip",
+        "dist/astra-modeler-codex-0.8.0.zip",
+        "docs/v81/release-ja.md",
+        "docs/v81/start.html",
+        "docs/v81/results-ja.md",
+        "docs/v81/testing-ja.md",
+        "results/v81/validation.json",
+        "tests/fit/distribution.py",
+        "tests/fit/documentation.py",
+        "examples/inputs/character/courier.json",
         "results/v6/Lyra-Studio.blend",
         "results/v7/validation.json",
         "astra_modeler/FIT-ja.md",
@@ -58,13 +70,54 @@ def check_hashes():
         "dist/Astra-0.7.0-Locks-ja.html",
         "dist/Astra-0.7.0-Flow-ja.html",
         "dist/Astra-0.7.0-Finish-ja.html",
-        "dist/Astra-" + VERSION + "-Shape-ja.html",
-        "dist/Astra-" + VERSION + "-Hair-ja.html",
-        "dist/Astra-" + VERSION + "-Examples-ja.html",
-        "dist/Astra-" + VERSION + "-Review-ja.html",
-        "dist/Astra-" + VERSION + "-Finish-ja.html",
+        "dist/Astra-0.8.0-Shape-ja.html",
+        "dist/Astra-0.8.0-Hair-ja.html",
+        "dist/Astra-0.8.0-Examples-ja.html",
+        "dist/Astra-0.8.0-Review-ja.html",
+        "dist/Astra-0.8.0-Finish-ja.html",
     } <= seen
     print("File hashes", len(index))
+
+
+def check_current_assets():
+    """Link the release files to the exact bytes checked during acceptance testing."""
+    record = json.loads((ROOT / "results/v81/validation.json").read_text(encoding="utf-8"))
+    assert record["version"] == VERSION
+    actual = {name: hashlib.sha256(data).hexdigest() for name, data in files().items()}
+    assert record["assets_sha256"] == actual, "Release assets changed since validation"
+    for target in (EXT, SKILL):
+        with zipfile.ZipFile(target) as archive:
+            assert len(archive.namelist()) == record["zip_members"][target.name]
+    assert record["standard_blender_build"]["identical_member_names_and_content"]
+    assert record["source_executions"] == sum(record["source_tests"].values())
+    runs = record["application"]["blender"]
+    expected = {"4.3.2", "4.5.10", "5.0.1", "5.2.0"}
+    assert set(runs) == expected, "Missing Blender acceptance test results"
+    tests = record["source_tests"]
+    repeats = tests["fit-vision-cv4"] + tests["shape-kernels-cv4"]
+    assert repeats == tests["fit-vision-cv"] + tests["shape-kernels-cv"]
+    assert record["distinct_source_tests"] == record["source_executions"] - repeats
+    assert record["package_tests"] == {"distribution": 6, "documentation": 10}
+    for category in ("end_to_end", "package_integration"):
+        assert set(record[category].values()) == {"pass"}, category
+    localization = record["japanese_interface"]
+    assert set(localization["panels"]) == expected
+    from astra_modeler.i18n import strings
+
+    assert localization["strings"] == len(strings)
+    for build, run in runs.items():
+        panels = set(localization["panels"][build])
+        assert panels == ({"first", "fit", "studio", "surface"} if build == "4.5.10" else {"first", "fit"})
+        for key in (
+            "installation_and_migration",
+            "recheck",
+            "tracking",
+            "contour_fit",
+            "blender_event_loop",
+            "japanese_interface",
+        ):
+            assert run[key] == "pass", (build, key)
+    print("Verified tested release files", VERSION, len(actual))
 
 
 def trials():
@@ -130,7 +183,7 @@ def model():
     audit = read("audit.json")
     motion = read("motion.json")
     assert static["file"] == audit["file"] == digest(RESULT / "Lyra-Studio.blend")
-    recipe = json.loads((ROOT / "astra_modeler/demo/studio/lyra.json").read_text(encoding="utf-8"))[
+    recipe = json.loads((ROOT / "examples/inputs/studio/lyra.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     assert static["recipe"] == motion["recipe"] == audit["recipe"] == fingerprint(recipe)
@@ -241,6 +294,9 @@ def main():
         entry = validation["packages"][name]
         assert entry["sha256"] == hashlib.sha256((DIST / name).read_bytes()).hexdigest()
         assert entry["studio"] == entry["surface"] == "pass"
+    for archive in (EXT, SKILL):
+        package(archive, validate=True)
+    check_current_assets()
     check_fit()
     check_shape()
     model()

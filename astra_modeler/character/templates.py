@@ -16,7 +16,7 @@ from .pose import views as eye_views
 from .profiles import filters
 
 
-def recipe(name="Lyra", part="figure", style="courier", quality="studio", origin=(0, 0, 0), scale=1):
+def recipe(name="Character", part="figure", style="courier", quality="studio", origin=(0, 0, 0), scale=1):
     collection_name(name)
     row = dict(name=name, part=part, style=style, quality=quality, origin=list(origin), scale=scale)
     if part not in COMPONENTS:
@@ -27,7 +27,7 @@ def recipe(name="Lyra", part="figure", style="courier", quality="studio", origin
             eyes=1.0, spacing=1.0, jaw=1.0, openness=1.0, gaze=[0.0, 0.0], brow=0.0, smile=0.72
         )
     if "hair" in fields:
-        row["hair"] = dict(style="long", wave=1.0, part=0.0, bangs=1.0, sweep=0.0, tuft=True, stars=True)
+        row["hair"] = dict(style="long", wave=1.0, part=0.0, bangs=1.0, sweep=0.0, tuft=False, stars=False)
     if part == "lock":
         row["lock"] = dict(
             path=[

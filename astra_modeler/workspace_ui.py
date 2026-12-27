@@ -26,6 +26,7 @@ from bpy.types import Operator, Panel, PropertyGroup
 from . import library, sheet_ui
 from .diagnostics import diagnose, evaluate
 from .forms import curve_recipe
+from .i18n import CTX, CURVE
 from .landmarks import write_landmarks
 from .motion import Changes, execute
 from .observe import dump, fresh
@@ -34,7 +35,7 @@ from .registration import align
 from .requests import analyze, retry
 from .review import inspect, view_label
 from .spec import Index, Project, identifier, read
-from .ui import blend_path, choices, new_folder, show
+from .ui import blend_path, choices, new_folder, path_field, show
 from .variants import choose, preview
 
 
@@ -50,12 +51,13 @@ class ASTRA_PG_Row(PropertyGroup):
 
 
 class ASTRA_PG_Workspace(PropertyGroup):
-    project: blend_path(name="Project JSON", subtype="FILE_PATH")
-    part: StringProperty(name="Part ID", default="accessory")
-    label: StringProperty(name="Description")
-    isolate: BoolProperty(name="Ask for a separate part")
-    priority: IntProperty(name="Priority", default=3, min=1, max=5)
+    project: blend_path(translation_context=CTX, name="Project JSON", subtype="FILE_PATH")
+    part: StringProperty(translation_context=CTX, name="Part ID", default="accessory")
+    label: StringProperty(translation_context=CTX, name="Description")
+    isolate: BoolProperty(translation_context=CTX, name="Ask for a separate part")
+    priority: IntProperty(translation_context=CTX, name="Priority", default=3, min=1, max=5)
     direction: EnumProperty(
+        translation_context=CTX,
         name="Request",
         items=[
             ("auto", "Find missing view", "Prioritize views by visible surface area"),
@@ -65,33 +67,35 @@ class ASTRA_PG_Workspace(PropertyGroup):
             ("construction", "Inside", "Ask how the detached part is constructed"),
         ],
     )
-    azimuth: FloatProperty(name="Yaw (degrees)", min=-180, max=180, default=180)
-    pitch: FloatProperty(name="Pitch (degrees)", min=-90, max=90)
-    why: StringProperty(name="What to clarify")
-    focus: BoolProperty(name="Inspect selected meshes")
-    pixels: IntProperty(name="Sheet size", default=256, min=96, max=768)
-    proposals: IntProperty(name="Max requests", default=4, min=0, max=12)
+    azimuth: FloatProperty(translation_context=CTX, name="Yaw (degrees)", min=-180, max=180, default=180)
+    pitch: FloatProperty(translation_context=CTX, name="Pitch (degrees)", min=-90, max=90)
+    why: StringProperty(translation_context=CTX, name="What to clarify")
+    focus: BoolProperty(translation_context=CTX, name="Inspect selected meshes")
+    pixels: IntProperty(translation_context=CTX, name="Sheet size", default=256, min=96, max=768)
+    proposals: IntProperty(translation_context=CTX, name="Max requests", default=4, min=0, max=12)
     depth_from: StringProperty(
+        translation_context=CTX,
         name="Depth from ID",
         maxlen=63,
         description="Optional original or approved image ID. Prefer a perpendicular view to clarify depth",
     )
-    recipe: blend_path(name="Recipe JSON", subtype="FILE_PATH")
-    variants: blend_path(name="Preview folder", subtype="DIR_PATH")
-    choice: StringProperty(name="Choice ID")
-    require_pass: BoolProperty(name="Require all checks to pass")
+    recipe: blend_path(translation_context=CTX, name="Recipe JSON", subtype="FILE_PATH")
+    variants: blend_path(translation_context=CTX, name="Preview folder", subtype="DIR_PATH")
+    choice: StringProperty(translation_context=CTX, name="Choice ID")
+    require_pass: BoolProperty(translation_context=CTX, name="Require all checks to pass")
     sheets: CollectionProperty(type=ASTRA_PG_Row)
     items: CollectionProperty(type=ASTRA_PG_Row)
     candidates: CollectionProperty(type=ASTRA_PG_Row)
-    latest: blend_path(name="Latest output", subtype="DIR_PATH")
+    latest: blend_path(translation_context=CTX, name="Latest output", subtype="DIR_PATH")
     summary: StringProperty()
-    queue: blend_path(name="Requests JSON", subtype="FILE_PATH")
-    request: StringProperty(name="Request ID")
-    reply: blend_path(name="Image", subtype="FILE_PATH")
-    ref: StringProperty(name="Image ID", default="front")
-    parent: StringProperty(name="Sheet ID")
-    use_crop: BoolProperty(name="Use a region of the image")
+    queue: blend_path(translation_context=CTX, name="Requests JSON", subtype="FILE_PATH")
+    request: StringProperty(translation_context=CTX, name="Request ID")
+    reply: blend_path(translation_context=CTX, name="Image", subtype="FILE_PATH")
+    ref: StringProperty(translation_context=CTX, name="Image ID", default="front")
+    parent: StringProperty(translation_context=CTX, name="Sheet ID")
+    use_crop: BoolProperty(translation_context=CTX, name="Use a region of the image")
     crop: IntVectorProperty(
+        translation_context=CTX,
         name="X Y W H",
         size=4,
         min=0,
@@ -104,23 +108,39 @@ class ASTRA_PG_Workspace(PropertyGroup):
     region_path: StringProperty()
     region_sha: StringProperty()
     meta: blend_path(
-        name="Metadata JSON", subtype="FILE_PATH", description="Optional crop, markers and scope"
+        translation_context=CTX,
+        name="Metadata JSON",
+        subtype="FILE_PATH",
+        description="Optional crop, markers and scope",
     )
     view: EnumProperty(
+        translation_context=CTX,
         name="View",
         items=choices(("requested", "front", "right", "back", "left", "top", "bottom", "iso", "rear")),
     )
-    notes: StringProperty(name="Review note")
-    confirm: BoolProperty(name="I verified the view and crop")
-    measure: BoolProperty(name="Also allow alignment", description="Leave off for structural guidance only")
-    kind: EnumProperty(name="From curve", items=choices(("sweep", "strand", "seam")))
-    name: StringProperty(name="New mesh", default="Astra strand")
-    radius: FloatProperty(name="Radius", default=0.04, min=0.000001, precision=5, subtype="DISTANCE")
-    delta: FloatVectorProperty(name="Move", default=(0.0, 0.0, 0.05), subtype="TRANSLATION", precision=4)
-    mode: EnumProperty(
-        name="Followers", items=choices(("surface", "rigid", "translate", "field", "mirror"))
+    notes: StringProperty(translation_context=CTX, name="Review note")
+    confirm: BoolProperty(translation_context=CTX, name="I verified the view and crop")
+    measure: BoolProperty(
+        translation_context=CTX,
+        name="Also allow alignment",
+        description="Leave off for structural guidance only",
     )
-    linked: BoolProperty(name="Use project links", default=True)
+    kind: EnumProperty(
+        translation_context=CURVE, name="From curve", items=choices(("sweep", "strand", "seam"))
+    )
+    name: StringProperty(translation_context=CTX, name="New mesh", default="Astra strand")
+    radius: FloatProperty(
+        translation_context=CTX, name="Radius", default=0.04, min=0.000001, precision=5, subtype="DISTANCE"
+    )
+    delta: FloatVectorProperty(
+        translation_context=CTX, name="Move", default=(0.0, 0.0, 0.05), subtype="TRANSLATION", precision=4
+    )
+    mode: EnumProperty(
+        translation_context=CTX,
+        name="Followers",
+        items=choices(("surface", "rigid", "translate", "field", "mirror")),
+    )
+    linked: BoolProperty(translation_context=CTX, name="Use project links", default=True)
 
 
 def local(path):
@@ -308,6 +328,7 @@ def _inspection(context, s, action, out):
 
 class ASTRA_OT_inspect(Operator):
     bl_idname = "astra.inspect"
+    bl_translation_context = CTX
     bl_label = "Inspect or preview"
     bl_description = "Write a local report. Preview restores the scene after each candidate"
     action: StringProperty(default="review")
@@ -336,6 +357,7 @@ class ASTRA_OT_inspect(Operator):
 
 class ASTRA_OT_library(Operator):
     bl_idname = "astra.library"
+    bl_translation_context = CTX
     bl_label = "Reference library"
     bl_description = "Create a new project snapshot. Images are copied locally, never uploaded"
     action: StringProperty(default="init")
@@ -444,6 +466,7 @@ def quick_step(context, s):
 
 class ASTRA_OT_model(Operator):
     bl_idname = "astra.model"
+    bl_translation_context = CTX
     bl_label = "Edit Astra model"
     bl_description = "Modify local editable meshes together. Use Undo to restore them"
     bl_options = {"UNDO"}
@@ -512,6 +535,7 @@ def show_references(s):
 
 class ASTRA_OT_result(Operator):
     bl_idname = "astra.result"
+    bl_translation_context = CTX
     bl_label = "Use result"
     bl_description = "Show a sheet, select reported meshes, or copy a prompt for the agent"
     action: StringProperty(default="open")
@@ -521,23 +545,6 @@ class ASTRA_OT_result(Operator):
     def execute(self, context):
         s = context.scene.astra_workspace
         try:
-            if self.action in {"demo", "demo_options"}:
-                demo = Path(__file__).resolve().parent / "demo"
-                file = "start.json" if self.action == "demo" else "variants.json"
-                if not (demo / file).is_file():
-                    raise ValueError("Bundled sample missing. Reinstall Astra Modeler.")
-                s.project = str(demo / "project.json")
-                sheet_ui.reset(s)
-                s.recipe = str(demo / file)
-                s.sheets.clear()
-                s.refs.clear()
-                s.items.clear()
-                s.candidates.clear()
-                s.variants = s.choice = s.queue = s.request = ""
-                s.depth_from = ""
-                s.summary = "Use Apply recipe" if self.action == "demo" else "Use Preview variants"
-                self.report({"INFO"}, s.summary)
-                return {"FINISHED"}
             if self.action == "references":
                 show_references(s)
                 return {"FINISHED"}
@@ -606,7 +613,7 @@ class ASTRA_OT_result(Operator):
 
 
 def button(layout, op, action, label, icon="NONE"):
-    obj = layout.operator("astra." + op, text=label, icon=icon)
+    obj = layout.operator("astra." + op, text_ctxt=CTX, text=label, icon=icon)
     obj.action = action
     return obj
 
@@ -618,6 +625,7 @@ def entry(layout, action, group, i, label, icon):
 
 
 class WorkspacePanel:
+    bl_translation_context = CTX
     bl_label = "Astra Studio"
     bl_category = "Astra"
     bl_region_type = "UI"
@@ -627,12 +635,12 @@ class WorkspacePanel:
         s = context.scene.astra_workspace
         lay = self.layout
         if context.area.type == "IMAGE_EDITOR":
-            lay.operator("astra.show", text="Return to 3D", icon="VIEW3D").kind = "3d"
+            lay.operator("astra.show", text_ctxt=CTX, text="Return to 3D", icon="VIEW3D").kind = "3d"
         if context.mode != "OBJECT":
-            lay.label(text="Switch to Object Mode", icon="INFO")
+            lay.label(text_ctxt=CTX, text="Switch to Object Mode", icon="INFO")
             return
-        lay.prop(s, "project")
-        lay.prop(context.scene.astra, "folder")
+        path_field(lay, s, "project")
+        path_field(lay, context.scene.astra, "folder")
         box = lay.box()
         box.prop(s, "focus")
         box.prop(s, "pixels")
@@ -641,20 +649,21 @@ class WorkspacePanel:
         button(line, "inspect", "audit", "Checks", "VIEWZOOM")
         button(box, "inspect", "align", "Reference overlay", "IMAGE_REFERENCE")
         if s.summary:
-            lay.label(text=s.summary, icon="INFO")
+            lay.label(translate=False, text=s.summary, icon="INFO")
         if s.latest:
-            lay.prop(s, "latest")
+            path_field(lay, s, "latest")
         for i, q in enumerate(s.sheets):
             line = lay.row(align=True)
             if q.path:
                 entry(line, "open", "sheets", i, q.title, "IMAGE_DATA")
             else:
-                line.label(text=q.title)
+                line.label(text_ctxt=CTX, text=q.title)
             if q.names:
                 entry(line, "select", "sheets", i, "", "RESTRICT_SELECT_OFF")
 
 
 class RequestPanel:
+    bl_translation_context = CTX
     bl_label = "Reference requests"
     bl_category = "Astra"
     bl_region_type = "UI"
@@ -665,7 +674,7 @@ class RequestPanel:
         s = context.scene.astra_workspace
         lay = self.layout
         b = lay.box()
-        b.label(text="Describe selected meshes", icon="MESH_DATA")
+        b.label(text_ctxt=CTX, text="Describe selected meshes", icon="MESH_DATA")
         b.prop(s, "part")
         b.prop(s, "label")
         b.prop(s, "direction")
@@ -688,8 +697,8 @@ class RequestPanel:
         button(line, "result", "queue", "", "FILE_REFRESH")
         for i, q in enumerate(s.items):
             box = b.box()
-            box.label(text=q.title)
-            box.label(text=q.subtitle)
+            box.label(text_ctxt=CTX, text=q.title)
+            box.label(translate=False, text=q.subtitle)
             line = box.row(align=True)
             entry(line, "copy", "items", i, "Use prompt", "COPYDOWN")
             if q.path:
@@ -697,38 +706,38 @@ class RequestPanel:
             entry(box, "pack", "items", i, "Pack ZIP with originals", "PACKAGE")
         b = lay.box()
         line = b.row(align=True)
-        line.label(text="Registered images", icon="FILE_IMAGE")
+        line.label(text_ctxt=CTX, text="Registered images", icon="FILE_IMAGE")
         button(line, "result", "references", "", "FILE_REFRESH")
         for i, r in enumerate(s.refs):
             line = b.row(align=True)
             entry(line, "review", "refs", i, r.title, "CHECKMARK" if s.ref == r.key else "NONE")
             entry(line, "open", "refs", i, "", "IMAGE_DATA")
-            b.label(text=r.subtitle)
+            b.label(translate=False, text=r.subtitle)
         b = lay.box()
-        b.label(text="Import local files", icon="FILE_IMAGE")
-        b.prop(s, "reply")
+        b.label(text_ctxt=CTX, text="Import local files", icon="FILE_IMAGE")
+        path_field(b, s, "reply")
         line = b.row(align=True)
         button(line, "regions", "open", "View sheet", "IMAGE_DATA")
         if s.region_path and s.region_path == s.reply and context.area.type == "IMAGE_EDITOR":
-            line.operator("astra.drag_region", text="Drag region", icon="SELECT_SET")
+            line.operator("astra.drag_region", text_ctxt=CTX, text="Drag region", icon="SELECT_SET")
             if s.regions:
-                b.label(text="Suggested regions / verify view")
+                b.label(text_ctxt=CTX, text="Suggested regions / verify view")
                 for base in range(0, len(s.regions), 6):
                     line = b.row(align=True)
                     for i in range(base, min(base + 6, len(s.regions))):
                         op = button(line, "regions", "suggest", str(i + 1), "NONE")
                         op.index = i
         b.prop(s, "ref")
-        b.prop(s, "meta")
+        path_field(b, s, "meta")
         b.prop(s, "view")
         b.prop(s, "use_crop")
         if s.use_crop:
             line = b.row(align=True)
-            line.prop(s, "crop", index=0, text="X")
-            line.prop(s, "crop", index=1, text="Y")
+            line.prop(s, "crop", index=0, text_ctxt=CTX, text="X")
+            line.prop(s, "crop", index=1, text_ctxt=CTX, text="Y")
             line = b.row(align=True)
-            line.prop(s, "crop", index=2, text="W")
-            line.prop(s, "crop", index=3, text="H")
+            line.prop(s, "crop", index=2, text_ctxt=CTX, text="W")
+            line.prop(s, "crop", index=3, text_ctxt=CTX, text="H")
         line = b.row(align=True)
         button(line, "library", "init", "Start project")
         button(line, "library", "add", "Add original")
@@ -737,7 +746,7 @@ class RequestPanel:
         b.prop(s, "parent")
         button(b, "library", "panel", "Add panel from sheet", "IMAGE_DATA")
         b = lay.box()
-        b.label(text="Review by image ID", icon="VIEWZOOM")
+        b.label(text_ctxt=CTX, text="Review by image ID", icon="VIEWZOOM")
         b.prop(s, "ref")
         b.prop(s, "notes")
         b.prop(s, "confirm")
@@ -749,6 +758,7 @@ class RequestPanel:
 
 
 class ModelPanel:
+    bl_translation_context = CTX
     bl_label = "Shapes, links and candidates"
     bl_category = "Astra"
     bl_region_type = "UI"
@@ -758,11 +768,6 @@ class ModelPanel:
     def draw(self, context):
         s = context.scene.astra_workspace
         lay = self.layout
-        b = lay.box()
-        b.label(text="North Star sample", icon="SOLO_ON")
-        line = b.row(align=True)
-        button(line, "result", "demo", "Load recipe")
-        button(line, "result", "demo_options", "Load variants")
         lay.prop(s, "require_pass")
         b = lay.box()
         b.prop(s, "kind")
@@ -770,27 +775,27 @@ class ModelPanel:
         b.prop(s, "radius")
         button(b, "model", "curve", "Build from active curve", "CURVE_DATA")
         b = lay.box()
-        b.label(text="Active mesh drives selection")
+        b.label(text_ctxt=CTX, text="Active mesh drives selection")
         b.prop(s, "linked")
         b.prop(s, "mode")
         b.prop(s, "delta")
         button(b, "model", "move", "Move linked meshes", "ORIENTATION_GLOBAL")
         b = lay.box()
-        b.prop(s, "recipe")
+        path_field(b, s, "recipe")
         line = b.row(align=True)
         button(line, "model", "recipe", "Apply recipe")
         button(line, "inspect", "variants", "Preview variants")
-        b.prop(s, "variants")
+        path_field(b, s, "variants")
         for i, q in enumerate(s.candidates):
             line = b.row(align=True)
             entry(line, "pick", "candidates", i, q.title, "CHECKMARK" if q.key == s.choice else "NONE")
             entry(line, "open", "candidates", i, "", "IMAGE_DATA")
-            b.label(text=q.subtitle)
+            b.label(translate=False, text=q.subtitle)
             if q.detail:
                 if q.names:
                     entry(b, "select", "candidates", i, q.detail, "RESTRICT_SELECT_OFF")
                 else:
-                    b.label(text=q.detail)
+                    b.label(translate=False, text=q.detail)
         b.prop(s, "choice")
         button(b, "model", "choose", "Apply verified choice", "CHECKMARK")
 

@@ -430,9 +430,9 @@ def pack(project, output, queue, request):
             "brief.json describes the request. Original image paths are relative to this folder.\n"
             "Use camera.png only for direction if present. The original drawings take priority.\n"
             "Return the image with the request ID. Do not modify the originals.\n\n"
-            "追加設定画の依頼です。brief.json の ID と視点、原画、prompt.txt を確認してください。\n"
-            "camera.png があれば向きの参考だけにします。生成画像は依頼 ID を添えて返してください。\n"
-            "取り込みは依頼元の requests.json とプロジェクトを使います。\n",
+            "この資料は追加の設定画を依頼するためのものです。作画を担当する方は、brief.json の依頼 ID と視点、原画、prompt.txt の内容を確認します。\n"
+            "camera.png は角度の見本です。色や形の基準には原画を使います。担当者は作成した画像に依頼 ID を添えて返します。\n"
+            "依頼者は元の requests.json とプロジェクトを使って返答を登録します。\n",
         )
     return dict(
         archive=str(Path(output) / name),

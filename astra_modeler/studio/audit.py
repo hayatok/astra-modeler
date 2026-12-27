@@ -15,35 +15,35 @@ from . import optics
 GROUPS = {
     "face": (
         "顔を上から見たとき",
-        "左右の頬のへこみ、口角から輪郭までの余白、奥の目と横髪を確認。髪なしの同角度と照合してから原因を絞る。",
+        "制作者は左右の頬のへこみ、口角と輪郭の間隔、奥の目と横髪の重なりを確認します。髪を外した同じ角度の画像が、原因の切り分けに役立ちます。",
     ),
     "turn": (
         "横顔と後頭部",
-        "隣り合う角度を順に見る。鼻と口の重なり、毛束の浮き、後頭部と襟足の形を確認。",
+        "隣り合う角度の画像を順に見ると、鼻と口の重なり、毛束の浮き、後頭部と襟足の形の変化を追えます。",
     ),
     "details": (
         "細部と接続",
-        "まつ毛・光の二重化、飾りの留め具、袖と手首、指の重なり、脚と靴の接続を確認。",
+        "制作者は、まつげや光の二重写り、飾りの留め具、袖口と手首、指の重なり、脚と靴の接続を確認します。",
     ),
     "blink": (
         "閉眼の途中",
-        "25%、50%、75%、100%でハイライトのはみ出し、まつ毛の分裂、左右の閉じ方を確認。",
+        "Astra が目を25%、50%、75%、100%の順に閉じます。制作者はハイライトのはみ出し、まつげの分裂、左右の閉じ方を確認できます。",
     ),
-    "views": ("基準の視点", "選んだ案と正面、斜め、全体の印象を照合。"),
-    "expressions": ("表情", "口角や眉の向き、左右の視線、まぶたの閉じ方を確認。"),
-    "frames": ("動作", "指と袖の接続、髪や腕のめり込み、表情の変化を確認。"),
+    "views": ("基準の視点", "制作者は選んだ案と保存したファイルを、正面、斜め、全身で見比べます。"),
+    "expressions": ("表情", "制作者は口角や眉の向き、左右の視線、まぶたの閉じ方を確認します。"),
+    "frames": ("動作", "制作者は指と袖の接続、髪や腕のめり込み、表情の変化を確認します。"),
 }
 PITCHES = {35: (-60, -45, 0, 45, 60), 45: (-60, -45, -30, 0, 30, 45, 60)}
 DETAILS = {
-    "eye-L": ("Face.L.Eye.", "目元 L", 0, 0),
-    "eye-R": ("Face.R.Eye.", "目元 R", 0, 0),
+    "eye-L": ("Face.L.Eye.", "左目", 0, 0),
+    "eye-R": ("Face.R.Eye.", "右目", 0, 0),
     "mouth": ("Face.Mouth", "口元", 20, -8),
     "star": ("Hair.Star", "髪飾り", 24, 15),
     "collar": ("Shirt.Collar", "襟", 18, 18),
     "ribbon": ("Ribbon.", "リボン", 0, 0),
     "belt": ("Belt.", "ベルト", -16, 2),
-    "hand-L": ("Hand.L.", "手 L", 22, 0),
-    "hand-R": ("Hand.R.", "手 R", 22, 0),
+    "hand-L": ("Hand.L.", "左手", 22, 0),
+    "hand-R": ("Hand.R.", "右手", 22, 0),
     "boots": ("Boot.", "足元", 34, 8),
 }
 
@@ -87,7 +87,7 @@ def angles(group, row):
         directions.extend((y, -25, False) for y in (-45, 0, 45))
         span *= 1.14
     for yaw, pitch, bare in directions:
-        title = f"横 {yaw:+}°　縦 {pitch:+}°" + ("　髪なし" if bare else "")
+        title = f"水平 {yaw:+}°　仰角 {pitch:+}°" + ("　髪なし" if bare else "")
         basis = mat @ rotation([0, 0, yaw]) @ rotation([-pitch, 0, 0])
         yield title, (center, span, basis), bare, yaw, pitch
 
@@ -148,7 +148,7 @@ def describe(shot):
     lines = []
     for side, r in shot.get("iris", {}).items():
         if r["status"] == "too_small":
-            lines.append(side + " 基準不足")
+            lines.append(side + " 測定に必要な画素数が不足しています")
         else:
             label = f"{side} {r['ratio']:.0%}"
             if r["status"] == "review" and r["occluder"]:
@@ -171,14 +171,14 @@ a{display:block;text-decoration:none;text-align:center;background:white;border-r
 img{display:block;width:100%;margin-bottom:6px}small{color:#53626d}
 </style></head><body><h1>Astra　保存後の確認</h1>""",
         f"<p>{status}　／　{report['meshes']} メッシュ</p>",
-        "<small>画像を選ぶと拡大できます。L / R は補正前の虹彩のうち、髪に隠れず見える割合です。50%未満では主な毛束の名前を示します。好みと外観は別途確認してください。</small>",
+        "<p>画像を選ぶと拡大図が開きます。L はキャラクターの左目、R は右目です。割合は、顔だけで見える虹彩のうち、髪を加えても見える部分を示します。可視率が50%未満の場合、Astra は主に目を隠す部品の名前を示します。</p>",
     ]
     notes = [
         "# 保存後のレビュー",
         "",
         status,
         "",
-        "決定した案と同じ画角で比較する。症状を画像名と座標で記録し、原因の推測、直す対象、維持する点、再検査の角度を分けて残す。",
+        "制作者は、保存した形と選んだ候補を同じ画角で比較し、画像名、座標、見えた違いを記録します。原因の推測、修正する箇所、残す形、再確認する角度は分けて記録できます。",
         "",
     ]
     sections = {

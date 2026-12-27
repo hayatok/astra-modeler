@@ -62,7 +62,7 @@ def prepare():
             obj.hide_set(True)
     src = Path(__file__).resolve().parents[2] / "examples/fit/lyra-eye-contours.json"
     shutil.copyfile(src, root / "guide.json")
-    shutil.copytree(service.DEMO / "character", root / "character")
+    shutil.copytree(src.parents[1] / "inputs/character", root / "character")
     row = read(root / "character" / "courier.json")["character"][0]
     with Changes(C) as txn:
         construct(C, txn, [row])

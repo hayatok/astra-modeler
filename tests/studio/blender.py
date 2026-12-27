@@ -21,7 +21,7 @@ from astra_modeler.spec import Project, read
 from astra_modeler.studio import audit, design, optics, options, records, refs, session, ui, verify
 from astra_modeler.surface import briefs, stage
 
-DEMO = Path(astra_modeler.__file__).parent / "demo" / "character" / "project.json"
+DEMO = ROOT / "examples/inputs/character/project.json"
 C = bpy.context
 
 
@@ -142,7 +142,19 @@ class Native(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.out = Path(tmp.name) / "comparison"
 
-    def test_build_studio_sample(self):
+    def test_missing_recipe_cannot_build_a_character(self):
+        scene = C.scene
+        frozen = set(bpy.data.objects)
+        scene.astra_character.name = "NoInput"
+        for path in ("", "   ", str(self.out / "missing.json"), str(self.out.parent)):
+            scene.astra_studio.best = path
+            with self.assertRaises(RuntimeError):
+                bpy.ops.astra.studio(action="import_best")
+            self.assertEqual(frozen, set(bpy.data.objects))
+            self.assertIsNone(bpy.data.collections.get("Astra.NoInput"))
+
+    def test_build_from_selected_external_recipe(self):
+        C.scene.astra_studio.best = str(ROOT / "examples/inputs/studio/lyra.json")
         C.scene.astra_character.name = "NewLyra"
         self.assertEqual(bpy.ops.astra.studio(action="import_best"), {"FINISHED"})
         row = session.source(C, "NewLyra")
@@ -173,16 +185,16 @@ class Native(unittest.TestCase):
         self.assertEqual(C.scene, original)
         self.assertEqual(stage._ids(), initial)
         study = records.Study(self.out)
-        self.assertEqual(session.source(C, "Lyra"), row)
+        self.assertEqual(session.source(C, "Character"), row)
         self.assertTrue(study.items["plus"]["passed"])
         self.assertEqual(len(study.checks["plus"]["visibility"]), 18)
         self.assertIn("low_l", study.checks["plus"]["contours"])
         self.assertIn("Hair.", (self.out / "next.md").read_text(encoding="utf-8"))
         C.scene.astra_studio.folder = str(self.out)
         self.assertEqual(bpy.ops.astra.studio(action="apply"), {"FINISHED"})
-        self.assertEqual(session.source(C, "Lyra"), study.rows["plus"])
+        self.assertEqual(session.source(C, "Character"), study.rows["plus"])
         with self.assertRaises(ValueError):
-            ui.apply(C, study, "plus", "Lyra")
+            ui.apply(C, study, "plus", "Character")
         (self.out / "base" / "front.png").write_bytes(b"broken")
         with self.assertRaises(ValueError):
             records.Study(self.out)
@@ -210,7 +222,7 @@ class Native(unittest.TestCase):
         self.assertEqual(
             ui.controls_plan(controls, row)["candidates"][0]["patch"], {"face": {"lash": 0.855}}
         )
-        scene, _ = stage.make(C, "Lyra", samples=1)
+        scene, _ = stage.make(C, "Character", samples=1)
         head = scene.objects["Stage.Face.Head"]
         self.assertIn("Astra.contact", head.data.attributes)
         self.assertGreater(max(v.value for v in head.data.attributes["Astra.contact"].data), 0.2)
@@ -219,13 +231,13 @@ class Native(unittest.TestCase):
         bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
         from astra_modeler.studio.verify import locate
 
-        stage_scene, original = locate(C, "Lyra", None)
+        stage_scene, original = locate(C, "Character", None)
         self.assertIsNotNone(stage_scene)
         self.assertEqual(C.scene, original)
-        self.assertEqual(session.source(C, "Lyra"), row)
-        bpy.data.objects["Lyra.Face.Head"].location.x += 0.05
+        self.assertEqual(session.source(C, "Character"), row)
+        bpy.data.objects["Character.Face.Head"].location.x += 0.05
         with self.assertRaises(ValueError):
-            session.source(C, "Lyra")
+            session.source(C, "Character")
 
     def test_small_paint_stays_connected(self):
         full = read(ROOT / "examples/studio/lyra.json")["character"][0]
@@ -252,9 +264,9 @@ class Native(unittest.TestCase):
     def test_final_audit(self):
         row = recipe(part="head", quality="draft")
         build(row)
-        _, info = session.read_character(C, "Lyra")
+        _, info = session.read_character(C, "Character")
         original = C.scene
-        scene, _ = stage.make(C, "Lyra", samples=1)
+        scene, _ = stage.make(C, "Character", samples=1)
         C.window.scene = scene
         C.view_layer.update()
         meshes, arm, failures = verify.check_meshes(scene, original, info)
@@ -301,10 +313,10 @@ class Native(unittest.TestCase):
     def test_blender_guards(self):
         row = recipe(part="face", quality="draft")
         build(row)
-        head = bpy.data.objects["Lyra.Face.Head"]
+        head = bpy.data.objects["Character.Face.Head"]
         head.data.vertices[1].co[2] += 0.008
         with self.assertRaises(ValueError):
-            session.source(C, "Lyra")
+            session.source(C, "Character")
         ids = stage._ids()
         with self.assertRaises(ValueError):
             session.create(
@@ -317,7 +329,7 @@ class Native(unittest.TestCase):
         row = recipe(part="head", quality="draft")
         row.update(rotate=[10, 15, 40], art=dict(far_eye=0.9, chin=0.7, shade=0.35, softness=0.8))
         build(row)
-        scene, info = stage.make(C, "Lyra", samples=1)
+        scene, info = stage.make(C, "Character", samples=1)
         self.assertGreater(info["correction"]["keys"], 2)
         head = scene.objects["Stage.Face.Head"]
         for shot, expected in [("left", [1, 0]), ("front", [0, 0]), ("right", [0, 1]), ("front", [0, 0])]:
@@ -326,7 +338,7 @@ class Native(unittest.TestCase):
             np.testing.assert_allclose(
                 [k.value for k in head.data.shape_keys.key_blocks[1:]], expected, atol=1.0e-3
             )
-        self.assertIsNone(bpy.data.objects["Lyra.Face.Head"].data.shape_keys)
+        self.assertIsNone(bpy.data.objects["Character.Face.Head"].data.shape_keys)
 
 
 if __name__ == "__main__":

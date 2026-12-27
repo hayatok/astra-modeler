@@ -2,7 +2,6 @@
 """Sidebar for read-only studies. Only Studio can apply an explicitly chosen recipe."""
 
 import json
-import textwrap
 import time
 
 import bpy
@@ -16,14 +15,15 @@ from bpy.props import (
 )
 from bpy.types import AddonPreferences, Operator, Panel, PropertyGroup
 
+from ..i18n import CTX, message, notice, tr
 from ..spec import Project, read
 from ..studio import options, session
 from ..surface.stage import STAMP
-from ..ui import blend_path, choices
+from ..ui import blend_path, choices, path_field
 from . import pick, scope, service
 from .decision import plan
 from .guide import Guide
-from .service import DEMO, PACKAGE, local, review
+from .service import PACKAGE, local, review
 
 
 def guide_changed(self, context):
@@ -56,48 +56,59 @@ def flow_changed(self, context):
 class ASTRA_Preferences(AddonPreferences):
     bl_idname = PACKAGE
     fit_python: StringProperty(
+        translation_context=CTX,
         name="OpenCV Python",
         subtype="FILE_PATH",
         description="Absolute path to a trusted local Python with numpy and opencv-python-headless",
     )
 
     def draw(self, context):
-        self.layout.label(text="Reference Fit • Optional OpenCV worker")
-        self.layout.prop(self, "fit_python")
-        self.layout.label(text="Use a trusted absolute executable path. Built-in needs no setup.")
+        self.layout.label(text_ctxt=CTX, text="Reference Fit • Optional OpenCV worker")
+        path_field(self.layout, self, "fit_python")
+        notice(self.layout, "Use a trusted absolute executable path. Built-in needs no setup.")
 
 
 class ASTRA_PG_Fit(PropertyGroup):
     refs: StringProperty(
-        name="Ref IDs", default="face", description="Space-separated reference IDs for guide authoring"
+        translation_context=CTX,
+        name="Ref IDs",
+        default="face",
+        description="Space-separated reference IDs for guide authoring",
     )
-    editor: StringProperty(name="Guide editor", subtype="DIR_PATH", options={"SKIP_SAVE"})
-    project: blend_path(name="Project", subtype="FILE_PATH")
-    guide: blend_path(name="Fit guide", subtype="FILE_PATH", update=guide_changed)
-    lock: blend_path(name="Alignment lock", subtype="FILE_PATH")
-    corrections: blend_path(name="Mask edits", subtype="FILE_PATH")
-    plan: blend_path(name="Test plan", subtype="FILE_PATH")
+    editor: StringProperty(
+        translation_context=CTX, name="Guide editor", subtype="DIR_PATH", options={"SKIP_SAVE"}
+    )
+    project: blend_path(translation_context=CTX, name="Project", subtype="FILE_PATH")
+    guide: blend_path(translation_context=CTX, name="Fit guide", subtype="FILE_PATH", update=guide_changed)
+    lock: blend_path(translation_context=CTX, name="Alignment lock", subtype="FILE_PATH")
+    corrections: blend_path(translation_context=CTX, name="Mask edits", subtype="FILE_PATH")
+    plan: blend_path(translation_context=CTX, name="Test plan", subtype="FILE_PATH")
     preserve: BoolProperty(
+        translation_context=CTX,
         name="Keep generated bone hierarchy",
         default=True,
         description="In full figures, hold changes to generated bone names or parents. Does not verify movement",
     )
     shape: BoolProperty(
+        translation_context=CTX,
         name="Fit contours in 3D",
         description="Project and refine paired eye shapes or selected fringe tips, widths and bends. Requires OpenCV. Each proposal is rebuilt and checked before manual review",
         update=shape_changed,
     )
     flow: BoolProperty(
+        translation_context=CTX,
         name="Track fringe contours",
         update=flow_changed,
         description="Use forward/backward optical flow to suggest horizontal and vertical tip changes. Hair suggestions only",
     )
     stability: BoolProperty(
+        translation_context=CTX,
         name="Check ±1 px",
         description="Require all shifts to pass for suggestions and plans in up to three required views",
     )
-    rounds: IntProperty(name="Max rounds", default=1, min=1, max=3)
+    rounds: IntProperty(translation_context=CTX, name="Max rounds", default=1, min=1, max=3)
     backend: EnumProperty(
+        translation_context=CTX,
         name="Backend",
         items=(
             ("builtin", "Built-in", "Use Blender only"),
@@ -105,19 +116,25 @@ class ASTRA_PG_Fit(PropertyGroup):
         ),
         options={"SKIP_SAVE"},
     )
-    previous: blend_path(name="Compare with", subtype="DIR_PATH")
-    pair: StringProperty(name="Comparison", subtype="DIR_PATH", options={"SKIP_SAVE"})
-    folder: StringProperty(name="Report", subtype="DIR_PATH", options={"SKIP_SAVE"})
+    previous: blend_path(translation_context=CTX, name="Compare with", subtype="DIR_PATH")
+    pair: StringProperty(
+        translation_context=CTX, name="Comparison", subtype="DIR_PATH", options={"SKIP_SAVE"}
+    )
+    folder: StringProperty(
+        translation_context=CTX, name="Report", subtype="DIR_PATH", options={"SKIP_SAVE"}
+    )
     report_id: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
-    status: StringProperty(name="Status", options={"SKIP_SAVE"})
+    status: StringProperty(translation_context=CTX, name="Status", options={"SKIP_SAVE"})
 
     available: StringProperty(options={"HIDDEN"})
     guide_key: StringProperty(options={"HIDDEN"})
     part_hint: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     has_plan: BoolProperty(options={"HIDDEN", "SKIP_SAVE"})
-    move: BoolVectorProperty(name="Movable locks", size=6, default=(True,) * 6)
+    move: BoolVectorProperty(translation_context=CTX, name="Movable locks", size=6, default=(True,) * 6)
     lock_note: StringProperty(options={"SKIP_SAVE"})
-    exported: StringProperty(name="New guide", subtype="FILE_PATH", options={"SKIP_SAVE"})
+    exported: StringProperty(
+        translation_context=CTX, name="New guide", subtype="FILE_PATH", options={"SKIP_SAVE"}
+    )
     marks: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     post_marks: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     columns: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
@@ -127,23 +144,29 @@ class ASTRA_PG_Fit(PropertyGroup):
     sent_id: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     sent_study: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     sent_study_id: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
-    detached: StringProperty(name="Earlier snapshot", subtype="DIR_PATH", options={"SKIP_SAVE"})
+    detached: StringProperty(
+        translation_context=CTX, name="Earlier snapshot", subtype="DIR_PATH", options={"SKIP_SAVE"}
+    )
     finish_base: blend_path(
+        translation_context=CTX,
         name="Earlier finish",
         subtype="DIR_PATH",
         description="Optional finished measurement or recheck folder with the same reference masks",
     )
     study: blend_path(
-        name="Proposal", subtype="DIR_PATH", description="Optional Fit study containing the chosen recipe"
+        translation_context=CTX,
+        name="Proposal",
+        subtype="DIR_PATH",
+        description="Optional Fit study containing the chosen recipe",
     )
     after_finish: BoolProperty(
+        translation_context=CTX,
         name="Recheck after creating stage",
         description="Measure the finished scene automatically using the same references and masks",
     )
-    post: StringProperty(name="Recheck", subtype="DIR_PATH", options={"SKIP_SAVE"})
+    post: StringProperty(translation_context=CTX, name="Recheck", subtype="DIR_PATH", options={"SKIP_SAVE"})
     post_key: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
     post_summary: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
-    examples: BoolProperty(name="Examples", options={"SKIP_SAVE"})
 
 
 def inputs(s):
@@ -225,6 +248,7 @@ def check_transfer(context, *, apply=False, study=None):
 
 class ASTRA_OT_Fit(Operator):
     bl_idname = "astra.fit"
+    bl_translation_context = CTX
     bl_label = "Astra Reference Fit"
     bl_description = (
         "Measure visible mesh regions or prepare a Studio comparison. Does not modify the model"
@@ -238,8 +262,6 @@ class ASTRA_OT_Fit(Operator):
                 "editor",
                 "folder",
                 "transfer",
-                "hair",
-                "eyes",
                 "post",
                 "baseline",
                 "detached",
@@ -271,12 +293,6 @@ class ASTRA_OT_Fit(Operator):
                 if source and source.astra_fit.project == s.project and source.astra_fit.guide == s.guide:
                     source.astra_fit.finish_base = s.post
                 s.status = "Earlier finish set • run again after editing"
-            elif self.action in ("hair", "eyes"):
-                s.project = str(DEMO / "character/project.json")
-                s.guide = str(DEMO / "fit" / (self.action + ".json"))
-                s.lock = s.corrections = s.plan = s.report_id = s.folder = s.study = s.finish_base = ""
-                s.part_hint = self.action
-                s.status = "Loaded Lyra reference settings"
             elif self.action == "transfer":
                 if scene.get(STAMP):
                     raise ValueError("Use the editable scene for Studio")
@@ -284,31 +300,23 @@ class ASTRA_OT_Fit(Operator):
             return {"FINISHED"}
         except Exception as exc:
             s.status = str(exc)
-            self.report({"ERROR"}, s.status)
+            self.report({"ERROR"}, message(s.status))
             return {"CANCELLED"}
-
-
-def wrap(ui, text):
-    for line in textwrap.wrap(
-        text,
-        width=max(24, int(bpy.context.region.width / (7.4 * bpy.context.preferences.system.ui_scale)) - 5),
-    ):
-        ui.label(text=line)
 
 
 def locks(ui, s, stage, fresh):
     box = ui.box()
     row = box.row(align=True)
-    row.label(text="Fringe locks", icon="CURVES_DATA")
-    row.operator("astra.fit_locks", text="Reload" if s.available else "Load").action = "load"
+    row.label(text_ctxt=CTX, text="Fringe locks", icon="CURVES_DATA")
+    row.operator("astra.fit_locks", text_ctxt=CTX, text="Reload" if s.available else "Load").action = "load"
     row = box.row(align=True)
-    row.operator("astra.fit_pick", text="Pick in 3D", icon="EYEDROPPER")
-    row.operator("astra.fit_locks", text="Use selected").action = "from_selection"
+    row.operator("astra.fit_pick", text_ctxt=CTX, text="Pick in 3D", icon="EYEDROPPER")
+    row.operator("astra.fit_locks", text_ctxt=CTX, text="Use selected").action = "from_selection"
     if s.available:
         chosen = pick.selection(s, validate=False)
         row = box.row(align=True)
         for action, label in (("all", "All"), ("none", "None"), ("clear", "Use guide")):
-            row.operator("astra.fit_locks", text=label).action = action
+            row.operator("astra.fit_locks", text_ctxt=CTX, text=label).action = action
         try:
             counts = json.loads(s.columns) if s.columns and fresh else {}
         except ValueError:
@@ -317,24 +325,32 @@ def locks(ui, s, stage, fresh):
             if k not in scope.FRINGE:
                 continue
             row = box.row(align=True)
-            row.prop(s, "move", index=scope.FRINGE.index(k), text=k)
-            op = row.operator("astra.fit_locks", text="Only")
+            row.prop(s, "move", index=scope.FRINGE.index(k), translate=False, text=k)
+            op = row.operator("astra.fit_locks", text_ctxt=CTX, text="Only")
             op.action, op.key = "only", k
             if k in counts:
-                for message in counts[k]:
-                    box.label(text="  " + message)
+                for detail in counts[k]:
+                    box.label(translate=False, text="  " + detail)
         if chosen:
-            box.label(text=f"{len(chosen)} movable • fixed masks", icon="CHECKMARK")
+            box.label(
+                translate=False,
+                text=tr("{count} movable • fixed masks").format(count=len(chosen)),
+                icon="CHECKMARK",
+            )
             if stage:
-                box.operator("astra.fit_locks", text="Edit these in source", icon="BACK").action = "source"
+                box.operator(
+                    "astra.fit_locks", text_ctxt=CTX, text="Edit these in source", icon="BACK"
+                ).action = "source"
             else:
-                box.operator("astra.fit_locks", text="Save as new guide", icon="EXPORT").action = "export"
+                box.operator(
+                    "astra.fit_locks", text_ctxt=CTX, text="Save as new guide", icon="EXPORT"
+                ).action = "export"
             if s.exported:
-                box.prop(s, "exported")
+                path_field(box, s, "exported")
         else:
-            box.label(text="Choose a movable lock", icon="ERROR")
+            box.label(text_ctxt=CTX, text="Choose a movable lock", icon="ERROR")
     if s.lock_note:
-        wrap(box, s.lock_note)
+        notice(box, s.lock_note)
 
 
 def issues(ui, s, marks):
@@ -344,15 +360,15 @@ def issues(ui, s, marks):
         rows = json.loads(marks)
     except ValueError:
         return
-    ui.label(text="Local gaps • visible surface")
+    ui.label(text_ctxt=CTX, text="Local gaps • visible surface")
     for name, kind, piece, gap in rows[:4]:
         row = ui.row(align=True)
-        row.label(text=f"{name}  {kind}  {gap:.1f} px")
+        row.label(translate=False, text=f"{name}  {tr(kind)}  {gap:.1f} px")
         row = ui.row(align=True)
-        row.label(text="  " + piece)
+        row.label(translate=False, text="  " + piece)
         key = piece.removeprefix("Hair.")
         if kind == "outside" and piece.startswith("Hair.") and key in s.available.split():
-            op = row.operator("astra.fit_locks", text="Only")
+            op = row.operator("astra.fit_locks", text_ctxt=CTX, text="Only")
             op.action, op.key = "only", key
 
 
@@ -360,20 +376,23 @@ def job_panel(ui, s):
     job = service.active()
     if job:
         box = ui.box()
-        box.label(text=job.scene_name + " • " + job.action, icon="TIME")
+        box.label(translate=False, text=job.scene_name + " • " + tr(job.action), icon="TIME")
         box.progress(
             factor=job.fraction, text=f"{job.fraction:.0%}    {time.monotonic() - job.started:.0f} s"
         )
-        wrap(box, job.label)
+        notice(box, job.label)
         if job.stopping is None:
-            box.operator("astra.fit", text="Cancel job", icon="CANCEL").action = "cancel"
+            box.operator("astra.fit", text_ctxt=CTX, text="Cancel job", icon="CANCEL").action = "cancel"
     if s.status:
-        wrap(ui, s.status)
+        notice(ui, s.status)
     if s.detached:
-        ui.operator("astra.fit", text="Open earlier snapshot", icon="FILE_FOLDER").action = "detached"
+        ui.operator(
+            "astra.fit", text_ctxt=CTX, text="Open earlier snapshot", icon="FILE_FOLDER"
+        ).action = "detached"
 
 
 class ASTRA_PT_Fit(Panel):
+    bl_translation_context = CTX
     bl_label = "Astra • Reference Fit"
     bl_category = "Astra"
     bl_space_type = "VIEW_3D"
@@ -390,37 +409,41 @@ class ASTRA_PT_Fit(Panel):
         fresh = not reason
         job_panel(ui, s)
         if stage:
-            ui.label(text=stage + " • finished stage")
+            ui.label(translate=False, text=tr("{stage} • finished stage").format(stage=stage))
         else:
             ui.prop(scene.astra_character, "name")
-        ui.prop(scene.astra, "folder")
+        path_field(ui, scene.astra, "folder")
         ui.prop(s, "backend")
         free = service.active() is None
         if s.backend == "opencv":
             addon = context.preferences.addons.get(PACKAGE)
             if addon and not addon.preferences.fit_python:
-                ui.prop(addon.preferences, "fit_python")
-                wrap(ui, "Choose a trusted Python with OpenCV in add-on preferences.")
+                path_field(ui, addon.preferences, "fit_python")
+                notice(ui, "Choose a trusted Python with OpenCV in add-on preferences.")
             row = ui.row()
             row.enabled = free
-            row.operator("astra.fit", text="Test OpenCV worker", icon="CHECKMARK").action = "probe"
+            row.operator(
+                "astra.fit", text_ctxt=CTX, text="Test OpenCV worker", icon="CHECKMARK"
+            ).action = "probe"
         box = ui.box()
-        box.label(text="1   References & masks", icon="IMAGE_DATA")
-        box.prop(s, "project")
-        box.prop(s, "lock")
+        box.label(text_ctxt=CTX, text="1   References & masks", icon="IMAGE_DATA")
+        path_field(box, s, "project")
+        path_field(box, s, "lock")
         row = box.row(align=True)
         row.prop(s, "refs")
         job = row.row(align=True)
         job.enabled = free
-        job.operator("astra.fit", text="New guide").action = "author"
+        job.operator("astra.fit", text_ctxt=CTX, text="New guide").action = "author"
         if s.editor:
-            box.operator("astra.fit", text="Open guide folder", icon="FILE_FOLDER").action = "editor"
-        box.prop(s, "guide")
-        box.prop(s, "corrections")
+            box.operator(
+                "astra.fit", text_ctxt=CTX, text="Open guide folder", icon="FILE_FOLDER"
+            ).action = "editor"
+        path_field(box, s, "guide")
+        path_field(box, s, "corrections")
         hair = s.guide and (s.available or s.part_hint in ("", "hair"))
         if hair:
             locks(ui, s, stage, fresh)
-        ui.label(text="2   Measure" if stage else "2   Measure & compare", icon="VIEWZOOM")
+        ui.label(text_ctxt=CTX, text="2   Measure" if stage else "2   Measure & compare", icon="VIEWZOOM")
         if not stage:
             ui.prop(s, "preserve")
             if s.backend == "opencv":
@@ -429,74 +452,77 @@ class ASTRA_PT_Fit(Panel):
                     ui.prop(s, "shape")
                     if s.shape:
                         if s.part_hint == "eyes":
-                            wrap(ui, "Pair iris masks. Add both eye openings for size and tilt.")
+                            notice(ui, "Pair iris masks. Add both eye openings for size and tilt.")
                         elif s.part_hint == "hair" or s.available:
-                            wrap(ui, "Selected locks only · tips, widths and bends. Depth stays fixed.")
+                            notice(ui, "Selected locks only · tips, widths and bends. Depth stays fixed.")
                         else:
-                            wrap(
+                            notice(
                                 ui, "Paired eyes or selected fringe locks · slower, runs in the background."
                             )
                 if hair:
-                    ui.prop(s, "flow", text="Track tips only")
+                    ui.prop(s, "flow", text_ctxt=CTX, text="Track tips only")
         col = ui.column()
         col.enabled = bool(free and s.guide and s.project)
-        col.operator("astra.fit", text="Measure", icon="VIEWZOOM").action = "measure"
+        col.operator("astra.fit", text_ctxt=CTX, text="Measure", icon="VIEWZOOM").action = "measure"
         if not stage:
             row = col.row(align=True)
             row.prop(s, "rounds")
             row.enabled = s.part_hint in ("", "hair", "eyes")
-            row.operator("astra.fit", text="Suggest").action = "suggest"
-            col.prop(s, "plan")
+            row.operator("astra.fit", text_ctxt=CTX, text="Suggest").action = "suggest"
+            path_field(col, s, "plan")
             if s.plan:
-                col.operator("astra.fit", text="Evaluate plan").action = "plan"
+                col.operator("astra.fit", text_ctxt=CTX, text="Evaluate plan").action = "plan"
         if s.folder:
             box = ui.box()
-            box.operator("astra.fit", text="Open report folder", icon="FILE_FOLDER").action = "folder"
-            if not fresh and s.report_action != "demo":
-                wrap(box, reason + " • re-run Fit")
+            box.operator(
+                "astra.fit", text_ctxt=CTX, text="Open report folder", icon="FILE_FOLDER"
+            ).action = "folder"
+            if not fresh:
+                notice(box, tr("{reason} • re-run Fit").format(reason=message(reason)))
             if not stage and s.report_action in ("plan", "suggest") and s.has_plan:
                 row = box.row()
                 row.enabled = fresh and free
-                row.operator("astra.fit", text="Send plan to Studio", icon="FORWARD").action = "transfer"
+                row.operator(
+                    "astra.fit", text_ctxt=CTX, text="Send plan to Studio", icon="FORWARD"
+                ).action = "transfer"
             if fresh:
                 issues(box, s, s.marks)
-            box.prop(s, "previous")
+            path_field(box, s, "previous")
             if s.previous:
                 row = box.row()
                 row.enabled = free
-                row.operator("astra.fit", text="Compare baselines").action = "compare"
+                row.operator("astra.fit", text_ctxt=CTX, text="Compare baselines").action = "compare"
                 if s.pair:
-                    box.operator("astra.fit", text="Open comparison", icon="FILE_FOLDER").action = "pair"
+                    box.operator(
+                        "astra.fit", text_ctxt=CTX, text="Open comparison", icon="FILE_FOLDER"
+                    ).action = "pair"
         box = ui.box()
-        box.label(text="3   Finish review", icon="RENDER_STILL")
+        box.label(text_ctxt=CTX, text="3   Finish review", icon="RENDER_STILL")
         if not stage:
             box.prop(s, "after_finish")
         if stage or s.after_finish:
-            box.prop(s, "finish_base")
-            box.prop(s, "study")
+            path_field(box, s, "finish_base")
+            path_field(box, s, "study")
             if stage:
                 row = box.row()
                 row.enabled = free
-                row.operator("astra.fit", text="Recheck finish", icon="VIEWZOOM").action = "recheck"
+                row.operator(
+                    "astra.fit", text_ctxt=CTX, text="Recheck finish", icon="VIEWZOOM"
+                ).action = "recheck"
                 if s.post:
                     reason = service.stale(scene, post=True)
                     if reason:
-                        wrap(box, reason + " • recheck finish")
+                        notice(box, tr("{reason} • recheck finish").format(reason=message(reason)))
                     else:
                         issues(box, s, s.post_marks)
                     if s.post_summary:
-                        wrap(box, s.post_summary)
-                    box.operator("astra.fit", text="Open recheck", icon="FILE_FOLDER").action = "post"
-                    box.operator("astra.fit", text="Use as finish baseline").action = "baseline"
-        ui.prop(s, "examples", toggle=True)
-        if s.examples:
-            row = ui.row(align=True)
-            row.enabled = free
-            for action in ("hair", "eyes"):
-                row.operator("astra.fit", text="Lyra " + action.title()).action = action
-            row = ui.row()
-            row.enabled = free
-            row.operator("astra.fit", text="Try Lyra • Temporary demo", icon="PLAY").action = "demo"
+                        notice(box, s.post_summary)
+                    box.operator(
+                        "astra.fit", text_ctxt=CTX, text="Open recheck", icon="FILE_FOLDER"
+                    ).action = "post"
+                    box.operator(
+                        "astra.fit", text_ctxt=CTX, text="Use as finish baseline"
+                    ).action = "baseline"
 
 
 CLASSES = (ASTRA_Preferences, ASTRA_PG_Fit, *pick.CLASSES, ASTRA_OT_Fit, ASTRA_PT_Fit)

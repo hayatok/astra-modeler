@@ -20,8 +20,7 @@ from .backend import Backend
 from .task import Task
 
 PACKAGE = __package__.rsplit(".", 1)[0]
-DEMO = Path(__file__).resolve().parents[1] / "demo"
-JOBS = ("probe", "author", "compare", "measure", "suggest", "plan", "recheck", "demo")
+JOBS = ("probe", "author", "compare", "measure", "suggest", "plan", "recheck")
 STUDIES = ("measure", "suggest", "plan")
 _active = None
 _watched = {}
@@ -78,7 +77,7 @@ def form(scene, action, *, fixed=False):
             values.extend([s.finish_base, s.study])
         elif not fixed:
             values.extend([s.guide_key, pick.selection(s, validate=False)])
-    if action in ("suggest", "plan", "demo"):
+    if action in ("suggest", "plan"):
         values.extend(
             [
                 s.stability,
@@ -177,8 +176,6 @@ def stale(scene, *, post=False, verify=False):
     path = s.post if post else s.folder
     if not path or not action:
         return "No measurement"
-    if action == "demo":
-        return ""
     if (s.post_key if post else s.report_inputs) != form(scene, action):
         return "Earlier inputs or model"
     entry = _watched.get((_identity(scene), post))
@@ -212,65 +209,53 @@ def _options(scene, action, task):
         if not s.previous:
             raise ValueError("Choose an earlier Fit report folder")
         return ["fit-compare", local(s.previous), path]
-    if action == "demo":
-        args = [
-            "fit",
-            "--recipe",
-            DEMO / "character/courier.json",
-            "--project",
-            DEMO / "character/project.json",
-            "--guide",
-            DEMO / "fit/hair.json",
-            "--suggest",
-        ]
+    if not s.project:
+        raise ValueError("Choose an Astra project")
+    inputs = ["--project", local(s.project)]
+    if s.lock:
+        inputs += ["--lock", local(s.lock)]
+    if action == "author":
+        if not s.refs.split():
+            raise ValueError("Enter at least one reference ID")
+        return ["fit-guide", *inputs, "--refs", *s.refs.split()]
+    if not s.guide:
+        raise ValueError("Choose a Fit guide")
+    stage = scene.get(STAMP)
+    if action == "recheck" and not stage:
+        raise ValueError("Use a finished Astra stage")
+    if stage and action in ("suggest", "plan"):
+        raise ValueError("Use the editable scene for proposals")
+    inputs += ["--guide", local(s.guide), "--name", pick.name_of(scene)]
+    if stage:
+        inputs += ["--stage", scene.name]
+    if s.corrections:
+        inputs += ["--corrections", local(s.corrections)]
+    if action == "recheck":
+        command = "fit-recheck"
+        if s.finish_base:
+            inputs += ["--baseline", local(s.finish_base)]
+        if s.study:
+            inputs += ["--study", local(s.study)]
     else:
-        if not s.project:
-            raise ValueError("Choose an Astra project")
-        inputs = ["--project", local(s.project)]
-        if s.lock:
-            inputs += ["--lock", local(s.lock)]
-        if action == "author":
-            if not s.refs.split():
-                raise ValueError("Enter at least one reference ID")
-            return ["fit-guide", *inputs, "--refs", *s.refs.split()]
-        if not s.guide:
-            raise ValueError("Choose a Fit guide")
-        stage = scene.get(STAMP)
-        if action == "recheck" and not stage:
-            raise ValueError("Use a finished Astra stage")
-        if stage and action in ("suggest", "plan"):
-            raise ValueError("Use the editable scene for proposals")
-        inputs += ["--guide", local(s.guide), "--name", pick.name_of(scene)]
-        if stage:
-            inputs += ["--stage", scene.name]
-        if s.corrections:
-            inputs += ["--corrections", local(s.corrections)]
-        if action == "recheck":
-            command = "fit-recheck"
-            if s.finish_base:
-                inputs += ["--baseline", local(s.finish_base)]
-            if s.study:
-                inputs += ["--study", local(s.study)]
-        else:
-            command = "fit"
-            chosen = pick.selection(s)
-            if chosen:
-                inputs += ["--locks", *chosen]
-            if action == "plan":
-                if not s.plan:
-                    raise ValueError("Select a Studio plan to test")
-                inputs += ["--plan", local(s.plan)]
-            if action == "suggest":
-                inputs += ["--suggest", "--rounds", str(s.rounds)]
-                if s.backend == "opencv":
-                    if s.shape and s.flow:
-                        raise ValueError("Choose one suggestion method")
-                    if s.shape:
-                        inputs.append("--shape")
-                    elif s.flow:
-                        inputs.append("--flow")
-        args = [command, _snapshot(task, scene), *inputs]
-    if action in ("plan", "suggest", "demo"):
+        command = "fit"
+        chosen = pick.selection(s)
+        if chosen:
+            inputs += ["--locks", *chosen]
+        if action == "plan":
+            if not s.plan:
+                raise ValueError("Select a Studio plan to test")
+            inputs += ["--plan", local(s.plan)]
+        if action == "suggest":
+            inputs += ["--suggest", "--rounds", str(s.rounds)]
+            if s.backend == "opencv":
+                if s.shape and s.flow:
+                    raise ValueError("Choose one suggestion method")
+                if s.shape:
+                    inputs.append("--shape")
+                elif s.flow:
+                    inputs.append("--flow")
+    args = [command, _snapshot(task, scene), *inputs]
+    if action in ("plan", "suggest"):
         if s.stability and s.backend == "opencv":
             args.append("--stability")
         if not s.preserve:
@@ -291,7 +276,7 @@ def _finish(scene, task, result):
             else "Built-in OK"
         )
         return
-    if action in (*STUDIES, "demo"):
+    if action in STUDIES:
         report = read(task.root / "result/fit.json")
         if report["id"] != result["id"] or report["id"] != fingerprint(
             {k: v for k, v in report.items() if k != "id"}
@@ -337,7 +322,7 @@ def _finish(scene, task, result):
         s.columns = columns
         s.marks = pick.issues(report)
         s.pair = ""
-        s.status = ("Demo • " if action == "demo" else "") + (
+        s.status = (
             result["blocked"][0]
             if result["blocked"]
             else "Measured snapshot • open index.html"

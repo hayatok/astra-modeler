@@ -62,7 +62,7 @@ def stage(mode, root):
             old = c.scene.astra_character
             assert (old.name, old.part, old.quality) == ("Dawn", "head", "draft")
             assert hasattr(c.scene, "astra_surface")
-            assert c.scene.astra_surface.example == "pleats"
+            assert not hasattr(c.scene.astra_surface, "example") and not c.scene.astra_surface.guide
             print("RESTORED Character settings and new surface controls", flush=True)
         s = c.scene.astra
         assert (s.size, s.view, s.mode, s.geometry, s.radius, s.x, s.y) == (
@@ -86,7 +86,7 @@ def stage(mode, root):
         w.depth_from = ""
         assert bpy.ops.astra.inspect(action="audit") == {"FINISHED"}
         assert Path(w.latest, "diagnostics.json").is_file()
-        assert bpy.ops.astra.result(action="demo_options") == {"FINISHED"}
+        w.recipe = str(ROOT / "examples/inputs/variants.json")
         assert Path(w.recipe).is_file()
         assert s.baseline == expected["baseline"]
         r = c.scene.astra_character

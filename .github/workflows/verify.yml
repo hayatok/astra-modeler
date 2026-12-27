@@ -28,6 +28,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/package.py --check
+      - name: Verify production-only distribution
+        run: python -S tests/fit/distribution.py
+      - name: Check Japanese instructions and CLI examples
+        run: python -S tests/fit/documentation.py
       - run: python scripts/check_release.py
       - name: Test the public asset set and checksums
         run: |

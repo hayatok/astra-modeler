@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ..i18n import tr
 from ..registration import image_data
 from ..spec import Project
 from . import compare
@@ -169,7 +170,7 @@ class Panel:
                 13,
             )
         label(
-            "M   Map / crop / hide" + ("     Tab   Next" if len(self.cards) > 1 else ""),
+            tr("M   Map / crop / hide") + (tr("     Tab   Next") if len(self.cards) > 1 else ""),
             x,
             bottom - 65,
             white,

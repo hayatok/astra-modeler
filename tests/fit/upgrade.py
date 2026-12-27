@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tests" / "studio"))
 from install import isolated
 
 BASE = ROOT / "dist/astra_modeler-0.6.0.zip"
-PREVIOUS = ROOT / "dist/astra_modeler-0.7.0.zip"
+PREVIOUS = ("0.7.0", "0.8.0")
 SAMPLE = ROOT / "results/v6/Lyra-Studio.blend"
 VERIFY = """
 import bpy, addon_utils, sys, tomllib
@@ -96,9 +96,15 @@ def sha(path):
 
 KEEP = """
 s=bpy.context.scene.astra_fit
-assert hasattr(s, "shape")==updated
+assert hasattr(s, "shape") == (expected != "0.7.0")
 if not updated:
-    assert bpy.ops.astra.fit(action="hair")=={"FINISHED"}
+    # Old projects can link to both user assets and an obsolete in-package reference.
+    refs=Path.cwd()/"手元の設定画"
+    s.project=str(refs/"character"/"project.json")
+    s.guide=str(refs/"fit"/"hair.json")
+    old=bpy.context.scene.astra_surface
+    old.guide=str(pkg/"demo"/"surface"/"pleats.json")
+    assert Path(old.guide).is_file()
     assert bpy.ops.astra.fit_locks(action="only", key="Wispy")=={"FINISHED"}
     s.backend="opencv"
     s.stability=True
@@ -107,7 +113,13 @@ if not updated:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path.cwd()/"old-settings.blend"),relative_remap=False)
 else:
     assert not s.shape
-    assert s.guide.endswith("hair.json")
+    assert not (pkg/"demo").exists() and not hasattr(s,"examples")
+    assert not hasattr(bpy.context.scene.astra_surface,"example")
+    # The saved path stays intact. The new extension must never resolve a replacement by itself.
+    assert bpy.context.scene.astra_surface.guide.endswith("pleats.json")
+    assert not Path(bpy.path.abspath(bpy.context.scene.astra_surface.guide)).exists()
+    assert Path(bpy.path.abspath(s.project))==Path.cwd()/"手元の設定画"/"character"/"project.json"
+    assert Path(bpy.path.abspath(s.guide))==Path.cwd()/"手元の設定画"/"fit"/"hair.json"
     assert Path(bpy.path.abspath(s.guide)).is_file()
     assert s.backend=="opencv" and s.stability and s.rounds==2
     assert s.flow and sum(s.move)==1
@@ -120,16 +132,20 @@ else:
 """
 
 
-def upgrade_fit(zip_path, current):
+def upgrade_fit(zip_path, current, prior):
     with isolated() as (home, call):
         copy = home / "old-settings.blend"
-        call("--command", "extension", "install-file", "-r", "user_default", "-e", PREVIOUS)
+        inputs = home / "手元の設定画"
+        shutil.copytree(ROOT / "examples/inputs", inputs)
+        original_inputs = {p: sha(p) for p in inputs.rglob("*") if p.is_file()}
+        old_zip = ROOT / f"dist/astra_modeler-{prior}.zip"
+        call("--command", "extension", "install-file", "-r", "user_default", "-e", old_zip)
         call(
             SAMPLE,
             "--python-exit-code",
             "1",
             "--python-expr",
-            'expected="0.7.0"\nupdated=False\n' + VERIFY + KEEP,
+            f"expected={prior!r}\nupdated=False\n" + VERIFY + KEEP,
         )
         original = sha(copy)
         call("--command", "extension", "install-file", "-r", "user_default", "-e", zip_path)
@@ -141,14 +157,16 @@ def upgrade_fit(zip_path, current):
             f"expected={current!r}\nupdated=True\n" + VERIFY + KEEP,
         )
         assert "FIT MIGRATION PASS" in result and original == sha(copy), result[-1200:]
-        print("FIT MIGRATION PASS", current, flush=True)
+        assert original_inputs == {p: sha(p) for p in inputs.rglob("*") if p.is_file()}
+        print("FIT MIGRATION PASS", current, "from", prior, flush=True)
 
 
 def run(zip_path):
     with zipfile.ZipFile(zip_path) as z:
         current = tomllib.loads(z.read("blender_manifest.toml").decode())["version"]
     before = sha(SAMPLE)
-    upgrade_fit(zip_path, current)
+    for prior in PREVIOUS:
+        upgrade_fit(zip_path, current, prior)
     for versions in (((BASE, "0.6.0"), (zip_path, current)), ((BASE, "0.6.0"),)):
         with isolated() as (home, call):
             model = home / "保管した作例 Lyra.blend"

@@ -124,7 +124,7 @@ def _study(context, project, guide, folder, existing):
         raise ValueError("Supply an astra-surface-1 guide with face or sections")
     if existing and ("part" in guide or "quality" in guide):
         raise ValueError("Part and quality are defined by the source Blender assembly")
-    name = guide.get("name", "Lyra")
+    name = guide.get("name", "Character")
     collection_name(name)
     report = dict(
         format="astra-study-1",

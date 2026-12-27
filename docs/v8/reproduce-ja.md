@@ -1,5 +1,7 @@
 # 検証をやり直す
 
+> **0.8.0 の記録です。** 元の条件で追試する場合、検証者は下記のコマンドを 0.8.0 のソースツリーで実行します。 [旧版のファイル配置](https://github.com/hayatok/astra-modeler/tree/v0.8.0) を参照できます。0.8.1 から、開発用の入力資料はリポジトリの [examples/inputs](../../examples/inputs) に保管しています。現在の配布 ZIP に作例は含まれません。[現行版の手順](../../astra_modeler/QUICKSTART.md) と [検証結果の要約](../v81/results-ja.md) は別ページにまとめています。
+
 [仮説と判定条件](protocol-ja.md) ・ [補助評価](secondary-ja.md) ・ [入力誤差の追加試験](stress-ja.md)
 
 実験用コードは `tests/shape` にあります。Blender 拡張や Codex スキルの ZIP に実験のデータ、採用ロジック、外部の学習済みモデルは入りません。

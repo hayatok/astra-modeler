@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra • Studio</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astra • Studio</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:2vw 3vw 5vw;background:#f4f5f7;color:#1a2433;font:15px/1.55 system-ui,sans-serif}header,nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}header{justify-content:space-between}b{font-size:18px}small,a{color:#365963}h1{font:600 clamp(23px,3vw,32px)/1.25 system-ui;margin:6px 0 12px}
@@ -7,22 +7,38 @@ button:hover,button:focus-visible{border-color:#10817c}button[aria-pressed="true
 .over{display:block;max-width:720px;margin-inline:auto;position:relative}.over figure+figure{position:absolute;inset:0}.over figcaption{display:none}
 footer{margin:18px 0;border-top:1px solid #cad3da;padding-top:18px}input{accent-color:#125154;flex:1}#msg{font-weight:600;color:#125154}
 @media(max-width:560px){button,select{font-size:13px}main{gap:5px}figcaption{padding:1px 5px;top:4px;left:4px}}
+body{line-break:strict;overflow-wrap:anywhere}
+#steps,#instruction,footer small{font-size:14px;line-height:1.8;color:#405565;margin:7px 0 14px}
+#steps{max-width:70em}#instruction{margin-top:20px}
+h1{font-size:clamp(22px,4vw,31px);line-height:1.5;margin-bottom:5px}
+select,input{min-width:0;max-width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bc6711;outline-offset:3px}
+@media(max-width:560px){body{padding:12px}#steps,#instruction,footer small{font-size:13px}input{flex-basis:100%}header{margin-bottom:12px}nav{gap:6px}button,select{min-height:39px}}
+#identity{padding:15px 18px;border:1px solid #cbdddc;background:#fff;border-radius:12px;margin:12px 0;color:#244751;font-size:14px;line-height:1.8}
+#identity[hidden]{display:none}
+#identity p{margin:4px 0}#identity p:first-child{margin-top:0}#identity p:last-child{margin:8px 0 0}
+#identity code{font:600 14px monospace;user-select:all;background:#e4f1ef;padding:2px 5px;border-radius:4px}
+#identity .warn{color:#964419}
+#msg:empty{display:none}
 </style>
 <header><b>✦ &nbsp;ASTRA &nbsp;/&nbsp; STUDIO</b><span id="title"></span></header>
-<h1>どちらの印象がより魅力的ですか？</h1>
+<h1>どちらの案が好みに合いますか？</h1>
+<p id="steps">制作者が比較する組と角度を選ぶと、Studio が同じ条件で描いた2案が並びます。まずは原型と候補の名前を伏せたまま、角度を切り替えて違いを見比べてください。</p>
 <div class="row"><select id="pair" aria-label="比較の組"></select><select id="mode" aria-label="表示">
 <option value="side">並べて比較</option><option value="split">スライド</option><option value="fade">重ね合わせ</option><option value="diff">差分</option><option value="blink">交互に表示</option></select><input id="ratio" aria-label="境界と不透明度" type="range" value="50"></div>
 <nav id="angles"></nav>
 <main id="stage"><figure><img id="a" alt="候補 A"><figcaption>A</figcaption></figure><figure id="topLayer"><img id="b" alt="候補 B"><figcaption>B</figcaption></figure></main>
-<div id="vote" class="row"><button data-v="A" class="main">A が好き</button><button data-v="B" class="main">B が好き</button><button data-v="tie">同じくらい</button><button data-v="uncertain">判断を保留</button><button id="reveal">案名を確認</button></div>
+<p id="instruction">制作者が好みを記録する場合は、下の4つの選択肢から1つを選びます。ブラウザーが投票を JSON 形式で保存します。投票は任意です。「案名を確認」を押すと、制作者は Blender で使う候補 ID と検査結果を確認できます。</p>
+<div id="vote" class="row"><button data-v="A" class="main">A が好き</button><button data-v="B" class="main">B が好き</button><button data-v="tie">同じくらい</button><button data-v="uncertain">判断を保留</button><button id="reveal" aria-expanded="false" aria-controls="identity">案名を確認</button></div>
 <p id="msg" aria-live="polite"></p>
-<footer><a href="next.md">確認すべき箇所</a><a href="review-template.json" download>レビュー記入用 JSON</a><small>判断は手元の JSON に保存されます。通信や自動適用は行いません。</small></footer>
+<section id="identity" hidden aria-live="polite" aria-label="候補 ID と検査結果"></section>
+<footer><a href="next.md">確認すべき箇所</a><a href="review-template.json" download>レビュー記入用 JSON</a><small>ブラウザーは投票を端末内に保存します。この画面での操作はモデルの形を変えません。</small></footer>
 <script>
 const review=/*STUDY*/;
 const get=id=>document.getElementById(id), select=get('pair'), stage=get('stage'),layer=get('topLayer'),mode=get('mode'),slider=get('ratio'),msg=get('msg');
 let order,view=review.views[0],loop,flip=false;
 const label={front:'正面',left:'左斜め',right:'右斜め',profile:'横顔',profile_l:'横顔 左',three_l:'−30°',three_r:'+30°',upper_l:'左上 35°',upper:'上 35°',upper_r:'右上 35°',steep_l:'左上 45°',steep:'上 45°',steep_r:'右上 45°',high_l:'左上',high_r:'右上',low_l:'左下',low_r:'右下',eyes:'目元',bare:'髪なし',bare_l:'髪なし 左',bare_r:'髪なし 右',full:'全景',turn:'全景 斜め',back:'背面',side:'全景 横',rear_l:'全景 後方',torso:'胸元',hem:'裾'};
-get('title').textContent=review.part+'　 /　'+review.study.slice(0,8);
+get('title').textContent=({eyes:'目',face:'顔',hair:'髪',body:'体形',costume:'衣装',detail:'装飾',finish:'仕上げ'}[review.part]||review.part)+'　 /　'+review.study.slice(0,8);
 function render(){
  for(let i=0;i<2;i++)get(['a','b'][i]).src=(order[i]||order[0])+'/'+view+'.png';
  for(const btn of get('angles').children)btn.setAttribute('aria-pressed',btn.value===view);
@@ -37,17 +53,34 @@ function render(){
 function choose(){
  order=review.ids.length===1?[review.ids[0]]:[review.ids[0],review.ids[Number(select.value)]];
  if(crypto.getRandomValues(new Uint8Array(1))[0]%2)order.reverse();
- msg.textContent='';render();
+ msg.textContent='';get('identity').hidden=true;get('identity').replaceChildren();get('reveal').setAttribute('aria-expanded','false');get('reveal').textContent='案名を確認';render();
 }
 for (let i=1;i<review.ids.length;i++)select.add(new Option('比較 '+i,i));
 for (const shot of review.views){const btn=document.createElement('button');btn.textContent=label[shot]||shot;btn.value=shot;btn.onclick=()=>{view=shot;render()};get('angles').append(btn)}
-if(review.ids.length===1){get('vote').style.display='none';select.style.display='none';mode.style.display='none';document.querySelector('h1').textContent='部位を多視点で確認';slider.style.display='none'}
+if(review.ids.length===1){get('vote').style.display='none';select.style.display='none';mode.style.display='none';document.querySelector('h1').textContent='原型を複数の角度から確認する';get('steps').textContent='角度を選ぶと、その方向から見た原型の画像が表示されます。';get('instruction').hidden=true;slider.style.display='none'}
 select.onchange=choose;mode.onchange=render;slider.oninput=render;
-get('reveal').onclick=()=>{msg.textContent='A ＝ '+order[0]+'　 B ＝ '+order[1]};
+get('reveal').onclick=()=>{
+ const box=get('identity'),button=get('reveal');
+ box.hidden=!box.hidden;button.setAttribute('aria-expanded',String(!box.hidden));
+ button.textContent=box.hidden?'案名を確認':'案名を隠す';
+ box.replaceChildren();if(box.hidden)return;
+ for(const [i,id] of order.entries()){
+  const p=document.createElement('p'),code=document.createElement('code'),ok=review.passed.includes(id);
+  p.append((i?'B':'A')+' は'+(id==='base'?'原型です。':'変更案です。')+'ID は ');
+  code.textContent=id;p.append(code,ok?' です。Studio の形状検査に合格しました。':' です。Studio はこの形を保留しました。');
+  if(!ok)p.className='warn';box.append(p)
+ }
+ const p=document.createElement('p');
+ p.textContent=order.some(id=>id!=='base'&&review.passed.includes(id))?
+  '制作者が変更案を採用する場合は、Blender の「採用ID」（Chosen ID）にその ID を入力し、「採用案を原型に反映」（Apply checked choice）を押します。原型を残す場合は、変更を反映せずに比較を終了できます。':
+  'この組には、原型に反映できる変更案がありません。制作者は各案のフォルダーにある inspection.json で検査結果を確認できます。';
+ box.append(p)
+};
 for(const btn of get('vote').querySelectorAll('[data-v]'))btn.onclick=()=>{
  const vote={format:'astra-ballot-1',study:review.study,a:order[0],b:order[1],choice:btn.dataset.v};
  const url=URL.createObjectURL(new Blob([JSON.stringify(vote)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='vote-'+review.study.slice(0,8)+'-'+select.value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);msg.textContent=btn.textContent+'　·　判断をダウンロードしました';
+ const a=document.createElement('a');a.href=url;a.download='vote-'+review.study.slice(0,8)+'-'+select.value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);msg.textContent='ブラウザーが「'+btn.textContent+'」という投票を '+a.download+' に書き出しました。';
 };
 choose();
 </script>
+</html>

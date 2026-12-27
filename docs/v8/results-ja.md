@@ -1,5 +1,7 @@
 # 輪郭補正で、別の角度から見た形も見本に近づくか
 
+> **0.8.0 の記録です。** 本文の「同梱」は 0.8.0 当時の配布物を指します。 [旧版のファイル配置](https://github.com/hayatok/astra-modeler/tree/v0.8.0) を参照できます。0.8.1 から、開発用の入力資料はリポジトリの [examples/inputs](../../examples/inputs) に保管しています。現在の配布 ZIP に作例は含まれません。[現行版の手順](../../astra_modeler/QUICKSTART.md) と [検証結果の要約](../v81/results-ja.md) は別ページにまとめています。
+
 **この復元試験では、目と前髪のどちらも改善した。** 同じ入力を与えた v0.7.0 と比べ、補正に使わなかった3方向での平均輪郭距離が、目は44.9%、前髪は43.3%減った。前髪の平均は、髪の一部が完全に隠れる少数例の影響を強く受ける。通常のずれの目安には中央値も参照してほしい。
 
 [実際の設定画と比較する](https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Examples-ja.html)　・　[版名を隠して見比べる](https://github.com/hayatok/astra-modeler/releases/download/v0.8.0/Astra-0.8.0-Review-ja.html)　・　[追試](reproduce-ja.md)
@@ -271,4 +273,4 @@ SigLIP 2 では、アニメキャラクターの写真を表す英文に `cute` 
 
 - Linux x86_64 の Blender 4.3.2、4.5.10 LTS、5.0.1、5.2.0 LTS で、配布用 ZIP の新規導入と更新、出力の移動、毛束の選択、目と前髪の計測・提案、Blender 上の非同期処理を実行した。OpenCV は 4.11.0 と 5.1.0 の外部環境を使った。[環境ごとの結果](../../results/v8/validation.json)
 - 自動テストは `unittest` の項目で329件。別バージョンや別環境での同じ項目の再実行、Blender の操作を通した検査、画面や配布ファイルの検査は件数に加えていない。件数は動作確認の範囲を示すもので、効果検証の標本数とは別である。
-- [元のガイドと設定](../../examples/fit/lyra-eye-contours.json) ・ [比較と推定に使ったコードの照合値](../../results/v8/method.json) ・ [全課題の検証手順](reproduce-ja.md) ・ [手元のモデルでの使い方](../../astra_modeler/FIT-ja.md)
+- [元のガイドと設定](../../examples/fit/lyra-eye-contours.json) ・ [比較と推定に使ったコードの照合値](../../results/v8/method.json) ・ [全課題の検証手順](reproduce-ja.md) ・ [手元のモデルでの使い方](https://github.com/hayatok/astra-modeler/blob/v0.8.0/astra_modeler/FIT-ja.md)

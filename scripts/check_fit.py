@@ -96,7 +96,7 @@ def experiments():
         median_delta=median(delta),
     )
     sparse = read("sparse")
-    assert sparse["image"] == digest(ROOT / "astra_modeler/demo/character/reference.png")
+    assert sparse["image"] == digest(ROOT / "examples/inputs/character/reference.png")
     assert sparse["points"] == digest(ROOT / "tests/fit/illustration.json")
     assert len(sparse["samples"]) == 9 and sparse["samples"][4]["offset"] == [0, 0]
     for key, summary in sparse["stats"].items():
@@ -118,7 +118,7 @@ def study(*, protected):
     studio = read(prefix + "studio")
     for data in (report, plan, studio):
         assert data["id"] == fingerprint({k: v for k, v in data.items() if k != "id"})
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     assert report["source"] == plan["source"] == studio["source"] == fingerprint(row)
@@ -221,7 +221,7 @@ def single_lock(report):
     assert base["files"]["fringe.model.png"] == report["candidates"][0]["files"]["fringe.model.png"]
     plan = read("wispy-plan")
     assert decision.plan(study) == plan
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     alternatives = options.choices(row, "hair", plan)
@@ -266,7 +266,7 @@ def rounds(report):
     baseline, *items = trial["candidates"]
     assert baseline["files"] == report["candidates"][0]["files"]
     assert len(items) == 9
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     parent = baseline
@@ -309,7 +309,7 @@ def picker(report, payload):
     text = (DIST / ("Astra-" + VERSION + "-Locks-ja.html")).read_text(encoding="utf-8")
     assert text == lock_picker.render(data)
     assert not any(tag in text for tag in ('src="http', "/workspace/", "OPENAI_API_KEY"))
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     accepted = []
@@ -377,7 +377,7 @@ def finish_series():
     cases = run["cases"]
     assert len(cases) == 10
     pooled = read("selection-plan")
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     assert studio["source"] == fingerprint(row)
@@ -458,7 +458,7 @@ def tracked_fit():
     studio = read("flow-studio")
     for obj in (trial, plan, studio):
         assert obj["id"] == fingerprint({k: v for k, v in obj.items() if k != "id"})
-    row = json.loads((ROOT / "astra_modeler/demo/character/courier.json").read_text(encoding="utf-8"))[
+    row = json.loads((ROOT / "examples/inputs/character/courier.json").read_text(encoding="utf-8"))[
         "character"
     ][0]
     assert fingerprint(row) == trial["source"] == plan["source"] == studio["source"]

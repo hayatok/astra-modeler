@@ -58,7 +58,7 @@ def main():
             live=args.live,
             env_file=args.env_file,
             max_calls=4,
-            originals=judge.references([ROOT / "astra_modeler/demo/character/reference.png"]),
+            originals=judge.references([ROOT / "examples/inputs/character/reference.png"]),
         )
     )
 

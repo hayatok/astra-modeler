@@ -34,36 +34,47 @@ label{font-size:12px;font-weight:700}input{accent-color:var(--teal)}#save{width:
 #extra strong{display:block;margin-bottom:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){main{display:block;height:auto}section{height:56dvh;min-height:300px;position:sticky;top:0;z-index:2}aside{padding:16px 20px}header{padding:0 16px;height:48px;gap:7px;font-size:12px}header small{display:none}h1{font-size:22px}.info{left:9px;top:8px}.zoom{right:8px;bottom:8px}hr{margin:10px 0}}
+.note,#extra{font-size:13px;line-height:1.72}
+h1{font:680 22px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+aside{line-break:strict;overflow-wrap:anywhere;min-width:0}
+#result{background:#f1f7f4;padding:10px 12px;color:#245248;border-radius:8px}
+#point{white-space:pre-line}
+label[for=ref],label[for=key],h2{display:block;margin:15px 0 7px;font:700 14px/1.5 system-ui,sans-serif}
+#groups button{padding:8px 4px;min-width:0}
+#groups{flex-wrap:wrap}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b76100;outline-offset:3px}
+@media(max-width:760px){section{height:43dvh;min-height:210px}.info{top:6px;left:6px;font-size:11px}.zoom{bottom:6px;right:6px}header small{display:none}aside{padding:14px}}
 </style>
-<header><b>ASTRA</b><span>設定画の目印</span><small>CHARACTER　 /　 0.3.0</small></header>
+<header><b>ASTRA</b><span>設定画の目印</span><small>Astra Character</small></header>
 <main>
 <section><canvas aria-label="設定画をクリックして目標位置を指定" tabindex="0"></canvas>
 <div class="info"><i class="dot"></i> 現在 <i class="dot target"></i> 目標 <span class="row" id="legend"><i class="dot adjust"></i> 提案</span><span id="ratio"></span></div>
 <div class="zoom"><button id="plus" title="拡大">＋</button><button id="minus" title="縮小">−</button><button id="focus">部位へ</button><button id="reset">全体</button></div>
 </section>
 <aside>
-<small>ASTRA MODELER　 /　 TRACE</small>
+<small>画像と原型の位置合わせ</small>
 <h1 id="who"></h1>
 <div class="note" id="result"></div><div id="warnings" style="color:#a13c14;font-size:12px"></div>
 <details hidden id="extra"><summary id="advice-title"></summary>
-<p>目印の近くが見えそうな角度を推定しました。登録済みの図で、同じポーズや左右を確認してください。目印を編集したら再計算が必要です。</p>
+<p>Astra は目印の近くが見える角度を推定しました。登録した絵でポーズと左右が一致していれば、同じ点を別の角度から指定できます。</p>
 <div id="advice-items"></div>
-<p>ガイドは Blender の形状から出力しています。追加図は構造を検討するための資料です。依頼 ID と元の設定画をエージェントに渡すには Reference requests を使います。</p>
+<p>Astra は現在の形を使って角度の見本を作りました。制作者は「Reference requests」で追加の資料を依頼する文面を確認できます。</p>
 </details>
-<label for="ref">参照する図</label><select id="ref"></select>
+<label for="ref">1　設定画と部位を選ぶ</label><select id="ref"></select>
 <div id="groups" class="row"></div><hr>
-<label for="key">動かしたい点</label>
+<label for="key">2　絵の上に目印を置く</label>
 <div class="row"><button class="thin" id="prev" aria-label="前の点">‹</button><select id="key" style="flex:1 1 auto;margin:0"></select><button class="thin" id="next" aria-label="次の点">›</button></div>
 <div id="read"><div id="name"></div><div id="point"></div></div>
 <div class="row"><button id="accept">現在位置を指定</button><button id="clear">この点を解除</button></div>
-<p class="note">図をクリックして目標を置きます。ドラッグで移動、ホイールで拡大できます。左右はキャラクター自身から見た方向です。</p>
+<p class="note">絵をクリックすると、選んだ目印の目標位置が決まります。別の場所をクリックすると目標が移ります。ドラッグで絵全体が動き、ホイールで倍率が変わります。</p>
 <label><input id="more" type="checkbox" checked> 他の点を表示</label>　<label><input id="step" type="checkbox"> 次の点へ進む</label>
 <hr>
 <div class="row"><button id="undo">1つ戻す</button><span id="count"></span></div>
 <div id="message" role="status"></div>
+<h2>3　目印を保存して Blender に戻る</h2>
 <button class="primary" id="save">目印の JSON を保存</button>
-<p class="note">保存したファイルを同じモデルと参照図で <code>trace --guide</code> に渡すと、Blender が調整案を作ります。画像の手前から奥への距離は、1方向の指定では決まりません。</p>
-<p class="note">設定画はこのファイル内にあります。目印の変更は保存ボタンで書き出すまでこの画面だけに残ります。</p>
+<p class="note">制作者が「目印JSON」（Guide JSON）に保存したファイルを指定し、「目印に合わせる」（Fit marked points）を押すと、Astra が調整案を計算します。同じ絵と原型を使う場合、CLI では <code>trace --guide</code> が対応します。</p>
+<p class="note">このページには設定画が含まれています。ブラウザーは保存ボタンを押すまで目印をファイルに書き出しません。</p>
 </aside>
 </main>
 <script type="application/json" id="data">__ASTRA_BOARD__</script>
@@ -81,13 +92,13 @@ const local=(x,y)=>[(x-w/2)/zoom+cx,(y-h/2)/zoom+cy], screen=([x,y])=>[w/2+(x-cx
 const fmt=p=>p?p.map(v=>v.toFixed(1)).join(', '):'未指定';
 $('who').textContent=data.name;
 $('legend').hidden=!data.proposed;
-$('result').textContent=data.errors?'指定点の誤差　'+data.errors.before_rms_px.toFixed(2)+' → '+data.errors.after_rms_px.toFixed(2)+' px　悪化 '+data.errors.worsened+' 点。編集後は再計算が必要です。':'見えている点だけを選べます。';
+$('result').textContent=data.errors?'調整前後の目印の誤差は '+data.errors.before_rms_px.toFixed(2)+' → '+data.errors.after_rms_px.toFixed(2)+' px。誤差が増えた目印は '+data.errors.worsened+' 点です。目印を編集した場合は、再計算後に数値が変わります。':'左右はキャラクター自身の左右です。絵で隠れている点は空欄のままにできます。1方向だけでは奥行きが決まりません。';
 if(data.errors?.conflicts?.length)$('warnings').textContent='図の間で目標が一致しません。'+data.errors.conflicts.map(v=>part(v.pin)+' '+pretty(v.pin)+' ('+v.views.join(' / ')+')').join('、');
 for (const n of Object.keys(data.views)) $('ref').add(new Option(n,n));
 const all=Object.keys(ref().before), groups=[...new Set(all.map(part))];
 if(data.advice&&Object.keys(data.advice).length){
   const names={face:"顔",hand_l:"左手",hand_r:"右手"};
-  const notes={check_correspondence:"複数の図で目印が一致しません。対応点を確認してください。",pending_review:"未確認の資料を先に確認してください。",missing_part:"対応する部品をプロジェクトに登録してください。",check_part:"部品に含まれるメッシュを見直してください。",manual_or_disabled:"プロジェクトの依頼設定を確認してください。",disabled:"この部品の依頼は無効です。",outside_limit:"依頼数の上限を超えています。",no_complementary_view:"未依頼の有効な角度が見つかりませんでした。"};
+  const notes={check_correspondence:"複数の図で目印が一致しません。絵ごとの左右とポーズの違いが原因の可能性があります。",pending_review:"この部位には承認を待っている資料があります。",missing_part:"対応する部品をプロジェクトに登録してください。",check_part:"部品に含まれるメッシュを見直してください。",manual_or_disabled:"プロジェクトの依頼設定を確認してください。",disabled:"この部品の依頼は無効です。",outside_limit:"依頼数の上限を超えています。",no_complementary_view:"未依頼の有効な角度が見つかりませんでした。"};
   notes.outside_scope="指定した図の対象部品と目印の対応を確認してください。";
   $('extra').hidden=false;
   $('advice-title').textContent='別角度の確認と追加図の候補　'+Object.keys(data.asks).length+' 件';
@@ -101,7 +112,7 @@ if(data.advice&&Object.keys(data.advice).length){
       b.onclick=()=>{
         $('extra').open=false;$('ref').value=rid;
         selectGroup(part(points[0]),false);$('key').value=points[0];loadRef();
-        $('message').textContent='先にこの図で確認　'+points.map(pretty).join('、');
+        $('message').textContent='この図では '+points.map(pretty).join('、')+' の位置を確認できます。';
       };
     }
     if(ask){
@@ -124,8 +135,8 @@ function selectGroup(g,focus){group=g;keys=all.filter(k=>part(k)===g);
   if(focus)frame(true);refresh()}
 function cycle(by){$('key').selectedIndex=($('key').selectedIndex+keys.length+by)%keys.length;refresh()}
 function refresh(){const k=key(),p=ref().before[k];$('name').textContent=k;
-  $('point').textContent=fmt(p)+' → '+fmt(current()[k]);$('clear').disabled=!current()[k];$('accept').disabled=!inside(p);$('undo').disabled=!historyStack.length;
-  const n=Object.values(marks).reduce((s,q)=>s+Object.keys(q).length,0);$('count').textContent='全 '+n+' 点を指定';$('save').disabled=!n;
+  $('point').textContent='現在の位置　'+fmt(p)+'\n目標の位置　'+fmt(current()[k]);$('clear').disabled=!current()[k];$('accept').disabled=!inside(p);$('undo').disabled=!historyStack.length;
+  const n=Object.values(marks).reduce((s,q)=>s+Object.keys(q).length,0);$('count').textContent='指定済み　'+n+' 点';$('save').disabled=!n;
   Array.from($('key').options).forEach(opt=>opt.textContent=(current()[opt.value]?'●　':'')+pretty(opt.value));draw()}
 function frame(focus){const {width,height}=ref().camera;
   base=Math.min((w-20)/width,(h-20)/height);zoom=base;cx=width/2;cy=height/2;

@@ -57,8 +57,8 @@ def check(blender=None):
     for p in (
         ROOT / "examples/v3/project.json",
         ROOT / "examples/v31/project.json",
-        ROOT / "astra_modeler/demo/surface/project.json",
-        ROOT / "astra_modeler/demo/character/project.json",
+        ROOT / "examples/inputs/surface/project.json",
+        ROOT / "examples/inputs/character/project.json",
     ):
         d = read(p)
         for r in d["references"] + [s for req in d.get("requests", []) for s in req["sources"]]:

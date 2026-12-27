@@ -1,6 +1,8 @@
 # Reference Fit の検証と再現
 
-[仕様と判断根拠](spec-ja.md) ・ [利用手順](../../astra_modeler/FIT-ja.md) ・ [検査記録](../../results/v7/validation.json) ・ [操作できる前髪比較](../../dist/Astra-0.7.0-Fit-ja.html)
+> **0.7.0 の記録です。** このページのコマンドでは、当時のファイル配置を使います。 [旧版のファイル配置](https://github.com/hayatok/astra-modeler/tree/v0.7.0) を参照できます。0.8.1 から、開発用の入力資料はリポジトリの [examples/inputs](../../examples/inputs) に保管しています。現在の配布 ZIP に作例は含まれません。[現行版の手順](../../astra_modeler/QUICKSTART.md) と [検証結果の要約](../v81/results-ja.md) は別ページにまとめています。
+
+[仕様と判断根拠](spec-ja.md) ・ [利用手順](https://github.com/hayatok/astra-modeler/blob/v0.7.0/astra_modeler/FIT-ja.md) ・ [検査記録](../../results/v7/validation.json) ・ [操作できる前髪比較](../../dist/Astra-0.7.0-Fit-ja.html)
 
 ## 試験環境と実績
 
