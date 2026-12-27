@@ -21,6 +21,22 @@ def atomic(path, data):
     os.replace(tmp, path)
 
 
+def write_progress(root, fraction, label):
+    """Publish a disposable UI update from the worker, never an input or a job result."""
+    # A Windows reader can temporarily deny replacement of the previous file.
+    # Retry briefly in the child only. A missed sample leaves the last good value
+    # visible, and the next write reuses the private .new file.
+    for delay in (0, 0.005, 0.015):
+        if delay:
+            time.sleep(delay)
+        try:
+            atomic(root / "progress.json", dict(fraction=fraction, label=label))
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+
+
 class Task:
     def __init__(self, destination):
         self.out = Path(destination).absolute()
