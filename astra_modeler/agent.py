@@ -197,7 +197,9 @@ def main(argv):
         *argv,
     ]
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("OPENAI_")}
-    if args.command in ("fit", "fit-recheck") and args.backend == "opencv":
+    if (args.command in ("fit", "fit-recheck") and args.backend == "opencv") or (
+        args.command == "turnaround" and args.clearance
+    ):
         # Do not resolve symlinks here. A venv selects packages by the path to its executable.
         env["ASTRA_FIT_PYTHON"] = os.path.abspath(sys.executable)
     try:

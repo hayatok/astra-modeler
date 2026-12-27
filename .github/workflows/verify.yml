@@ -32,6 +32,10 @@ jobs:
         run: python -S tests/fit/distribution.py
       - name: Check Japanese instructions and CLI examples
         run: python -S tests/fit/documentation.py
+      - name: Check offline design sheets and embedded downloads
+        run: python -S tests/turn/drawing.py
+      - name: Check landmark projection and drawing corrections
+        run: node tests/turn/landmarks.mjs
       - run: python scripts/check_release.py
       - name: Test the public asset set and checksums
         run: |

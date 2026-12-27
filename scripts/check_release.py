@@ -10,6 +10,7 @@ from collections import Counter
 
 from check_fit import check_fit
 from check_shape import check_shape
+from check_turn import check_turn
 from package import DIST, EXT, ROOT, SKILL, VERSION, package
 from release import files
 
@@ -38,6 +39,27 @@ def check_hashes():
         "dist/" + SKILL.name,
         "dist/astra_modeler-0.8.0.zip",
         "dist/astra-modeler-codex-0.8.0.zip",
+        "dist/astra_modeler-0.8.1.zip",
+        "dist/astra-modeler-codex-0.8.1.zip",
+        "astra_modeler/TURNAROUND-ja.md",
+        "docs/v9/release-ja.md",
+        "docs/v9/start.html",
+        "docs/v9/design-ja.md",
+        "scripts/design.py",
+        "tests/turn/drawing.py",
+        "docs/v9/paper/design.js",
+        "docs/v9/paper/design.html.in",
+        *(
+            f"docs/v9/paper/{side}/{item}"
+            for side in ("head", "whole")
+            for item in ("layout.png", "front.png", "turnaround.json", "prompt.txt", "prompt-ja.txt")
+        ),
+        "docs/v9/results-ja.md",
+        "docs/v9/testing-ja.md",
+        "results/v9/validation.json",
+        "results/v9/measurements.json",
+        "results/v9/summary.json",
+        "scripts/check_turn.py",
         "docs/v81/release-ja.md",
         "docs/v81/start.html",
         "docs/v81/results-ja.md",
@@ -81,7 +103,7 @@ def check_hashes():
 
 def check_current_assets():
     """Link the release files to the exact bytes checked during acceptance testing."""
-    record = json.loads((ROOT / "results/v81/validation.json").read_text(encoding="utf-8"))
+    record = json.loads((ROOT / "results/v9/validation.json").read_text(encoding="utf-8"))
     assert record["version"] == VERSION
     actual = {name: hashlib.sha256(data).hexdigest() for name, data in files().items()}
     assert record["assets_sha256"] == actual, "Release assets changed since validation"
@@ -94,10 +116,17 @@ def check_current_assets():
     expected = {"4.3.2", "4.5.10", "5.0.1", "5.2.0"}
     assert set(runs) == expected, "Missing Blender acceptance test results"
     tests = record["source_tests"]
-    repeats = tests["fit-vision-cv4"] + tests["shape-kernels-cv4"]
-    assert repeats == tests["fit-vision-cv"] + tests["shape-kernels-cv"]
+    paired = ("fit-vision", "shape-kernels", "turn-stability")
+    repeats = sum(tests[name + "-cv4"] for name in paired)
+    assert all(tests[name + "-cv4"] == tests[name + "-cv"] for name in paired)
+    assert tests["turn-geometry"] > 0
     assert record["distinct_source_tests"] == record["source_executions"] - repeats
-    assert record["package_tests"] == {"distribution": 6, "documentation": 10}
+    assert record["package_tests"] == {"distribution": 6, "documentation": 10, "drawing": 4}
+    study = record["angle_study"]
+    assert study["different_sources"] == 110 and study["matched_retests"] == 36
+    for name in ("measurements", "summary"):
+        data = ROOT / "results/v9" / (name + ".json")
+        assert study[name + "_sha256"] == hashlib.sha256(data.read_bytes()).hexdigest()
     for category in ("end_to_end", "package_integration"):
         assert set(record[category].values()) == {"pass"}, category
     localization = record["japanese_interface"]
@@ -107,12 +136,16 @@ def check_current_assets():
     assert localization["strings"] == len(strings)
     for build, run in runs.items():
         panels = set(localization["panels"][build])
-        assert panels == ({"first", "fit", "studio", "surface"} if build == "4.5.10" else {"first", "fit"})
+        assert panels == (
+            {"first", "turn", "fit", "studio", "surface"} if build == "4.5.10" else {"first", "fit", "turn"}
+        )
         for key in (
             "installation_and_migration",
             "recheck",
             "tracking",
             "contour_fit",
+            "turnaround",
+            "depth_and_clearance",
             "blender_event_loop",
             "japanese_interface",
         ):
@@ -299,6 +332,7 @@ def main():
     check_current_assets()
     check_fit()
     check_shape()
+    check_turn()
     model()
     report(trials())
     check_hashes()

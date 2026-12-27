@@ -1,16 +1,34 @@
-# Astra Modeler 0.8.1
+# Astra Modeler 0.9.0
 
-Astra Modeler は、Blender でキャラクターの原型を作り、設定画を見ながら目や前髪の形を調整する拡張です。制作者が直したい部位を選ぶと、Astra が元の形と変更案を同じ角度から描きます。制作者は画像と検査結果を見比べた上で、採用する案を決めます。
+正面では見えていた目が、横を向くと髪に隠れてしまう。横顔の鼻やあごが、設定画より平らに見える。**Astra Modeler** は、制作者が Blender で同じ原型を一周見ながら、違いが出る角度と部位を探し、修正前後の形を比べられる拡張です。
 
-[**Blender 用 ZIP**](https://github.com/hayatok/astra-modeler/releases/download/v0.8.1/astra_modeler-0.8.1.zip)　[**日本語のスタートガイド**](https://github.com/hayatok/astra-modeler/releases/download/v0.8.1/Astra-0.8.1-Start-ja.html)　[Codex 用 ZIP](https://github.com/hayatok/astra-modeler/releases/download/v0.8.1/astra-modeler-codex-0.8.1.zip)　[変更点と配布ファイル](https://github.com/hayatok/astra-modeler/releases/tag/v0.8.1)
+[**Blender 用 ZIP**](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra_modeler-0.9.0.zip)　[**日本語のスタートガイド**](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/Astra-0.9.0-Start-ja.html)　[Codex 用 ZIP](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra-modeler-codex-0.9.0.zip)　[変更点と配布ファイル](https://github.com/hayatok/astra-modeler/releases/tag/v0.9.0)
+
+## 手元の資料から作業を選ぶ
+
+| 制作者が持っているもの | 制作者が行う最初の操作 | Astra が用意するもの |
+|---|---|---|
+| デザイン案や正面画 | [角度別の設定画の第1節](astra_modeler/TURNAROUND-ja.md)で「原型を作る前に台紙を用意」を選びます。 | 正面、左右の斜め、左右の横、背面の台紙と作画指示文。制作者は描いた図の目印が一致するかを調べられます。 |
+| 初めて作るキャラクター | [下の第2節](#first)で頭部を作ります。 | 目の形を変えた候補と、同じ方向から見た比較画像。 |
+| すでに作った原型や仕上げシーン | [第2節「同じモデルを一周確認する」](astra_modeler/TURNAROUND-ja.md)で「15度ごとに一周（24枚）」を選びます。 | 同じ縮尺で撮影した画像と、ドラッグして修正前後を見比べる画面。 |
+| 横を向くと目が髪に隠れる原型 | [第3節「目を隠す毛束だけを調整する」](astra_modeler/TURNAROUND-ja.md)で、動かしてよい毛束を選びます。 | OpenCV が目の隠れ方を測り、Astra が条件を満たす毛束の移動案を示します。 |
+| 正面と斜め、または正面と横の原画 | [第4・5節](astra_modeler/TURNAROUND-ja.md)で原画を各カメラに合わせ、対象部位の輪郭を指定します。 | Astra が複数の方向から形を調べ、顔、目、髪のいずれかの奥行きを調整する案を示します。 |
+
+最初の3つの作業には Blender 4.3 以降と拡張を使います。最後の2つの調整案には [OpenCV の設定](astra_modeler/FIT-ja.md) も必要です。制作者が採用を決めるまで、Astra は原型を変更しません。
+
+制作者は [作画用のページ](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/Astra-0.9.0-Design-ja.html) を保存して開くと、Blender を起動する前に台紙と日本語の指示文を用意できます。[日本語の作画指示文の例](docs/v9/design-ja.md) には、制作者が横顔と背面を描く前に決めておく項目と、下絵を読み込んで確認する手順があります。
+
+**原画と下絵の区別**　制作者は台紙に手描きしたり、台紙と指示文を画像生成サービスに渡したりできます。Astra は端末内で台紙を作ります。制作者は生成した下絵と元のデザインの違いを確認し、形の判断に使う原画を自分で選びます。モデルから描いた別角度の画像だけでは、元のデザインの奥行きは分かりません。
 
 ## 1　更新する方がインストール前に確認すること
 
-**0.8.1 では、Blender 拡張と Codex スキルのどちらでも、制作者が自分の資料を指定して制作を進めます。** どちらの ZIP にも作例のモデル、設定画、調整済みレシピ、作例を呼び出すボタン、特定の検証を再実行する機能は入っていません。
+制作者は Blender 拡張でも Codex スキルでも、自分の資料を指定します。どちらの ZIP にも作例のモデル、設定画、調整済みレシピ、作例を呼び出すボタン、特定の検証を再実行する機能は入っていません。
 
 旧版の作例を直接参照している場合、制作者は更新前に `.blend` を別名で保存し、旧版の `demo` フォルダー全体を拡張の外にある制作フォルダーへコピーします。Blender が拡張を更新すると旧版のファイルが置き換わります。更新後は制作者が各入力欄でコピー先を選び直します。Astra は保存済みのパスを自動で変更しません。
 
 すべての資料が手元の制作フォルダーにある場合、制作者は資料を移動する必要がありません。[移行時に確認する入力欄](astra_modeler/FIT-ja.md) に各項目をまとめています。
+
+<a id="first"></a>
 
 ## 2　最初の原型を作り、目の形を比べる
 
@@ -20,7 +38,7 @@ Astra Modeler は、Blender でキャラクターの原型を作り、設定画�
 
 | 順番 | 制作者が行う操作 | 画面で確認できる結果 |
 |---|---|---|
-| 1 | Blender の「編集 → プリファレンス → エクステンションを入手」で、右上のメニューから「ディスクからインストール」を選び、`astra_modeler-0.8.1.zip` を展開せずに指定します。 | Blender が Astra Modeler を登録します。 |
+| 1 | Blender の「編集 → プリファレンス → エクステンションを入手」で、右上のメニューから「ディスクからインストール」を選び、`astra_modeler-0.9.0.zip` を展開せずに指定します。 | Blender が Astra Modeler を登録します。 |
 | 2 | 新しいシーンを保存し、3D ビューポートのオブジェクトモードで **N → Astra → Astra Character** を開きます。**「名前」** に未使用の名前を入力し、**「作る部位 → 頭部」** を選んで **「原型を作る」** を押します。 | Astra が頭部を作ります。**「原型を選択」** とテンキーのピリオドで、Blender が頭部を大きく表示します。 |
 | 3 | 原型を保存します。**Astra Studio • Parts** で **「調整部位 → 目」**、**「変更案 → 両方向」**、**「撮影方法 → 正面と左右の斜め」** を選び、**「比較画像を作る」** を押します。 | Studio が正面と左右の斜めから原型と候補を描きます。原型の形は変わりません。 |
 | 4 | **「比較フォルダーを開く」** を押し、フォルダー内の `index.html` をブラウザーで開きます。目の開きや前髪の重なりを比べてから、**「案名を確認」** を押します。 | 比較画面が A と B の ID と形状検査の結果を表示します。`base` が原型です。 |
@@ -49,22 +67,22 @@ Astra Modeler は、Blender でキャラクターの原型を作り、設定画�
 
 制作者は Codex 用 ZIP を展開し、プロジェクト内の `.agents/skills/astra-modeler/` に `SKILL.md` と `scripts` を一緒に置きます。制作者は新しいセッションで、例えば次のように Codex に作業を依頼できます。
 
-> $astra-modeler を使って、頭部の原型を作ってください。目の形だけを変えた候補を2案作り、正面と左右の斜めから原型と各案を比べてください。私は目の開きと前髪の重なりを確認してから採用案を決めます。原型と比較画像は別々に保存してください。
+> $astra-modeler を使って、頭部の原型を作ってください。15度ごとに原型を一周撮影してください。正面と横顔で前髪が目にかかる場所を比べてください。私は画像を確認して、どの毛束を調整するかを決めます。原型と比較画像は別々に保存してください。
 
-通常の造形、画像の計測、ブラウザーでの比較は端末内で完結します。外部評価を使う場合に限り、コマンドラインで `--live` を指定した操作が画像を OpenAI Decisions API に送り、API 料金が発生します。
+Astra による通常の造形、画像の計測、ブラウザーでの比較は端末内で完結します。外部評価を使う場合に限り、コマンドラインで `--live` を指定した操作が画像を OpenAI Decisions API に送り、API 料金が発生します。
 
 ## 5　どの効果を確認できたか
 
-検証者は 0.7.0 と 0.8.0 に同じ48課題を与え、両版が補正に使わなかった3方向から見本とモデルを比べました。どちらかの版で検査を通る案がない場合、検証者はその版の結果として原型を測りました。
+開発者は、奥行きにずれがある原型で、補正に使わなかった角度からも見本に近づくかを調べました。開発者は、髪が目を隠す原型でも、調整に使わなかった角度から虹彩の見える割合を測りました。これらの検査で分かるのは形の一致度と目の見え方です。最終的な表情や髪型は制作者が判断します。
 
-目の24課題のうち20件、前髪の24課題のうち21件で、0.8.0 の方が見本に近い輪郭になりました。5件では両版の差が小さく、目の2件では 0.7.0 の方が見本に近い結果でした。検証者は形の一致度を測りました。人がどちらの仕上がりを好むかは、まだ分かりません。
-
-0.8.1 は 0.8.0 の補正処理を引き継いでいます。開発者は 0.8.1 で配布内容と操作の説明を改めました。[比較の方法、改善した例と限界](docs/v81/results-ja.md) と [0.8.1 の動作確認](docs/v81/testing-ja.md) を別々に記録しています。
+- [検証の条件と結果、改善しなかった例](docs/v9/results-ja.md)
+- [動作環境、テスト、配布ファイルの確認方法](docs/v9/testing-ja.md)
+- [配布ファイルの SHA-256 一覧](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/SHA256SUMS.txt)
 
 ## 開発者向けの資料
 
 開発者は、開発時の入力資料、テスト、過去の検証結果をリポジトリに保管しています。配布用の ZIP を作るときは、ビルド処理が [拡張のファイル一覧](astra_modeler/blender_manifest.toml) に明記したファイルだけを拡張に収めます。
 
-- [0.8.1 の変更点](docs/v81/release-ja.md) ・ [GitHub Actions の実行履歴](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml)
-- [0.8.0 の実験記録](docs/v8/results-ja.md) ・ [0.7.0 の検査記録](docs/v7/testing-ja.md) ・ [0.6 の検証](docs/v6/verification-ja.md) ・ [0.3.1 の記録](docs/v31/verification-ja.md)
+- [0.9.0 の変更点](docs/v9/release-ja.md) ・ [GitHub Actions の実行履歴](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml)
+- [0.8.1 の検証](docs/v81/results-ja.md) ・ [0.8.0 の実験記録](docs/v8/results-ja.md) ・ [0.7.0 の検査記録](docs/v7/testing-ja.md) ・ [0.6 の検証](docs/v6/verification-ja.md) ・ [0.3.1 の記録](docs/v31/verification-ja.md)
 - [ライセンス](astra_modeler/LICENSE) は拡張のソースコードに適用されます。

@@ -110,8 +110,11 @@ def save(root, original, folder):
 
 def verify(folder=RESULTS):
     data = read(folder / "ablation.json")
-    module = Path(__file__).resolve().parents[2] / "astra_modeler/fit/contour.py"
-    assert signature(control(module.read_text(encoding="utf-8")).encode()) == data["control_sha256"]
+    # Verify the actual release used in this study, even after the current solver changes.
+    package = Path(__file__).resolve().parents[2] / "dist/astra_modeler-0.8.0.zip"
+    with zipfile.ZipFile(package) as archive:
+        module = archive.read("fit/contour.py").decode("utf-8")
+    assert signature(control(module).encode()) == data["control_sha256"]
     with gzip.open(folder / "blur-masks.json.gz", "rt", encoding="ascii") as f:
         extra = json.load(f)
     with gzip.open(folder / "projections.json.gz", "rt", encoding="ascii") as f:

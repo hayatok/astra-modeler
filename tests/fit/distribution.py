@@ -30,16 +30,40 @@ class ProductionOnly(unittest.TestCase):
         self.addCleanup(self.patch.stop)
 
     def test_runtime_is_explicit_and_contains_no_example_data(self):
-        required = {"LICENSE", "__init__.py", "fit/shape.py", "fit/service.py", "blender_manifest.toml"}
+        required = {
+            "LICENSE",
+            "__init__.py",
+            "fit/shape.py",
+            "fit/depth.py",
+            "fit/clearance.py",
+            "fit/turn.py",
+            "TURNAROUND-ja.md",
+            "fit/service.py",
+            "blender_manifest.toml",
+        }
         allowed = package.runtime_files()
         self.assertTrue(required <= allowed)
         self.assertEqual(set(dict(package.sources(False))), allowed)
         self.assertFalse(any(Path(p).suffix in {".png", ".json", ".blend"} for p in allowed))
-        for f in ("fit/author.html", "fit/viewer.html", "character/board.html", "studio/viewer.html"):
+        for f in (
+            "fit/author.html",
+            "fit/viewer.html",
+            "fit/turn.html",
+            "character/board.html",
+            "studio/viewer.html",
+        ):
             self.assertIn(f, allowed)
         self.assertEqual(
             {n for n in allowed if n.endswith(".html")},
-            set(["fit/author.html", "fit/viewer.html", "character/board.html", "studio/viewer.html"]),
+            set(
+                [
+                    "fit/author.html",
+                    "fit/viewer.html",
+                    "fit/turn.html",
+                    "character/board.html",
+                    "studio/viewer.html",
+                ]
+            ),
         )
 
     def test_new_payload_is_rejected_even_with_a_valid_suffix(self):
@@ -115,7 +139,7 @@ class ProductionOnly(unittest.TestCase):
                     text = data.decode("utf-8")
                     self.assertIsNone(
                         re.search(
-                            r"(?i)\blyra\b|ライラ|(?:^|[^a-z])demo[/\\]|(?:^|[^a-z])examples/inputs|tests/shape/|results/v8/|Try Lyra|Temporary demo",
+                            r"(?i)\blyra\b|ライラ|(?:^|[^a-z])demo[/\\]|(?:^|[^a-z])examples/inputs|tests/(?:shape|turn)/|results/v[89]/|Try Lyra|Temporary demo",
                             text,
                         ),
                         name,

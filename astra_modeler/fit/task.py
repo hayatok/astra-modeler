@@ -12,13 +12,29 @@ from pathlib import Path
 
 from ..spec import read
 
-ACTIONS = frozenset(("fit", "fit-recheck", "fit-compare", "fit-guide", "probe"))
+ACTIONS = frozenset(("fit", "fit-recheck", "fit-compare", "fit-guide", "turnaround", "probe"))
 
 
 def atomic(path, data):
     tmp = path.with_suffix(".new")
     tmp.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
     os.replace(tmp, path)
+
+
+def write_progress(root, fraction, label):
+    """Publish a disposable UI update from the worker, never an input or a job result."""
+    # A Windows reader can temporarily deny replacement of the previous file.
+    # Retry briefly in the child only. A missed sample leaves the last good value
+    # visible, and the next write reuses the private .new file.
+    for delay in (0, 0.005, 0.015):
+        if delay:
+            time.sleep(delay)
+        try:
+            atomic(root / "progress.json", dict(fraction=fraction, label=label))
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
 
 
 class Task:

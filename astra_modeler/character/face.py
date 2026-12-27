@@ -47,6 +47,9 @@ class Sculpt:
                 "nose_tint",
                 "jaw",
                 "nose",
+                "eye_depth",
+                "lip_depth",
+                "chin_depth",
                 "eyes",
                 "spacing",
                 "tilt",
@@ -80,6 +83,11 @@ class Sculpt:
         self.jaw = param(params, "jaw", 1, 0.82, 1.14)
         self.width = param(params, "width", 1, 0.90, 1.12)
         self.nose = param(params, "nose", 1, 0.5, 1.5)
+        # Signed offsets in head units, positive towards the front. The same
+        # field drives the skull, eye shells, lips, surface details and pins.
+        self.eye_depth = param(params, "eye_depth", 0, -0.035, 0.035)
+        self.lip_depth = param(params, "lip_depth", 0, -0.035, 0.035)
+        self.chin_depth = param(params, "chin_depth", 0, -0.055, 0.055)
         self.size = param(params, "eyes", 1, 0.78, 1.13)
         self.openness = param(params, "openness", 1, 0.5, 1.18)
         self.space = param(params, "spacing", 1, 0.88, 1.06)
@@ -105,7 +113,13 @@ class Sculpt:
     def dims(self, z):
         r, d, b, p = np.moveaxis(section(PROFILE, z), -1, 0)
         rx = r * self.width * (1 + (self.jaw - 1) * np.exp(-(((z + 0.30) / 0.152) ** 2)))
-        return rx, (b - d) * 0.5, (b + d) * 0.5, p
+        cy = (b - d) * 0.5
+        if self.chin_depth:
+            # Displace a whole section at the pole. A front-only relief there
+            # would pinch the chin and detach its landmark from the mesh.
+            t = np.clip((-z - 0.25) / 0.182, 0.0, 1.0)
+            cy -= self.chin_depth * t * t * (3 - 2 * t)
+        return rx, cy, (b + d) * 0.5, p
 
     def height(self, x):
         u = x / self.lip_width
@@ -122,6 +136,10 @@ class Sculpt:
         amount = 0.036 * bell(x, z, 0, -0.084, 0.037, 0.113) + 0.037 * bell(x, z, 0, -0.148, 0.034, 0.038)
         amount += 0.009 * bell(x, z, 0, -0.153, 0.062, 0.018)
         amount *= self.nose
+        if self.eye_depth:
+            amount += self.eye_depth * bell(u, z, self.ex / self.width, self.ez, 0.149, 0.117)
+        if self.lip_depth:
+            amount += self.lip_depth * bell(x, z, 0, self.lip_z, 0.165, 0.075)
         amount += 0.018 * bell(u, z, 0.224, -0.106, 0.100, 0.079)
         amount -= 0.018 * bell(u, z, self.ex / self.width, 0.027, 0.105, 0.078)
         amount += 0.009 * bell(u, z, 0.18, 0.141, 0.13, 0.054)
@@ -194,7 +212,7 @@ class Sculpt:
         if self.normal_fit is not None:
             y -= self.normal_fit(x, z, c)
         grid = stack(x, y, z)
-        grid[0] = [0, -0.274, PROFILE[0][0]]
+        grid[0] = [0, -0.274 - self.chin_depth, PROFILE[0][0]]
         grid[-1] = [0, 0.028, PROFILE[-1][0]]
         g.rings("Head", "skin", grid, colors=self.tint)
         points, faces = _join_rings(grid[(z[:, 0] >= -0.20) & (z[:, 0] <= 0)], False, False)
@@ -258,9 +276,10 @@ class Sculpt:
             0.002 * (1 - t**2),
             offset=0.001,
         )
-        g.oval(
-            "NoseLight", "glint", [0, self.surface(0, -0.138) - 0.001, -0.138], [0.003, 0.001, 0.0054], n=10
-        )
+        # At a steep profile the analytic nose may protrude past a coarse
+        # triangle. Seat the glint on the built skin, not in front of it.
+        nose = self.cheeks.ray_cast((0, -1.0, -0.138), (0, 1, 0))[0]
+        g.oval("NoseLight", "glint", [0, nose[1] - 0.0005, -0.138], [0.003, 0.001, 0.0054], n=10)
 
     def iris_center(self, side):
         return (
@@ -271,7 +290,7 @@ class Sculpt:
     def marks(self):
         """Construction points used by both the mesh builder and the drawing solver."""
         g = self.g
-        g.pin("Chin", [0, -0.274, PROFILE[0][0]], "Head")
+        g.pin("Chin", [0, -0.274 - self.chin_depth, PROFILE[0][0]], "Head")
         xz = [[0, -0.148], [0, self.height(0)]]
         pins = [("Nose", "Nose"), ("Lip", "Mouth")]
         for sign, side in ((1, "L"), (-1, "R")):

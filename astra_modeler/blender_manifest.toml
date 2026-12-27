@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.8.1"
+version = "0.9.0"
 name = "Astra Modeler"
 tagline = "Shape characters, check assemblies and compare revisions"
 maintainer = "Astra Modeler contributors"
@@ -23,6 +23,7 @@ paths = [
     "QUICKSTART.md",
     "STUDIO-ja.md",
     "SURFACE-ja.md",
+    "TURNAROUND-ja.md",
     "__init__.py",
     "agent.py",
     "character/__init__.py",
@@ -58,9 +59,11 @@ paths = [
     "fit/author.py",
     "fit/backend.py",
     "fit/capture.py",
+    "fit/clearance.py",
     "fit/compare.py",
     "fit/contour.py",
     "fit/decision.py",
+    "fit/depth.py",
     "fit/guide.py",
     "fit/inset.py",
     "fit/measure.py",
@@ -76,6 +79,8 @@ paths = [
     "fit/session.py",
     "fit/shape.py",
     "fit/task.py",
+    "fit/turn.html",
+    "fit/turn.py",
     "fit/ui.py",
     "fit/viewer.html",
     "fit/viewer.py",

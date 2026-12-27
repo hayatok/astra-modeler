@@ -48,6 +48,9 @@ jobs:
           echo "tag=$tag" >>"$GITHUB_OUTPUT"
       - run: python -S tests/fit/distribution.py
       - run: python -S tests/fit/documentation.py
+      - run: python -S tests/turn/drawing.py
+      - name: Check landmark projection and drawing corrections
+        run: node tests/turn/landmarks.mjs
       - run: python scripts/check_release.py
       - run: python scripts/release.py "$RUNNER_TEMP/verified"
 
@@ -80,7 +83,7 @@ jobs:
             exit 1
           fi
           gh release create "$TAG" "$RUNNER_TEMP"/assets/* --draft --target "$GITHUB_SHA" \
-            --title "Astra Modeler $TAG — Reference Fit" --notes-file docs/v81/release-ja.md
+            --title "Astra Modeler $TAG — Turnaround" --notes-file docs/v9/release-ja.md
           gh release download "$TAG" --dir "$RUNNER_TEMP/download"
           python scripts/release.py "$RUNNER_TEMP/download" --check
           gh release edit "$TAG" --draft=false --latest

@@ -69,6 +69,10 @@ class Control:
 
 
 def controls(guide):
+    if getattr(guide, "depth", False):
+        from .depth import controls as depth_controls
+
+        return depth_controls(guide)
     fitting = [t for t in guide.targets if t["role"] == "fit"]
     if guide.part == "hair":
         targets = [t for t in fitting if t["goal"] == "contour"]
@@ -159,7 +163,7 @@ def patch(row, controls, delta, previous=None):
     return result
 
 
-def partial(row, eyes):
+def partial(row, eyes, *, sides=(), strands=()):
     """Rebuild only the responsive head pieces in the same construction and pose frames."""
     g = Frame(palette(row), row.get("quality", "studio")).child(
         at=row.get("origin", [0, 0, 0]), rotate=row.get("rotate", [0, 0, 0]), scale=row.get("scale", 1)
@@ -172,6 +176,15 @@ def partial(row, eyes):
         a = head.child("Hair", scale=[hair.get("width", 1), 1, 1])
         a.lock_edits.update(hair.get("locks", {}))
         fringe(a, hair.get("part", 0), hair.get("bangs", 1), hair.get("sweep", 0), hair.get("shine", 0.68))
+        if sides or strands:
+            from ..character.hair import guide as strand
+            from ..character.hair import temple
+
+            for sign, side in ((-1, "R"), (1, "L")):
+                if side in sides:
+                    temple(a.child(side, scale=[sign, 1, 1]), sign, hair.get("shine", 0.68))
+            for i in sorted(strands):
+                strand(a.child(f"Custom{i + 1:02d}"), hair["guides"][i])
     for profile in row.get("profiles", []):
         patterns = profile["match"]
         if isinstance(patterns, str):
@@ -213,7 +226,8 @@ class Window:
         pad = int(np.clip(round(0.036 * cam.scale * unit), 5, 48))
         lower = np.maximum(np.min(positions, axis=1) - pad, 0)
         upper = np.minimum(np.max(positions, axis=1) + 1 + pad, observed.shape)
-        step = max(1, int(np.ceil(max(upper - lower) / 192)))
+        width = 384 if getattr(guide, "depth", False) else 192
+        step = max(1, int(np.ceil(max(upper - lower) / width)))
         self.stride = step
         ya, xa = lower
         yb, xb = upper
@@ -225,6 +239,8 @@ class Window:
         self.spec = dict(
             id=self.key, ref=t["ref"], solid=guide.part == "eyes", scale=cam.scale * unit / step
         )
+        if getattr(guide, "depth", False):
+            self.spec["depth"] = "angled" if self.key in guide.depth_votes else "front"
         yy, xx = np.mgrid[ya:yb:step, xa:xb:step]
         self.pixels = np.column_stack([xx.ravel() + x, yy.ravel() + y])
 
@@ -249,13 +265,16 @@ class Study:
     """Preview bounded finite differences on generated geometry, and remeasure real candidates separately."""
 
     def __init__(self, world, row, guide, models):
-        self.eyes = guide.part == "eyes"
+        self.face_mesh = guide.part != "hair"
+        self.depth = getattr(guide, "depth", False)
         self.centers = []
         targets, self.controls = controls(guide)
         names = {n.removeprefix(row["name"] + "."): n for n in world.scene.names}
         locks = {"Hair." + c.lock for c in self.controls}
         partial_names = [
-            k for k in names if (k.startswith("Face.") if self.eyes else k.removesuffix("Fork") in locks)
+            k
+            for k in names
+            if (k.startswith("Face.") if self.face_mesh else k.removesuffix("Fork") in locks)
         ]
         self.sizes = {k: len(world.surface(names[k]).points) for k in partial_names}
         self.tris = {k: world.surface(names[k]).tris for k in partial_names}
@@ -278,7 +297,7 @@ class Study:
             )
 
     def project(self, row):
-        parts = partial(row, self.eyes)
+        parts = partial(row, self.face_mesh)
         if not self.tris or any(
             k not in parts or len(parts[k].points) != size for k, size in self.sizes.items()
         ):
@@ -309,7 +328,7 @@ class Study:
         from ..studio.options import proposed
 
         self.centers = []
-        part = "eyes" if self.eyes else "hair"
+        part = guide.part
         controls = [c for c in self.controls if np.ptp(c.limits(row)) > 0.025]
         if not controls:
             return None, {}, "at_control_limit"
@@ -347,7 +366,7 @@ class Study:
             base, loss = model, value
             return True
 
-        if not self.eyes:
+        if not self.face_mesh and not self.depth:
             seed, error = proposal.flow_step(row, guide, parent["targets"])
             if not error:
                 trial = proposal.bounded(row, seed, 1, lateral=True)
@@ -358,7 +377,7 @@ class Study:
 
         radii = (0.42, 0.225, 0.14)
         for level, radius in enumerate(radii):
-            if loss < 0.004:
+            if loss < (1e-5 if self.depth else 0.004):
                 break
             # Evaluate a centered difference in the original, bounded control domain.
             remaining = box - step[:, None]
@@ -386,17 +405,27 @@ class Study:
                         details["probes"] += 1
                     for samples, m in zip(masks, other):
                         samples.append(m)
-            if self.eyes and not details["refinements"]:
+            if self.face_mesh and not self.depth and not details["refinements"]:
                 self.centers = center_responses(self.windows, masks, probes)
             arrays = dict(box=remaining, probes=probes)
             for i, w in enumerate(self.windows):
+                if self.depth:
+                    # Motion of a different lock through an occluding edge is not
+                    # evidence for the hidden lock's own depth.
+                    seen = {
+                        f for p in guide.depth_info["pairs"] if p["angled"] == w.key for f in p["features"]
+                    }
+                    w.spec["observed"] = [not c.lock or c.lock in seen for c in controls]
                 arrays["valid" + str(i)] = w.valid
                 arrays["m" + str(i)] = np.stack(masks[i])
             data = backend.solve([w.spec for w in self.windows], arrays)
             details["support"] = data["support"]
+            if self.depth:
+                details["angled_support"] = data["angled_support"]
+                details["controls"] = [".".join(filter(None, (c.lock, c.key))) for c in controls]
             values = data["step"]
             if values is None:
-                if self.eyes and not step.any():
+                if (self.face_mesh or self.depth) and not step.any():
                     return None, details, "no_shape_response"
                 break
             delta = np.asarray(values, float)
@@ -487,6 +516,7 @@ def alternatives(row, guide, parent, iteration, solved, tried, measure):
 
     if (
         guide.part == "eyes"
+        and not getattr(guide, "depth", False)
         and not initial["eligible"]
         and any(
             reason.startswith(("shift_sensitive", "overlap_loss:", "regression:"))
@@ -504,7 +534,7 @@ def alternatives(row, guide, parent, iteration, solved, tried, measure):
         tried = check(label, amount * step)
         if accepted or not tried:
             break
-    if guide.part == "hair" and not initial["eligible"]:
+    if guide.part == "hair" and not getattr(guide, "depth", False) and not initial["eligible"]:
         seed, issue = proposal.flow_step(row, guide, parent["targets"])
         if not issue:
             for label, amount in (("tips", 1), ("tips-half", 0.5)):

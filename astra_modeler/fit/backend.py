@@ -80,6 +80,12 @@ class Backend:
             return batch(specs, arrays, Native)
         return self._worker(dict(specs=specs, stability=self.stability), arrays)
 
+    def clearance(self, specs, arrays):
+        if not self.python:
+            raise ValueError("Hair clearance needs the OpenCV backend")
+        result, _ = self._worker(dict(specs=specs, clearance=True), arrays)
+        return result
+
     def solve(self, specs, arrays):
         if not self.python:
             raise ValueError("Shape fitting needs the OpenCV backend")

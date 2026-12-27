@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from astra_modeler.fit import outcome, scope, watch
-from astra_modeler.fit.task import Task, atomic
+from astra_modeler.fit.task import Task, atomic, write_progress
 from astra_modeler.spec import fingerprint
 
 
@@ -333,6 +333,69 @@ class Publish(unittest.TestCase):
         self.task.stopping -= 10
         self.assertEqual(self.task.poll(), dict(cancelled=True))
         helper.kill.assert_called_once()
+
+    def test_progress_concurrent_reader(self):
+        path = self.task.root / "progress.json"
+        write_progress(self.task.root, 0.1, "start")
+        with path.open("rb") as held:
+            # On Windows the reader may prevent replacement. Its own snapshot must survive.
+            write_progress(self.task.root, 0.3, "step")
+            self.assertIn(b'"start"', held.read())
+        write_progress(self.task.root, 0.6, "resume")
+        self.task._update()
+        self.assertEqual((self.task.fraction, self.task.label), (0.6, "resume"))
+        self.assertFalse(path.with_suffix(".new").exists())
+
+    def test_progress_transient_lock(self):
+        error = PermissionError("reader holds progress.json")
+        error.winerror = 5
+        replace = os.replace
+        attempts = 0
+
+        def locked_once(source, target):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise error
+            return replace(source, target)
+
+        with patch("os.replace", side_effect=locked_once), patch("time.sleep") as wait:
+            write_progress(self.task.root, 0.5, "measuring")
+        self.assertEqual(attempts, 2)
+        wait.assert_called_once()
+        self.task._update()
+        self.assertEqual((self.task.fraction, self.task.label), (0.5, "measuring"))
+
+    def test_progress_persistent_lock_cannot_block_completion(self):
+        write_progress(self.task.root, 0.2, "ready")
+        for code in (5, 32, 33):
+            error = PermissionError("sharing violation")
+            error.winerror = code
+            with patch("os.replace", side_effect=error) as move, patch("time.sleep") as wait:
+                write_progress(self.task.root, 0.9, "busy")
+                self.assertEqual(move.call_count, 3)
+                self.assertEqual(wait.call_count, 2)
+            self.task._update()
+            self.assertEqual((self.task.fraction, self.task.label), (0.2, "ready"))
+        atomic(self.task.root / "done.json", dict(id="ok"))
+        self.assertEqual(self.task.poll(), dict(id="ok"))
+        self.task.publish()
+        self.assertEqual({p.name for p in self.folder.iterdir()}, {"index.json"})
+
+    def test_progress_does_not_hide_other_errors(self):
+        for code in (None, 112):
+            error = OSError("storage error")
+            error.winerror = code
+            with patch("os.replace", side_effect=error), self.assertRaises(OSError):
+                write_progress(self.task.root, 0.1, "start")
+        error = PermissionError("denied")
+        error.winerror = 5
+        for name in ("request.json", "done.json", "failure.json"):
+            with patch("os.replace", side_effect=error), self.assertRaises(PermissionError):
+                atomic(self.task.root / name, dict(id="required"))
+            self.assertFalse((self.task.root / name).exists())
+        with self.assertRaises(ValueError):
+            self.task.publish()
 
     def test_progress_monotonic(self):
         self.task.process.poll.return_value = None

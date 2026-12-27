@@ -20,14 +20,14 @@ def work():
     from _astra_job.agent import arguments
     from _astra_job.commands import execute_command
     from _astra_job.fit import progress
-    from _astra_job.fit.task import ACTIONS, atomic
+    from _astra_job.fit.task import ACTIONS, atomic, write_progress
     from _astra_job.spec import read
 
     path = Path(sys.argv[sys.argv.index("--") + 1])
     workdir = path.parent
 
     def notify(fraction, label):
-        atomic(workdir / "progress.json", dict(fraction=fraction, label=label))
+        write_progress(workdir, fraction, label)
 
     try:
         notify(0.01, "Reading job inputs")

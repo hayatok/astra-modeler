@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Astra Modeler 0.9.0 入門｜横を向いたときの顔と髪を調整する</title>
+<style>
+:root{--ink:#162f34;--body:#304951;--muted:#485f66;--main:#00695f;--accent:#a1471b;--edge:#cedcd7;--paper:#fff;--soft:#e5f4ef;--warm:#fff3e2}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:#f5f7f4;color:var(--body);font:16px/1.85 system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-break:strict;overflow-wrap:anywhere;font-feature-settings:"palt" 0}
+h1,h2,h3,p,ol,dl,dd{margin:0}h1,h2,h3,dt,b,strong{color:var(--ink)}p+p{margin-top:.65rem}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:.015em;line-height:1.42;font-weight:730;text-wrap:balance}
+h2{font-size:clamp(21px,2.55vw,28px);line-height:1.5;letter-spacing:.01em;display:flex;align-items:baseline;gap:14px;margin-bottom:16px;text-wrap:pretty}
+h2 em{flex-shrink:0;font:bold 16px ui-monospace,monospace;color:var(--main);border-top:3px solid;padding-top:6px}
+h3{font-size:18px;line-height:1.55;margin:24px 0 8px}strong,b,dt{font-weight:680}
+a{color:var(--main);text-underline-offset:3px;text-decoration-thickness:1px}a:focus-visible{outline:3px solid #b8571f;outline-offset:5px}
+code,kbd{font: .93em/1.6 ui-monospace,"Cascadia Mono",monospace;word-break:break-word;color:#143d40;background:#edf3f0;border-radius:4px;padding:.09em .28em}
+kbd{border:1px solid #b9cdc5;border-bottom-width:2px;padding:.08em .47em}
+header{background:#133237;color:white;border-bottom:1px solid #365558}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:clamp(15px,4vw,50px)}
+header .wrap,footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:17px}
+.brand{letter-spacing:.17em;font-size:15px;font-weight:760}.brand span{color:#a5ead6;letter-spacing:.03em;font-size:13px}
+header a{color:#d0f6e4;font-size:14px}
+.hero{background:#133237;color:#def0ed;padding:36px 0 40px}
+.hero h1{color:#fff;margin-bottom:18px}.hero p{max-width:48em;font-size:clamp(15px,1.6vw,17px)}.hero .meta{font-size:13px;letter-spacing:.09em;color:#a8e8d6;font-weight:680;margin-bottom:10px}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(24px,4vw,45px);padding-block:34px}
+nav{position:sticky;top:20px;align-self:start}
+nav h2{margin:2px 0 10px;font-size:15px;color:var(--muted)}
+nav a{display:flex;gap:10px;align-items:baseline;text-decoration:none;line-height:1.54;font-size:14px;font-weight:630;padding:11px 0;border-top:1px solid var(--edge)}
+nav a:hover{text-decoration:underline}nav span{font:600 13px ui-monospace,monospace}
+nav small{display:block;font-size:13px;color:var(--muted);line-height:1.74;margin-top:18px}
+article{min-width:0}
+section{background:var(--paper);border:1px solid #d5dfda;border-radius:17px;margin:0 0 19px;padding:clamp(21px,3vw,35px);box-shadow:0 3px 9px #22413804}
+section:last-child{margin-bottom:0}
+section:target{border-color:var(--main)}
+.callout{margin:20px 0 0;background:var(--soft);padding:16px 19px;border-radius:10px}
+.callout h3{font-size:16px;margin:0 0 6px;color:var(--main)}
+.caution{background:var(--warm)}.caution h3{color:#874015}.caution code{background:#f7e7d3}
+.actions{display:flex;gap:12px 21px;flex-wrap:wrap;align-items:center;margin-top:19px}.actions a{font-size:15px;font-weight:650}.primary{background:var(--main);color:white;padding:9px 17px;border-radius:8px;text-decoration:none}.primary:hover{background:#004e47;text-decoration:underline}
+ol{padding-left:1.5em;margin-top:12px}li{padding-left:.34em;margin-top:12px}li::marker{color:var(--main);font-weight:700}
+dl{margin:18px 0 0}dl>div{border-top:1px solid var(--edge);display:grid;grid-template-columns:minmax(99px,25%) 1fr;gap:14px;padding:14px 0}dl>div:last-child{padding-bottom:0}dt{font-size:15px}dd{min-width:0}
+.paths>div{grid-template-columns:1fr;gap:3px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--edge)}
+@media(max-width:890px){.layout{display:block;padding-block:20px}nav{position:static;margin-bottom:18px;display:flex;gap:5px 20px;flex-wrap:wrap}nav a{padding:4px 0;border:0;gap:5px}nav small,nav h2{display:none}.hero{padding-block:25px}}
+@media(max-width:580px){body{font-size:15px;line-height:1.81}.wrap{padding-inline:13px}header .wrap{padding-block:12px;gap:4px}.brand{font-size:14px}.brand span{font-size:12px}header a{font-size:13px}.hero{padding-block:21px 29px}.hero h1{font-size:clamp(24px,6.5vw,30px)}.hero .meta{font-size:12px}section{padding:19px 16px;border-radius:13px}h2{font-size:20px;gap:10px}h2 em{font-size:14px}h3{font-size:17px}.callout{padding:13px}dl>div{display:block}dd{margin-top:4px}ol{padding-left:1.25em}li{padding-left:.15em}nav{column-gap:13px}nav a{font-size:13px}.actions{gap:11px}.actions a{font-size:14px}.primary{padding:10px 12px}}
+@media print{body{background:white;color:#111;font-size:10pt}nav,header a{display:none}.wrap{max-width:none;padding:0}.hero,header{background:#fff;color:#123;border:0}.hero{padding:0}.hero h1,.hero .meta,.brand span{color:#123}h1{font-size:23pt}h2{font-size:16pt}h2,h3,dt{break-after:avoid}li,dl>div,.callout{break-inside:avoid}.layout{display:block}section{box-shadow:none;padding:14px 0;margin-bottom:14px;border:0;border-bottom:1px solid #ccc;border-radius:0}.primary{color:var(--main);padding:0}a{text-decoration:underline}}
+.labels{margin-top:17px;border-top:1px solid var(--edge);padding:16px 0 0}
+.labels summary{font-weight:700;color:var(--main);cursor:pointer}
+.labels p{font-size:14px;margin-top:12px}.labels dl{font-size:14px;margin:12px 0 0}
+.labels dl>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px 0;gap:16px;overflow-wrap:anywhere}
+.labels dt,.labels dd{max-width:100%;overflow-wrap:anywhere}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.grid div{border:1px solid var(--edge);border-radius:8px;padding:16px 6px;text-align:center;font-size:14px;line-height:1.55;background:#f7faf8}
+.grid b{display:block;font:bold 21px/1.7 ui-monospace,monospace;color:var(--main)}
+.grid .front{background:var(--soft);border-color:#98c7b8}
+@media(max-width:420px){.grid{gap:4px}.grid div{padding:11px 2px;font-size:13px}.grid b{font-size:17px}}
+@media screen and (min-width:900px) and (max-height:635px){nav{position:static}}
+@media print{.grid{break-inside:avoid}.actions{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">ASTRA MODELER　<span>0.9.0</span></div><a href="https://github.com/hayatok/astra-modeler/releases/tag/v0.9.0">配布ページを開く</a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="meta">Blender 4.3 以降　／　日本語スタートガイド</p>
+<h1>横を向いたときの<br>顔と髪を調整する</h1>
+<p>正面では見えていた目を、横から見ると前髪が隠していませんか。制作者は原型を一周見て、髪の重なりが変わる角度を確かめます。別の角度の原画もあれば、制作者は鼻やあごの奥行きを原画と比べられます。</p>
+</div></div>
+<div class="wrap layout">
+<nav aria-label="操作の順番">
+<h2>このガイドの順番</h2>
+<a href="#prepare"><span>01</span>ファイルを用意する</a>
+<a href="#install"><span>02</span>Blender に入れる</a>
+<a href="#design"><span>03</span>設定画を用意する</a>
+<a href="#build"><span>04</span>頭部の原型を作る</a>
+<a href="#orbit"><span>05</span>原型を一周見る</a>
+<a href="#fit"><span>06</span>調整する部位を選ぶ</a>
+<a href="#review"><span>07</span>修正前後を比べる</a>
+<a href="#help"><span>08</span>困ったときに調べる</a>
+<small>制作者は Blender と拡張だけで手順 05 まで試せます。手順 06 の調整案には OpenCV を使います。</small>
+</nav>
+<article>
+<section id="prepare">
+<h2><em>01</em>ファイルを用意する</h2>
+<p>初めて使う方は、Blender 4.3 以降と <code>astra_modeler-0.9.0.zip</code> を用意します。Blender は ZIP をそのまま読み込むので、ファイルを展開する必要はありません。最初の比較には設定画や OpenCV も不要です。</p>
+<div class="actions"><a class="primary" href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra_modeler-0.9.0.zip">Blender 用 ZIP を保存する</a><a href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/SHA256SUMS.txt">照合用の SHA-256 一覧</a></div>
+<div class="callout caution">
+<h3>旧版から更新する方へ</h3>
+<p>Blender は更新時に旧版の拡張を置き換えます。0.9.0 には、旧版の作例や作例を呼び出すボタンがありません。</p>
+<p>旧版の作例を参照している場合、制作者は更新前に <code>.blend</code> の控えを保存し、旧版の <code>demo</code> フォルダー全体を拡張の外にある制作フォルダーへコピーします。更新後は、制作者が <b>「計測資料」</b>、<b>「資料JSON」</b>、<b>「形状ガイド」</b> など、旧版のファイルを参照していた欄でコピー先を選び直します。<a href="https://github.com/hayatok/astra-modeler/blob/v0.9.0/astra_modeler/FIT-ja.md">移行手順の第1節</a>に各欄の用途を記載しています。</p>
+<p>手元の制作フォルダーにある資料だけを使っている方は、資料を移動する必要がありません。</p>
+</div>
+</section>
+<section id="install">
+<h2><em>02</em>Blender に拡張を入れる</h2>
+<ol>
+<li>制作者は Blender の「編集 → プリファレンス → エクステンションを入手」を開き、右上のメニューから「ディスクからインストール」を選びます。</li>
+<li>制作者が Blender 用 ZIP を指定すると、Blender が拡張を登録します。アドオン一覧で、Astra Modeler のバージョンが 0.9.0 で、拡張が有効になっていることを確認できます。</li>
+<li>制作者が 3D ビューポートをオブジェクトモードにして <kbd>N</kbd> キーを押すと、Blender がサイドバーを開きます。<b>Astra</b> タブに各パネルが並びます。</li>
+</ol>
+<h3>Blender の表示言語を合わせる</h3>
+<p>このガイドでは、Astra のボタンや入力欄を日本語で表記しています。制作者が「編集 → プリファレンス → インターフェイス」で言語を「日本語」に設定し、翻訳の「インターフェイス」をオンにすると、Astra の操作名も日本語に変わります。</p>
+<p>「Astra Character」や「Astra Studio • Parts」などのパネル名は、どちらの言語でも変わりません。</p>
+<details class="labels"><summary>英語表示の項目名を確認する</summary><p>左の列が日本語表示、右の列が英語表示です。</p><dl>
+<div><dt>計測資料</dt><dd lang="en">Project</dd></div>
+<div><dt>資料JSON</dt><dd lang="en">Project JSON</dd></div>
+<div><dt>形状ガイド</dt><dd lang="en">Surface guide</dd></div>
+<div><dt>Astra • 角度別の設定画</dt><dd lang="en">Astra • Turnaround</dd></div>
+<div><dt>原型を作る前に台紙を用意</dt><dd lang="en">Start without a model</dd></div>
+<div><dt>撮影範囲</dt><dd lang="en">Framing</dd></div>
+<div><dt>顔と髪</dt><dd lang="en">Around the head</dd></div>
+<div><dt>全体</dt><dd lang="en">Whole model</dd></div>
+<div><dt>角度の組み合わせ</dt><dd lang="en">Camera angles</dd></div>
+<div><dt>設定画用の6方向</dt><dd lang="en">Six views</dd></div>
+<div><dt>仰角（度）</dt><dd lang="en">Elevation (°)</dd></div>
+<div><dt>出力先</dt><dd lang="en">Output</dd></div>
+<div><dt>角度別の画像を書き出す</dt><dd lang="en">Create angle sheet</dd></div>
+<div><dt>角度別の出力先を開く</dt><dd lang="en">Open angle sheet folder</dd></div>
+<div><dt>名前</dt><dd lang="en">Name</dd></div>
+<div><dt>作る部位</dt><dd lang="en">Build</dd></div>
+<div><dt>頭部</dt><dd lang="en">Head</dd></div>
+<div><dt>精細さ</dt><dd lang="en">Quality</dd></div>
+<div><dt>スタジオ</dt><dd lang="en">Studio</dd></div>
+<div><dt>3Dカーソルの位置に作る</dt><dd lang="en">At 3D cursor</dd></div>
+<div><dt>原型を作る</dt><dd lang="en">Create meshes</dd></div>
+<div><dt>原型を選択</dt><dd lang="en">Select</dd></div>
+<div><dt>追加のコレクション</dt><dd lang="en">Extra meshes</dd></div>
+<div><dt>45度ごとに一周（8枚）</dt><dd lang="en">Orbit · 8</dd></div>
+<div><dt>15度ごとに一周（24枚）</dt><dd lang="en">Orbit · 24</dd></div>
+<div><dt>目を隠す毛束の調整案を作る</dt><dd lang="en">Check hair over the eyes</dd></div>
+<div><dt>3Dビューで選んだ毛束を使う</dt><dd lang="en">Use selected hair locks</dd></div>
+<div><dt>調整する毛束</dt><dd lang="en">Locks to test</dd></div>
+<div><dt>髪の調整案を Studio に送る</dt><dd lang="en">Send hair proposal to Studio</dd></div>
+<div><dt>資料ID</dt><dd lang="en">Ref IDs</dd></div>
+<div><dt>新規ガイド</dt><dd lang="en">New guide</dd></div>
+<div><dt>計測ガイド</dt><dd lang="en">Fit guide</dd></div>
+<div><dt>複数の角度から奥行きを調整</dt><dd lang="en">Fit depth from multiple views</dd></div>
+<div><dt>設定画を1画素ずらして検査</dt><dd lang="en">Check ±1 px</dd></div>
+<div><dt>補正案を作る</dt><dd lang="en">Suggest</dd></div>
+<div><dt>通過案を Studio に送る</dt><dd lang="en">Send plan to Studio</dd></div>
+<div><dt>比較画像を作る</dt><dd lang="en">Render comparison</dd></div>
+<div><dt>比較フォルダーを開く</dt><dd lang="en">Show review folder</dd></div>
+<div><dt>採用ID</dt><dd lang="en">Chosen ID</dd></div>
+<div><dt>採用案を原型に反映</dt><dd lang="en">Apply checked choice</dd></div>
+<div><dt>撮影範囲の幅</dt><dd lang="en">Frame width</dd></div>
+<div><dt>仕上げを再計測</dt><dd lang="en">Recheck finish</dd></div>
+<div><dt>指定する案</dt><dd lang="en">Custom plan</dd></div>
+<div><dt>選択した原型を読み込む</dt><dd lang="en">Load selected</dd></div>
+</dl></details>
+</section>
+<section id="design">
+<h2><em>03</em>設定画に必要な向きと縮尺をそろえる</h2>
+<p>原型をすでに持っている方は<a href="#orbit">手順 05</a>に進めます。これから顔や衣装をデザインする方は、まず6方向の台紙を作ります。</p>
+<p>Blender を開かずに準備する場合、制作者は<a href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/Astra-0.9.0-Design-ja.html">作画用のページを保存</a>してブラウザーで開きます。制作者が特徴を入力すると、ページが日本語の指示文を作ります。制作者は同じページで台紙と確認画面も保存できます。</p>
+<h3>制作者が Blender から台紙を作る場合</h3>
+<ol>
+<li>制作者は作業用のシーンを保存します。制作者は <b>Astra • 角度別の設定画</b> で <b>「原型を作る前に台紙を用意」</b> をオンにします。</li>
+<li>制作者は <b>「撮影範囲」</b> で <b>「顔と髪」</b> か <b>「全体」</b> を選びます。制作者は <b>「角度の組み合わせ」</b> を <b>「設定画用の6方向」</b> に、<b>「仰角（度）」</b> を 0 にします。</li>
+<li>制作者が <b>「出力先」</b> を指定して <b>「角度別の画像を書き出す」</b> を押すと、Astra は台紙 <code>layout.png</code> と、日本語の指示文 <code>prompt-ja.txt</code>、英語の指示文 <code>prompt.txt</code> を出力します。</li>
+</ol>
+<div class="grid" aria-label="台紙の並び方">
+<div class="front"><b>0°</b>正面</div><div><b>+45°</b>斜め</div><div><b>+90°</b>横</div>
+<div><b>−45°</b>斜め</div><div><b>−90°</b>横</div><div><b>180°</b>背面</div>
+</div>
+<p>プラスの角度では鼻先が画面の左を、マイナスの角度では画面の右を向きます。制作者は台紙の横線に合わせて、目やあごの高さを各図でそろえます。左右で髪の分け目や飾りが入れ替わっていないかも確認します。</p>
+<h3>制作者が作画を終えたら</h3>
+<p>制作者は <b>「角度別の出力先を開く」</b> から <code>index.html</code> を開き、「一覧を分割」で余白のない6面の画像を読み込みます。制作者が3方向以上で同じ目印を指定すると、確認画面はほかの図から予測した位置と、制作者が指定した位置を示します。耳飾りの付け根など、向きを変えても動かない点が目印に向いています。</p>
+<p>制作者が「1枚を基準に、目印の修正位置を求める」で残したい図を選ぶと、Astra はほかの図で目印を置く位置を紫の四角で示します。制作者は「目印の作画指示を保存」で図ごとの修正位置を保存できます。</p>
+<div class="callout"><h3>画像生成サービスを使う場合</h3><p>制作者は元のデザイン、台紙、指示文を使って下絵を作れます。Astra はこれらの資料を外部に送信しません。生成した下絵には、元の絵になかった形が加わることがあります。制作者は下絵を比較用に使い、原画と区別してください。</p></div>
+<div class="actions"><a href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/TURNAROUND-ja.md">角度別の手順書を保存する</a></div>
+</section>
+<section id="build">
+<h2><em>04</em>頭部の原型を作る</h2>
+<p>ここで作る「原型」は、後から目の開きや髪の形を調整できる編集用のモデルです。</p>
+<ol>
+<li>制作者は新しいシーンを保存します。初期キューブがある場合は、制作者がキューブから離れた場所に 3D カーソルを置きます。</li>
+<li>制作者は <b>Astra Character</b> を開き、<b>「名前」</b> に未使用の名前を入力します。次に <b>「作る部位 → 頭部」</b> と <b>「精細さ → スタジオ」</b> を選び、<b>「3Dカーソルの位置に作る」</b> をオンにします。</li>
+<li>制作者が <b>「原型を作る」</b> を押すと、Astra がカーソルの位置に頭部を作ります。制作者が <b>「原型を選択」</b> を押してテンキーのピリオドを押すと、Blender が頭部を大きく表示します。</li>
+</ol>
+<p class="note">制作者は頭部が見える状態で原型を保存します。手順 03 で台紙を作った方は <b>「原型を作る前に台紙を用意」</b> をオフに戻します。</p>
+</section>
+<section id="orbit">
+<h2><em>05</em>原型を一周見て、違いが出る角度を探す</h2>
+<ol>
+<li>制作者は <b>Astra • 角度別の設定画</b> で原型の <b>「名前」</b> を確認します。帽子なども一緒に撮る場合は、制作者が <b>「追加のコレクション」</b> を指定します。</li>
+<li>制作者は「顔と髪」と <b>「45度ごとに一周（8枚）」</b> を選び、<b>「角度別の画像を書き出す」</b> を押します。Astra が別のプロセスで各方向を撮影する間も、制作者は Blender を操作できます。</li>
+<li>制作者は出力先の <code>index.html</code> を開き、画像を左右にドラッグします。制作者は「再生」や左右の矢印キーでも角度を変えられます。</li>
+<li>どの角度で目が隠れるかを細かく追う場合、制作者は <b>「15度ごとに一周（24枚）」</b> で撮り直します。制作者は比較用にこのフォルダーを残します。</li>
+</ol>
+<div class="callout"><h3>目の見え方の読み方</h3><p>可視率は、顔だけなら見える虹彩のうち、髪や小物を加えた後も見える部分の割合です。制作者は数値が大きく変わった前後の画像で、何が目を隠したかを確認します。片目を隠すデザインの場合、制作者がその毛束を残すのも自然な選択です。</p></div>
+</section>
+<section id="fit">
+<h2><em>06</em>資料に合わせて調整方法を選ぶ</h2>
+<p>制作者は先に <a href="https://github.com/hayatok/astra-modeler/blob/v0.9.0/astra_modeler/FIT-ja.md">Reference Fit の第3節</a> に従い、外部の Python に OpenCV を用意します。ここでは Astra の編集用の原型を使います。</p>
+<h3>横を向いたときに髪が目を隠す場合</h3>
+<ol>
+<li>制作者は「顔と髪」で <b>「目を隠す毛束の調整案を作る」</b> をオンにします。制作者は3Dビューで動かしてよい毛束を1〜8本選び、<b>「3Dビューで選んだ毛束を使う」</b> を押します。</li>
+<li>制作者は <b>「調整する毛束」</b> の名前を確かめて、角度別の画像を書き出します。Astra は毛束の根元を残し、毛先や途中の曲がりを前後に動かしたときの見え方を調べます。</li>
+<li>制作者は確認画面で「差が大きい角度で案を見る」を選びます。制作者は正面と逆側も確認し、比較したい案があれば <b>「髪の調整案を Studio に送る」</b> を押します。</li>
+</ol>
+<h3>原画と比べて鼻やあごが平らに見える場合</h3>
+<ol>
+<li>制作者は角度別の確認画面で正面と横の原画を1枚ずつ読み込み、位置と縮尺を合わせます。制作者は各原画の出所とカメラを確認し、「原画と project.json を保存」を押して、保存した ZIP を展開します。</li>
+<li>制作者は <b>Astra • Reference Fit</b> の <b>「計測資料」</b> に <code>project.json</code> を指定し、<b>「資料ID」</b> に両方の ID を入力します。制作者は <b>「新規ガイド」</b> を押して、ガイドの画面で各原画の顔の輪郭をなぞります。</li>
+<li>制作者は正面図を「悪化を監視」、横の図を「調整に使う」にして、ガイドを保存します。制作者は <b>「計測ガイド」</b> にそのファイルを指定し、計算方法を OpenCV にします。</li>
+<li>制作者は <b>「複数の角度から奥行きを調整」</b> と <b>「設定画を1画素ずらして検査」</b> をオンにして、<b>「補正案を作る」</b> を押します。制作者は結果を確認し、<b>「通過案を Studio に送る」</b> を押します。</li>
+</ol>
+<div class="actions"><a class="primary" href="https://github.com/hayatok/astra-modeler/blob/v0.9.0/astra_modeler/TURNAROUND-ja.md">目や髪の奥行きも調整する</a><a href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/FIT-ja.md">計測の手順書を保存する</a></div>
+</section>
+<section id="review">
+<h2><em>07</em>修正前後の形を比べ、採用を決める</h2>
+<ol>
+<li>制作者は変更前の <code>.blend</code> を別名で保存し、<b>Astra Studio • Parts</b> の <b>「比較画像を作る」</b> を押します。制作者は <b>「比較フォルダーを開く」</b> から <code>index.html</code> を開き、各案を見比べます。</li>
+<li>制作者は変更を採用する場合だけ <b>「採用ID」</b> に通過した案の ID を入力し、<b>「採用案を原型に反映」</b> を押します。</li>
+<li>制作者は手順 05 と同じ条件で、変更後の原型や仕上げシーンを一周撮ります。構図が変わる場合、制作者は修正前後の <b>「撮影範囲の幅」</b> に同じ数値を指定します。</li>
+<li>制作者は変更後の確認画面で「以前の出力」を選び、変更前の <code>turnaround.json</code> と方向ごとの PNG をまとめて読み込みます。原画を使った場合、制作者は <b>「仕上げを再計測」</b> でも同じ部位を確かめられます。</li>
+</ol>
+<p class="note">最後に、制作者は調整に使わなかった角度からも目の開きや横顔を確認します。例えば、水平に一周撮った後に、制作者が仰角を10度に変えると、少し上から見たときの重なりを確認できます。</p>
+</section>
+<section id="help">
+<h2><em>08</em>作業が止まったときに調べる</h2>
+<dl class="paths">
+<div><dt>頭部が見つからない</dt><dd>制作者は <b>Astra Character</b> の <b>「名前」</b> を確認し、<b>「原型を選択」</b> を押します。テンキーがない場合は、3D ビューポートの「ビュー」メニューから選択対象を画面に収める操作を選べます。頭部と初期キューブが重なっている場合は、制作者がキューブを非表示にすると頭部を確認できます。</dd></div>
+<div><dt>Studio に候補が出ない</dt><dd>制作者は Studio の <b>「名前」</b> が原型と一致するか、<b>「指定する案」</b> に以前の指定が残っていないかを確認します。既存の原型を使う場合、制作者はそのメッシュを1つ選び、<b>「Astra Character → 選択した原型を読み込む」</b> を押します。</dd></div>
+<div><dt>正面の誤差が減っても、Astra が補正案を保留した</dt><dd>制作者は比較画面で保留理由を確認します。例えば、髪が斜めから見た虹彩を隠している場合は、制作者が対象の毛束を選び直すと、ほかの毛束を残したまま調整できます。</dd></div>
+</dl>
+<h3>別の作業を始める場合</h3>
+<p>制作者は <a href="https://github.com/hayatok/astra-modeler/blob/v0.9.0/README.md">操作ガイドの一覧</a> から、全身の作成、衣装の調整、リグの追加などの手順を選べます。Codex を使う場合は、別の <a href="https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra-modeler-codex-0.9.0.zip">Codex 用 ZIP</a> を展開して使います。</p>
+<p class="note">このガイドは端末内で読めます。外部の資料と配布ファイルを開くときだけ、ブラウザーが GitHub に接続します。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="wrap"><span>Astra Modeler　0.9.0　／　日本語スタートガイド</span><a href="#prepare">最初の手順に戻る</a></div></footer>
+</body>
+</html>

@@ -8,12 +8,13 @@ import tempfile
 from functools import cache
 from pathlib import Path
 
+from design import build as design
 from package import EXT, ROOT, SKILL, VERSION, package
 
 
 def start():
     """Return a self-contained production guide without any reference images."""
-    root = ROOT / "docs/v81"
+    root = ROOT / "docs/v9"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
@@ -24,8 +25,12 @@ def start():
 def files():
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", VERSION):
         raise ValueError("A stable manifest version is required")
-    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md"]
-    return {**{p.name: p.read_bytes() for p in result}, f"Astra-{VERSION}-Start-ja.html": start()}
+    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md", ROOT / "astra_modeler/TURNAROUND-ja.md"]
+    return {
+        **{p.name: p.read_bytes() for p in result},
+        f"Astra-{VERSION}-Start-ja.html": start(),
+        f"Astra-{VERSION}-Design-ja.html": design(),
+    }
 
 
 def digest(path):

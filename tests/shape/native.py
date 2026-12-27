@@ -143,6 +143,43 @@ def exercise():
     assert Path(scene.astra_studio.plan) == task.out / "plan.json"
     assert session.source(C, row["name"]) == row and not list((root / "jobs").glob(".astra-*"))
     print("ASYNC SHAPE PASS", bpy.app.version_string, n, len(phases), report["backend"], flush=True)
+    # The viewing-angle job must keep a previously approved Studio plan intact.
+    studio_plan = scene.astra_studio.plan
+    s.turn_size = 146
+    s.turn_preset = "orbit"
+    s.turn_pitch = 11
+    assert op(action="turnaround") == {"FINISHED"}
+    orbit = service.active()
+    assert orbit and orbit.process.poll() is None
+    ticks = 0
+    while service.active():
+        assert service.active() == orbit
+        ticks += 1
+        yield 0.1
+    assert ticks > 1 and Path(s.turn_folder) == orbit.out and not orbit.root.exists(), s.status
+    board = read(orbit.out / "turnaround.json")
+    assert board["id"] == s.turn_id and len(board["frames"]) == 8
+    assert board["frames"][0]["pitch"] == 11 and not s.turn_ready
+    s.turn_blank = True
+    assert op(action="turnaround") == {"FINISHED"}
+    layout = service.active()
+    assert layout and layout.process.poll() is None
+    s.turn_pitch = 0
+    while service.active():
+        yield 0.1
+    assert Path(s.detached) == layout.out and Path(s.turn_folder) == orbit.out
+    assert read(layout.out / "turnaround.json")["source"] is None
+    assert not layout.root.exists() and s.turn_id == board["id"]
+    assert op(action="turnaround") == {"FINISHED"}
+    cancelled = service.active()
+    assert cancelled and op(action="cancel") == {"FINISHED"}
+    while service.active():
+        yield 0.1
+    assert not cancelled.root.exists() and not cancelled.out.exists()
+    assert Path(s.turn_folder) == orbit.out and s.turn_id == board["id"]
+    assert scene.astra_studio.plan == studio_plan and s.has_plan and "cv2" not in sys.modules
+    assert session.source(C, row["name"]) == row and not list((root / "jobs").glob(".astra-*"))
+    print("ASYNC TURNAROUND PASS", bpy.app.version_string, ticks, flush=True)
 
 
 actions = exercise()

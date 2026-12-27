@@ -1,0 +1,15 @@
+Create a clean turnaround drawing of the same entire model, including the feet or lowest visible element from 6 directions.
+Use exactly 3 columns and 2 rows of equal square cells without gaps. Read left to right, top to bottom.
+Keep the identity, shapes and colors in the original drawing or design brief. Follow the layout for camera directions, scale and alignment.
+Move only the camera around one fixed three-dimensional character. Orthographic projection. No perspective, roll or pose changes.
+Keep one scale, pivot, expression and gaze relative to the head. Do not center or enlarge each view separately.
+Keep the anatomical sides of asymmetrical parts, hair roots, closures, seams and accessories. Never mirror the opposite view. Respect self-occlusion.
+Plain white background. No printed guides, words, angles, borders, contact shadows or panel numbers in the result.
+Suggested heights from the top of each cell, subject to the proportions in the original design: eyes 13.7%, shoulders 21.9%, hips 39.9%, knees 64.9%, ground 96.3%.
+
+1. front, camera yaw 0 degrees, elevation 0 degrees.
+2. front oblique, facing image left, camera yaw +45 degrees, elevation 0 degrees.
+3. profile, facing image left, camera yaw +90 degrees, elevation 0 degrees.
+4. front oblique, facing image right, camera yaw -45 degrees, elevation 0 degrees.
+5. profile, facing image right, camera yaw -90 degrees, elevation 0 degrees.
+6. back, camera yaw +180 degrees, elevation 0 degrees.

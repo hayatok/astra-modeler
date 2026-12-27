@@ -20,7 +20,7 @@ from .backend import Backend
 from .task import Task
 
 PACKAGE = __package__.rsplit(".", 1)[0]
-JOBS = ("probe", "author", "compare", "measure", "suggest", "plan", "recheck")
+JOBS = ("turnaround", "probe", "author", "compare", "measure", "suggest", "plan", "recheck")
 STUDIES = ("measure", "suggest", "plan")
 _active = None
 _watched = {}
@@ -56,6 +56,32 @@ def review(settings):
 def form(scene, action, *, fixed=False):
     """Fast scene-local stale indicator. Validate the full guide and recipe again on transfer."""
     s = scene.astra_fit
+    if action == "turnaround":
+        turn = [
+            action,
+            s.turn_blank,
+            s.turn_region,
+            s.turn_size,
+            s.turn_preset,
+            s.turn_pitch,
+            s.turn_span,
+            s.turn_smooth,
+        ]
+        if not s.turn_blank:
+            name = pick.name_of(scene)
+            character = bpy.data.collections.get("Astra." + name)
+            turn.extend(
+                [
+                    name,
+                    scene.name,
+                    scene.frame_current_final,
+                    s.turn_check,
+                    s.turn_locks,
+                    character.get(KEY) if character else None,
+                    s.turn_extra.name if s.turn_extra else None,
+                ]
+            )
+        return fingerprint(turn)
     values = [action, s.backend]
     if action == "compare":
         values.extend([s.folder, s.report_id, s.previous])
@@ -86,7 +112,7 @@ def form(scene, action, *, fixed=False):
             ]
         )
     if action == "suggest":
-        values.extend([s.flow, s.shape])
+        values.extend([s.flow, s.shape, s.depth])
     return fingerprint(values)
 
 
@@ -202,6 +228,35 @@ def _snapshot(task, scene):
 
 def _options(scene, action, task):
     s = scene.astra_fit
+    if action == "turnaround":
+        args = ["turnaround"]
+        if s.turn_blank:
+            args.append("--blank")
+        else:
+            args += [_snapshot(task, scene), "--name", pick.name_of(scene)]
+            if scene.get(STAMP):
+                args += ["--stage", scene.name]
+            if s.turn_extra and (scene.get(STAMP) or not s.turn_check):
+                args += ["--include-collection", s.turn_extra.name]
+        if not s.turn_blank and s.turn_check and not scene.get(STAMP):
+            if not s.turn_locks.strip():
+                raise ValueError("Select hair locks to test eye clearance")
+            args += ["--clearance", *s.turn_locks.split()]
+        if s.turn_span:
+            args += ["--span", str(s.turn_span)]
+        return [
+            *args,
+            "--preset",
+            s.turn_preset,
+            "--region",
+            s.turn_region,
+            "--pitch",
+            str(s.turn_pitch),
+            "--size",
+            str(s.turn_size),
+            "--samples",
+            "2" if s.turn_smooth and not s.turn_blank else "1",
+        ]
     if action == "probe":
         return ["probe", s.backend]
     if action == "compare":
@@ -248,9 +303,11 @@ def _options(scene, action, task):
         if action == "suggest":
             inputs += ["--suggest", "--rounds", str(s.rounds)]
             if s.backend == "opencv":
-                if s.shape and s.flow:
+                if sum((s.shape, s.flow, s.depth)) > 1:
                     raise ValueError("Choose one suggestion method")
-                if s.shape:
+                if s.depth:
+                    inputs.append("--depth")
+                elif s.shape:
                     inputs.append("--shape")
                 elif s.flow:
                     inputs.append("--flow")
@@ -294,7 +351,19 @@ def _finish(scene, task, result):
     if action in (*STUDIES, "recheck"):
         _remember(scene, task, report["id"])
         s.part_hint = report["part"]
-    if action == "compare":
+    if action == "turnaround":
+        s.turn_folder = str(out)
+        s.turn_id = result["id"]
+        s.turn_key = task.key
+        s.turn_ready = bool(result.get("plan"))
+        s.status = (
+            "Open index.html to review the hair proposal"
+            if s.turn_ready
+            else "No eligible hair change. Open index.html for details"
+            if result.get("clearance")
+            else "Open index.html to compare viewing angles"
+        )
+    elif action == "compare":
         s.pair = str(out)
         s.status = "Open index.html in the comparison folder"
     elif action == "author":
@@ -386,7 +455,11 @@ def start(context, action):
         raise ValueError("Choose a Fit action in Object Mode")
     scene = context.scene
     s = scene.astra_fit
-    python = worker(context, s.backend).python if action not in ("author", "compare") else None
+    python = (
+        worker(context, s.backend).python if action not in ("author", "compare", "turnaround") else None
+    )
+    if action == "turnaround" and s.turn_check and not s.turn_blank and not scene.get(STAMP):
+        python = worker(context, "opencv").python
     task = Task(new_folder(scene.astra, "fit-" + action))
     try:
         task.owner = _identity(scene)
@@ -400,7 +473,7 @@ def start(context, action):
             sys.executable if module else bpy.app.binary_path,
             args,
             opencv=python,
-            snapshot=action in (*STUDIES, "recheck"),
+            snapshot=action in (*STUDIES, "recheck") or (action == "turnaround" and not s.turn_blank),
             module=module,
         )
         _active = task

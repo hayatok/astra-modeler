@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """An admissibility test, not a preference score. Report-only targets never vote."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import product
 
 from ..spec import fingerprint
@@ -23,11 +23,18 @@ def view_map(data):
     return {(v["yaw"], v.get("pitch", 0), v["side"]): v for v in data}
 
 
+def drives(guide, target):
+    if target["role"] != "fit":
+        return False
+    return not getattr(guide, "depth", False) or target["id"] in guide.depth_votes
+
+
 def compare(guide, old, new):
     """Apply independent limits to every required measurement and reliable eye view."""
     limits = guide.limits
     reasons = []
     delta = {}
+    gain_sum = 0.0
     gains = []
     significant = False
     for t in guide.targets:
@@ -46,11 +53,13 @@ def compare(guide, old, new):
             reasons.append("regression:" + key)
         if overlap < -limits["iou_loss"] - 1e-9:
             reasons.append("overlap_loss:" + key)
-        if t["role"] == "fit":
+        if drives(guide, t):
             significant |= gain >= limits["gain_px"] - 1e-6
-            # Use projected world units only for ordering bounded steps of the same study.
-            gains.append(gain / guide.frames[t["ref"]]["camera"]["scale"])
-    if not significant or sum(gains) <= 0:
+            # Match the batched joint shift test exactly at the zero boundary.
+            normalized = gain / guide.frames[t["ref"]]["camera"]["scale"]
+            gain_sum += normalized
+            gains.append(normalized)
+    if not significant or gain_sum <= 0:
         reasons.append("no_gain")
     old_views = view_map(old["visibility"])
     new_views = view_map(new["visibility"])
@@ -71,40 +80,112 @@ def compare(guide, old, new):
         reasons=reasons,
         delta=delta,
         max_visibility_loss=max_loss,
+        # Keep the full-precision mean used by prior reports for ranking only.
         mean_gain_units=sum(gains) / len(gains) if gains else None,
     )
 
 
 def stability(guide, previous, item):
-    """All ROIs in a given view share one translation. Holdout views never participate."""
+    """Count every joint shift exactly, without allocating an 8-dimensional grid.
+
+    Nine evaluations provide all per-view terms. A local veto in a given view
+    occurs for 9**(n-1) joint shifts. Only the sum and the gain threshold couple
+    views. Accumulate those in target order on blocks of at most 9**6 cells.
+    """
+    import numpy as np
+
     required = [t for t in guide.targets if t["role"] != "report"]
     refs = sorted({t["ref"] for t in required})
-    if not 1 <= len(refs) <= 3:
-        raise ValueError("Stability needs one to three required views")
+    n = len(refs)
+    if not 1 <= n <= 8:
+        raise ValueError("Stability needs one to eight required views")
+    total = 9**n
+    counts = Counter()
+    # A failing shift at either prior counts once, even when both reject it.
+    failing_shifts = defaultdict(set)
+    local = np.ones((n, 9), bool)
+    terms = []
+    for old in previous:
+        gains = {t["id"]: np.zeros(9) for t in required if drives(guide, t)}
+        significant = np.zeros_like(local)
+        for shift in range(9):
 
-    def shifted(entry, index):
-        return dict(
-            id=entry["id"],
-            visibility=entry["visibility"],
-            targets={t["id"]: entry["targets"][t["id"]]["shifts"][index[t["ref"]]] for t in required},
+            def shifted(entry):
+                return dict(
+                    id=entry["id"],
+                    visibility=entry["visibility"],
+                    targets={t["id"]: entry["targets"][t["id"]]["shifts"][shift] for t in required},
+                )
+
+            result = compare(guide, shifted(old), shifted(item))
+            for issue in result["reasons"]:
+                if issue.startswith("visibility_"):
+                    counts[issue] = total
+                    local[:] = False
+            for t in required:
+                key = t["id"]
+                axis = refs.index(t["ref"])
+                for prefix in ("unmeasurable:", "regression:", "overlap_loss:"):
+                    reason = prefix + key
+                    if reason in result["reasons"]:
+                        local[axis, shift] = False
+                        failing_shifts[reason].add(shift)
+                if key in gains and key in result["delta"]:
+                    gain = result["delta"][key]["gain_px"]
+                    gains[key][shift] = gain / guide.frames[t["ref"]]["camera"]["scale"]
+                    significant[axis, shift] |= gain >= guide.limits["gain_px"] - 1e-6
+        terms.append(
+            (significant, [(refs.index(t["ref"]), gains[t["id"]]) for t in required if t["id"] in gains])
         )
 
+    for issue, bad in failing_shifts.items():
+        counts[issue] = len(bad) * (total // 9)
+
+    # A guaranteed significant gain in one view and a positive lower bound
+    # across all ROIs avoid enumerating the common well-separated case.
+    def guaranteed(significant, gains):
+        lower = 0.0
+        for _, values in gains:
+            lower += values.min()
+        return significant.all(axis=1).any() and lower > 0
+
+    certain = all(guaranteed(*term) for term in terms)
+    if certain and not counts:
+        return dict(passes=total, total=total, reasons={}, example_failure=None)
+
     count = 0
-    reasons = Counter()
     example = None
-    for shifts in product(range(9), repeat=len(refs)):
-        index = dict(zip(refs, shifts))
-        candidate = shifted(item, index)
-        issues = set()
-        for other in previous:
-            issues.update(compare(guide, shifted(other, index), candidate)["reasons"])
-        if issues:
-            reasons.update(sorted(issues))
-            if example is None:
-                example = {ref: [v // 3 - 1, v % 3 - 1] for ref, v in index.items()}
-        else:
-            count += 1
-    return dict(passes=count, total=9 ** len(refs), reasons=dict(reasons), example_failure=example)
+    rank = min(6, n)
+    shape = (9,) * rank
+    for prefix in product(range(9), repeat=n - rank):
+
+        def table(values, axis):
+            if axis < len(prefix):
+                return values[prefix[axis]]
+            return values.reshape((9,) + (1,) * (n - axis - 1))
+
+        valid = np.ones(shape, bool)
+        for axis in range(n):
+            valid &= table(local[axis], axis)
+        if not certain:
+            gain_ok = np.ones(shape, bool)
+            for significant, gains in terms:
+                some = np.zeros(shape, bool)
+                for axis in range(n):
+                    some |= table(significant[axis], axis)
+                score = np.zeros(shape)
+                for axis, values in gains:
+                    score += table(values, axis)
+                gain_ok &= some & (score > 0)
+            lost = gain_ok.size - np.count_nonzero(gain_ok)
+            if lost:
+                counts["no_gain"] += lost
+            valid &= gain_ok
+        count += int(np.count_nonzero(valid))
+        if example is None and not valid.all():
+            values = prefix + np.unravel_index(valid.argmin(), shape)
+            example = {ref: [int(i // 3 - 1), int(i % 3 - 1)] for ref, i in zip(refs, values)}
+    return dict(passes=count, total=total, reasons=dict(sorted(counts.items())), example_failure=example)
 
 
 def rig_difference(original, candidate):

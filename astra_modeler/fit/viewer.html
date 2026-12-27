@@ -351,7 +351,7 @@ function scene(t){
  }
  const frames=$("frames");frames.replaceChildren();
  const wipe=$("wipe");
- wipe.hidden=r.solver!=="shape"||!active;
+ wipe.hidden=!["shape","depth"].includes(r.solver)||!active;
  if(!wipe.hidden){
    text("wipeName",t.id+"　·　"+r.candidates[active].id);
    $("strip").style.aspectRatio=w+" / "+h;
@@ -403,6 +403,11 @@ function summary(){
    const button=make("button",targetLabel(t));
    button.onclick=()=>{index=i;region.value=i;load()};
    const cell=make("td","");cell.append(button);
+   if(r.depth){
+     const v=r.depth.views[t.ref];
+     const role=t.role==="report"?"検証専用":r.depth.angled.includes(t.id)?"奥行きの判定":"悪化を監視";
+     cell.append(make("div",t.ref+"　水平 "+signed(v.yaw,1)+"°　仰角 "+signed(v.pitch,1)+"°　"+role,"soft"));
+   }
    const old=base.targets[t.id][key],v=r.candidates[paired?1:active].targets[t.id][key];
    const d=v==null||old==null?null:v-old;
    tr.append(cell,make("td",t.goal==="center"?"重心":"輪郭"),make("td",fmt(old)),make("td",fmt(v)),make("td",signed(d),d==null||Math.abs(d)<.005?"":d<0?"pos":"neg"));
@@ -531,10 +536,23 @@ function mark(){
  ctx.restore()
 }
 function shapeChanges(item){
- const root=$("changes");root.replaceChildren();root.hidden=r.solver!=="shape";
+ const root=$("changes");root.replaceChildren();root.hidden=!["shape","depth"].includes(r.solver);
  if(root.hidden)return;
- const name={eyes:"目の大きさ",openness:"まぶたの開き",iris:"虹彩径",tilt:"目尻の傾き",spacing:"両目の間隔",eye_height:"目の高さ",gaze:"視線",tip:"毛先",width:"幅",bend:"曲がり"};
+ const name={nose:"鼻の高さ",eye_depth:"目の奥行き",lip_depth:"唇の奥行き",chin_depth:"あごの奥行き",eyes:"目の大きさ",openness:"まぶたの開き",iris:"虹彩径",tilt:"目尻の傾き",spacing:"両目の間隔",eye_height:"目の高さ",gaze:"視線",tip:"毛先",width:"幅",bend:"曲がり"};
+ if(r.depth){
+   root.append(make("h2","奥行きを調べた角度の組み合わせ"));
+   root.append(make("p","Astra は頭の向きを基準に各カメラの角度を求めました。水平の角度が正の場合、顔は画面の左を向きます。"));
+   for(const pair of r.depth.pairs){
+     const view=id=>r.targets.find(t=>t.id===id);
+     const front=view(pair.front), other=view(pair.angled);
+     root.append(make("p",targetLabel(front)+" と "+targetLabel(other)+"　視線の開き "+fmt(pair.separation,1)+"°"));
+   }
+ }
  const note=item.shape;
+ if(note?.angled_support){
+   const terms=note.controls.map((k,i)=>(name[k]||k)+" "+note.angled_support[i]);
+   root.append(make("p","最後の試し投影で、Astra が斜めや横から輪郭の変化を検出した点数です。"+terms.join("、")+"。"));
+ }
  if(note&&note.probes){
    root.append(make("h2","輪郭からの形状推定"));
    root.append(make("p","Astra は "+note.probes+" 回の試し投影で輪郭の動きを調べました。"+(note.tracked?"初期位置には毛先の追跡結果を使いました。":"")+"再推定を含む更新回数は "+note.refinements+" 回です。"));
@@ -567,6 +585,8 @@ function info(){
  const why=[...new Set([...item.blocked,...item.reasons])].map(explain);
  if(paired){
     why.push("2つの計測で、設定画、カメラ、抽出マスクが一致しています。");
+ }else if(r.solver==="depth"){
+    why.push("Astra は斜めや横の図で奥行きの改善を判定し、正面図を含むすべての必須範囲で悪化を監視しました。検証専用の図は候補の選択に使っていません。");
  }else if(r.solver==="contour_flow"){
     why.push("Astra は毛先を双方向に追跡し、特徴が少ない輪郭では法線方向を照合しました。毛先の奥行きは固定しています。");
  }else if(r.solver==="shape"){
@@ -615,13 +635,17 @@ function info(){
    const p=make("p","");p.style.marginTop="8px";
    p.append(make("b",label+"　"),make("code",Object.entries(who).slice(0,3).map(([n,v])=>n+" ("+v+")").join(" · ")||"なし"));list.append(p);
  }
- text("patch",JSON.stringify({patch:item.patch,shape:item.shape,fringe:s.fringe,flow:s.flow,defects:s.defects,stability:item.stability,rig_delta:item.rig_delta,limits:r.limits,check:item.checks,frame:r.frames[t.ref],target:t},null,2))
+ text("patch",JSON.stringify({patch:item.patch,shape:item.shape,depth:r.depth,fringe:s.fringe,flow:s.flow,defects:s.defects,stability:item.stability,rig_delta:item.rig_delta,limits:r.limits,check:item.checks,frame:r.frames[t.ref],target:t},null,2))
 }
 function showViews(item){
  const root=$("views"),all=item.visibility;root.replaceChildren();$("visibility").hidden=!all.length;if(!all.length)return;
  const columns=all.filter(v=>v.side==="L");root.style.gridTemplateColumns="18px repeat("+columns.length+", minmax(23px,1fr))";
  root.append(make("span",""));
- for(const v of columns)root.append(make("span",(v.pitch?"↑":"")+v.yaw));
+ for(const v of columns){
+   const cell=make("span",String(v.yaw));
+   if(v.pitch)cell.append(make("div",(v.pitch>0?"↑":"↓")+Math.abs(v.pitch)));
+   root.append(cell);
+ }
  for(const side of ["L","R"]){
    root.append(make("span",side==="L"?"左":"右"));
    all.forEach((v,i)=>{
@@ -634,7 +658,7 @@ function showViews(item){
  }
  const reliable=all.filter(v=>v.bare>=24&&v.ratio!=null).sort((a,b)=>a.ratio-b.ratio),worst=reliable[0];
  const angle=worst?"虹彩が最も隠れる角度は水平 "+worst.yaw+"°、仰角 "+(worst.pitch||0)+"° です。このとき"+(worst.side==="R"?"右目":"左目")+"の可視率は "+fmt(100*worst.ratio,1)+"% です。":"";
- text("visibilityHelp",angle+"表の数値は、顔だけのときに見える虹彩を 100% とした可視率です。↑ は上方 35° を表します。Astra は "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
+ text("visibilityHelp",angle+"表の数値は、顔だけのときに見える虹彩を 100% とした可視率です。↑と↓の後の数値は、カメラが上または下に傾く角度です。Astra は "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
 }
 async function decode(uri,crop){
  const img=new Image();img.src=uri;await img.decode();

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tests" / "studio"))
 from install import isolated
 
 BASE = ROOT / "dist/astra_modeler-0.6.0.zip"
-PREVIOUS = ("0.7.0", "0.8.0")
+PREVIOUS = ("0.7.0", "0.8.0", "0.8.1")
 SAMPLE = ROOT / "results/v6/Lyra-Studio.blend"
 VERIFY = """
 import bpy, addon_utils, sys, tomllib
@@ -103,7 +103,11 @@ if not updated:
     s.project=str(refs/"character"/"project.json")
     s.guide=str(refs/"fit"/"hair.json")
     old=bpy.context.scene.astra_surface
-    old.guide=str(pkg/"demo"/"surface"/"pleats.json")
+    if expected=="0.8.1":
+        old.guide=str(refs/"surface"/"pleats.json")
+        assert not (pkg/"demo").exists()
+    else:
+        old.guide=str(pkg/"demo"/"surface"/"pleats.json")
     assert Path(old.guide).is_file()
     assert bpy.ops.astra.fit_locks(action="only", key="Wispy")=={"FINISHED"}
     s.backend="opencv"
@@ -112,12 +116,17 @@ if not updated:
     s.rounds=2
     bpy.ops.wm.save_as_mainfile(filepath=str(Path.cwd()/"old-settings.blend"),relative_remap=False)
 else:
-    assert not s.shape
+    assert not s.shape and not s.depth and not s.turn_check and not s.turn_ready
+    assert s.turn_region=="head" and s.turn_preset=="sheet"
     assert not (pkg/"demo").exists() and not hasattr(s,"examples")
     assert not hasattr(bpy.context.scene.astra_surface,"example")
     # The saved path stays intact. The new extension must never resolve a replacement by itself.
     assert bpy.context.scene.astra_surface.guide.endswith("pleats.json")
-    assert not Path(bpy.path.abspath(bpy.context.scene.astra_surface.guide)).exists()
+    original_guide=Path(bpy.path.abspath(bpy.context.scene.astra_surface.guide))
+    if prior=="0.8.1":
+        assert original_guide==Path.cwd()/"手元の設定画"/"surface"/"pleats.json" and original_guide.is_file()
+    else:
+        assert not original_guide.exists()
     assert Path(bpy.path.abspath(s.project))==Path.cwd()/"手元の設定画"/"character"/"project.json"
     assert Path(bpy.path.abspath(s.guide))==Path.cwd()/"手元の設定画"/"fit"/"hair.json"
     assert Path(bpy.path.abspath(s.guide)).is_file()
@@ -154,7 +163,7 @@ def upgrade_fit(zip_path, current, prior):
             "--python-exit-code",
             "1",
             "--python-expr",
-            f"expected={current!r}\nupdated=True\n" + VERIFY + KEEP,
+            f"expected={current!r}\nprior={prior!r}\nupdated=True\n" + VERIFY + KEEP,
         )
         assert "FIT MIGRATION PASS" in result and original == sha(copy), result[-1200:]
         assert original_inputs == {p: sha(p) for p in inputs.rglob("*") if p.is_file()}

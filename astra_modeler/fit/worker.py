@@ -133,7 +133,11 @@ def main():
     specs = config["specs"]
     backend = OpenCV(cv2)
     with np.load(root / "input.npz", allow_pickle=False) as data:
-        if config.get("shape"):
+        if config.get("clearance"):
+            from vision import clearance
+
+            result, masks = clearance(cv2, specs, data), {}
+        elif config.get("shape"):
             from contour import solve
 
             result, masks = solve(cv2, specs, data), {}

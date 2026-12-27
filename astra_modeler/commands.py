@@ -137,6 +137,34 @@ def add_commands(commands):
     judge.add_argument("--ids", nargs="+", help="Specific alternatives to compare to base")
     judge.add_argument("--views", nargs="+", help="Select presentation frames")
     judge.add_argument("--expect", help="Optional plan ID to lock the submission to a dry run")
+    turn = commands.add_parser(
+        "turnaround", help="Draw calibrated rotation sheets or a blank drawing layout"
+    )
+    _source(turn, optional=True)
+    _output(turn)
+    turn.add_argument("--name", help="Editable character in the input file")
+    turn.add_argument("--recipe", type=Path, help="Single Astra character recipe")
+    turn.add_argument("--stage", help="Name of a finished Astra scene")
+    turn.add_argument(
+        "--clearance",
+        nargs="+",
+        metavar="LOCK",
+        help="Try moving named locks in depth to uncover irises in the requested views. Requires OpenCV.",
+    )
+    turn.add_argument(
+        "--include-collection", help="Include visible meshes from this extra collection in the input file"
+    )
+    turn.add_argument(
+        "--blank", action="store_true", help="Start a new design on a blank head or full-body layout"
+    )
+    turn.add_argument("--region", choices=("head", "whole"), default="head")
+    turn.add_argument("--size", type=int, default=512, help="Pixels per square frame, 128 to 1024")
+    turn.add_argument("--span", type=float, help="Frame width in unscaled character units")
+    turn.add_argument("--pitch", type=float, default=0, help="Camera elevation in degrees")
+    turn.add_argument("--samples", type=int, choices=(1, 2), default=1, help="Samples per axis")
+    poses = turn.add_mutually_exclusive_group()
+    poses.add_argument("--preset", choices=("sheet", "arc", "orbit", "spin"), default="sheet")
+    poses.add_argument("--yaws", type=int, nargs="+", help="2 to 24 unique signed yaw angles in degrees")
     pair = commands.add_parser("fit-compare", help="Compare two measured baselines with identical targets")
     _output(pair)
     pair.add_argument("before", type=Path, help="First Reference Fit directory")
@@ -191,6 +219,11 @@ def add_commands(commands):
     fit.add_argument("--corrections", type=Path, help="Mask corrections downloaded from a Fit report")
     geometry = fit.add_mutually_exclusive_group()
     geometry.add_argument(
+        "--depth",
+        action="store_true",
+        help="Fit face, eye or fringe depth using distinct calibrated views (OpenCV + --suggest)",
+    )
+    geometry.add_argument(
         "--shape",
         action="store_true",
         help="Estimate 3D eye shape or fringe shape from mask contours (OpenCV + --suggest)",
@@ -212,7 +245,9 @@ def add_commands(commands):
         help="Permit generated bone additions, removals or reparenting in a full figure study",
     )
     action = fit.add_mutually_exclusive_group()
-    action.add_argument("--suggest", action="store_true", help="Try bounded eyes or fringe edits")
+    action.add_argument(
+        "--suggest", action="store_true", help="Try bounded eye, face profile or fringe edits"
+    )
     action.add_argument("--plan", type=Path, help="Measure explicit Studio alternatives")
     fit.add_argument("--rounds", type=int, default=1, help="1 to 3 proposal rounds with --suggest")
 
@@ -552,6 +587,11 @@ def execute_command(context, args):
         from .studio.verify import run as verify
 
         result.update(verify(context, args, out))
+        return result
+    if name == "turnaround":
+        from .fit.turn import run
+
+        result.update(run(context, args, out))
         return result
     if name == "fit-compare":
         from .fit.compare import compare
