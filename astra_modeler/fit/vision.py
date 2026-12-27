@@ -277,3 +277,36 @@ def tracks(cv, model, target, valid, labels, scale, outline):
             break
         result.update(method(cv, model, target, valid, remaining, scale, outline))
     return result
+
+
+def clearance(cv, specs, arrays):
+    """Prefer the smallest depth offset clearing the interior of each visible iris.
+
+    Each moving lock is independently depth-tested against the same bare eye.
+    This includes strands initially hidden behind other selected strands.
+    Distance from the iris rim downweights sampling noise near the boundary.
+    """
+    loss = np.zeros_like(arrays["offsets"], dtype=float)
+    baseline = np.zeros(len(loss))
+    for i in range(len(specs)):
+        bare = arrays[f"iris{i}"]
+        available = arrays[f"clear{i}"]
+        depths = arrays[f"cover{i}"]  # lock, probe, y, x
+        inner = precise_l2(cv, np.pad(bare.astype(np.uint8), 1))[1:-1, 1:-1]
+        weight = (1 + np.minimum(inner, 5)) * available
+        # Use a fixed denominator, including pixels that no selected lock can uncover.
+        weight /= max(float(((1 + np.minimum(inner, 5)) * bare).sum()), 1)
+        cost = np.sum(depths * weight, axis=(2, 3), dtype=float)
+        if specs[i]:
+            baseline = np.maximum(baseline, cost[:, 0])
+            loss += cost
+        else:
+            # Favor no additional cost in intermediate views, even if moving
+            # forward is slightly shorter than moving back in the requested view.
+            loss += 1.5 * np.maximum(cost - cost[:, :1], 0)
+    offsets = arrays["offsets"]
+    loss += np.abs(offsets) * 0.75
+    loss[~arrays["allowed"]] = np.inf
+    best = loss.argmin(axis=1)
+    best[baseline < 0.01] = 0
+    return dict(probes=best.tolist(), baseline=baseline.tolist())

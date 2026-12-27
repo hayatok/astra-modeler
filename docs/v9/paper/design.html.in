@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-__SCRIPT__'; base-uri 'none'; form-action 'none'">
+<title>6方向の設定画を用意する ｜ Astra Modeler 0.9.0 作画用資料</title>
+<style>
+:root{--ink:#142e38;--blue:#123742;--fog:#586d71;--teal:#00685f;--warm:#954720;--line:#ccdcd9;--sheet:#f6f7f3;--light:#d9eee7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,li{margin:0}
+header{color:white;background:var(--blue);border-bottom:4px solid #65bdad}
+.wrap{width:min(1136px,94%);margin:0 auto}
+header .wrap{padding:19px 0;display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;font-size:14px}
+.brand{font:700 15px/1.7 system-ui,sans-serif;letter-spacing:.14em}
+.brand span{color:#abebd7;font-weight:600;letter-spacing:.05em}
+main{padding:32px 0 18px}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.45;margin-bottom:12px}
+.intro{max-width:50em;margin-bottom:24px}
+.work{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px}
+.work>*{min-width:0}
+section{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;padding:clamp(17px,2.5vw,28px)}
+.stack{display:contents}
+h2{font-size:clamp(19px,2.2vw,23px);line-height:1.45;display:flex;align-items:baseline;gap:12px;margin-bottom:13px}
+h2 span{font:700 16px/1.6 system-ui;color:var(--teal);border-top:2px solid}
+h3{font-size:17px;margin:16px 0 4px}
+button{font:inherit;font-size:15px;min-height:45px;border-radius:8px;line-height:1.45;padding:10px 15px;background:white;color:var(--ink);border:1px solid #a5bcb7;cursor:pointer;font-weight:650}
+button:hover{background:#f1f9f7;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--light);box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal);color:#00534d}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#024c47}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions button{flex:1 0 auto}
+.diagram{position:relative;overflow:hidden;margin:14px 0 10px;border:1px solid #c0d1d4;border-radius:9px}
+.diagram>img{display:block;width:100%;aspect-ratio:1.5}
+.views{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.views>div{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#e4f3f242;border:1px solid #d7e5e4;line-height:1.45;text-align:center}
+.views b{font:700 clamp(16px,2.1vw,24px)/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:-.03em}
+.views span{font-size:14px;font-weight:700}
+.views small{font-size:12px;color:var(--fog)}
+.views .side{background:#fff1dc30}.views .side b{color:var(--warm)}
+.small,footer,.hint{font-size:14px;line-height:1.75;color:var(--fog)}
+.hint{border-left:3px solid var(--teal);padding-left:12px;margin-top:14px}
+.fields{display:grid;gap:14px;margin:17px 0 4px}
+label{font-weight:680;font-size:15px}
+textarea{width:100%;font:inherit;font-size:16px;font-weight:400;line-height:1.7;border:1px solid #aac4c2;resize:vertical;display:block;border-radius:8px;color:var(--ink);padding:10px 12px;margin-top:5px;min-height:80px}
+textarea::placeholder{color:#627477;font-weight:400;font-size:14px}
+#final{font:15px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:#f6f9f7;min-height:17em;margin-top:12px}
+#status{color:var(--teal);font-size:14px;font-weight:650;margin-top:9px}
+ol{padding-inline-start:1.5em}
+li+li{margin-top:12px}li::marker{color:var(--teal);font-weight:700}
+footer{padding:14px 0 28px}
+code{font: .93em ui-monospace,monospace}
+@media(max-width:840px){.work{grid-template-columns:1fr}.wrap{max-width:660px}main{padding-top:19px}.diagram{max-width:510px;margin-inline:auto}}
+@media(max-width:470px){.views span{font-size:12px}.views small{font-size:10px}.actions button{flex-basis:100%}.brand{font-size:13px}header .wrap{padding:11px 0}section{padding:15px}.small{font-size:13px}.views b{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">ASTRA MODELER　<span>0.9.0</span></div><span>作画用資料　／　オフライン版</span></div></header>
+<main class="wrap">
+<h1>6方向の設定画を用意する</h1>
+<p class="intro">制作者は原画に残したい特徴を入力して、台紙と作画指示文を保存できます。作画後は、このページから保存した確認画面で、各図の目印が同じ位置にあるかを調べられます。</p>
+<noscript>このページでファイルを保存するには、制作者がブラウザーで JavaScript を有効にする必要があります。</noscript>
+<div class="work">
+<div class="stack">
+<section>
+<h2><span>01</span>台紙を選ぶ</h2>
+<p>制作者は、頭部の形を決める場合は「顔と髪」を、衣装や体の比率を決める場合は「全身」を選びます。</p>
+<div class="toggle" role="group" aria-label="作画範囲"><button id="head" aria-pressed="true">顔と髪</button><button id="whole" aria-pressed="false">全身</button></div>
+<div class="diagram">
+<img id="paper" alt="作画用の横3列、縦2段の台紙" width="3072" style="height:auto">
+<div class="views">
+ <div><b>0°</b><span>正面</span></div>
+ <div><b>+45°</b><span>斜め</span><small>鼻先が左</small></div>
+ <div class="side"><b>+90°</b><span>横顔</span><small>鼻先が左</small></div>
+ <div><b>−45°</b><span>斜め</span><small>鼻先が右</small></div>
+ <div class="side"><b>−90°</b><span>横顔</span><small>鼻先が右</small></div>
+ <div><b>180°</b><span>背面</span></div>
+</div></div>
+<p class="small">鼻先の向きは画面を基準にしています。保存する台紙には縦線と横線だけが入ります。各枠は 1024 × 1024 画素です。</p>
+<p id="levels" class="hint"></p>
+<div class="actions"><button class="primary" id="layout">台紙を保存（PNG）</button><button id="full">6方向の資料一式（ZIP）</button></div>
+</section>
+<section>
+<h2><span>02</span>原画で残す特徴を入力する</h2>
+<p>どの欄も空のままで構いません。制作者は左右を本人の向きで指定します。本人の右耳は、正面図では画面の左に、背面図では画面の右に来ます。</p>
+<div class="fields">
+<label>原画から変えない特徴<textarea id="identity" maxlength="1000" rows="2" placeholder="例　前髪の分け目は中央です。目の下に小さなそばかすがあります。"></textarea></label>
+<label>本人の右側だけにある部品<textarea id="right" rows="2" maxlength="500" placeholder="例　右耳の上に、細長い金色のピンが1本あります。"></textarea></label>
+<label>本人の左側だけにある部品<textarea id="left" rows="2" maxlength="500" placeholder="例　左の耳たぶに小さな輪のイヤリングが1つあります。"></textarea></label>
+<label>横から見たときの形と重なり<textarea id="side" rows="2" maxlength="700" placeholder="例　毛束は耳の手前を通り、横顔でも手前の目は見えます。"></textarea></label>
+<label>背面の形<textarea id="rear" rows="2" maxlength="700" placeholder="例　襟足は首に沿い、中央の毛先だけが襟に届きます。"></textarea></label>
+</div>
+<p class="hint">このページは入力内容を外部に送信しません。制作者がページを閉じる前に、第3節の指示文を保存してください。</p>
+</section>
+</div>
+<div class="stack">
+<section>
+<h2><span>03</span>日本語の作画指示文を保存する</h2>
+<p>入力内容は下の指示文に反映されます。制作者は元のデザイン、台紙、日本語の指示文をまとめて、作画担当者または画像生成サービスに渡します。</p>
+<textarea id="final" readonly rows="15" aria-label="日本語の作画指示文"></textarea>
+<div class="actions"><button class="primary" id="save">指示文を保存（TXT）</button><button id="copy">指示文をコピー</button></div>
+<p id="status" role="status"></p>
+<p class="small">第1節の ZIP には、Astra が作成した台紙、6方向の個別画像、確認画面、日本語と英語の標準の指示文、カメラの設定が入ります。制作者が記入した日本語の指示文は、この節のボタンで別に保存します。</p>
+</section>
+<section>
+<h2><span>04</span>描いた6方向の絵を確かめる</h2>
+<ol>
+<li>制作者は下のボタンで確認画面を保存し、ブラウザーで開きます。制作者は「一覧を分割」から完成した6方向の絵を読み込みます。画像が別々の場合は「この角度に1枚」を使います。</li>
+<li>制作者は「同じ目印が各方向で一致するか調べる」を開き、髪飾りの留め具など、位置が変わらない目印を3方向以上で指定します。確認画面はほかの図から求めた位置を緑の十字で示します。</li>
+<li>制作者は、十字が指定位置から離れた図で、向き、中心、縮尺を確かめます。正面のデザインを残す場合、制作者は「1枚を基準に、目印の修正位置を求める」で正面を選びます。</li>
+<li>制作者は「目印の作画指示を保存」で修正箇所を保存します。修正後は制作者が新しい絵を読み込み、同じ目印を指定してもう一度比べます。</li>
+</ol>
+<div class="actions"><button id="review">確認画面を保存（HTML）</button></div>
+<p class="hint">作画の候補と元の原画は分けて保存してください。生成した下絵がモデルと一致しても、未知の角度で原画に近いかどうかは分かりません。</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">Astra Modeler の配布用 ZIP から書き出した資料です。制作者は Blender を起動しなくても、このページで台紙と指示文を用意できます。</footer>
+<script>__PROGRAM__</script>
+</body>
+</html>

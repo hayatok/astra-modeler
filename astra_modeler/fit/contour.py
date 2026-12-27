@@ -89,14 +89,26 @@ def solve(cv, specs, arrays):
     low, high = arrays["box"].T
     blocks = []
     evidence = {}
+    depth = any(t.get("depth") for t in specs)
+    observed = np.zeros(len(bounds), dtype=int)
     for i, t in enumerate(specs):
         scale = t["scale"]
         data = system(cv, arrays[f"m{i}"], arrays[f"valid{i}"], bounds, t["solid"], scale)
         evidence[t["id"]] = 0 if data is None else len(data[1])
         if data is not None:
+            if t.get("depth") == "angled":
+                observed += np.count_nonzero(np.abs(data[0]) > 0.24, axis=0) * np.asarray(t["observed"])
             blocks.append((t["ref"], data[0] / scale, data[1] / scale))
-    if not blocks or any(t["solid"] and not evidence[t["id"]] for t in specs):
-        return dict(support=evidence, step=None)
+    if depth:
+        evidence_ids = dict(angled_support=observed.tolist())
+        if not np.any(observed >= 10):
+            return dict(support=evidence, step=None, **evidence_ids)
+        for _, block, _ in blocks:
+            block[:, observed < 10] = 0
+    else:
+        evidence_ids = {}
+    if not blocks or any(t["solid"] and not t.get("depth") and not evidence[t["id"]] for t in specs):
+        return dict(support=evidence, step=None, **evidence_ids)
     views = Counter(ref for ref, _, _ in blocks)
     J = np.vstack([a for _, a, _ in blocks])
     target = np.concatenate([z for _, _, z in blocks])
@@ -104,4 +116,4 @@ def solve(cv, specs, arrays):
         [np.full(len(z), 1 / (len(z) * views[ref] * len(views))) for ref, _, z in blocks]
     )
     move = bounded(J, target, low, high, weights)
-    return dict(support=evidence, step=move.tolist())
+    return dict(support=evidence, step=move.tolist(), **evidence_ids)

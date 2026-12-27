@@ -79,13 +79,17 @@ li{border-bottom:1px solid #ecf0f3;padding:5px 0;font-size:13px}
 <div class="row choose">
 <label>部位<select id="part"><option value="hair">髪</option><option value="eyes">目</option><option value="face">顔</option><option value="body">体</option><option value="costume">衣装</option><option value="detail">装飾</option></select></label>
 <label>設定画<select id="ref"></select></label>
-<label>部品<select id="piece"><option value="Hair.*">髪全体・前髪</option><option value="Face.R.Eye.Iris">右の虹彩（正面の画面左）</option><option value="Face.L.Eye.Iris">左の虹彩（正面の画面右）</option><option value="openR">右目の開口部（白目を含む）</option><option value="openL">左目の開口部（白目を含む）</option><option value="Face.Head">顔</option><option value="Hair.Crest">前髪 Crest</option><option value="custom">部品名を指定</option></select></label>
+<label>部品<select id="piece"><option value="Hair.*">髪全体・前髪</option><option value="Face.R.Eye.Iris">右の虹彩（正面の画面左）</option><option value="Face.L.Eye.Iris">左の虹彩（正面の画面右）</option><option value="openR">右目の開口部（白目を含む）</option><option value="openL">左目の開口部（白目を含む）</option><option value="Face.*">顔全体の輪郭</option><option value="Face.Head">顔の肌だけ</option><option value="Hair.Crest">前髪 Crest</option><option value="Hair.Wispy">前髪 Wispy</option><option value="Hair.Parting">前髪 Parting</option><option value="Hair.LeftArc">前髪 LeftArc</option><option value="Hair.RightArc">前髪 RightArc</option><option value="Hair.Comma">前髪 Comma</option><option value="custom">部品名を指定</option></select></label>
 <input id="custom" type="text" aria-label="測定する部品名" hidden placeholder="例　Skirt.*" maxlength="96">
 <label>基準<select id="goal"><option value="contour">輪郭</option><option value="center">重心</option></select></label>
 <label>用途<select id="role"><option value="fit">調整に使う</option><option value="guard">悪化を監視</option><option value="report">検証専用</option></select></label>
 </div>
 <p id="advice"></p>
 <div id="pairs" role="status" hidden></div>
+<details id="depthHelp"><summary>複数の角度から奥行きを調整する場合</summary>
+<p>制作者は正面図（水平・仰角ともに±25度以内）と、斜めか横の図に同じ部位を指定します。斜めや横の図は「調整に使う」、正面図は「悪化を監視」にできます。2つの視線には30度以上の開きが必要です。</p>
+<p>顔の場合は、制作者が水平55〜105度の図で「顔全体の輪郭」を選び、鼻先からあごまでの外縁を含む範囲を囲みます。目と前髪の場合は、制作者が水平35〜105度の図で、正面と同じ側の虹彩、目の開口部、または同じ毛束を選びます。反対側の目が隠れる場合も、手前の目だけで奥行きを調整できます。</p>
+<p>制作者は、調整の効果を確かめたい別の角度に「検証専用」を指定します。Astra はその図を候補の選択に使いません。</p></details>
 </section>
 <div class="grid">
 <section class="drawing">
@@ -289,7 +293,7 @@ function pairs(){
   need.length?describe(need)+"を追加すると左右の指定がそろいます。":
   counts.openR?"左右の虹彩と開口部がそろっています。Astra は目の大きさと傾きも調整できます。":
   "左右の虹彩がそろっています。目の大きさや傾きも合わせる場合は、開口部の指定が左右ともに必要です。";
- panel.textContent="形状補正 · "+views[view].id+"　"+summary
+ panel.textContent="左右の形状補正用（奥行きの調整は片目でも可能） · "+views[view].id+"　"+summary
 }
 function refresh(){
  $("list").replaceChildren();
@@ -335,6 +339,10 @@ $("save").onclick=()=>{
  const frames=Object.fromEntries(views.filter(v=>targets.some(t=>t.ref===v.id)).map(v=>[v.id,v.frame]));
  const part=$("part").value;
  const data={format:"astra-fit-1",part,frames,targets};
+ if(part==="hair"){
+   const locks=["Crest","Wispy","Parting","LeftArc","RightArc","Comma"].filter(k=>targets.some(t=>t.match==="Hair."+k&&t.role==="fit"));
+   if(locks.length&&!targets.some(t=>t.role==="fit"&&t.match==="Hair.*"))data.locks=locks;
+ }
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
  a.download="guide-"+part+".json";a.click();
@@ -344,7 +352,7 @@ $("undo").onclick=()=>{current=history.pop()||blank();warn("");if(!current.box)s
 $("clear").onclick=()=>{remember();current=blank();warn("");setMode("roi");draw()};
 $("part").onchange=()=>{
  const part=$("part").value;
- $("piece").value=({hair:"Hair.*",eyes:"Face.R.Eye.Iris",face:"Face.Head"})[part]||"custom";
+ $("piece").value=({hair:"Hair.*",eyes:"Face.R.Eye.Iris",face:"Face.*"})[part]||"custom";
  $("piece").onchange();pairs();
  txt("advice",part==="eyes"?"正面の絵では、キャラクターの右目が画面の左にあります。Astra は左右の虹彩から目の位置を調整します。両目の開口部（まつげの内側）を追加すると、Astra は目の大きさと傾きも調整できます。":part==="hair"?"前髪の形を合わせるときは、毛先とその下の肌の両方が入る範囲を選びます。Blender では、動かす毛束を別に選べます。":"この部位では、Astra が輪郭や重心を計測し、Studio のプランを比較します。")
 };

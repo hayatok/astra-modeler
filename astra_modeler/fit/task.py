@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ..spec import read
 
-ACTIONS = frozenset(("fit", "fit-recheck", "fit-compare", "fit-guide", "probe"))
+ACTIONS = frozenset(("fit", "fit-recheck", "fit-compare", "fit-guide", "turnaround", "probe"))
 
 
 def atomic(path, data):

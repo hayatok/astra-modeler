@@ -254,7 +254,7 @@ class ASTRA_OT_Studio(Operator):
                     linked = check_transfer(context, apply=True, study=study)
                     row = apply(context, study, s.pick, c.name)
                     if linked:
-                        scene.astra_fit.study = scene.astra_fit.folder
+                        scene.astra_fit.study = "" if scene.astra_fit.sent_turn else scene.astra_fit.folder
                     refresh(c, row)
                     s.status = "Applied • " + s.pick + " • recreate stage"
                 elif self.action == "folder":

@@ -7,8 +7,10 @@ import json
 import sys
 import zipfile
 from copy import deepcopy
+from importlib.util import find_spec, module_from_spec, spec_from_file_location
 from statistics import median
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from package import DIST, ROOT
 
@@ -621,6 +623,30 @@ def viewer(report, kind="Fit", *, version=VERSION, archive=EXT):
     print(f"Lyra · offline {kind} viewer, embedded report and image hashes")
 
 
+def exhaustive_shifts():
+    """Recompute archived (at most three-view) evidence with an independent scalar enumeration.
+
+    The current Blender implementation is checked against this same oracle by
+    tests/turn/stability.py. The offline archive check must also work without NumPy.
+    """
+    from astra_modeler.fit import decision
+
+    spec = spec_from_file_location("shift_reference", ROOT / "tests/turn/stability.py")
+    reference = module_from_spec(spec)
+    spec.loader.exec_module(reference)
+    batched = decision.stability
+
+    def replay(guide, earlier, item):
+        assert len({t["ref"] for t in guide.targets if t["role"] != "report"}) <= 3
+        result = reference.brute(guide, earlier, item)
+        if find_spec("numpy") is not None:
+            assert batched(guide, earlier, item) == result
+        return result
+
+    return patch.object(decision, "stability", replay)
+
+
+@exhaustive_shifts()
 def check_fit():
     if not __debug__:
         sys.exit("Run without Python optimization flags")

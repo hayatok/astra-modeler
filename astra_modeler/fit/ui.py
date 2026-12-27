@@ -9,6 +9,7 @@ from bpy.props import (
     BoolProperty,
     BoolVectorProperty,
     EnumProperty,
+    FloatProperty,
     IntProperty,
     PointerProperty,
     StringProperty,
@@ -16,7 +17,7 @@ from bpy.props import (
 from bpy.types import AddonPreferences, Operator, Panel, PropertyGroup
 
 from ..i18n import CTX, message, notice, tr
-from ..spec import Project, read
+from ..spec import Project, fingerprint, read
 from ..studio import options, session
 from ..surface.stage import STAMP
 from ..ui import blend_path, choices, path_field
@@ -28,7 +29,7 @@ from .service import PACKAGE, local, review
 
 def guide_changed(self, context):
     self.available = self.guide_key = self.lock_note = self.exported = ""
-    self.flow = self.shape = False
+    self.flow = self.shape = self.depth = False
     self.part_hint = ""
     # Peek once on explicit selection. Never open a file during panel drawing.
     # A large or incomplete file still gets the full validation when Measure runs.
@@ -44,13 +45,18 @@ def guide_changed(self, context):
 
 
 def shape_changed(self, context):
-    if self.shape and self.flow:
-        self.flow = False
+    if self.shape:
+        self.flow = self.depth = False
 
 
 def flow_changed(self, context):
-    if self.flow and self.shape:
-        self.shape = False
+    if self.flow:
+        self.shape = self.depth = False
+
+
+def depth_changed(self, context):
+    if self.depth:
+        self.flow = self.shape = False
 
 
 class ASTRA_Preferences(AddonPreferences):
@@ -69,6 +75,66 @@ class ASTRA_Preferences(AddonPreferences):
 
 
 class ASTRA_PG_Fit(PropertyGroup):
+    turn_check: BoolProperty(
+        translation_context=CTX,
+        name="Check hair over the eyes",
+        description="Use OpenCV to test hair depth on selected locks without changing the character",
+    )
+    turn_locks: StringProperty(
+        translation_context=CTX,
+        name="Locks to test",
+        description="Choose up to eight fringe, temple or custom locks. Separate names with spaces",
+    )
+    turn_id: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
+    turn_key: StringProperty(options={"HIDDEN", "SKIP_SAVE"})
+    sent_turn: BoolProperty(options={"HIDDEN", "SKIP_SAVE"})
+    turn_ready: BoolProperty(options={"HIDDEN", "SKIP_SAVE"})
+    turn_blank: BoolProperty(translation_context=CTX, name="Start without a model")
+    turn_preset: EnumProperty(
+        translation_context=CTX,
+        name="Camera angles",
+        items=(
+            ("sheet", "Six views", "Front, both obliques, both profiles and back"),
+            ("arc", "Front arc · 5", "Both profiles with three views between them"),
+            ("orbit", "Orbit · 8", "One view every 45 degrees"),
+            ("spin", "Orbit · 24", "One view every 15 degrees"),
+        ),
+    )
+    turn_region: EnumProperty(
+        translation_context=CTX,
+        name="Framing",
+        items=(
+            ("head", "Around the head", "Rotate around the posed head"),
+            ("whole", "Whole model", "Keep the entire assembly in view"),
+        ),
+    )
+    turn_size: IntProperty(translation_context=CTX, name="Pixels per view", min=128, max=1024, default=512)
+    turn_pitch: IntProperty(translation_context=CTX, name="Elevation (°)", min=-55, max=55, default=0)
+    turn_span: FloatProperty(
+        translation_context=CTX,
+        name="Frame width",
+        min=0,
+        max=50,
+        default=0,
+        precision=2,
+        description="Use zero for automatic framing or enter 0.5 to 50 in unscaled character units",
+    )
+    turn_smooth: BoolProperty(translation_context=CTX, name="Smooth edges (slower)")
+    turn_extra: PointerProperty(
+        translation_context=CTX,
+        name="Extra meshes",
+        type=bpy.types.Collection,
+        description="Include visible accessories from one additional collection",
+    )
+    turn_folder: StringProperty(
+        translation_context=CTX, name="Angle sheet folder", subtype="DIR_PATH", options={"SKIP_SAVE"}
+    )
+    depth: BoolProperty(
+        translation_context=CTX,
+        name="Fit depth from multiple views",
+        description="Fit nose, lips and chin, eye depth or the depth of selected locks using OpenCV",
+        update=depth_changed,
+    )
     refs: StringProperty(
         translation_context=CTX,
         name="Ref IDs",
@@ -104,7 +170,7 @@ class ASTRA_PG_Fit(PropertyGroup):
     stability: BoolProperty(
         translation_context=CTX,
         name="Check ±1 px",
-        description="Require all shifts to pass for suggestions and plans in up to three required views",
+        description="Require all shifts to pass for suggestions and plans in up to eight required views",
     )
     rounds: IntProperty(translation_context=CTX, name="Max rounds", default=1, min=1, max=3)
     backend: EnumProperty(
@@ -184,7 +250,7 @@ def validated(context, s):
     folder, report = review(s)
     solver = None
     if s.report_action == "suggest" and s.backend == "opencv":
-        solver = "shape" if s.shape else "contour_flow" if s.flow else None
+        solver = "depth" if s.depth else "shape" if s.shape else "contour_flow" if s.flow else None
     if report.get("solver") != solver:
         raise ValueError("The suggestion method changed. Re-run Fit before using the plan.")
     selection = plan(report)
@@ -205,8 +271,55 @@ def validated(context, s):
     return path, selection
 
 
-def transfer(context, s):
-    path, selection = validated(context, s)
+def validated_turn(context, s):
+    """Bind the reviewed alternative to the original scene, lock set and both camera sheets."""
+    scene = context.scene
+    if not s.turn_folder or not s.turn_ready or scene.get(STAMP):
+        raise ValueError("Create a hair proposal on the editable character first")
+    if not s.turn_key or s.turn_key != service.form(scene, "turnaround"):
+        raise ValueError("The angle sheet inputs changed. Recreate the angle sheet")
+    folder = local(s.turn_folder)
+    path = folder / "plan.json"
+    proposal = read(path)
+    message = "The hair proposal changed. Recreate the angle sheet"
+
+    def bound(filename, key):
+        data = read(folder / filename)
+        if (
+            not key
+            or not isinstance(data, dict)
+            or data.get("id") != key
+            or fingerprint({k: v for k, v in data.items() if k != "id"}) != key
+        ):
+            raise ValueError(message)
+        return data
+
+    info = bound("turnaround.json", s.turn_id)
+    report = bound("clearance.json", info.get("clearance"))
+    option = bound("option/turnaround.json", report.get("option"))
+    if (
+        report.get("stop") != "proposal"
+        or not report.get("attempts")
+        or not isinstance(proposal, dict)
+        or proposal.get("report") != report["id"]
+        or proposal.get("format") != "astra-clearance-plan-1"
+        or proposal.get("candidates") != [dict(id="clear", patch=report["attempts"][-1]["patch"])]
+    ):
+        raise ValueError(message)
+    row = session.source(context, pick.name_of(scene))
+    trial = options.choices(row, "hair", proposal)[1]["row"]
+    if (
+        info["source"] != report["source"]
+        or report["source"] != fingerprint(row)
+        or option["source"] != fingerprint(trial)
+    ):
+        raise ValueError(message)
+    return path, proposal
+
+
+def transfer(context, s, *, turn=False):
+    path, selection = validated_turn(context, s) if turn else validated(context, s)
+    s.sent_turn = turn
     studio = context.scene.astra_studio
     studio.part = selection["part"]
     studio.plan = str(path)
@@ -240,7 +353,7 @@ def check_transfer(context, *, apply=False, study=None):
             raise ValueError("The rendered comparison changed. Render the Fit plan again.")
     elif not linked:
         return False
-    path, selection = validated(context, s)
+    path, selection = validated_turn(context, s) if s.sent_turn else validated(context, s)
     if path != local(studio.plan) or s.sent_id != selection["id"] or studio.part != selection["part"]:
         raise ValueError("Re-send the current Fit plan and render again")
     return True
@@ -260,6 +373,9 @@ class ASTRA_OT_Fit(Operator):
                 "cancel",
                 "pair",
                 "editor",
+                "turn_folder",
+                "angle_locks",
+                "angle_plan",
                 "folder",
                 "transfer",
                 "post",
@@ -280,11 +396,28 @@ class ASTRA_OT_Fit(Operator):
                 raise ValueError("Use Object Mode")
             if self.action in service.JOBS:
                 service.start(context, self.action)
-            elif self.action in ("pair", "editor", "post", "detached", "folder"):
+            elif self.action in ("pair", "editor", "post", "detached", "folder", "turn_folder"):
                 path = review(s)[0] if self.action == "folder" else local(getattr(s, self.action))
                 if not path or not (path / "index.html").is_file():
                     raise ValueError("Missing comparison folder")
                 bpy.ops.wm.path_open(filepath=str(path))
+            elif self.action == "angle_locks":
+                from ..character.construct import read_character
+                from .clearance import selection
+
+                name = pick.name_of(scene)
+                _, meta = read_character(context, name)
+                prefix = name + ".Hair."
+                locks = sorted(
+                    {
+                        o.name.removeprefix(prefix).removesuffix("Fork")
+                        for o in context.selected_objects
+                        if o.name.startswith(prefix) and o.name in meta["objects"]
+                    }
+                )
+                s.turn_locks = " ".join(selection(meta["recipe"], locks)[0])
+            elif self.action == "angle_plan":
+                transfer(context, s, turn=True)
             elif self.action == "baseline":
                 if not s.post or not (local(s.post) / "recheck.json").is_file():
                     raise ValueError("Run a recheck first")
@@ -391,6 +524,98 @@ def job_panel(ui, s):
         ).action = "detached"
 
 
+def turn_field(layout, settings, key):
+    # A split property row clips long translated labels in the default sidebar.
+    column = layout.column(align=True)
+    column.label(text=tr(settings.bl_rna.properties[key].name), translate=False)
+    column.prop(settings, key, text="")
+
+
+class ASTRA_PT_Turnaround(Panel):
+    bl_translation_context = CTX
+    bl_label = "Astra • Turnaround"
+    bl_category = "Astra"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_order = 2
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        scene = context.scene
+        s = scene.astra_fit
+        ui = self.layout
+        job_panel(ui, s)
+        ui.prop(s, "turn_blank")
+        if s.turn_blank:
+            ui.prop(s, "turn_region")
+            notice(ui, "Use the blank grid and prompt to plan your design before modeling.")
+        else:
+            if scene.get(STAMP):
+                ui.label(
+                    translate=False, text=tr("{stage} • finished stage").format(stage=scene.get(STAMP))
+                )
+            else:
+                ui.prop(scene.astra_character, "name")
+            ui.prop(s, "turn_region")
+            if not scene.get(STAMP):
+                ui.prop(s, "turn_check")
+            if s.turn_check and not scene.get(STAMP):
+                turn_field(ui, s, "turn_locks")
+                ui.operator(
+                    "astra.fit", text_ctxt=CTX, text="Use selected hair locks", icon="RESTRICT_SELECT_OFF"
+                ).action = "angle_locks"
+                notice(
+                    ui,
+                    "Astra will test the selected hair in depth. Use a head view without extra collections.",
+                )
+                addon = context.preferences.addons.get(PACKAGE)
+                if addon and not addon.preferences.fit_python:
+                    path_field(ui, addon.preferences, "fit_python")
+            else:
+                turn_field(ui, s, "turn_extra")
+        turn_field(ui, s, "turn_preset")
+        ui.prop(s, "turn_size")
+        ui.prop(s, "turn_pitch")
+        ui.prop(s, "turn_span")
+        if not s.turn_blank:
+            ui.prop(s, "turn_smooth")
+        path_field(ui, scene.astra, "folder")
+        can_run = True
+        if s.turn_check and not scene.get(STAMP) and not s.turn_blank:
+            if s.turn_region != "head" or abs(s.turn_pitch) > 35 or not s.turn_locks.strip():
+                notice(
+                    ui, "Choose hair locks, head framing and an elevation within 35 degrees.", icon="ERROR"
+                )
+                can_run = False
+        if 0 < s.turn_span < 0.5:
+            notice(ui, "Set the frame width to zero or at least 0.5.", icon="ERROR")
+            can_run = False
+        if s.turn_preset == "spin" and s.turn_size > 724:
+            notice(ui, "For 24 views use 724 pixels or fewer per side.", icon="ERROR")
+            can_run = False
+        row = ui.row()
+        row.enabled = service.active() is None and can_run
+        row.operator(
+            "astra.fit", text_ctxt=CTX, text="Create angle sheet", icon="RENDERLAYERS"
+        ).action = "turnaround"
+        if s.turn_folder:
+            ui.operator(
+                "astra.fit", text_ctxt=CTX, text="Open angle sheet folder", icon="FILE_FOLDER"
+            ).action = "turn_folder"
+            if s.turn_ready and not scene.get(STAMP):
+                button = ui.row()
+                matches = s.turn_key == service.form(scene, "turnaround")
+                button.enabled = service.active() is None and matches
+                if not matches:
+                    notice(ui, "The angle sheet inputs changed. Recreate the angle sheet", icon="INFO")
+                button.operator(
+                    "astra.fit", text_ctxt=CTX, text="Send hair proposal to Studio", icon="FORWARD"
+                ).action = "angle_plan"
+        notice(
+            ui, "Open index.html to inspect views. Keep generated art separate from measurement references."
+        )
+
+
 class ASTRA_PT_Fit(Panel):
     bl_translation_context = CTX
     bl_label = "Astra • Reference Fit"
@@ -448,6 +673,18 @@ class ASTRA_PT_Fit(Panel):
             ui.prop(s, "preserve")
             if s.backend == "opencv":
                 ui.prop(s, "stability")
+                if s.guide and s.part_hint in ("", "face", "eyes", "hair"):
+                    ui.prop(s, "depth")
+                    if s.depth:
+                        if s.part_hint == "face":
+                            notice(
+                                ui, "Use the same facial outline in a front view and a 55° to 105° view."
+                            )
+                        else:
+                            notice(ui, "Mark the same eye or lock in a front view and a 35° to 105° view.")
+                        notice(
+                            ui, "The angled view must be a fitting target. Keep the front view as a check."
+                        )
                 if s.guide and s.part_hint in ("", "eyes", "hair"):
                     ui.prop(s, "shape")
                     if s.shape:
@@ -467,7 +704,9 @@ class ASTRA_PT_Fit(Panel):
         if not stage:
             row = col.row(align=True)
             row.prop(s, "rounds")
-            row.enabled = s.part_hint in ("", "hair", "eyes")
+            row.enabled = s.part_hint in ("", "hair", "eyes") or (
+                s.part_hint == "face" and s.backend == "opencv" and s.depth
+            )
             row.operator("astra.fit", text_ctxt=CTX, text="Suggest").action = "suggest"
             path_field(col, s, "plan")
             if s.plan:
@@ -525,7 +764,7 @@ class ASTRA_PT_Fit(Panel):
                     ).action = "baseline"
 
 
-CLASSES = (ASTRA_Preferences, ASTRA_PG_Fit, *pick.CLASSES, ASTRA_OT_Fit, ASTRA_PT_Fit)
+CLASSES = (ASTRA_Preferences, ASTRA_PG_Fit, *pick.CLASSES, ASTRA_OT_Fit, ASTRA_PT_Turnaround, ASTRA_PT_Fit)
 
 
 def register():

@@ -19,6 +19,9 @@ from .backend import Backend
 from .guide import Guide
 
 EXTRA = ((-45, 35), (45, 35))
+DEPTH_EXTRA = EXTRA + tuple(
+    (side * yaw, pitch) for yaw, pitch in ((70, 0), (18, -15), (40, -20), (65, 20)) for side in (-1, 1)
+)
 
 
 def build(context, choice, folder, guide, backend, stage, *, preserve=None):
@@ -55,7 +58,8 @@ def build(context, choice, folder, guide, backend, stage, *, preserve=None):
                 )
                 txn.commit()
             world = World(context, Project(project(row)), paint=True)
-            inspection = session.inspect(context, row, records[0]["pins"], extra_angles=EXTRA, world=world)
+            angles = DEPTH_EXTRA if getattr(guide, "depth", False) else EXTRA
+            inspection = session.inspect(context, row, records[0]["pins"], extra_angles=angles, world=world)
             if inspection["failures"]:
                 inspection["failures"] = json.loads(
                     json.dumps(inspection["failures"], allow_nan=False).replace(
@@ -204,11 +208,15 @@ def create(
     if backend.stability:
         if not suggest and plan is None:
             raise ValueError("Use --stability with --plan or --suggest")
-        if len({t["ref"] for t in guide.targets if t["role"] != "report"}) > 3:
-            raise ValueError("Select at most three required views for the one-pixel stability test")
     if stage and (plan is not None or suggest):
         raise ValueError("A saved stage can only be measured. Use an editable recipe to try changes.")
-    if suggest and guide.part not in ("hair", "eyes"):
+    if getattr(guide, "depth", False):
+        from .depth import configure
+
+        if not suggest or not guide.shape or backend.info["name"] != "opencv" or stage:
+            raise ValueError("Depth fitting requires --backend opencv --suggest on an editable character")
+        configure(row, guide)
+    elif suggest and guide.part not in ("hair", "eyes"):
         raise ValueError("Use a Studio plan for parts other than hair or eyes")
     if (plan is not None or suggest) and all(t["role"] != "fit" for t in guide.targets):
         raise ValueError("At least one fit target must participate in selection")
@@ -242,6 +250,9 @@ def create(
             report["solver"] = "contour_flow"
         if getattr(guide, "shape", False):
             report["solver"] = "shape"
+        if getattr(guide, "depth", False):
+            report["solver"] = "depth"
+            report["depth"] = guide.depth_info
         if backend.stability:
             report["stability_px"] = 1
         report["id"] = fingerprint(report)
@@ -273,7 +284,8 @@ def run(context, args, project, out):
         Guide(project, args.guide, args.lock, args.corrections), getattr(args, "locks", None)
     )
     guide.flow = getattr(args, "flow", False)
-    guide.shape = getattr(args, "shape", False)
+    guide.depth = getattr(args, "depth", False)
+    guide.shape = getattr(args, "shape", False) or guide.depth
     if (
         args.suggest
         and not guide.shape
@@ -285,7 +297,8 @@ def run(context, args, project, out):
             raise ValueError("Shape fitting requires --backend opencv --suggest on an editable character")
         from .shape import controls
 
-        controls(guide)
+        if not guide.depth:
+            controls(guide)
     if guide.flow and (guide.part != "hair" or args.backend != "opencv" or not args.suggest or args.stage):
         raise ValueError(
             "Contour flow requires a hair guide with --backend opencv --suggest on an editable character"

@@ -6,8 +6,10 @@ from copy import deepcopy
 from ..spec import fingerprint, identifier, keys, number, unique
 
 PARTS = {
-    "eyes": {"face": "eyes iris pupil lash glint spacing gaze brow tilt openness eye_height look"},
-    "face": {"face": "jaw width nose nose_tint blush smile mouth_height lip"},
+    "eyes": {
+        "face": "eyes iris pupil lash glint spacing gaze brow tilt openness eye_height look eye_depth"
+    },
+    "face": {"face": "jaw width nose nose_tint blush smile mouth_height lip chin_depth lip_depth"},
     "hair": {"hair": "wave bangs width part sweep locks length shine"},
     "body": {"art": "shoulders waist calves stance"},
     "costume": {"skirt": "hem pleat twist lift length depth", "sleeve": "puff radius gathers twist"},
@@ -180,7 +182,7 @@ def choices(row, part, plan=None, strength=1, directions=(1, -1)):
     if part not in PARTS:
         raise ValueError("Unknown part")
     if plan is not None:
-        if isinstance(plan, dict) and plan.get("format") == "astra-fit-plan-1":
+        if isinstance(plan, dict) and plan.get("format") in ("astra-fit-plan-1", "astra-clearance-plan-1"):
             fields = ("format", "source", "part", "report", "candidates", "id")
             keys(plan, fields, fields, "fit plan")
             if plan["id"] != fingerprint({k: v for k, v in plan.items() if k != "id"}):

@@ -52,6 +52,16 @@ class ASTRA_PG_Character(PropertyGroup):
         name="Require character checks",
         description="Restore the scene if a check fails or is inconclusive",
     )
+    nose: FloatProperty(translation_context=CTX, name="Nose projection", default=1, min=0.5, max=1.5)
+    eye_depth: FloatProperty(
+        translation_context=CTX, name="Eye depth", default=0, min=-0.035, max=0.035, precision=3, step=0.1
+    )
+    lip_depth: FloatProperty(
+        translation_context=CTX, name="Lip depth", default=0, min=-0.035, max=0.035, precision=3, step=0.1
+    )
+    chin_depth: FloatProperty(
+        translation_context=CTX, name="Chin depth", default=0, min=-0.055, max=0.055, precision=3, step=0.1
+    )
     jaw: FloatProperty(translation_context=CTX, name="Jaw", default=1, min=0.82, max=1.14)
     eyes: FloatProperty(translation_context=CTX, name="Eye size", default=1, min=0.78, max=1.13)
     spacing: FloatProperty(translation_context=CTX, name="Spacing", default=1, min=0.88, max=1.06)
@@ -139,6 +149,10 @@ def options(s):
     values = {}
     if "face" in fields:
         values["face"] = dict(
+            nose=s.nose,
+            eye_depth=s.eye_depth,
+            lip_depth=s.lip_depth,
+            chin_depth=s.chin_depth,
             jaw=s.jaw,
             eyes=s.eyes,
             spacing=s.spacing,
@@ -204,6 +218,9 @@ def refresh(s, row):
     for key in ("jaw", "eyes", "spacing", "smile", "gaze", "openness", "brow"):
         if key in f:
             setattr(s, key, f[key])
+    s.nose = f.get("nose", 1)
+    for key in ("eye_depth", "lip_depth", "chin_depth"):
+        setattr(s, key, f.get(key, 0))
     s.eye_height = f.get("eye_height", 0)
     s.mouth_height = f.get("mouth_height", 0)
     h = row.get("hair", {})
@@ -504,6 +521,13 @@ class ASTRA_PT_Character(Panel):
             line.prop(s, "eye_height")
             line.prop(s, "mouth_height")
             b.prop(s, "gaze")
+            b.label(text_ctxt=CTX, text="Profile · larger values move forward")
+            line = b.row(align=True)
+            line.prop(s, "eye_depth")
+            line.prop(s, "nose")
+            line = b.row(align=True)
+            line.prop(s, "lip_depth")
+            line.prop(s, "chin_depth")
             line = b.row(align=True)
             line.prop(s, "smile")
             line.prop(s, "brow", text_ctxt=CTX, text="Brow")

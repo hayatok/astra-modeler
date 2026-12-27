@@ -123,6 +123,7 @@ def measure(world, row, guide, backend, folder, *, base, stage, pins=None):
                         or getattr(guide, "shape", False)
                         and guide.part == "hair"
                     )
+                    and not getattr(guide, "depth", False)
                     and t["role"] == "fit"
                     and t["goal"] == "contour"
                 ):

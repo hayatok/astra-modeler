@@ -11,8 +11,9 @@ import sys
 import zipfile
 from copy import deepcopy
 from types import SimpleNamespace
+from unittest.mock import patch
 
-from check_fit import viewer
+from check_fit import exhaustive_shifts, viewer
 from package import DIST, ROOT
 
 sys.path[:0] = [str(ROOT), str(ROOT / "tests/shape")]
@@ -45,7 +46,12 @@ def archived_source(path):
     if path.startswith("astra_modeler/"):
         with zipfile.ZipFile(EXT) as z:
             return z.read(path.removeprefix("astra_modeler/"))
-    if path in {"tests/shape/blender_checks.py", "tests/shape/reference.py", "tests/shape/native.py"}:
+    if path in {
+        "tests/shape/blender_checks.py",
+        "tests/shape/reference.py",
+        "tests/shape/native.py",
+        "tests/shape/ablation.py",
+    }:
         return (RESULT / "legacy" / (path.rsplit("/", 1)[1] + ".txt")).read_bytes()
     return (ROOT / path).read_bytes()
 
@@ -78,9 +84,10 @@ def check_method():
     for path, signature in frozen["method"].items():
         assert path.startswith(("astra_modeler/", "tests/shape/", "docs/v8/"))
         assert hashlib.sha256(archived_source(path)).hexdigest() == signature, path
-        # Do not silently reuse these measurements if the fitting algorithm changes.
+        # v0.8.1 carried v0.8.0's fit method forward. v0.9 has a separate bound study.
         if path.startswith("astra_modeler/fit/"):
-            assert (ROOT / path).read_bytes() == archived_source(path), path
+            with zipfile.ZipFile(DIST / "astra_modeler-0.8.1.zip") as previous:
+                assert previous.read(path.removeprefix("astra_modeler/")) == archived_source(path), path
     print("Checked source comparison and frozen method")
 
 
@@ -280,6 +287,11 @@ def check_review(main, real):
     print("Checked blind review and real reference examples")
 
 
+# Python 3.11's built-in sum can lose a last bit in the archived mean_gain_units.
+# Use compensated summation for that module's float mean during the v0.8 replay only.
+# Keep exact equality for the complete candidate, including every threshold decision.
+@patch.object(decision, "sum", math.fsum if sys.version_info < (3, 12) else sum, create=True)
+@exhaustive_shifts()
 def check_shape():
     if not __debug__:
         raise RuntimeError("Do not disable assertions")

@@ -1,0 +1,176 @@
+{
+  "version": "0.9.0",
+  "assets_sha256": {
+    "astra_modeler-0.9.0.zip": "d565de4077e171a7eacfc1c09b6b270111cfb6bd57ffe78253b7a9ecac9a0d90",
+    "astra-modeler-codex-0.9.0.zip": "752c4eb1ea839bc82712e2d177ae86ca8b8bad069666928184a34fb319c2af78",
+    "FIT-ja.md": "9ff7d53624fec0f7ceaf4406d179cdaf7c60380a23e6a3c711ac56b680603f44",
+    "TURNAROUND-ja.md": "43329b7b3f609e984329b9ff64b36f4f68b275ac878e13a5f63057f628556369",
+    "Astra-0.9.0-Start-ja.html": "9c7c7311e20cef181c704e18d20dbf5ff5cbb50a2d2445e58ea7f0865ab7f37b",
+    "Astra-0.9.0-Design-ja.html": "8033055203999fe2ad740d73e9073e818554038d8e6ab2f6497f96ca63afe9b7"
+  },
+  "zip_members": {
+    "astra_modeler-0.9.0.zip": 130,
+    "astra-modeler-codex-0.9.0.zip": 131
+  },
+  "standard_blender_build": {
+    "blender": "4.3.2",
+    "identical_member_names_and_content": true
+  },
+  "source_tests": {
+    "shape-tools": 10,
+    "fit-gates": 16,
+    "fit-protection": 23,
+    "turn-geometry": 12,
+    "fit-vision-cv": 9,
+    "turn-stability-cv": 7,
+    "shape-kernels-cv": 10,
+    "fit-vision-cv4": 9,
+    "turn-stability-cv4": 7,
+    "shape-kernels-cv4": 10,
+    "studio-external": 13,
+    "integration": 15,
+    "v2-suite": 73,
+    "v3-suite": 78,
+    "v31-suite": 40,
+    "studio-blender": 12,
+    "fit-blender-cv4": 22,
+    "shape-blender": 9
+  },
+  "source_executions": 375,
+  "distinct_source_tests": 349,
+  "scope": "The source run includes the same 26 worker tests in two environments. ZIP, browser, end-to-end and live UI checks are recorded separately.",
+  "application": {
+    "platform": "Linux x86_64",
+    "blender": {
+      "4.3.2": {
+        "opencv": "5.1.0",
+        "external_numpy": "2.3.5",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "turnaround": "pass",
+        "depth_and_clearance": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "4.5.10": {
+        "opencv": "4.11.0",
+        "external_numpy": "1.26.4",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "turnaround": "pass",
+        "depth_and_clearance": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "5.0.1": {
+        "opencv": "4.11.0",
+        "external_numpy": "1.26.4",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "turnaround": "pass",
+        "depth_and_clearance": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      },
+      "5.2.0": {
+        "opencv": "5.1.0",
+        "external_numpy": "2.3.5",
+        "installation_and_migration": "pass",
+        "recheck": "pass",
+        "tracking": "pass",
+        "contour_fit": "pass",
+        "turnaround": "pass",
+        "depth_and_clearance": "pass",
+        "blender_event_loop": "pass",
+        "japanese_interface": "pass"
+      }
+    }
+  },
+  "japanese_interface": {
+    "strings": 647,
+    "panels": {
+      "4.3.2": [
+        "turn",
+        "fit",
+        "first"
+      ],
+      "4.5.10": [
+        "turn",
+        "fit",
+        "first",
+        "studio",
+        "surface"
+      ],
+      "5.0.1": [
+        "turn",
+        "fit",
+        "first"
+      ],
+      "5.2.0": [
+        "turn",
+        "fit",
+        "first"
+      ]
+    },
+    "test": "Switch languages, preserve settings and selected locks, disable and re-enable the extension."
+  },
+  "end_to_end": {
+    "new_head_compare_apply_reopen": "pass",
+    "eye_guide": "pass",
+    "automatic_recheck": "pass",
+    "selected_hair_shape_recheck": "pass",
+    "selected_hair_flow_recheck": "pass",
+    "studio_id_and_check_visibility": "pass",
+    "offline_comparisons": "pass",
+    "documentation_example_commands": "pass",
+    "separate_landmark_fit_and_prediction": "pass",
+    "constrained_redraw_instructions": "pass",
+    "source_png_project_export": "pass",
+    "depth_and_hair_studio_checks": "pass",
+    "offline_drawing_starter": "pass"
+  },
+  "browser": {
+    "engine": "Chromium",
+    "editor_and_review_widths": [
+      320,
+      390,
+      1280
+    ],
+    "start_guide_widths": [
+      320,
+      360,
+      390,
+      768,
+      900,
+      960,
+      1024,
+      1320
+    ]
+  },
+  "package_tests": {
+    "documentation": 10,
+    "distribution": 6,
+    "drawing": 4
+  },
+  "angle_study": {
+    "different_sources": 110,
+    "matched_retests": 36,
+    "measurements_sha256": "3d40868362c1822144872d3c928d738420a799a0c3e3b11043e48e309c858db7",
+    "summary_sha256": "5285882022347f299cebf73fb62141818bffbd9f0549bc960293642231ac3f87"
+  },
+  "package_integration": {
+    "blender_extension": "pass",
+    "codex_skill": "pass",
+    "studio": "pass",
+    "surface": "pass",
+    "character": "pass",
+    "legacy_cli": "pass",
+    "release_guide_links": "pass"
+  }
+}

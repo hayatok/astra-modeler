@@ -122,9 +122,18 @@ def verify(exe):
     for name in ("gates", "protection", "vision"):
         run(python, "tests/fit/" + name + ".py")
     run(python, "tests/shape/kernels.py")
+    run(python, "tests/turn/stability.py")
     run(python, "tests/fit/install.py", EXT)
     run(python, "tests/fit/upgrade.py", EXT)
-    for name in ("fit/blender", "fit/roundtrip", "fit/flow", "shape/blender_checks", "shape/integration"):
+    for name in (
+        "fit/blender",
+        "fit/roundtrip",
+        "fit/flow",
+        "shape/blender_checks",
+        "shape/integration",
+        "turn/geometry",
+        "turn/integration",
+    ):
         run(
             exe,
             "-b",

@@ -8,6 +8,113 @@ from string import Formatter
 
 CTX = "Astra Modeler"
 JAPANESE = {
+    # Fit and Turnaround notices
+    "The angle sheet inputs changed. Recreate the angle sheet": "原型または設定が変わりました。制作者は角度別の画像をもう一度書き出してください。",
+    "Depth fitting supports face, eyes or hair": "Astra が奥行きを調整できる部位は顔、目、前髪です。",
+    "Remove the 2D eye control list before fitting eye depth": "目の奥行きを調整する場合、制作者は計測ガイドから adjust の指定を外してください。",
+    "Depth needs the same feature in a front view and an angled fit view": "Astra が奥行きを判断できません。制作者は正面と斜めまたは横の図で同じ部位を指定し、斜めまたは横の図の用途を「調整に使う」にしてください。",
+    "Choose different images for the front and angled views": "制作者は正面と斜めまたは横に、異なる画像を指定してください。",
+    "Depth fitting requires --backend opencv --suggest on an editable character": "制作者は編集用の原型に戻り、計算方法を OpenCV に設定して補正案を作ってください。",
+    "Shape fitting requires --backend opencv --suggest on an editable character": "制作者は編集用の原型で OpenCV を選択し、補正案を作ってください。",
+    "Use the editable scene for proposals": "制作者は編集用のシーンに戻ってから補正案を作ってください。",
+    "Choose a character with hair": "制作者は髪のある原型を選んでください。",
+    "A selected hair lock is missing from this character": "選択した毛束の一部が原型にありません。制作者は毛束の名前を確認してください。",
+    "Eye clearance needs a head view 30 to 90 degrees from front with elevation up to 35 degrees": "制作者は「顔と髪」を選び、仰角を±35度以内に設定してください。Astra は正面から左右に30〜90度の画像を使います。",
+    "The measured hair no longer matches the generated geometry": "毛束の形状が原型の設定と一致しません。Astra は調整案を作成しませんでした。",
+    "A hair probe changed the topology": "毛束の頂点の構成が変わったため、Astra は処理を中止しました。",
+    "Choose an extra collection from the active scene": "制作者は現在のシーンにあるコレクションを選択してください。",
+    "The extra collection has no visible meshes": "追加のコレクションに表示中のメッシュがありません。制作者はコレクションの表示設定を確認してください。",
+    "The finished scene has hidden, missing or duplicate character meshes": "仕上げシーンに非表示の部品、欠けた部品、または重複した部品があります。制作者は部品の構成を確認してください。",
+    "Show every part of the editable character before drawing the angle sheet": "制作者は原型の全部品を表示してから画像を書き出してください。",
+    "Use an editable source or a recipe without extra collections for eye clearance": "制作者は編集用の原型を使い、追加のコレクションを外してから毛束の調整案を作ってください。",
+    "Choose 2 to 24 views totaling at most 12 megapixels": "制作者は2〜24方向を選び、合計の画素数が上限を超える場合は一辺の画素数を小さくしてください。",
+    "Choose distinct camera directions": "制作者は重複しない角度を指定してください。",
+    "Set an absolute OpenCV Python path in the Astra add-on preferences": "制作者はアドオンの設定で、OpenCV を使える Python の実行ファイルを絶対パスで指定してください。",
+    "Choose a local Python executable with numpy and opencv-python-headless": "制作者は NumPy と opencv-python-headless を導入した Python の実行ファイルを指定してください。",
+    "Fit inputs or selected locks changed. Re-run Fit before using the plan.": "入力資料か毛束の選択が変わりました。制作者は補正案を作り直してください。",
+    "The suggestion method changed. Re-run Fit before using the plan.": "提案方法が変わりました。制作者は新しい設定で補正案を作り直してください。",
+    "No eligible alternatives": "Astra の検査を通過した候補はありません。",
+    "The plan differs from the measured alternatives": "変更案が検査時の内容と異なります。制作者は補正案を作り直してください。",
+    "The references, masks or selected locks changed. Re-run Fit first.": "資料、マスク、毛束の選択のいずれかが変わりました。制作者は補正案を作り直してください。",
+    "Re-send the current Fit plan and render again": "制作者は現在の補正案を Studio に送り直し、比較画像を作り直してください。",
+    "Render the current Fit plan in Studio before applying": "制作者は原型を変更する前に、現在の補正案を Studio で描画してください。",
+    "The rendered comparison changed. Render the Fit plan again.": "描画した比較結果が変わりました。制作者は比較画像を作り直してください。",
+    "Use Object Mode": "制作者はオブジェクトモードに切り替えてください。",
+    "Missing comparison folder": "Astra が比較用のフォルダーを見つけられません。制作者は出力先を確認してください。",
+    "Run a recheck first": "制作者は先に仕上げ後のシーンを再計測してください。",
+    "Choose an Astra project and a Fit guide": "制作者は計測資料と計測ガイドを指定してください。",
+    "Choose an Astra project and a guide, or start New guide.": "制作者は計測資料と計測ガイドを指定してください。ガイドがない場合は「新規ガイド」で作成できます。",
+    "Finish or cancel the active Fit job first": "制作者は実行中の処理が終わるまで待つか、処理を中止してください。",
+    "Enter at least one reference ID": "制作者は「資料ID」に使う画像の ID を1つ以上入力してください。",
+    "At least one fit target must participate in selection": "制作者は少なくとも1つの領域の用途を「調整に使う」にしてください。",
+    "This Fit plan belongs to another recipe or part": "この案は別の原型か部位に対するものです。制作者は現在の原型から補正案を作り直してください。",
+    # Artist-selected eye clearance
+    "Check hair over the eyes": "目を隠す毛束の調整案を作る",
+    "Use OpenCV to test hair depth on selected locks without changing the character": "Astra は原型を保持したまま、OpenCV を使って選択した毛束の奥行きを検討します。",
+    "Locks to test": "調整する毛束",
+    "Choose up to eight fringe, temple or custom locks. Separate names with spaces": "制作者は前髪、こめかみ、自作の毛束から8本まで選べます。複数の名前を入力する場合は空白で区切ってください。",
+    "Use selected hair locks": "3Dビューで選んだ毛束を使う",
+    "Astra will test the selected hair in depth. Use a head view without extra collections.": "Astra は選んだ毛束だけを前後に動かします。追加のコレクションは対象外です。",
+    "Choose hair locks, head framing and an elevation within 35 degrees.": "制作者は毛束を選び、撮影範囲を「顔と髪」、仰角を±35度以内に設定してください。",
+    "Send hair proposal to Studio": "髪の調整案を Studio に送る",
+    "Select hair locks to test eye clearance": "制作者は目の隠れ方を調べる毛束を選んでください。",
+    "Select hair locks to adjust": "制作者は調整する毛束を選んでください。",
+    "Choose one to eight distinct hair locks for eye clearance": "制作者は調整する毛束を重複しないように1〜8本選んでください。",
+    "Choose a fringe lock, a temple lock or a custom hair strand": "制作者は前髪、こめかみ、または自作の毛束を選んでください。",
+    "Open index.html to review the hair proposal": "Astra が髪の調整案を保存しました。制作者は index.html で見え方を比較できます。",
+    "No eligible hair change. Open index.html for details": "Astra は髪の調整案を保留しました。制作者は index.html で理由を確認できます。",
+    "The hair proposal changed. Recreate the angle sheet": "調整案が変わりました。制作者は角度別の画像をもう一度書き出してください。",
+    "Create a hair proposal on the editable character first": "制作者は編集できる原型で髪の調整案を先に作ってください。",
+    "Checking the source hairstyle": "Astra が元の髪型を検査しています。",
+    "Hair clearance · Checking hair depth {view}": "Astra が毛束の奥行きを調べています（{view}）。",
+    "Hair clearance · Checking the complete hairstyle": "Astra が髪全体を組み直して検査しています。",
+    "Hair clearance · Drawing the alternative · Drawing angle {view}": "Astra が調整案の画像を描いています（{view}）。",
+    "Hair clearance · Drawing the alternative · Writing angle sheet": "Astra が調整案の一覧を保存しています。",
+    # Multi-view drawing and fitting
+    "Astra • Turnaround": "Astra • 角度別の設定画",
+    "Nose projection": "鼻の高さ",
+    "Eye depth": "目の奥行き",
+    "Lip depth": "唇の奥行き",
+    "Chin depth": "あごの奥行き",
+    "Profile · larger values move forward": "値を大きくすると各部位が前に出ます",
+    "Start without a model": "原型を作る前に台紙を用意",
+    "Camera angles": "角度の組み合わせ",
+    "Six views": "設定画用の6方向",
+    "Front, both obliques, both profiles and back": "Astra は正面、左右の斜め、左右の横顔、背面を並べます。",
+    "Front arc · 5": "右から左までの5方向",
+    "Both profiles with three views between them": "Astra は左右の横顔の間に斜めと正面の3枚を並べます。",
+    "Orbit · 8": "45度ごとに一周（8枚）",
+    "Orbit · 24": "15度ごとに一周（24枚）",
+    "One view every 45 degrees": "Astra は45度ごとに画像を書き出します。",
+    "One view every 15 degrees": "Astra は15度ごとに画像を書き出します。",
+    "Framing": "撮影範囲",
+    "Around the head": "顔と髪",
+    "Rotate around the posed head": "Astra は頭の向きに合わせてカメラの軸を決めます。",
+    "Whole model": "全体",
+    "Keep the entire assembly in view": "Astra は原型全体が収まる範囲を自動で決めます。",
+    "Pixels per view": "一辺の画素数",
+    "Elevation (°)": "仰角（度）",
+    "Frame width": "撮影範囲の幅",
+    "Use zero for automatic framing or enter 0.5 to 50 in unscaled character units": "制作者は自動で範囲を決める場合に0を、幅を固定する場合に拡大縮小前の原型の単位で0.5から50までの値を指定します。",
+    "Smooth edges (slower)": "輪郭を滑らかに描く（低速）",
+    "Extra meshes": "追加のコレクション",
+    "Include visible accessories from one additional collection": "Astra は指定したコレクション内で表示中のメッシュも描きます。",
+    "Angle sheet folder": "角度別の出力先",
+    "Fit depth from multiple views": "複数の角度から奥行きを調整",
+    "Fit nose, lips and chin, eye depth or the depth of selected locks using OpenCV": "Astra は OpenCV を使い、制作者が選んだ部位に応じて、鼻と唇とあご、目、前髪のいずれかの奥行きを調整します。",
+    "Use the same facial outline in a front view and a 55° to 105° view.": "制作者は正面と、正面から55〜105度の方向で、顔の同じ範囲に輪郭を指定します。",
+    "Mark the same eye or lock in a front view and a 35° to 105° view.": "制作者は正面と、正面から35〜105度の方向で、同じ目か毛束を指定します。",
+    "The angled view must be a fitting target. Keep the front view as a check.": "制作者は横や斜めの図を調整に使い、正面図で元の見え方を確認します。",
+    "Use the blank grid and prompt to plan your design before modeling.": "制作者は台紙と作画指示文を使って、造形を始める前に頭部や全身の設定画を準備できます。",
+    "Set the frame width to zero or at least 0.5.": "撮影範囲の幅には0または0.5以上の値を指定してください。",
+    "For 24 views use 724 pixels or fewer per side.": "24枚を出力する場合は、一辺の画素数を724以下にしてください。",
+    "Create angle sheet": "角度別の画像を書き出す",
+    "Open angle sheet folder": "角度別の出力先を開く",
+    "Open index.html to inspect views. Keep generated art separate from measurement references.": "制作者は index.html で各図を比べます。生成画は比較用の下絵です。",
+    "Open index.html to compare viewing angles": "Astra が画像を書き出しました。制作者は index.html で各方向の見え方を比較できます。",
+    "turnaround": "角度別の画像の書き出し",
+    "Drawing angle {view}": "Astra が角度別の画像を描いています（{view}）。",
+    "Writing angle sheet": "Astra が比較用の一覧を保存しています。",
     # Character creation and edits
     "Name": "名前",
     "Build": "作る部位",
@@ -248,7 +355,7 @@ JAPANESE = {
     "In full figures, hold changes to generated bone names or parents. Does not verify movement": "全身のモデルでボーン名や親子関係が変わる場合、Astra は候補を保留します。ボーンの動きは検査の対象外です。",
     "Project and refine paired eye shapes or selected fringe tips, widths and bends. Requires OpenCV. Each proposal is rebuilt and checked before manual review": "Astra は OpenCV で両目の形、または選択した前髪の毛先、幅、曲がり方を調整します。制作者が候補を比べる前に、Astra が各案のモデルを作って検査します。",
     "Use forward/backward optical flow to suggest horizontal and vertical tip changes. Hair suggestions only": "Astra は前髪の毛先を双方向に追跡し、毛先を上下左右に移動する案を作ります。",
-    "Require all shifts to pass for suggestions and plans in up to three required views": "Astra は判定に使う設定画をそれぞれ1画素ずらし、すべての位置で条件を満たした候補だけを通します。設定画は3方向まで使えます。",
+    "Require all shifts to pass for suggestions and plans in up to eight required views": "Astra は判定に使う設定画をそれぞれ1画素ずらし、すべての位置で条件を満たした候補だけを通します。制作者は最大8方向の設定画を指定できます。",
     "Optional finished measurement or recheck folder with the same reference masks": "制作者は同じ設定画とマスクを使った過去の仕上げの計測結果か再計測結果のフォルダーを任意で指定できます。",
     "Optional Fit study containing the chosen recipe": "制作者は採用したレシピを含む Reference Fit の結果フォルダーを任意で指定できます。",
     "Measure the finished scene automatically using the same references and masks": "Astra は原型と同じ設定画とマスクを使って仕上げシーンを自動で再計測します。",
@@ -535,7 +642,7 @@ JAPANESE = {
     "plan": "候補の検査",
     "recheck": "仕上げの再計測",
     "Shape {round} \u00b7 Projecting contours {view} \u00b7 {step}": "Astra が輪郭を投影しています（反復 {round}、視点 {view}、処理 {step}）。",
-    "Fit failed \u2022 {name}": "Astra が計測を完了できませんでした。{name}",
+    "Fit failed \u2022 {name}": "Astra が処理を完了できませんでした。{name}",
     "none": "なし",
     "Starting Blender": "Astra が計測用の Blender を起動しています。",
     "Reading job inputs": "Astra が入力内容を読み込んでいます。",
@@ -612,6 +719,9 @@ _TEMPLATES = (
     "Started • {name} • snapshot",
     "Fit failed • {name}",
     "Shape {round} · Projecting contours {view} · {step}",
+    "Drawing angle {view}",
+    "Hair clearance · Checking hair depth {view}",
+    "Hair clearance · Drawing the alternative · Drawing angle {view}",
 )
 
 
@@ -639,7 +749,7 @@ def message(text):
         match = pattern.fullmatch(text)
         if match:
             values = match.groupdict()
-            if key.startswith("Started • ") or text == "Movable • none":
+            if key.startswith(("Started • ", "Fit failed • ")) or text == "Movable • none":
                 values["name"] = tr(values["name"])
             return tr(key).format(**values)
     return text
@@ -649,22 +759,39 @@ def _width(c):
     return 2 if unicodedata.east_asian_width(c) in {"F", "W", "A"} else 1
 
 
+# Keep paired brackets, small kana and punctuation next to their base.
+_ATTACH_LEFT = (
+    "、。）」』】〕〉》］｝・，．！？：；ー〜～…々ぁぃぅぇぉゃゅょっゎゕゖァィゥェォャュョッヮヵヶ"
+)
+_ATTACH_RIGHT = "（「『【〔〈《［｛"
+
+
 def lines(text, width):
-    """Wrap Japanese at character boundaries while keeping short ASCII tokens together."""
+    """Keep short Latin words intact and avoid prohibited Japanese line breaks."""
     if text.isascii():
         return textwrap.wrap(text, width=width)
+    groups = []
+    for token in re.findall(r"[a-zA-Z0-9._/-]+|.", text):
+        if groups and (token in _ATTACH_LEFT or groups[-1][-1] in _ATTACH_RIGHT):
+            groups[-1] += token
+        else:
+            groups.append(token)
+
     result = []
     line = ""
     length = 0
-    for unit in re.findall(r"[a-zA-Z0-9._/-]+|.", text):
+    for unit in groups:
         n = sum(map(_width, unit))
-        if line and n <= width and length + n > width and unit not in "、。）」】":
+        if line and length + n > width and n <= width:
             result.append(line.rstrip())
             line, length = "", 0
         for c in unit:
-            if not line and c.isspace():
-                continue
-            if length + _width(c) > width and line and c not in "、。）」】":
+            if (
+                length + _width(c) > width
+                and line
+                and c not in _ATTACH_LEFT
+                and line[-1] not in _ATTACH_RIGHT
+            ):
                 result.append(line.rstrip())
                 line, length = "", 0
             if not line and c.isspace():

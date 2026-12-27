@@ -20,7 +20,7 @@ CLI = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CLI)
 BOOKS = sorted(ADDON.glob("*.md"))
 VERSION = tomllib.loads((ADDON / "blender_manifest.toml").read_text(encoding="utf-8"))["version"]
-DOCS = ROOT / "docs/v81"
+DOCS = ROOT / "docs/v9"
 REPOSITORY = "https://github.com/hayatok/astra-modeler"
 
 
@@ -81,7 +81,7 @@ class Instructions(unittest.TestCase):
                         self.assertEqual(entry, "agent.py")
                         command = CLI.arguments(arguments)
                         paths.add(command.command)
-        self.assertTrue({"character", "fit", "fit-guide", "fit-recheck", "studio"} <= paths)
+        self.assertTrue({"character", "fit", "fit-guide", "fit-recheck", "studio", "turnaround"} <= paths)
 
     def test_manual_links(self):
         for book in BOOKS:
@@ -101,7 +101,9 @@ class Instructions(unittest.TestCase):
             f"astra_modeler-{VERSION}.zip",
             f"astra-modeler-codex-{VERSION}.zip",
             f"Astra-{VERSION}-Start-ja.html",
+            f"Astra-{VERSION}-Design-ja.html",
             "FIT-ja.md",
+            "TURNAROUND-ja.md",
             "SHA256SUMS.txt",
         }
         found = set()
@@ -230,8 +232,13 @@ class JapaneseInterface(unittest.TestCase):
                 lines = self.lang.lines(phrase, width)
                 self.assertEqual("".join("".join(lines).split()), "".join(phrase.split()))
                 for line in lines:
-                    self.assertFalse(line.startswith(("。", "、", "」", "）")), line)
+                    self.assertFalse(line.startswith(tuple(self.lang._ATTACH_LEFT)), line)
+                    self.assertFalse(line.endswith(tuple(self.lang._ATTACH_RIGHT)), line)
                     self.assertLessEqual(sum(self.lang._width(c) for c in line), width + 4)
+        for width in range(14, 51):
+            for text in ("Astra は追加のコレクションを確認します。", "制作者は「チェック」を押します。"):
+                rows = self.lang.lines(text, width)
+                self.assertFalse(any(line[0] in "ョッ」" or line[-1] == "「" for line in rows))
         self.assertIn(
             "OpenCV", " ".join(self.lang.lines("制作者が指定した OpenCV の動作を確認します。", 14))
         )

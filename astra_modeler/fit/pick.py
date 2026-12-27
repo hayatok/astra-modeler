@@ -32,6 +32,7 @@ def copy_inputs(source, target):
         "rounds",
         "flow",
         "shape",
+        "depth",
         "preserve",
     ):
         setattr(target, key, getattr(source, key))
