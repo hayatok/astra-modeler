@@ -107,13 +107,25 @@ def measure(world, row, guide, backend, folder, *, base, stage, pins=None):
                 key = t["id"]
                 crops[key] = values[guide.region(t)].copy()
                 models[key] = select(names, t["match"])[crops[key]] & guide.valid[key]
-                if t["goal"] == "center" and len(t["match"]) == 1 and t["match"][0] in IRISES:
+                if (
+                    (t["goal"] == "center" or getattr(guide, "shape", False) and guide.part == "eyes")
+                    and len(t["match"]) == 1
+                    and t["match"][0] in IRISES
+                ):
                     if face is None:
                         face = world.group(
                             n for n, local in zip(world.scene.names, names[1:]) if local.startswith("Face.")
                         )
                     visibility[key] = iris_visibility(world, face, cam, values, names, t["match"][0])
-                if getattr(guide, "flow", False) and t["role"] == "fit" and t["goal"] == "contour":
+                if (
+                    (
+                        getattr(guide, "flow", False)
+                        or getattr(guide, "shape", False)
+                        and guide.part == "hair"
+                    )
+                    and t["role"] == "fit"
+                    and t["goal"] == "contour"
+                ):
                     labels[key] = tip_labels(cam, t["roi"], guide.locks, crops[key], names, pins)
     stats = guide.evaluate(models, backend, labels=labels)
     for t in guide.targets:
@@ -145,6 +157,15 @@ def measure(world, row, guide, backend, folder, *, base, stage, pins=None):
             png(folder / (key + ".ref.png"), rgb)
         bw(folder / (key + ".model.png"), model)
         png(folder / (key + ".diff.png"), difference(rgb, valid, mask, model))
+    if (
+        base
+        and not stage
+        and getattr(guide, "shape", False)
+        and all(stats[t["id"]]["status"] == "measured" for t in guide.targets if t["role"] != "report")
+    ):
+        from .shape import Study
+
+        guide.shape_study = Study(world, row, guide, models)
     return stats, names
 
 

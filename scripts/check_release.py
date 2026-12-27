@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 
 from check_fit import check_fit
+from check_shape import check_shape
 from package import DIST, EXT, ROOT, SKILL, VERSION
 
 sys.path.insert(0, str(ROOT))
@@ -35,9 +36,32 @@ def check_hashes():
         "dist/" + SKILL.name,
         "results/v6/Lyra-Studio.blend",
         "results/v7/validation.json",
-        "dist/Astra-" + VERSION + "-Fit-ja.html",
-        "dist/Astra-" + VERSION + "-Locks-ja.html",
-        "dist/Astra-" + VERSION + "-Flow-ja.html",
+        "astra_modeler/FIT-ja.md",
+        "docs/v8/protocol-ja.md",
+        "docs/v8/release-ja.md",
+        "docs/v8/results-ja.md",
+        "docs/v8/reproduce-ja.md",
+        "docs/v8/start.html",
+        "examples/fit/lyra-eye-contours.json",
+        "results/v8/paired.json",
+        "results/v8/agreement.json",
+        "results/v8/blur-masks.json.gz",
+        "results/v8/pixels.json",
+        "results/v8/proposals.json.gz",
+        "results/v8/ratings.json",
+        "results/v8/surface-paired.json",
+        "results/v8/surface-stress.json",
+        "results/v8/visual.json",
+        "results/v8/projections.json.gz",
+        "results/v8/validation.json",
+        "dist/Astra-0.7.0-Fit-ja.html",
+        "dist/Astra-0.7.0-Locks-ja.html",
+        "dist/Astra-0.7.0-Flow-ja.html",
+        "dist/Astra-0.7.0-Finish-ja.html",
+        "dist/Astra-" + VERSION + "-Shape-ja.html",
+        "dist/Astra-" + VERSION + "-Hair-ja.html",
+        "dist/Astra-" + VERSION + "-Examples-ja.html",
+        "dist/Astra-" + VERSION + "-Review-ja.html",
         "dist/Astra-" + VERSION + "-Finish-ja.html",
     } <= seen
     print("File hashes", len(index))
@@ -218,6 +242,7 @@ def main():
         assert entry["sha256"] == hashlib.sha256((DIST / name).read_bytes()).hexdigest()
         assert entry["studio"] == entry["surface"] == "pass"
     check_fit()
+    check_shape()
     model()
     report(trials())
     check_hashes()

@@ -109,6 +109,16 @@ dialog button{float:right;margin:0 0 8px 8px}
 #zoneList strong{font-weight:680;min-width:max-content}
 #zoneList button:before{display:inline-block;width:4px;align-self:stretch;flex:0 0 4px;border-radius:4px;background:var(--flag);content:""}
 #zoneList .outside{--flag:#5485ff}#zoneList .missing{--flag:#ffb23e}#zoneList .flow{--flag:#36c6a1}
+#wipe{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+#wipe[hidden],#changes[hidden]{display:none}
+#strip{cursor:ew-resize;touch-action:pan-y;user-select:none;position:relative;overflow:hidden;margin:10px auto 6px;max-width:100%;background:#eef0f5;border-radius:6px}
+#strip>div{position:absolute;inset:0;overflow:hidden}
+#strip img{pointer-events:none;position:absolute;max-width:none;height:auto}
+#cut{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #15212a69}
+#compare{flex:1;min-width:55px;accent-color:#087965}
+#changes thead th{text-align:right}#changes thead th:first-child{text-align:left}
+#changes td:first-child{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#changes p{margin-top:5px;overflow-wrap:anywhere}
 </style></head>
 <body><main>
 <header>
@@ -121,6 +131,11 @@ dialog button{float:right;margin:0 0 8px 8px}
 <div class="stage">
  <div class="row"><h2>同じカメラでの比較</h2><span class="soft" id="camera"></span><div class="spacer"></div><label><input type="checkbox" id="boxes" checked>測定範囲</label></div>
  <div id="frames"></div>
+ <div id="wipe" hidden>
+  <div class="row"><h2>選んだ範囲を拡大</h2><span class="soft">画像を左右にドラッグして比較</span><span id="wipeName" class="soft"></span></div>
+  <div id="strip" aria-hidden="true"><div id="before"></div><div id="after"></div><i id="cut"></i></div>
+  <div class="row"><span>補正前</span><input type="range" id="compare" aria-label="補正前と補正後の境界" min="0" max="100" value="50"><span>補正案</span></div>
+ </div>
  <p>画像を選ぶと拡大できます。3D 側は頂点色と簡易照明による形状プレビューです。シェーダーや透明表現は省略しています。</p>
 </div>
 <dialog id="large"><button id="dismiss">閉じる</button><img alt="選択した画像"></dialog>
@@ -147,6 +162,7 @@ dialog button{float:right;margin:0 0 8px 8px}
  <section><div class="row"><h2>設定画とのずれ</h2><div class="spacer"></div><span class="soft" id="role"></span></div>
  <table><thead><tr><th>指標</th><th>元の形</th><th>選択中</th><th>変化</th></tr></thead><tbody id="metrics"></tbody></table>
  <p id="tips"></p></section>
+ <section id="changes" hidden></section>
  <section id="all"></section>
  <section id="visibility"><h2>髪に隠れずに見える虹彩</h2><div class="scroll"><div id="views"></div></div>
  <p id="visibilityHelp"></p></section>
@@ -168,6 +184,11 @@ const signed=(n,k=2)=>n==null?"—":Math.abs(n)<.5*10**-k?fmt(0,k):(n>0?"+":"")+
 const partName={eyes:"目",hair:"髪",face:"顔",costume:"衣装",body:"体",detail:"装飾",finish:"仕上げ"};
 const roleName={fit:"調整",guard:"悪化を監視",report:"検証専用"};
 const reason={
+ "shape_projection_changed":"簡略投影が実メッシュと一致しません。形状やポーズを確認してください。",
+ "invalid_shape_probe":"小さなパラメーター変更で形が作れません。調整項目を絞ってください。",
+ "no_shape_response":"輪郭の有効な変化を確認できません。左右のマスクや、選んだ毛束の露出を確認してください。",
+ "no_eligible_step":"次の補正案は検査を通過しませんでした。",
+ "base_blocked":"元の形やマスクを確認してから再計測してください。",
  "no_consistent_flow":"追跡点が不足、移動量が微小、またはビュー間で移動方向が不一致",
  "rig_unavailable":"ボーン構成の確認に失敗","rig_hierarchy_changed":"ボーン名または親子関係が変わるため保留",
  "shift_sensitive":"1 px の位置ずれで結論が変化","iris_occluded":"隠れている虹彩の重心は判定を保留","target_clipped":"設定画の対象が計測範囲に接触", "model_clipped":"モデルが計測範囲に接触",
@@ -187,6 +208,19 @@ function scene(t){
    text("camera",i+"　·　"+view+"　·　"+fmt(c.scale,1)+" px/unit")
  }
  const frames=$("frames");frames.replaceChildren();
+ const wipe=$("wipe");
+ wipe.hidden=r.solver!=="shape"||!active;
+ if(!wipe.hidden){
+   text("wipeName",t.id+"　·　"+r.candidates[active].id);
+   $("strip").style.aspectRatio=w+" / "+h;
+   $("strip").style.width=Math.min(792,340*w/h,w*6)+"px";
+   for(const [key,k] of [["before",0],["after",active]]){
+     const img=make("img","");img.alt="";img.src=data.candidates[k].previews[i];
+     Object.assign(img.style,{width:100*c.width/w+"%",left:-100*x/w+"%",top:-100*y/h+"%"});
+     $(key).replaceChildren(img)
+   }
+   split()
+ }
  let sources=[["設定画",data.crops[i]],[paired?"比較前":"元の形",data.candidates[0].previews[i]]];
  if(paired||active)sources.push([paired?"比較後":r.candidates[active].id,data.candidates[paired?1:active].previews[i]]);
  for(const [label,src] of sources){
@@ -198,6 +232,21 @@ function scene(t){
    frames.append(b)
  }
 }
+function split(){
+ const position=$("compare").value+"%";
+ $("after").style.clipPath="inset(0 0 0 "+position+")";$("cut").style.left=position
+}
+$("compare").oninput=split;
+function wipeAt(e){
+ const box=$("strip").getBoundingClientRect();
+ $("compare").value=Math.max(0,Math.min(100,Math.round((e.clientX-box.left)*100/box.width)));
+ split()
+}
+$("strip").onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ $("strip").setPointerCapture(e.pointerId);wipeAt(e)
+};
+$("strip").onpointermove=e=>{if($("strip").hasPointerCapture(e.pointerId))wipeAt(e)};
 $("boxes").onchange=()=>{$("frames").classList.toggle("clean",!$("boxes").checked)};
 $("dismiss").onclick=()=>$("large").close();
 $("large").onclick=e=>{if(e.target===$("large"))$("large").close()};
@@ -339,9 +388,31 @@ function mark(){
  }
  ctx.restore()
 }
+function shapeChanges(item){
+ const root=$("changes");root.replaceChildren();root.hidden=r.solver!=="shape";
+ if(root.hidden)return;
+ const name={eyes:"目の大きさ",openness:"まぶたの開き",iris:"虹彩径",tilt:"目尻の傾き",spacing:"両目の間隔",eye_height:"目の高さ",gaze:"視線",tip:"毛先",width:"幅",bend:"曲がり"};
+ const note=item.shape;
+ if(note&&note.probes){
+   root.append(make("h2","輪郭からの形状推定"));
+   root.append(make("p",note.probes+" 回の試し投影で変化を測定。"+(note.tracked?"毛先の追跡結果から開始。":"")+"再推定を含む更新 "+note.refinements+" 回。"));
+ }
+ if(item.changes?.length){
+   const table=make("table",""),header=make("thead",""),head=make("tr","");
+   for(const v of ["変更箇所","元の形","補正案"])head.append(make("th",v));
+   header.append(head);table.append(header);
+   for(const e of item.changes){
+     const tr=make("tr",""),axis=e.axis==null?"":" "+(e.key==="gaze"?"XY":"XYZ")[e.axis];
+     tr.append(make("td",(e.lock?e.lock+" · ":"")+(name[e.key]||e.key)+axis),make("td",fmt(e.before,4)),make("td",fmt(e.after,4)));
+     table.append(tr)
+   }
+   root.append(make("h2","元の形からの変更"),table)
+ }
+ if(!root.childElementCount)root.hidden=true
+}
 function info(){
  const item=r.candidates[active],t=r.targets[index],s=item.targets[t.id],b=base.targets[t.id];
- scene(t);summary();postPanel();locations(t,s);
+ scene(t);summary();postPanel();locations(t,s);shapeChanges(item);
  text("title",t.id+"  /  "+t.ref);
  text("role",roleName[t.role]+"　"+t.roi[2]+" × "+t.roi[3]+" px");
  const input=paired?r.inputs[active]:r;
@@ -353,6 +424,12 @@ function info(){
  const count=r.candidates.filter(a=>a.eligible).length;
  const why=[...new Set([...item.blocked,...item.reasons])].map(explain);
  if(r.solver==="contour_flow")why.push("毛先を双方向に追跡し、手掛かりの少ない輪郭では法線方向を照合。奥行きは固定。");
+ if(r.solver==="shape"){
+   const method=r.part==="eyes"?"左右の目の輪郭を照合":"選んだ前髪の輪郭を照合。奥行きは固定";
+   why.push("OpenCV 形状補正　"+method+"。");
+   if(!active)why.push(count+" 件の候補が通過。反映には Studio での確認が必要です。");
+   if(active&&good)why.push("角度ごとの見え方と仕上がりを確認してから反映してください。");
+ }
  if(r.selected_locks)why.push("動かす毛束　"+r.selected_locks.join(" ・ "));
  if(paired){
    text("status",active?"比較後のモデル":"比較前のモデル");
@@ -399,7 +476,7 @@ function info(){
    const p=make("p","");p.style.marginTop="8px";
    p.append(make("b",label+"　"),make("code",Object.entries(who).slice(0,3).map(([n,v])=>n+" ("+v+")").join(" · ")||"なし"));list.append(p);
  }
- text("patch",JSON.stringify({patch:item.patch,fringe:s.fringe,flow:s.flow,defects:s.defects,stability:item.stability,rig_delta:item.rig_delta,limits:r.limits,check:item.checks,frame:r.frames[t.ref],target:t},null,2))
+ text("patch",JSON.stringify({patch:item.patch,shape:item.shape,fringe:s.fringe,flow:s.flow,defects:s.defects,stability:item.stability,rig_delta:item.rig_delta,limits:r.limits,check:item.checks,frame:r.frames[t.ref],target:t},null,2))
 }
 function showViews(item){
  const root=$("views"),all=item.visibility;root.replaceChildren();$("visibility").hidden=!all.length;if(!all.length)return;
@@ -416,7 +493,9 @@ function showViews(item){
      root.append(cell)
    });
  }
- text("visibilityHelp","髪なしの状態に対する可視率（%）。↑ は俯瞰 35°。元から "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
+ const reliable=all.filter(v=>v.bare>=24&&v.ratio!=null).sort((a,b)=>a.ratio-b.ratio),worst=reliable[0];
+ const angle=worst?"最も隠れる角度は "+worst.yaw+"°、上下 "+(worst.pitch||0)+"° の"+(worst.side==="R"?"右目":"左目")+"。可視率 "+fmt(100*worst.ratio,1)+"%。":"";
+ text("visibilityHelp",angle+"髪なしの状態に対する可視率（%）。↑ は俯瞰 35°。元から "+fmt(r.limits.visibility_loss*100,1)+" ポイントを超える低下を検出します。")
 }
 async function decode(uri,crop){
  const img=new Image();img.src=uri;await img.decode();

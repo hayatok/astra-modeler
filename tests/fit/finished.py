@@ -22,7 +22,7 @@ from astra_modeler.spec import read
 from astra_modeler.studio import session
 
 
-def run(out):
+def run(out, *, shape=False):
     out.mkdir()
     ctx = bpy.context
     src = ctx.scene
@@ -40,28 +40,42 @@ def run(out):
         assert status == {"FINISHED"}, (status, ctx.scene.astra_fit.status)
 
     done(op.fit(action="hair"))
-    f.backend, f.stability, f.flow, f.after_finish = "opencv", True, True, True
-    done(op.fit_locks(action="only", key="Crest"))
-    done(op.fit_locks(action="toggle", key="Wispy"))
-    assert selection(f) == ["Crest", "Wispy"]
+    f.backend, f.stability, f.after_finish = "opencv", True, True
+    if shape:
+        f.shape = True
+        done(op.fit_locks(action="all"))
+        expected = ["Crest", "Parting", "Wispy"]
+    else:
+        f.flow = True
+        done(op.fit_locks(action="only", key="Crest"))
+        done(op.fit_locks(action="toggle", key="Wispy"))
+        expected = ["Crest", "Wispy"]
+    assert selection(f) == expected
     done(op.surface(action="stage"))
     original = ctx.scene
+    assert original.astra_fit.shape == shape and original.astra_fit.flow != shape
     base = Path(original.astra_fit.post)
     before = read(base / "recheck.json")
     assert before["against"] == "recipe" and before["stage"]["rigs"]
     done(op.fit(action="baseline"))
     assert Path(f.finish_base) == base
     done(op.fit_locks(action="source"))
-    assert ctx.scene == src and selection(f) == ["Crest", "Wispy"]
+    assert ctx.scene == src and selection(f) == expected
+    assert f.shape == shape and f.flow != shape
     done(op.fit(action="suggest"))
     folder = Path(f.folder)
     report = read(folder / "fit.json")
-    assert report["selected_locks"] == selection(f) and report["solver"] == "contour_flow"
+    assert report["selected_locks"] == selection(f) and report["solver"] == (
+        "shape" if shape else "contour_flow"
+    )
     assert "cv2" not in sys.modules and session.source(ctx, c.name) == row
-    assert {x["method"] for x in report["candidates"][0]["targets"]["fringe"]["flow"].values()} == {
-        "lucas_kanade",
-        "normal",
-    }
+    if shape:
+        assert report["candidates"][0]["shape"]["probes"] > 0
+    else:
+        assert {x["method"] for x in report["candidates"][0]["targets"]["fringe"]["flow"].values()} == {
+            "lucas_kanade",
+            "normal",
+        }
     choices = read(folder / "plan.json")["candidates"]
     assert choices and all(set(x["patch"]["hair"]["locks"]) <= set(selection(f)) for x in choices)
     done(op.fit(action="transfer"))
@@ -77,6 +91,9 @@ def run(out):
     assert ctx.scene not in (original, src) and original.name in bpy.data.scenes
     target = Path(ctx.scene.astra_fit.post)
     result = read(target / "recheck.json")
+    assert ctx.scene.astra_fit.shape == shape
+    if shape:
+        assert any("width" in lock for lock in choices[0]["patch"]["hair"]["locks"].values())
     assert result["against"] == "stage" and result["candidate"] == choices[0]["id"]
     assert result["reports"]["study"] == report["id"]
     assert result["stage"]["rigs"] == before["stage"]["rigs"]
@@ -99,6 +116,6 @@ if __name__ == "__main__":
         bpy.context.preferences.addons["astra_modeler"].preferences.fit_python = os.environ[
             "ASTRA_TEST_CV_PYTHON"
         ]
-        run(Path(sys.argv[-1]).absolute())
+        run(Path(sys.argv[-1]).absolute(), shape="--shape" in sys.argv)
     finally:
         addon_utils.disable("astra_modeler", default_set=True)

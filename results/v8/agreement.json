@@ -1,0 +1,1455 @@
+{
+  "changed": 44,
+  "decisive": 33,
+  "always_new": 31,
+  "measures": {
+    "mae": {
+      "numerical_tolerance": 1e-08,
+      "different_winners": 1,
+      "shape_all_angles": 40,
+      "old_all_angles": 3,
+      "matches": 31,
+      "indeterminate": 0,
+      "by_case": {
+        "eyes01": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes03": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes05": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes06": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes07": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes08": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes09": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes10": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes11": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes12": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes13": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes14": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes15": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes16": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes17": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes19": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes20": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes21": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes22": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes23": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes24": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair01": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair03": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair05": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair06": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair07": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair09": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair10": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair11": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair12": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair14": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair15": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair16": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair17": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair18": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair19": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair21": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair22": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair23": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair24": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        }
+      }
+    },
+    "cosine_distance": {
+      "numerical_tolerance": 1e-08,
+      "different_winners": 3,
+      "shape_all_angles": 39,
+      "old_all_angles": 2,
+      "matches": 33,
+      "indeterminate": 0,
+      "by_case": {
+        "eyes01": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes03": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes05": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "eyes06": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes07": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes08": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes09": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes10": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes11": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes12": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes13": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes14": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes15": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes16": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "eyes17": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes19": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes20": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes21": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes22": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes23": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes24": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair01": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair03": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair05": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair06": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair07": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair09": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair10": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair11": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair12": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair14": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair15": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair16": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair17": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair18": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair19": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair21": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair22": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair23": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair24": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        }
+      }
+    },
+    "text": {
+      "numerical_tolerance": 0.0001,
+      "different_winners": 24,
+      "shape_all_angles": 8,
+      "old_all_angles": 12,
+      "matches": 12,
+      "indeterminate": 0,
+      "by_case": {
+        "eyes01": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes03": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "eyes04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes05": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes06": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "eyes07": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes08": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes09": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes10": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes11": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes12": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes13": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes14": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes15": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes16": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "eyes17": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes19": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes20": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes21": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes22": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes23": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes24": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair01": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair02": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair03": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair04": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair05": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair06": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair07": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair09": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair10": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "hair11": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "hair12": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair14": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair15": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair16": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair17": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair18": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair19": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair21": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair22": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair23": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair24": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        }
+      }
+    },
+    "waifu": {
+      "numerical_tolerance": 0.0001,
+      "different_winners": 23,
+      "shape_all_angles": 8,
+      "old_all_angles": 13,
+      "matches": 12,
+      "indeterminate": 0,
+      "by_case": {
+        "eyes01": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes02": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes03": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes04": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes05": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes06": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes07": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes08": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes09": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes10": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes11": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes12": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes13": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes14": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes15": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes16": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes17": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes19": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes20": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "eyes21": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "eyes22": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes23": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "eyes24": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair01": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair02": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair03": {
+          "views": [
+            1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "hair04": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair05": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair06": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair07": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair09": {
+          "views": [
+            -1,
+            -1,
+            1
+          ],
+          "average_choice": -1
+        },
+        "hair10": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair11": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": 1
+        },
+        "hair12": {
+          "views": [
+            1,
+            -1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair14": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair15": {
+          "views": [
+            -1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair16": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair17": {
+          "views": [
+            1,
+            1,
+            1
+          ],
+          "average_choice": 1
+        },
+        "hair18": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair19": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair21": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair22": {
+          "views": [
+            -1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair23": {
+          "views": [
+            1,
+            -1,
+            -1
+          ],
+          "average_choice": -1
+        },
+        "hair24": {
+          "views": [
+            -1,
+            1,
+            -1
+          ],
+          "average_choice": 1
+        }
+      }
+    }
+  }
+}

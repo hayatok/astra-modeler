@@ -1,0 +1,459 @@
+{
+  "format": "astra-fit-recheck-1",
+  "source": "4983fa20406a3c56a0979f2bdc427965d73ea2bf4370052f561fd2046b2d580a",
+  "file": "0fcb5cf64d1936b90f3b01a3135424676d67e227ef1b2d8cffa0815e3bd40fc2",
+  "stage": {
+    "scene": "Astra • Lyra • Cel.001",
+    "frame": 1,
+    "subframe": 0.0,
+    "style": "cel",
+    "layer": "ViewLayer",
+    "pose": "a0495f3303c9de1cb44700b5033cccc4d33ad8e0ed5080b596bb7ede7840dc42",
+    "rigs": [
+      {
+        "count": 146,
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3"
+      }
+    ],
+    "visible_meshes": 323,
+    "ink": {
+      "count": 179,
+      "widths": "7ac413438d4251375e3447919822af22a9496b9f959a41d1b6667bbcd37ef1bb",
+      "weight": 1.0
+    },
+    "render_differences": [],
+    "source_transform": "7f539bd458be91e2f07cf866237344220ef53dce70e6991adb825be5b2f8a41e"
+  },
+  "baseline_stage": {
+    "scene": "Astra • Lyra • Cel",
+    "frame": 1,
+    "subframe": 0.0,
+    "style": "cel",
+    "layer": "ViewLayer",
+    "pose": "a0495f3303c9de1cb44700b5033cccc4d33ad8e0ed5080b596bb7ede7840dc42",
+    "rigs": [
+      {
+        "count": 146,
+        "parents": "ee41e8a5a50e7a391fa4c4e505634069532d54950fcf9728c45a0e9b595b20e3"
+      }
+    ],
+    "visible_meshes": 323,
+    "ink": {
+      "count": 179,
+      "widths": "7ac413438d4251375e3447919822af22a9496b9f959a41d1b6667bbcd37ef1bb",
+      "weight": 1.0
+    },
+    "render_differences": [],
+    "source_transform": "7f539bd458be91e2f07cf866237344220ef53dce70e6991adb825be5b2f8a41e"
+  },
+  "backend": {
+    "name": "opencv",
+    "numpy": "2.2.4",
+    "opencv": "4.11.0",
+    "worker_numpy": "1.26.4"
+  },
+  "stamp": "d12c055a17e7d81f3588fbab0127b12444ee9e5cd16d6ce4d43aacd48917c05c",
+  "reports": {
+    "recipe": "d451b23721469ed5469864fb04f7f640cf91a74dd9d0cb8a97313a31eecaab61",
+    "finished": "846cf2d9b64a7a1fab766e5ac46bcb3204e03ca50e59913b30194090d1640ab6",
+    "without_ink": "9f5da1aa5757bddea4e8e49d17f3b2816c79d02671fe14558fe7a09e15fdaa60",
+    "baseline": "a114d5627de3f7f8b085406b50a8085b597d5adfbc73533270c798b5c00aaf68",
+    "original": "428d50b5118cd219ff313097520f1c765b3c7e8b91115f5958dcdfa88c867d90",
+    "study": "329efa3178ae11f3ff607284a4a42bb83036bc4322393be14dcd6784e8c0ff82"
+  },
+  "against": "stage",
+  "candidate": "r1-reduced",
+  "context_warnings": [],
+  "angles": [
+    {
+      "yaw": -42,
+      "pitch": 22,
+      "side": "L",
+      "bare": 323,
+      "visible": 25,
+      "ratio": 0.077399,
+      "blocked": {
+        "Hair.Crest": 298
+      },
+      "before": 0.0,
+      "without_ink": 0.17284,
+      "issues": [
+        "ink_loss"
+      ]
+    },
+    {
+      "yaw": -42,
+      "pitch": 22,
+      "side": "R",
+      "bare": 1203,
+      "visible": 1194,
+      "ratio": 0.992519,
+      "blocked": {
+        "Hair.LeftArc": 9
+      },
+      "before": 0.992519,
+      "without_ink": 0.997537,
+      "issues": []
+    },
+    {
+      "yaw": 42,
+      "pitch": 22,
+      "side": "L",
+      "bare": 1154,
+      "visible": 1130,
+      "ratio": 0.979203,
+      "blocked": {
+        "Hair.RightArc": 24
+      },
+      "before": 0.979203,
+      "without_ink": 0.992261,
+      "issues": []
+    },
+    {
+      "yaw": 42,
+      "pitch": 22,
+      "side": "R",
+      "bare": 299,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Crest": 299
+      },
+      "before": 0.0,
+      "without_ink": 0.0,
+      "issues": [
+        "iris_hidden"
+      ]
+    },
+    {
+      "yaw": -55,
+      "pitch": -12,
+      "side": "L",
+      "bare": 154,
+      "visible": 105,
+      "ratio": 0.681818,
+      "blocked": {
+        "Hair.Parting": 21,
+        "Hair.Crest": 19,
+        "Hair.Wispy": 9
+      },
+      "before": 0.487013,
+      "without_ink": 0.770701,
+      "issues": [
+        "ink_loss"
+      ]
+    },
+    {
+      "yaw": -55,
+      "pitch": -12,
+      "side": "R",
+      "bare": 1188,
+      "visible": 1188,
+      "ratio": 1.0,
+      "blocked": {},
+      "before": 1.0,
+      "without_ink": 1.0,
+      "issues": []
+    },
+    {
+      "yaw": 55,
+      "pitch": -12,
+      "side": "L",
+      "bare": 1132,
+      "visible": 1132,
+      "ratio": 1.0,
+      "blocked": {},
+      "before": 1.0,
+      "without_ink": 1.0,
+      "issues": []
+    },
+    {
+      "yaw": 55,
+      "pitch": -12,
+      "side": "R",
+      "bare": 130,
+      "visible": 63,
+      "ratio": 0.484615,
+      "blocked": {
+        "Hair.Parting": 50,
+        "Hair.Crest": 17
+      },
+      "before": 0.269231,
+      "without_ink": 0.656489,
+      "issues": [
+        "ink_loss"
+      ]
+    },
+    {
+      "yaw": -32,
+      "pitch": 41,
+      "side": "L",
+      "bare": 400,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Comma": 394,
+        "Hair.Crest": 6
+      },
+      "before": 0.0,
+      "without_ink": 0.0,
+      "issues": [
+        "iris_hidden"
+      ]
+    },
+    {
+      "yaw": -32,
+      "pitch": 41,
+      "side": "R",
+      "bare": 976,
+      "visible": 820,
+      "ratio": 0.840164,
+      "blocked": {
+        "Hair.R.Feather": 110,
+        "Hair.LeftArc": 46
+      },
+      "before": 0.840164,
+      "without_ink": 0.898167,
+      "issues": [
+        "ink_loss"
+      ]
+    },
+    {
+      "yaw": 32,
+      "pitch": 41,
+      "side": "L",
+      "bare": 951,
+      "visible": 844,
+      "ratio": 0.887487,
+      "blocked": {
+        "Hair.L.Feather": 63,
+        "Hair.RightArc": 44
+      },
+      "before": 0.887487,
+      "without_ink": 0.930962,
+      "issues": []
+    },
+    {
+      "yaw": 32,
+      "pitch": 41,
+      "side": "R",
+      "bare": 380,
+      "visible": 0,
+      "ratio": 0.0,
+      "blocked": {
+        "Hair.Comma": 232,
+        "Hair.Crest": 136,
+        "Hair.Parting": 12
+      },
+      "before": 0.0,
+      "without_ink": 0.0,
+      "issues": [
+        "iris_hidden"
+      ]
+    }
+  ],
+  "targets": {
+    "fringe": {
+      "ref": "face",
+      "role": "fit",
+      "goal": "contour",
+      "tolerance": 2.0,
+      "original": {
+        "contour_px": 7.140933601510612,
+        "center_px": 5.360561159450234,
+        "p95_px": 22.135944366455078,
+        "iou": 0.8135371618223876,
+        "f1": 0.19860252867019862,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 19257
+      },
+      "recipe": {
+        "contour_px": 5.395330445697617,
+        "center_px": 2.78231506057945,
+        "p95_px": 19.699850559234612,
+        "iou": 0.8461417816813049,
+        "f1": 0.26451389443955986,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 18506
+      },
+      "baseline": {
+        "contour_px": 8.661036535253961,
+        "center_px": 7.614173409551972,
+        "p95_px": 26.875636482238768,
+        "iou": 0.8017556693489393,
+        "f1": 0.19417259786476868,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 20138
+      },
+      "finished": {
+        "contour_px": 7.017178702845367,
+        "center_px": 5.117510935342761,
+        "p95_px": 25.344545936584467,
+        "iou": 0.8300191783587363,
+        "f1": 0.21077818260916853,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 19453
+      },
+      "without_ink": {
+        "contour_px": 5.395330445697617,
+        "center_px": 2.78231506057945,
+        "p95_px": 19.699850559234612,
+        "iou": 0.8461417816813049,
+        "f1": 0.26451389443955986,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 18506
+      },
+      "before_gain": {
+        "contour_px": 1.7456031558129954,
+        "center_px": 2.578246098870784,
+        "p95_px": 2.436093807220466,
+        "iou": 0.03260461985891738,
+        "f1": 0.06591136576936124
+      },
+      "after_gain": {
+        "contour_px": 1.6438578324085942,
+        "center_px": 2.496662474209211,
+        "p95_px": 1.5310905456543011,
+        "iou": 0.028263509009797017,
+        "f1": 0.016605584744399854
+      },
+      "finish_effect": {
+        "contour_px": -1.6218482571477502,
+        "center_px": -2.335195874763311,
+        "p95_px": -5.644695377349855,
+        "iou": -0.01612260332256865,
+        "f1": -0.05373571183039133
+      },
+      "ink_effect": {
+        "contour_px": -1.6218482571477502,
+        "center_px": -2.335195874763311,
+        "p95_px": -5.644695377349855,
+        "iou": -0.01612260332256865,
+        "f1": -0.05373571183039133
+      },
+      "issues": []
+    },
+    "hairline": {
+      "ref": "face",
+      "role": "guard",
+      "goal": "contour",
+      "tolerance": 2.0,
+      "original": {
+        "contour_px": 9.909720417826122,
+        "center_px": 9.746119151215181,
+        "p95_px": 36.81564331054683,
+        "iou": 0.837542915047112,
+        "f1": 0.19067156737043053,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 120972
+      },
+      "recipe": {
+        "contour_px": 9.520832789445194,
+        "center_px": 9.263779799398774,
+        "p95_px": 36.81564331054683,
+        "iou": 0.8424247033769394,
+        "f1": 0.20461470752736155,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 120221
+      },
+      "baseline": {
+        "contour_px": 10.336258142026791,
+        "center_px": 9.974162391584045,
+        "p95_px": 40.01499633789062,
+        "iou": 0.8426760952103893,
+        "f1": 0.18004810256753065,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 125010
+      },
+      "finished": {
+        "contour_px": 9.98042213182063,
+        "center_px": 9.518732556036273,
+        "p95_px": 39.478756713867114,
+        "iou": 0.8470870510609583,
+        "f1": 0.1834668247640927,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 124325
+      },
+      "without_ink": {
+        "contour_px": 9.521034291037989,
+        "center_px": 9.267321570067143,
+        "p95_px": 36.81564331054683,
+        "iou": 0.8424247033769394,
+        "f1": 0.20461470752736155,
+        "status": "measured",
+        "issues": [],
+        "iris": null,
+        "visible": null,
+        "pixels": 120221
+      },
+      "before_gain": {
+        "contour_px": 0.38888762838092816,
+        "center_px": 0.48233935181640675,
+        "p95_px": -0.0,
+        "iou": 0.004881788329827441,
+        "f1": 0.013943140156931016
+      },
+      "after_gain": {
+        "contour_px": 0.3558360102061613,
+        "center_px": 0.45542983554777194,
+        "p95_px": 0.5362396240235086,
+        "iou": 0.004410955850568943,
+        "f1": 0.0034187221965620573
+      },
+      "finish_effect": {
+        "contour_px": -0.4595893423754358,
+        "center_px": -0.2549527566374987,
+        "p95_px": -2.6631134033202812,
+        "iou": 0.004662347684018853,
+        "f1": -0.021147882763268844
+      },
+      "ink_effect": {
+        "contour_px": -0.4593878407826413,
+        "center_px": -0.25141098596913025,
+        "p95_px": -2.6631134033202812,
+        "iou": 0.004662347684018853,
+        "f1": -0.021147882763268844
+      },
+      "issues": []
+    }
+  },
+  "status": "clear",
+  "warnings": [],
+  "advisory": [
+    "L (-42, 22) · ink_loss",
+    "R (42, 22) · iris_hidden",
+    "L (-55, -12) · ink_loss",
+    "R (55, -12) · ink_loss",
+    "L (-32, 41) · iris_hidden",
+    "R (-32, 41) · ink_loss",
+    "R (32, 41) · iris_hidden"
+  ],
+  "id": "23015c572a04317ecbae8a2e689fe3093d7ce7c08d297b6a7566271cafa4c49d"
+}

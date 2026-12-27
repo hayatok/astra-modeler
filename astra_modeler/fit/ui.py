@@ -28,8 +28,29 @@ from .service import DEMO, PACKAGE, local, review
 
 def guide_changed(self, context):
     self.available = self.guide_key = self.lock_note = self.exported = ""
-    self.flow = False
+    self.flow = self.shape = False
     self.part_hint = ""
+    # Peek once on explicit selection. Never open a file during panel drawing.
+    # A large or incomplete file still gets the full validation when Measure runs.
+    path = local(self.guide)
+    if path and path.suffix.lower() == ".json":
+        try:
+            if path.is_file() and path.stat().st_size <= 512 * 1024:
+                info = read(path)
+                if info.get("format") == "astra-fit-1" and info.get("part") in options.PARTS:
+                    self.part_hint = info["part"]
+        except (OSError, ValueError, TypeError, RecursionError):
+            pass
+
+
+def shape_changed(self, context):
+    if self.shape and self.flow:
+        self.flow = False
+
+
+def flow_changed(self, context):
+    if self.flow and self.shape:
+        self.shape = False
 
 
 class ASTRA_Preferences(AddonPreferences):
@@ -61,8 +82,14 @@ class ASTRA_PG_Fit(PropertyGroup):
         default=True,
         description="In full figures, hold changes to generated bone names or parents. Does not verify movement",
     )
+    shape: BoolProperty(
+        name="Fit contours in 3D",
+        description="Project and refine paired eye shapes or selected fringe tips, widths and bends. Requires OpenCV. Each proposal is rebuilt and checked before manual review",
+        update=shape_changed,
+    )
     flow: BoolProperty(
         name="Track fringe contours",
+        update=flow_changed,
         description="Use forward/backward optical flow to suggest horizontal and vertical tip changes. Hair suggestions only",
     )
     stability: BoolProperty(
@@ -132,6 +159,11 @@ def validated(context, s):
     if s.report_action not in ("suggest", "plan") or service.stale(context.scene, verify=True):
         raise ValueError("Fit inputs or selected locks changed. Re-run Fit before using the plan.")
     folder, report = review(s)
+    solver = None
+    if s.report_action == "suggest" and s.backend == "opencv":
+        solver = "shape" if s.shape else "contour_flow" if s.flow else None
+    if report.get("solver") != solver:
+        raise ValueError("The suggestion method changed. Re-run Fit before using the plan.")
     selection = plan(report)
     if not selection:
         raise ValueError("No eligible alternatives")
@@ -393,8 +425,19 @@ class ASTRA_PT_Fit(Panel):
             ui.prop(s, "preserve")
             if s.backend == "opencv":
                 ui.prop(s, "stability")
+                if s.guide and s.part_hint in ("", "eyes", "hair"):
+                    ui.prop(s, "shape")
+                    if s.shape:
+                        if s.part_hint == "eyes":
+                            wrap(ui, "Pair iris masks. Add both eye openings for size and tilt.")
+                        elif s.part_hint == "hair" or s.available:
+                            wrap(ui, "Selected locks only · tips, widths and bends. Depth stays fixed.")
+                        else:
+                            wrap(
+                                ui, "Paired eyes or selected fringe locks · slower, runs in the background."
+                            )
                 if hair:
-                    ui.prop(s, "flow")
+                    ui.prop(s, "flow", text="Track tips only")
         col = ui.column()
         col.enabled = bool(free and s.guide and s.project)
         col.operator("astra.fit", text="Measure", icon="VIEWZOOM").action = "measure"

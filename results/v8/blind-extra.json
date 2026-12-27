@@ -1,0 +1,266 @@
+[
+  {
+    "number": 1,
+    "case": "hair06",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "中段の細い巻き毛の長さと上段の星の下の小さな毛先が見本に合う。",
+    "winner": "shape"
+  },
+  {
+    "number": 2,
+    "case": "hair16",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "B",
+    "note": "星の下から眉へ出る小さな毛先がより短く、中央の束の右側も少し近い。",
+    "winner": "baseline"
+  },
+  {
+    "number": 3,
+    "case": "hair04",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "上段の眉の上の毛束の幅と中段で額に沿う曲がり方が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 4,
+    "case": "hair08",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "=",
+    "note": "中段で額に落ちた細い毛束がどちらも見本より長い。優劣は見分けづらい。",
+    "winner": "tie"
+  },
+  {
+    "number": 5,
+    "case": "hair02",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "中段の頭頂から前髪にかけてのつながりと、額の上の影の幅が見本に合う。",
+    "winner": "shape"
+  },
+  {
+    "number": 6,
+    "case": "eyes20",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "中段で手前の目がより開いていて、虹彩の見える大きさと目尻が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 7,
+    "case": "eyes04",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "三方向とも細く開いた目の表情と、下まぶたに隠れる虹彩の量がよく合う。",
+    "winner": "shape"
+  },
+  {
+    "number": 8,
+    "case": "eyes24",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "どちらも見本より目が開いている。上段と中段の目の横幅と虹彩は少し小さい方が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 9,
+    "case": "hair10",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "上段で星の下の毛先が細く切れ込む形と、中段で上まぶたに触れる束の幅が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 10,
+    "case": "eyes02",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "丸く開いた手前の目と虹彩の上下の見え方が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 11,
+    "case": "eyes10",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "上段で手前の目の開きが狭く、見本に近い。両案とも虹彩はやや大きい。",
+    "winner": "shape"
+  },
+  {
+    "number": 12,
+    "case": "eyes06",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "中段の手前の目の開きと横幅、下段の上まぶたの傾きが近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 13,
+    "case": "eyes18",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "=",
+    "note": "両案とも見本に比べて虹彩が小さく、目の開きが大きい。優劣は見えない。",
+    "winner": "tie"
+  },
+  {
+    "number": 14,
+    "case": "hair14",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "=",
+    "note": "星の下と額の中央の毛先はどちらも似ていて、方向によっても明確な差はない。",
+    "winner": "tie"
+  },
+  {
+    "number": 15,
+    "case": "eyes14",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "上段の開きと目の丸みが近い。下段では見本より少しつり上がっている。",
+    "winner": "shape"
+  },
+  {
+    "number": 16,
+    "case": "eyes16",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "=",
+    "note": "両案とも目が見本より大きく、見本の細い表情は残せていない。差は小さい。",
+    "winner": "tie"
+  },
+  {
+    "number": 17,
+    "case": "hair12",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "中央の巻き毛が短く、星の下の三角の部分も見本に近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 18,
+    "case": "eyes08",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "=",
+    "note": "見本よりどちらも目の開きが狭く、特に中段の下まぶたの位置が似ている。",
+    "winner": "tie"
+  },
+  {
+    "number": 19,
+    "case": "eyes12",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "上段で虹彩が大きく目の開きが狭い方が見本の表情に近い。まだ白目は広い。",
+    "winner": "shape"
+  },
+  {
+    "number": 20,
+    "case": "eyes22",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "前髪の先と目頭の位置関係、大きく丸い緑の虹彩がよく合う。",
+    "winner": "shape"
+  },
+  {
+    "number": 21,
+    "case": "hair22",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "B",
+    "note": "上段と下段で星の下の髪の内側の線と額の空きが見本に近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 22,
+    "case": "hair24",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "前髪の表面で跳ねる束が細く、星の下の眉の出方が見本と揃う。",
+    "winner": "shape"
+  },
+  {
+    "number": 23,
+    "case": "hair18",
+    "sides": [
+      "shape",
+      "baseline"
+    ],
+    "pick": "A",
+    "note": "中段の中央の巻き毛の太さ、上段の星の下の三角の毛束の幅が近い。",
+    "winner": "shape"
+  },
+  {
+    "number": 24,
+    "case": "hair20",
+    "sides": [
+      "baseline",
+      "shape"
+    ],
+    "pick": "=",
+    "note": "中段で奥の目の上に落ちる束の形がどちらも見本と違う。二案に大きな差は見えない。",
+    "winner": "tie"
+  }
+]

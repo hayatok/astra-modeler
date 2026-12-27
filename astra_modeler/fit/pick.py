@@ -19,6 +19,23 @@ from .scope import FRINGE, permitted, subset
 _current = None
 
 
+def copy_inputs(source, target):
+    """Transfer Fit settings in either direction. Assign the guide before its dependent controls."""
+    for key in (
+        "project",
+        "guide",
+        "lock",
+        "corrections",
+        "backend",
+        "stability",
+        "rounds",
+        "flow",
+        "shape",
+        "preserve",
+    ):
+        setattr(target, key, getattr(source, key))
+
+
 def name_of(scene):
     return scene.get(STAMP) or scene.astra_character.name
 
@@ -196,17 +213,7 @@ class ASTRA_OT_FitLocks(Operator):
                 chosen = selection(s)
                 before = other.astra_fit
                 # Copy inputs only, keeping all prior results intact.
-                for k in (
-                    "project",
-                    "guide",
-                    "corrections",
-                    "lock",
-                    "backend",
-                    "stability",
-                    "flow",
-                    "preserve",
-                ):
-                    setattr(before, k, getattr(s, k))
+                copy_inputs(s, before)
                 initialize(before)
                 before.move = tuple(k in chosen for k in FRINGE)
                 other.astra_character.name = scene[STAMP]

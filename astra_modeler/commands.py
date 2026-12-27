@@ -189,7 +189,13 @@ def add_commands(commands):
     fit.add_argument("--guide", type=Path, required=True, help="Local astra-fit-1 JSON")
     fit.add_argument("--lock", type=Path, help="Reuse cameras from align's alignment.json")
     fit.add_argument("--corrections", type=Path, help="Mask corrections downloaded from a Fit report")
-    fit.add_argument(
+    geometry = fit.add_mutually_exclusive_group()
+    geometry.add_argument(
+        "--shape",
+        action="store_true",
+        help="Estimate 3D eye shape or fringe shape from mask contours (OpenCV + --suggest)",
+    )
+    geometry.add_argument(
         "--flow",
         action="store_true",
         help="Track visible fringe contours across reference views for X/Z tip proposals (OpenCV + --suggest)",

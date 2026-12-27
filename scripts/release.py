@@ -14,11 +14,11 @@ from package import DIST, EXT, ROOT, SKILL, VERSION, package
 
 def start():
     """Make the illustrated guide readable offline as a single HTML file."""
-    root = ROOT / "docs/v7"
+    root = ROOT / "docs/v8"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
-    for name in ("selection.png", "viewport.png", "flow.png"):
+    for name in ("guide.png", "comparison.png"):
         image = base64.b64encode((root / name).read_bytes()).decode("ascii")
         if source.count(f'src="{name}"') != 1:
             raise ValueError("Missing start guide image: " + name)
@@ -30,8 +30,11 @@ def start():
 def files():
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", VERSION):
         raise ValueError("A stable manifest version is required")
-    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md"]
-    result.extend(DIST / f"Astra-{VERSION}-{name}-ja.html" for name in ("Fit", "Flow", "Finish", "Locks"))
+    result = [EXT, SKILL, ROOT / "astra_modeler/FIT-ja.md", ROOT / "examples/fit/lyra-eye-contours.json"]
+    result.extend(
+        DIST / f"Astra-{VERSION}-{name}-ja.html"
+        for name in ("Shape", "Hair", "Finish", "Review", "Examples")
+    )
     return {**{p.name: p.read_bytes() for p in result}, f"Astra-{VERSION}-Start-ja.html": start()}
 
 

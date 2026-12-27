@@ -84,13 +84,14 @@ def build(context, choice, folder, guide, backend, stage, *, preserve=None):
 
 
 def steps(context, row, folder, guide, backend, stage, plan, suggest, rounds, allow_rig_change):
+    shape_mode = getattr(guide, "shape", False)
     preserve = None
     if row.get("part") == "figure" and (plan is not None or suggest):
         preserve = not allow_rig_change
     limit = (
         len(plan["candidates"])
         if plan is not None and isinstance(plan, dict) and isinstance(plan.get("candidates"), list)
-        else (rounds * (5 if getattr(guide, "flow", False) else 3) if suggest else 0)
+        else (rounds * (5 if shape_mode or getattr(guide, "flow", False) else 3) if suggest else 0)
     )
     progress.publish(0.08, "Measuring " + ("finished stage" if stage else "base model"))
     base_choice = dict(id="base", row=row, patch={})
@@ -109,6 +110,8 @@ def steps(context, row, folder, guide, backend, stage, plan, suggest, rounds, al
             progress.publish(0.08 + 0.80 * len(items) / (limit + 1), "Building and testing " + choice["id"])
             item = build(context, choice, folder / choice["id"], guide, backend, None, preserve=preserve)
             decision.evaluate(guide, base, parent, item)
+            if shape_mode:
+                item["changes"] = guide.shape_study.changes(row, choice["row"])
             items.append(item)
             tested.append((item, choice["row"]))
         return tested
@@ -127,7 +130,25 @@ def steps(context, row, folder, guide, backend, stage, plan, suggest, rounds, al
         measure(options.choices(row, guide.part, plan)[1:])
         return items, "plan_evaluated"
     for iteration in range(1, rounds + 1):
-        edits, issue = proposal.candidates(current, guide, parent, iteration)
+        if shape_mode:
+            from .shape import alternatives, patch
+
+            if parent["blocked"]:
+                return items, "base_blocked"
+            begin = 0.08 + 0.80 * (len(items) - 1) / (limit + 1)
+            with progress.interval(begin, begin + 0.80 / (limit + 1), f"Shape {iteration}/{rounds}"):
+                solved, details, issue = guide.shape_study.solve(current, backend, guide, parent)
+            parent["shape"] = details
+            if issue:
+                return items, issue
+            variables, step = solved
+
+            edit = patch(current, variables, step, parent["patch"])
+            edits = [dict(id=f"r{iteration}-full", patch=edit)]
+            if not edits[0]["patch"]:
+                return items, "no_shape_response"
+        else:
+            edits, issue = proposal.candidates(current, guide, parent, iteration)
         if issue:
             return items, issue
         tested = measure(unseen(edits))
@@ -135,7 +156,13 @@ def steps(context, row, folder, guide, backend, stage, plan, suggest, rounds, al
             return items, "repeated_recipe"
         accepted = [(item, recipe) for item, recipe in tested if item["eligible"]]
         # At most two admissible edits per round, as Studio accepts six alternatives.
-        if not accepted and preserve and any("rig_hierarchy_changed" in t["reasons"] for t, _ in tested):
+        if shape_mode:
+            accepted.extend(
+                alternatives(
+                    current, guide, parent, iteration, solved, tested, lambda edits: measure(unseen(edits))
+                )
+            )
+        elif not accepted and preserve and any("rig_hierarchy_changed" in t["reasons"] for t, _ in tested):
             edits, _ = proposal.candidates(current, guide, parent, iteration, quarter=True)
             accepted = [(t, recipe) for t, recipe in measure(unseen(edits)) if t["eligible"]]
         if not accepted and getattr(guide, "flow", False):
@@ -213,6 +240,8 @@ def create(
             report["selected_locks"] = guide.selected_locks
         if getattr(guide, "flow", False):
             report["solver"] = "contour_flow"
+        if getattr(guide, "shape", False):
+            report["solver"] = "shape"
         if backend.stability:
             report["stability_px"] = 1
         report["id"] = fingerprint(report)
@@ -244,6 +273,19 @@ def run(context, args, project, out):
         Guide(project, args.guide, args.lock, args.corrections), getattr(args, "locks", None)
     )
     guide.flow = getattr(args, "flow", False)
+    guide.shape = getattr(args, "shape", False)
+    if (
+        args.suggest
+        and not guide.shape
+        and any(k not in ("spacing", "eye_height", "gaze") for k in guide.adjust)
+    ):
+        raise ValueError("Use --shape to adjust an eye contour")
+    if guide.shape:
+        if guide.flow or args.backend != "opencv" or not args.suggest or args.stage:
+            raise ValueError("Shape fitting requires --backend opencv --suggest on an editable character")
+        from .shape import controls
+
+        controls(guide)
     if guide.flow and (guide.part != "hair" or args.backend != "opencv" or not args.suggest or args.stage):
         raise ValueError(
             "Contour flow requires a hair guide with --backend opencv --suggest on an editable character"

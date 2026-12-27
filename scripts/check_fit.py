@@ -5,14 +5,18 @@ import base64
 import hashlib
 import json
 import sys
+import zipfile
 from copy import deepcopy
 from statistics import median
 from types import SimpleNamespace
 
-from package import DIST, EXT, ROOT, SKILL, VERSION, package
+from package import DIST, ROOT
 
 sys.path.insert(0, str(ROOT))
 RESULT = ROOT / "results/v7"
+VERSION = "0.7.0"
+EXT = DIST / f"astra_modeler-{VERSION}.zip"
+SKILL = DIST / f"astra-modeler-codex-{VERSION}.zip"
 
 
 def read(name):
@@ -57,7 +61,8 @@ def packages():
         assert 0 <= item["cancel_seconds"] < 5
         assert all(item[name] == "pass" for name in ("upgrade", "relocation", "restore", "flow", "native"))
     for archive in (EXT, SKILL):
-        package(archive, validate=True)
+        with zipfile.ZipFile(archive) as z:
+            assert z.testzip() is None
         entry = validation["packages"][archive.name]
         assert entry["sha256"] == hashlib.sha256(archive.read_bytes()).hexdigest()
         assert entry["fit"] == entry["studio"] == entry["surface"] == "pass"
@@ -571,12 +576,13 @@ def finished_fit():
     print("Finished edits · original, unlined and inked metrics, F1 reversal reported")
 
 
-def viewer(report, kind="Fit"):
+def viewer(report, kind="Fit", *, version=VERSION, archive=EXT):
     from astra_modeler.spec import fingerprint
 
-    path = DIST / f"Astra-{VERSION}-{kind}-ja.html"
+    path = DIST / f"Astra-{version}-{kind}-ja.html"
     text = path.read_text(encoding="utf-8")
-    start, end = (ROOT / "astra_modeler/fit/viewer.html").read_text(encoding="utf-8").split("/*DATA*/")
+    with zipfile.ZipFile(archive) as z:
+        start, end = z.read("fit/viewer.html").decode("utf-8").split("/*DATA*/")
     assert text.startswith(start) and text.endswith(end)
     payload = json.loads(text[len(start) : -len(end)])
     if kind == "Finish":
@@ -610,7 +616,7 @@ def viewer(report, kind="Fit"):
             check(assets["ids"][ref], files[ref + ".ids.png"])
         for t, image in zip(report["targets"], assets["models"], strict=True):
             check(image, files[t["id"] + ".model.png"])
-    if kind == "Fit":
+    if kind == "Fit" and version == VERSION:
         picker(report, payload)
     print(f"Lyra · offline {kind} viewer, embedded report and image hashes")
 
