@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mac_arch:
-        description: Mac architecture for the Blender installation and OpenCV tests
+        description: Mac architecture for the Blender installation and Atelier tests
         type: choice
         options:
           - arm64
@@ -28,14 +28,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/package.py --check
-      - name: Verify production-only distribution
-        run: python -S tests/fit/distribution.py
-      - name: Check Japanese instructions and CLI examples
-        run: python -S tests/fit/documentation.py
-      - name: Check offline design sheets and embedded downloads
-        run: python -S tests/turn/drawing.py
-      - name: Check landmark projection and drawing corrections
-        run: node tests/turn/landmarks.mjs
+      - name: Check Atelier runtime, agent package and documentation
+        run: python -S tests/atelier/distribution.py
       - run: python scripts/check_release.py
       - name: Test the public asset set and checksums
         run: |
@@ -67,7 +61,5 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - name: Prepare external OpenCV
-        run: 'python -m pip install --only-binary=:all: numpy==1.26.4 opencv-python-headless==4.11.0.86'
-      - name: Test the distributed ZIP with a clean Blender home
-        run: python scripts/test_platform.py --download
+      - name: Test the extension, Codex package and editable examples in a clean Blender home
+        run: python scripts/test_platform.py --download --examples

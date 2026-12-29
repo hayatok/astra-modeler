@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""An articulated cage with shared webs. Subdivision keeps the skin in one connected component."""
-
 import numpy as np
-from mathutils.bvhtree import BVHTree
 
 from ..scene import unit
-from ..spec import boolean_flags, keys, vector
-from .geometry import angles, mix, param, rotation
+from .geometry import angles, mix, rotation
 
 POSES = {
     "relaxed": [0.29, 0.21, 0.33, 0.43, 0.52],
@@ -15,6 +11,7 @@ POSES = {
     "grace": [0.24, 0.32, 0.12, 0.34, 0.58],
     "cup": [0.46, 0.57, 0.64, 0.68, 0.69],
 }
+
 NAMES = ("Thumb", "Index", "Middle", "Ring", "Little")
 
 
@@ -263,111 +260,3 @@ def nail(g, tree, name, center, d, u, out, w, length, size):
     paint = mix(g.color("nail"), g.color("sclera"), 0.52 * np.clip((progress - 0.38) * 3.5, 0, 1))
     paint = mix(paint, g.color("skin"), 0.28 * np.exp(-(((progress + 0.60) / 0.172) ** 2)))
     g.rings("Nail." + name, "nail", grid, pivot=center, colors=paint)
-
-
-def hand(g, spec):
-    keys(spec, ("pose", "curl", "spread", "opposition", "nails", "nail_size"), location="hand")
-    boolean_flags(spec, "nails")
-    pose = spec.get("pose", "relaxed")
-    if pose not in POSES:
-        raise ValueError("Use a hand pose: " + ", ".join(POSES))
-    curl = vector(spec.get("curl", POSES[pose]), 5, "finger curls")
-    if not all(0 <= v <= 1 for v in curl):
-        raise ValueError("Use thumb to little finger curls between 0 and 1")
-    cage = Cage(curl, param(spec, "spread", 0.72, 0.19, 1.5), param(spec, "opposition", 0.49, 0, 1))
-    points, faces = cage.surface(g.q(1, 2))
-    hue = np.zeros(len(points))
-    for location in cage.joints:
-        hue += 0.11 * np.exp(-np.sum((points - location) ** 2, axis=1) / 0.0039)
-    # Local skin variation around the extensor tendons and joint folds.
-    x, y, z = points.T.copy()
-    dorsal = np.clip((-y - 0.012) / 0.035, 0, 1) * np.exp(-(((z + 0.20) / 0.125) ** 4))
-    volar = np.clip((y - 0.04) / 0.033, 0, 1) * np.exp(-(((z + 0.182) / 0.129) ** 4))
-    for name in NAMES[1:]:
-        bx = cage.bases[name][0]
-        stripe = x - bx * (0.52 - 0.48 * z / 0.32)
-        points[:, 1] -= 0.0048 * dorsal * np.exp(-((stripe / 0.021) ** 2))
-    curve = x + 0.021 + 1.3 * (z + 0.094) ** 2
-    depth = np.exp(-((curve / 0.019) ** 2))
-    points[:, 1] += volar * (0.012 * np.exp(-(((curve + 0.056) / 0.065) ** 2)) - 0.008 * depth)
-    hue += 0.155 * volar * depth
-    for p, d, u, v, w in cage.creases:
-        rel = points - p
-        x, q, z = rel @ u / w, rel @ v / w, rel @ d / w
-        close = np.exp(-(0.8 * x * x + (z / 0.29) ** 2))
-        shade = close * np.clip(np.abs(q) * 1.74 - 0.8, 0, 1) * np.exp(-((q / 1.31) ** 8))
-        points -= 0.055 * w * (shade * q)[:, None] * v
-        hue += 0.24 * shade
-    for key, p in cage.tips.items():
-        g.pin(key + ".Tip", p, "Skin")
-        g.pin(key + ".Base", cage.bases[key], "Skin")
-        hue += 0.31 * np.exp(-np.sum((points - p) ** 2, axis=1) / 0.003)
-    g.mesh("Skin", "skin", points, faces, colors=mix(g.color("skin"), g.color("rose"), hue))
-    g.pin("Wrist", [0, 0, 0], "Skin")
-    size = param(spec, "nail_size", 1, 0.66, 1.12)
-    if spec.get("nails", True):
-        tree = BVHTree.FromPolygons(points.tolist(), faces)
-        for args in cage.nails:
-            nail(g, tree, *args, size)
-
-
-WRIST_BOUNDS = np.asarray([[1.05, -0.42, 5.42], [1.62, 0.44, 5.98]])
-
-
-def wrist(sign, at=None):
-    x, y, z = vector([1.30, -0.037, 5.739] if at is None else at)
-    if np.any([x, y, z] < WRIST_BOUNDS[0]) or np.any([x, y, z] > WRIST_BOUNDS[1]):
-        raise ValueError("Figure wrist is outside the fitted sleeve range")
-    return [sign * x, y, z]
-
-
-def placement(g, kind, side, options):
-    """Pose at the wrist without scaling the distance from the body."""
-    sign = 1 if side == "L" else -1
-    turn = vector(options.pop("turn", [0, 0, 0]))
-    size = param(options, "size", 1, 0.78, 1.22)
-    options.pop("size", None)
-    at = (
-        wrist(sign, options.pop("wrist", None))
-        if kind == "figure"
-        else [0.41 * sign, 0, 0]
-        if kind == "hands"
-        else [0, 0, 0]
-    )
-    basis = rotation([-4, -22, 0]) @ rotation([0, 0, 80]) if kind == "figure" else np.eye(3)
-    return g.child("Hand." + side, at=at, scale=[sign, 1, 1]).child(
-        basis=basis @ rotation(turn), scale=size
-    )
-
-
-def merge_hand(original, changes):
-    if not isinstance(changes, dict):
-        raise ValueError("Give each hand its own settings")
-    merged = {**original, **changes}
-    if "pose" in changes and "curl" not in changes:
-        merged.pop("curl", None)
-    return merged
-
-
-def hand_options(settings, side):
-    common = {k: v for k, v in settings.items() if k not in ("L", "R")}
-    return merge_hand(common, settings.get(side, {}))
-
-
-def make_hands(g, spec, kind):
-    if kind == "hand":
-        rule = spec.get("hand", {}).copy()
-        side = rule.pop("side", "L")
-        if side not in ("L", "R"):
-            raise ValueError("Hand side must be L or R (character's left or right)")
-        hand(placement(g, kind, side, rule), rule)
-        return
-    settings = spec.get("hands", {})
-    keys(
-        settings,
-        ("L", "R", "pose", "spread", "opposition", "nails", "nail_size", "curl", "turn", "size", "wrist"),
-        location="hands",
-    )
-    for side in "LR":
-        rule = hand_options(settings, side)
-        hand(placement(g, kind, side, rule), rule)

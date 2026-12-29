@@ -1,0 +1,246 @@
+{
+  "character": [
+    {
+      "name": "Sora",
+      "part": "figure",
+      "style": "courier",
+      "quality": "studio",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "face": {
+        "eyes": 1.078,
+        "spacing": 1.0,
+        "jaw": 1.04,
+        "openness": 1.1,
+        "gaze": [
+          0.0,
+          0.0
+        ],
+        "brow": -0.28,
+        "smile": 0.68,
+        "tilt": -0.005,
+        "earrings": false
+      },
+      "hair": {
+        "style": "long",
+        "wave": 0.64,
+        "part": -0.058,
+        "bangs": 0.82,
+        "sweep": 0.048,
+        "tuft": false,
+        "stars": false,
+        "length": 4.14,
+        "width": 0.977,
+        "shine": 0.9
+      },
+      "hands": {
+        "pose": "relaxed",
+        "spread": 0.72,
+        "nails": true,
+        "wrist": [
+          1.37,
+          -0.06,
+          5.47
+        ],
+        "size": 1.045
+      },
+      "skirt": {
+        "style": "knife",
+        "folds": 16,
+        "length": 2.42,
+        "hem": 1.212,
+        "clearance": 0.053,
+        "trim": true,
+        "lace": false
+      },
+      "sleeve": {
+        "style": "bishop",
+        "puff": 0.64,
+        "gathers": 9,
+        "twist": 12
+      },
+      "outfit": {
+        "bow": true,
+        "bow_scale": 0.82,
+        "drape": true,
+        "hair_gap": 0.026,
+        "bag": false
+      },
+      "palette": {
+        "hair": "36376B",
+        "sheen": "808FDC",
+        "shadow": "211733",
+        "brow": "392640",
+        "skin": "FFD4B7",
+        "iris": "A14D14",
+        "iris_light": "FFE594",
+        "iris_top": "673629",
+        "shirt": "FFF6E5",
+        "jacket": "135B66",
+        "skirt": "235269",
+        "ribbon": "DE6E22",
+        "lining": "181832",
+        "tights": "FFD4B7",
+        "boot": "2A2B44",
+        "leather": "9D5036",
+        "dark": "393733",
+        "gold": "FFBE56",
+        "lip": "B95740",
+        "enamel": "CE631F",
+        "sole": "CD9530",
+        "pupil": "3F201D",
+        "rose": "E26D53",
+        "ink": "2A132D"
+      },
+      "art": {
+        "shoulders": 1.018,
+        "waist": 0.964,
+        "stance": 1.0,
+        "calves": 1.152,
+        "softness": 0.57,
+        "contact": 0.8,
+        "gradient": 0.72,
+        "chin": 0.33,
+        "shine": 0.91,
+        "face_line": 1.12,
+        "hair_line": 1.08
+      },
+      "profiles": [
+        {
+          "match": "Tights.L",
+          "pivot": [
+            0.52,
+            0.0
+          ],
+          "rows": [
+            [
+              1.5,
+              1.0,
+              1.0,
+              0,
+              0,
+              1.5
+            ],
+            [
+              2.58,
+              1.0,
+              1.03,
+              0,
+              0,
+              2.58
+            ],
+            [
+              3.42,
+              1.048,
+              1.038,
+              -0.027,
+              0,
+              3.42
+            ],
+            [
+              4.1,
+              1.04,
+              1.08,
+              0.026,
+              0,
+              4.1
+            ],
+            [
+              4.86,
+              1.074,
+              1.14,
+              0.076,
+              0,
+              4.86
+            ],
+            [
+              5.45,
+              1.06,
+              1.13,
+              0.056,
+              0,
+              5.45
+            ],
+            [
+              6.13,
+              1.0,
+              1.0,
+              0.0,
+              0,
+              6.13
+            ]
+          ]
+        },
+        {
+          "match": "Tights.R",
+          "pivot": [
+            -0.52,
+            0.0
+          ],
+          "rows": [
+            [
+              1.5,
+              1.0,
+              1.0,
+              0,
+              0,
+              1.5
+            ],
+            [
+              2.58,
+              1.0,
+              1.03,
+              0,
+              0,
+              2.58
+            ],
+            [
+              3.42,
+              1.048,
+              1.038,
+              0.027,
+              0,
+              3.42
+            ],
+            [
+              4.1,
+              1.04,
+              1.08,
+              -0.026,
+              0,
+              4.1
+            ],
+            [
+              4.86,
+              1.074,
+              1.14,
+              -0.076,
+              0,
+              4.86
+            ],
+            [
+              5.45,
+              1.06,
+              1.13,
+              -0.056,
+              0,
+              5.45
+            ],
+            [
+              6.13,
+              1.0,
+              1.0,
+              -0.0,
+              0,
+              6.13
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

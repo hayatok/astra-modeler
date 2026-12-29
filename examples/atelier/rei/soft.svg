@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2400" viewBox="-250 0 500 1000">
+<title>Rei • warm eyelid folds and nose</title>
+<path id="brow-shadow" data-chart="forehead" data-mirror="x" fill="#8C3935" fill-opacity=".21" d="M9 113Q20 103.1 32.2 106.5L34.5 110.6Q31 115 25 113.5Q17 111.8 9 118Z"/>
+<path id="wing" data-chart="forehead" data-mirror="x" fill="#641D24" fill-opacity=".48" d="M10.5 114.8Q22 104.6 33.9 109.4Q20.9 107 10.5 116Z"/>
+<path id="outer" data-chart="forehead" data-mirror="x" fill="#C6735A" fill-opacity=".32" d="M26 118Q30.7 114 34.4 112.8Q32.2 117.2 26 118Z"/>
+<path id="bridge" data-chart="forehead" fill="#B46442" fill-opacity=".15" d="M.6 126.2Q1.8 130.6 3.7 132.6Q3.1 133.4 1 134Q1.2 131.5 .6 126.2Z"/>
+<path id="under" data-chart="forehead" fill="#661D18" fill-opacity=".53" d="M-1.4 132.5L2.7 136.1Q1.5 136.7-1.4 132.5Z"/>
+<path id="lower" data-chart="forehead" data-mirror="x" fill="#CE7662" fill-opacity=".24" d="M16 123.2Q24 122 28 118.7Q25 123 16 123.2Z"/>
+</svg>

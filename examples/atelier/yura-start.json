@@ -1,0 +1,36 @@
+{
+  "name": "Yura",
+  "format": "astra-atelier-1",
+  "body": {
+    "height": 1.70, "head": 0.96, "shoulders": 1.02, "torso": 0.99,
+    "chest": 1.07, "waist": 1.02, "hips": 1.106, "thighs": 1.10,
+    "calves": 1.07, "knees": 0.98, "legs": 1.05, "stance": 0.97,
+    "arms": 1.05, "grip": 0.17, "spread": 1.38, "definition": 0.42,
+    "bust": 1.04, "upper_offset": 1.4
+  },
+  "face": {
+    "eyes": 1.02, "opening": 0.97, "iris": 1.08, "tilt": 1.33,
+    "eye_level": -0.8, "lid_curve": 1.13, "pupil_size": 1.01,
+    "lash": 1.22, "blush": 0.93, "jaw": 0.99, "width": 1.008,
+    "cheeks": 1.032, "chin": 0.12, "nose": 0.91, "brow": 0.22,
+    "mouth": 0.06, "smile": 0.67, "mouth_width": 1.03, "mouth_level": 0.53
+  },
+  "hair": {
+    "style": "flow", "fringe": "sweep", "clips": "bar", "tuck": "left",
+    "length": 1.012, "volume": 1.046, "whorl": 0.12, "part": 0.56,
+    "swing": 0.06, "rhythm": 0.93, "shine": 1.17, "lift": 0.6, "feather": 0.9
+  },
+  "outfit": {
+    "style": "shorts", "sleeve": "bare", "neck": "plain", "trim": "uniform",
+    "boot": 1.7, "shoes": "heel", "sash": "none"
+  },
+  "palette": {
+    "skin": "FFCFAC", "rose": "E7795D", "lip": "DA6561", "brow": "48655D",
+    "hair": "719C8D", "shadow": "2B444A", "sheen": "E9EBC5",
+    "iris": "A34D71", "iris_light": "F7B68C", "iris_top": "451938",
+    "pupil": "2B0F28", "ink": "411F32",
+    "shirt": "432347", "jacket": "F6DFCB", "lining": "5B3042", "tights": "41213D",
+    "leather": "FAE7CD", "ribbon": "9B6351", "gold": "F9C875", "boot": "632749",
+    "enamel": "703948", "gem": "C46A60"
+  }
+}

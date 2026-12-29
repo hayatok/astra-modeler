@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>コハクの髪を設計する　Astra Modeler</title>
+<style>
+:root {
+ color-scheme: light;
+ --page:#f5f2eb;--surface:#fffefa;--image:#fcfaf7;--ink:#142e33;--tint:#225d57;--rule:#d3d4c8;
+ --shade:#596760;--copper:#a03724;--pale:#f1ddd0;
+ color:var(--ink);background:var(--page);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;
+ font-feature-settings:"palt";font-size:15px;line-height:1.7;letter-spacing:.035em;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,figure,h1,h2,p,ul{margin:0}
+body{margin:auto;padding:0 4vw;width:min(1580px,100%)}
+a{color:var(--tint);text-underline-offset:.25em}a:hover{color:var(--copper)}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit;accent-color:var(--copper)}
+button,select{background:none;cursor:pointer;border:0;border-radius:5px}
+button{padding:.58em .96em;font-weight:600}
+button[aria-pressed=true]{color:var(--surface);background:var(--tint)}
+button:hover:not([aria-pressed=true]),select:hover{background:#e2ebe1}
+:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+:disabled{cursor:default;opacity:.5}
+#top,header,.row,.options,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+#top{height:67px;border-bottom:1px solid var(--ink);font-size:.87rem}
+#logo{display:flex;align-items:center;gap:11px;font:26px/1.1 Georgia,serif;color:var(--tint);letter-spacing:-.02em}
+#logo svg{width:33px;height:33px}
+.tag{font:600 .75rem/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--shade)}
+header{padding:1.7rem 0 1.5rem;gap:13px 40px}
+h1,h2{font-weight:630;letter-spacing:.06em}
+h1{font-size:clamp(1.48rem,2.1vw,2rem);line-height:1.45}
+h2{font-size:1.35rem;line-height:1.48}
+h1 small{display:block;color:var(--copper);margin-bottom:.2rem}
+header>p{max-width:39em;color:var(--shade);font-size:.96rem}
+section{border-top:1px solid var(--rule);padding:23px 0}
+.row{gap:10px;margin-bottom:16px}
+.options{gap:12px;justify-content:flex-start}
+.compact{display:flex;align-items:center;padding:3px;gap:3px;background:var(--surface);border-radius:7px}
+.compact button{padding:.52em .84em}
+#stages{display:grid;grid-template-columns:repeat(3,1fr);background:none;gap:8px;min-width:42%}
+#stages button{background:var(--surface);border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.45}
+#stages button:hover{border-color:var(--copper)}
+#stages button[aria-pressed=true]{background:var(--copper)}
+#stages b{font:26px/1.2 Georgia,serif;font-feature-settings:"tnum"}
+select{border:1px solid #b4bdb4;padding:.64em .58em;font-weight:600}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plate{background:var(--surface);position:relative;border-radius:9px;overflow:hidden}
+figcaption{padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:.91rem;font-weight:600}
+figcaption .tag{font-size:.7rem}
+.wrap{position:relative;width:100%;aspect-ratio:1.015;height:auto;isolation:isolate}
+.wrap img{display:block;position:absolute;inset:0;object-fit:contain;width:100%;height:100%}
+.wrap[data-source]{background:#fff}
+#compare,#mind{background:var(--image)}
+#prior{clip-path:inset(0 calc(100% - var(--split,0%)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--split,0%);width:2px;background:var(--copper);pointer-events:none}
+#divider::before{content:"";width:10px;height:10px;display:block;position:absolute;background:inherit;transform:translate(-4px,0) rotate(45deg);top:48%}
+.toolbar{height:52px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;color:var(--shade);font-size:.85rem}
+.toolbar b{font-weight:600;color:var(--tint);font-variant-numeric:tabular-nums}
+#slider input{flex:1;width:4em;min-width:0;padding:0 4px;cursor:ew-resize}
+.legend{display:flex;gap:4px 12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.8rem;line-height:1.3}
+.legend i{display:inline-block;height:8px;width:8px;border-radius:50%;background:var(--tone);margin-right:4px}
+#details{margin-top:1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center}
+#what{font-size:1.04rem;font-weight:625}
+.hint{font-size:.91rem;color:var(--shade)}
+#save,#paintSave{background:var(--ink);color:white;padding:.78rem 1.15rem}
+#save:hover,#paintSave:hover{background:var(--copper)}
+.duo{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:14px;align-items:center}
+.duo>div:first-child{padding:0 6% 0 0}
+.duo .tag, #actions .tag{color:var(--copper)}
+.duo h2,#actions h2{margin:.3em 0 .62em}
+.duo figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--image)}
+.duo label{display:flex;align-items:center;gap:7px;margin-top:1.1em}
+.perc{font-variant-numeric:tabular-nums;color:var(--copper)}
+#extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#extra img{display:block;object-fit:contain;width:100%;height:min(52vw,570px);background:var(--image)}
+#actions label{display:flex;align-items:center;gap:6px}
+footer{padding:18px 0 44px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--shade)}
+#paintSave{margin-top:1rem}
+#info{margin:.85rem 0 0;font-size:.9rem;color:var(--shade)}
+@media(min-width:1280px){
+ .wrap{height:min(53vh,470px)}
+}
+@media(max-width:1120px){
+ body{padding:0 2.7vw}
+ #stages{min-width:45%}
+ .compact button,#stages button{padding:.57em .66em}
+ header{padding:1.2rem 0}
+ header>p{font-size:.92rem}
+ .duo>div:first-child{padding-right:0}
+}
+@media(max-width:900px){
+ header>p{max-width:none}
+ #stages{width:100%}
+ .options{justify-content:space-between;width:100%}
+ .tag{font-size:.67rem}
+ .duo{grid-template-columns:1fr 1fr}
+ .duo>div:first-child{grid-column:span 2}
+ #details{grid-template-columns:1fr}
+ #save,#paintSave{justify-self:start}
+ figcaption{padding:8px 9px}
+ #plates .tag{display:none}
+ .toolbar{font-size:.8rem}
+}
+@media(max-width:720px){
+ :root{font-size:14px}
+ #top{height:53px}
+ #logo{font-size:22px;gap:7px}
+ .plates{grid-template-columns:1fr 1fr;gap:7px}
+ #result{grid-column:span 2}
+ #compare{height:min(91vw,52svh);aspect-ratio:auto}
+ #plates .toolbar{height:43px;padding:1px 5px}
+ #guide-legend{display:none}
+ #guide-mobile{display:flex!important}
+ .toolbar{gap:5px}
+ #actions h2{font-size:1.17rem}
+ #extra{gap:5px}
+ #extra figcaption{font-size:.8rem;justify-content:center;padding:7px 2px}
+ #extra img{height:54vw}
+ .duo{gap:7px}
+ .options{gap:6px}
+ .compact button{padding:.48em .66em}
+ section{padding:14px 0}
+ #details{gap:9px}
+ #details button{width:100%}
+ header{padding:1rem 0;gap:6px}
+ #stages{gap:6px}
+ #stages button{gap:6px;padding:.53em .18em}
+ #stages b{font-size:21px}
+ #what{font-size:1rem}
+ .plate{border-radius:6px}
+}
+@media(max-width:370px){
+ #stages button{font-size:13px}
+ .options select{font-size:12px}
+ .options .compact button{font-size:13px;padding:.42em .62em}
+ #top .tag{letter-spacing:.045em}
+ figcaption{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+<div id="top">
+ <div id="logo"><svg viewBox="0 0 100 100" aria-hidden="true">@@KITE@@</svg>Astra Modeler</div>
+ <span class="tag">0.10.0　/　Kohaku</span>
+</div>
+<header>
+ <h1><small class="tag">Hair study　/　コハク</small>二つの弧から、髪型を組み立てる</h1>
+ <p>髪を高い位置で結び、肩の後ろを通る大きな流れを作りました。束の数を切り替えて、同じ顔と身体で毛先の広がりや奥行きを見比べられます。</p>
+</header>
+<main>
+<section>
+ <div class="row">
+  <div id="stages" role="group" aria-label="毛束の設計段階">
+   <button data-step="mass"><b>13</b>主束</button>
+   <button data-step="layer"><b>44</b>補助束まで</button>
+   <button data-step="model"><b>73</b>毛先まで</button>
+  </div>
+  <div class="options">
+   <div id="sides" class="compact" role="group" aria-label="比較する角度">
+    <button data-side="front">正面</button>
+    <button data-side="side">側面</button>
+    <button data-side="back">背面</button>
+   </div>
+   <select id="range" aria-label="比較範囲"><option value="head">髪を拡大</option><option value="body">全身を表示</option></select>
+  </div>
+ </div>
+ <div class="plates" id="plates">
+  <figure class="plate"><figcaption>設定画 <span class="tag">Drawing</span></figcaption>
+   <div class="wrap" data-source><img id="sheet" alt="コハクの設定画"></div>
+   <div class="toolbar"><span>原案　ImageGen</span></div>
+  </figure>
+  <figure class="plate"><figcaption>毛束の設計 <span class="tag">Guide</span></figcaption>
+   <div class="wrap"><img id="guide" alt="主束や毛先の配置を示した髪の設計図"></div>
+   <div class="toolbar">
+    <div class="legend" id="guide-legend">
+     <span><i style="--tone:#d06942"></i>前髪</span><span><i style="--tone:#d7a243"></i>横髪</span>
+     <span><i style="--tone:#1a8477"></i>後ろ髪</span><span><i style="--tone:#477bad"></i>結び髪</span>
+    </div>
+    <span id="guide-mobile" style="display:none">頭部の投影</span>
+   </div>
+  </figure>
+  <figure class="plate" id="result"><figcaption><span id="stageTitle"></span><span class="tag">Blender</span></figcaption>
+   <div class="wrap" id="compare"><img id="current" alt="選択した段階のレンダー"><img id="prior" alt=""><span id="divider" hidden></span></div>
+   <label class="toolbar" id="slider"><span>主束だけ</span><input type="range" value="0" min="0" max="100" aria-label="主束だけの画像を左から重ねる"><b id="new"></b></label>
+  </figure>
+ </div>
+ <div id="details" aria-live="polite">
+  <div><p id="what"></p><p class="hint" id="hint"></p></div>
+  <button id="save" type="button"></button>
+ </div>
+ <p id="info">保存した JSON は Astra アトリエの「レシピを読み込む」で編集できます。設定画と立体は同じ位置・縮尺で切り出しています。中央の設計図は流れが分かるよう、束ごとに色を分けて拡大しています。</p>
+</section>
+<section id="portrait" class="duo">
+ <div>
+  <p class="tag">目元の確認</p>
+  <h2>前髪を一束だけ動かす</h2>
+  <p>正面では見えていた虹彩に、斜め35°で前髪の先端が重なりました。根元を動かさず、アトリエが提案した「Hook」の修正を適用しました。</p>
+  <p class="hint" id="eyeNote"></p>
+  <label>顔の向き <select id="angle"><option value="quarter">斜め35°</option><option value="face">正面</option><option value="reverse">反対の斜め</option><option value="profile">横顔</option></select></label>
+ </div>
+ <figure class="plate"><figcaption>修正前 <span id="was" class="perc"></span></figcaption><img id="before" alt="前髪の修正前"></figure>
+ <figure class="plate"><figcaption>修正後 <span id="is" class="perc"></span></figcaption><img id="after" alt="前髪の修正後"></figure>
+</section>
+<section id="actions">
+ <div class="row">
+  <div><span class="tag">別の角度で確認</span><h2 id="look">結んだ髪と腕の距離</h2></div>
+  <label>表示 <select id="pose"><option value="motion">ポーズ</option><option value="still">立ち姿</option><option value="flow">後ろの流れ</option></select></label>
+ </div>
+ <div id="extra">
+  <figure class="plate"><figcaption></figcaption><img alt=""></figure>
+  <figure class="plate"><figcaption></figcaption><img alt=""></figure>
+  <figure class="plate"><figcaption></figcaption><img alt=""></figure>
+ </div>
+ <p class="hint" id="poseNote"></p>
+</section>
+<section id="colours" class="duo">
+ <div>
+  <p class="tag">正式版での仕上げ</p>
+  <h2>衣装の配色と縫い目を描く</h2>
+  <p>上の3段階は、設定画を作る前に固定した開発版で制作しました。ここでは同じ73束の設計を正式版で2回生成し、片方にだけ着色用のSVGを加えました。</p>
+  <p class="hint" id="paintNote" aria-live="polite"></p>
+  <label>比較する部位 <select id="patch"><option value="portrait">顔と髪</option><option value="chest">襟と前身頃</option><option value="back">背面</option><option value="hand">手袋</option><option value="boot">靴</option><option value="turn">全身</option></select></label>
+  <button type="button" id="paintSave">着色済みレシピを保存 ↓</button>
+ </div>
+ <figure class="plate"><figcaption>着色前<span class="tag">Base</span></figcaption><img id="bare" alt="SVGでの着色前"></figure>
+ <figure class="plate"><figcaption>着色後<span class="tag">Paint</span></figcaption><img id="coloured" alt="SVGでの着色後"></figure>
+</section>
+</main>
+<footer>
+ <span>自由設計の一例です。束の広がり、服の裁ち方、靴の形などに原画との差が残ります。</span>
+ <span id="links" hidden><a href="model.html">立体を回す</a>　<a href="plan.html">設計を編集</a></span>
+ <span class="tag">Astra Atelier</span>
+</footer>
+<script>
+"use strict";
+const kit=false;
+const data=@@PROJECT@@;
+const el=id=>document.getElementById(id);
+const shots=data.images;
+const state={step:"model",side:"front"};
+const descriptions={
+ mass:["左右の結び目を置き、肩から離れる弧を作る。",
+       "正面で外形を、側面で首や肩との距離を決めました。前髪は左右で大きさの違う波を作っています。"],
+ layer:["奥へ流れる束と、手前へ返る束を分ける。",
+       "襟足から結び目に向かう流れを足し、内側の短いカールと外側の長いカールでリズムを変えました。"],
+ model:["毛先をずらして、束と束の間に隙間を作る。",
+       "頭上に跳ねる細い弧、耳の後ろの束、肩の外で返る毛先を加えました。左右の束は同じ長さにそろえていません。"]
+};
+const sideLabels={front:"正面",side:"側面",back:"背面"};
+const amount=key=>data.rows[key].count+"束";
+function press(id,key){
+ for(const b of el(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset[key]===state[key]));
+}
+function split(){
+ const value=Number(el("slider").querySelector("input").value);
+ el("compare").style.setProperty("--split",value+"%");
+ el("divider").hidden=value===0||value===100;
+}
+function view(){
+ const {step,side}=state;
+ const key=side+"/"+el("range").value;
+ el("sheet").src=shots["source/"+key];
+ el("guide").src=shots[step+"/"+side+"/guide"];
+ el("current").src=shots[step+"/"+key];
+ el("prior").src=shots["mass/"+key];
+ el("current").alt=sideLabels[side]+"から見た"+amount(step)+"のコハク";
+ el("stageTitle").textContent="立体　"+amount(step)+"・"+sideLabels[side];
+ el("what").textContent=descriptions[step][0];
+ el("hint").textContent=descriptions[step][1];
+ el("save").textContent=amount(step)+"のレシピを保存 ↓";
+ const slider=el("slider");
+ slider.querySelector("input").value=0;
+ slider.querySelector("input").disabled=step==="mass";
+ el("new").textContent=amount(step);
+ split();
+ press("stages","step");
+ press("sides","side");
+}
+for(const [id,key] of [["stages","step"],["sides","side"]]){
+ el(id).addEventListener("click",e=>{
+  const item=e.target.closest("button");
+  if(!item)return;
+  state[key]=item.dataset[key];view();
+ });
+}
+el("range").addEventListener("change",view);
+el("slider").addEventListener("input",split);
+function saveRecipe(recipe,name){
+ const handle=document.createElement("a");
+ const url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)+"\n"],{type:"application/json"}));
+ handle.href=url;
+ handle.download=name;
+ document.body.append(handle);handle.click();handle.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+el("save").addEventListener("click",()=>{
+ const key=state.step, entry=data.rows[key];
+ saveRecipe(entry.recipe,"Kohaku-"+key+"-"+entry.count+".json");
+});
+const patchNotes={
+ portrait:"結び目の金色と、左右の長い毛束を通るオレンジの色筋を見比べます。",
+ chest:"紺の布と金色の縁を描きました。鳥の意匠はどちらも厚みのある立体です。",
+ back:"後ろ身頃は独立した塗り領域です。襟から続く紺の切り替えと背中心の線を見比べます。",
+ hand:"指のない手袋を描きました。手の表と裏、左右の手は同じ模様を共有します。",
+ boot:"靴のパーツごとに地色を調整しています。設定画の靴紐の形は再現していません。",
+ turn:"三角形数はどちらも14万4千です。体型、カメラ、光源は固定しました。"
+};
+function patch(){
+ const key=el("patch").value;
+ el("paintNote").textContent=patchNotes[key];
+ el("bare").src=shots["plain/"+key];
+ el("coloured").src=shots["colour/"+key];
+}
+el("patch").addEventListener("change",patch);
+el("paintSave").addEventListener("click",()=>saveRecipe(data.colour,"Kohaku-Colour.json"));
+
+function eyes(){
+ const angle=el("angle").value, yaw={face:0,quarter:35,reverse:-35}[angle];
+ el("before").src=shots["before/"+angle];
+ el("after").src=shots["after/"+angle];
+ const report=phase=>(100*data.visibility[phase][yaw].R.fraction).toFixed(2)+"%";
+ const measured=yaw!==undefined;
+ el("was").textContent=measured?report("before"):"";
+ el("is").textContent=measured?report("after"):"";
+ el("eyeNote").textContent=measured
+  ?"数値は本人の右の虹彩のうち髪に隠れた割合です。角度を変えると、この方向での値に切り替わります。"
+  :"横顔は画像で確認します。重なりを測る方向は正面と左右35°です。";
+}
+el("angle").addEventListener("change",eyes);
+const views={
+ motion:["結んだ髪と腕の距離","手を振る、手を差し出す、膝を曲げる。保存した同じモデルを開き直して、姿勢と表情を変更しました。",
+         ["wave/turn","手振り"],["present/other","差し出す"],["bend/side","膝を曲げる"]],
+ still:["顔と肩のつながり","頭の向きと肩の傾き、耳からあごに続く線を確認します。",
+        ["model/portrait","正面寄り"],["model/high","上から"],["model/low","下から"]],
+ flow:["後ろ髪のつながり","上と後ろからも結び目と毛先を確認します。縁取りと陰影は Blender のレンダーです。",
+       ["model/crown","頭頂"],["model/nape","襟足"],["model/opposite","反対側"]]
+};
+function pose(){
+ const mode=el("pose").value;
+ const [label,note,...images]=views[mode];
+ el("look").textContent=label;el("poseNote").textContent=note;
+ for(const [i,item] of Array.from(el("extra").children).entries()){
+  const [key,txt]=images[i];
+  item.querySelector("figcaption").textContent=txt;
+  const photo=item.querySelector("img");
+  photo.alt=txt+"のレンダー";photo.src=shots[key];
+  photo.style.height=mode==="motion"?"":"auto";
+ }
+}
+el("pose").addEventListener("change",pose);
+el("links").hidden=!kit;
+view();eyes();pose();patch();
+</script>
+</body>
+</html>

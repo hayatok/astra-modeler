@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build or check the two Astra archives from one allowlist using Python 3.11+."""
+"""Build or check the Astra packages from explicit allowlists using Python 3.11+."""
 
 import argparse
 import hashlib
@@ -17,6 +17,7 @@ DIST = ROOT / "dist"
 VERSION = tomllib.loads((SOURCE / "blender_manifest.toml").read_text(encoding="utf-8"))["version"]
 EXT = DIST / f"astra_modeler-{VERSION}.zip"
 SKILL = DIST / f"astra-modeler-codex-{VERSION}.zip"
+GODOT = DIST / f"astra_modeler_godot-{VERSION}.zip"
 MANIFEST = "blender_manifest.toml"
 # Both ZIPs contain source, documentation and HTML templates only. Keep references,
 # model data and comparison fixtures outside the runtime, even in source checkouts.
@@ -92,8 +93,31 @@ def check(path, files):
                 raise ValueError("Stale package member: " + name)
 
 
+def engine_files():
+    folder = ROOT / "integrations/godot"
+    for name in (
+        "README-ja.md",
+        "astra/atelier.gd",
+        "astra/half_bends.gd",
+        "astra/post_import.gd",
+        "astra/cel.gdshader",
+        "astra/ink.gdshader",
+    ):
+        path = folder / name
+        if path.is_symlink() or not path.resolve().is_relative_to(folder):
+            raise ValueError("Unexpected Godot package source")
+        check_text(path)
+        yield name, path
+    yield "LICENSE", SOURCE / "LICENSE"
+
+
 def package(target, validate=False):
-    files = dict(sources(target == SKILL))
+    if target.name == GODOT.name:
+        files = dict(engine_files())
+    elif target.name in (EXT.name, SKILL.name):
+        files = dict(sources(target.name == SKILL.name))
+    else:
+        raise ValueError("Unknown archive: " + target.name)
     if not validate:
         target.parent.mkdir(exist_ok=True)
         # Verify in a temporary directory on the same volume before replacing an existing build.
@@ -117,5 +141,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Only inspect the current archives")
     args = parser.parse_args()
-    for target in (EXT, SKILL):
+    for target in (EXT, SKILL, GODOT):
         package(target, args.check)

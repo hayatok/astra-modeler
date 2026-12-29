@@ -1,11 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Bind a copy in the stage scene. Only ordinary modifiers, vertex groups and native drivers."""
-
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
-
-from .skeleton import Skeleton
 
 PRECISION = 2048
 
@@ -84,6 +80,16 @@ def bind(context, frame, skeleton, objects, collection):
             "Accessories": "THEME09",
             "Skirt": "THEME03",
         }.get(category, "THEME01" if name.endswith(".L") else "THEME02")
+    for helper, driver in skeleton.correctives.items():
+        # Identical rest frames and parent. Blender blends the rotations in
+        # pose space using the shorter arc, for arbitrary animator edits too.
+        b = obj.pose.bones[helper]
+        c = b.constraints.new("COPY_TRANSFORMS")
+        c.name = "Astra • Half bend"
+        c.target = obj
+        c.subtarget = driver
+        c.owner_space = c.target_space = "POSE"
+        c.influence = 0.5
     maximum = 0
     nverts = 0
     for key, target in objects.items():
@@ -104,13 +110,3 @@ def bind(context, frame, skeleton, objects, collection):
         weight_step=1 / PRECISION,
     )
     return obj, stats
-
-
-def build(context, frame, row, objects, collection):
-    from .expressions import shapes
-
-    plan = Skeleton(frame, row)
-    arm, stats = bind(context, frame, plan, objects, collection)
-    stats["expressions"] = shapes(arm, frame, row, objects)
-    context.view_layer.update()
-    return stats

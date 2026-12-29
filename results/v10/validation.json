@@ -1,0 +1,1070 @@
+{
+  "version": "0.10.0",
+  "assets_sha256": {
+    "astra_modeler-0.10.0.zip": "7f69cedc2aaf41d4028e48354e99d13a4070111441e0a184ffd2e5af9bd216b1",
+    "astra-modeler-codex-0.10.0.zip": "12e9cc84140117d371e85fa3849ab911e5aefde3f9bb777cf65ecf6ccc79bc04",
+    "astra_modeler_godot-0.10.0.zip": "b498926b1aebc7cfc7667f36979e4a3196b5975f6ae7236131a99d8f4cde58b1",
+    "ATELIER-ja.md": "55987f247530d96281592d89b8bfe1855b80660aaf8c64988e5803176224095c",
+    "Astra-0.10.0-Review-ja.html": "3daf2c51e941bc40aa932d7ac711c0760095213ad39af12631f4d2fbf92e01de",
+    "Astra-0.10.0-Recipes.zip": "a084bd7a3d6b257d628cb850c2935ac4227c93c85c3e68ed3253fdaa9964bc55",
+    "Astra-0.10.0-Kohaku-ja.html": "59cd65cddd0c8b25689f683a01a4eecfcdaf544934655cece0a8bc9cd08991b3",
+    "Astra-0.10.0-Kohaku.zip": "d7d55f14c7914e03ee9b10bd533d06268a6ef55073524dea9121d9e25a764683",
+    "results-ja.md": "cc70166d3a7a00a6b487504245b559800bb5672dd66c6e9cea410234c35fe573",
+    "Astra-0.10.0-Start-ja.html": "35fb6e4797f4536136594aa6c3cd0eee12f3e1cd3df99dd7c6b6db2a67f5e644",
+    "Astra-0.10.0-Guide-ja.html": "7530b3b91aff12018c27ee3a90b2dbf805f41d3205a15b9a4754f890f0153cc7",
+    "Astra-0.10.0-Complete-ja.zip": "cf1a918a813c580f6cae66223091d88b1678a6592b1f333dc7edb4fc4b8f3eda"
+  },
+  "zip_members": {
+    "astra_modeler-0.10.0.zip": 75,
+    "astra-modeler-codex-0.10.0.zip": 76,
+    "astra_modeler_godot-0.10.0.zip": 7
+  },
+  "platforms": {
+    "5.2.0": {
+      "os": "Linux x86_64",
+      "checks": [
+        "INSTALL PASS",
+        "PACKAGED AGENT PASS",
+        "ATELIER CONTRACT PASS",
+        "ATELIER OPERATORS PASS",
+        "ATELIER GUARDS PASS",
+        "ATELIER SUITE PASS",
+        "ATELIER MARGIN PASS",
+        "ATELIER OUTLINE PASS",
+        "Passed orthographic camera, pose isolation, unobserved points and portrait fitting",
+        "SVG PATHS PASS",
+        "SVG UI PASS",
+        "PAINT INPUT PASS",
+        "BELT CATCH PASS 21",
+        "SURFACE PAINT PASS",
+        "ATELIER NATIVE RELOAD PASS",
+        "ATELIER ROUNDTRIP PASS",
+        "PLATFORM PASS"
+      ],
+      "log_sha256": "359e284ccf1da26c265850865fdbcad4b2083f410941477af5498b1fcbfa4e34"
+    },
+    "4.3.2": {
+      "os": "Linux x86_64",
+      "checks": [
+        "INSTALL PASS",
+        "PACKAGED AGENT PASS",
+        "ATELIER CONTRACT PASS",
+        "ATELIER OPERATORS PASS",
+        "ATELIER GUARDS PASS",
+        "ATELIER SUITE PASS",
+        "ATELIER MARGIN PASS",
+        "ATELIER OUTLINE PASS",
+        "Passed orthographic camera, pose isolation, unobserved points and portrait fitting",
+        "SVG PATHS PASS",
+        "SVG UI PASS",
+        "PAINT INPUT PASS",
+        "BELT CATCH PASS 21",
+        "SURFACE PAINT PASS",
+        "ATELIER NATIVE RELOAD PASS",
+        "ATELIER ROUNDTRIP PASS",
+        "PLATFORM PASS"
+      ],
+      "log_sha256": "4f209ef6d56d1f126ccf25d7b0b8e9f07b6dd3cb251b204f00630ecb30a95525"
+    },
+    "4.5.10": {
+      "os": "Linux x86_64",
+      "checks": [
+        "INSTALL PASS",
+        "PACKAGED AGENT PASS",
+        "ATELIER CONTRACT PASS",
+        "ATELIER OPERATORS PASS",
+        "ATELIER GUARDS PASS",
+        "ATELIER SUITE PASS",
+        "ATELIER MARGIN PASS",
+        "ATELIER OUTLINE PASS",
+        "Passed orthographic camera, pose isolation, unobserved points and portrait fitting",
+        "SVG PATHS PASS",
+        "SVG UI PASS",
+        "PAINT INPUT PASS",
+        "BELT CATCH PASS 21",
+        "SURFACE PAINT PASS",
+        "ATELIER NATIVE RELOAD PASS",
+        "ATELIER ROUNDTRIP PASS",
+        "PLATFORM PASS"
+      ],
+      "log_sha256": "ee3ff2a00582116876454ecf204d21f7adc9b2ddb7607a6ca648b5f5f476cd8a"
+    },
+    "5.0.1": {
+      "os": "Linux x86_64",
+      "checks": [
+        "INSTALL PASS",
+        "PACKAGED AGENT PASS",
+        "ATELIER CONTRACT PASS",
+        "ATELIER OPERATORS PASS",
+        "ATELIER GUARDS PASS",
+        "ATELIER SUITE PASS",
+        "ATELIER MARGIN PASS",
+        "ATELIER OUTLINE PASS",
+        "Passed orthographic camera, pose isolation, unobserved points and portrait fitting",
+        "SVG PATHS PASS",
+        "SVG UI PASS",
+        "PAINT INPUT PASS",
+        "BELT CATCH PASS 21",
+        "SURFACE PAINT PASS",
+        "ATELIER NATIVE RELOAD PASS",
+        "ATELIER ROUNDTRIP PASS",
+        "PLATFORM PASS"
+      ],
+      "log_sha256": "13d12cacf68bb3fd66d914f5721c914c4e871adc3b8e8af5c868c247f4fa06a2"
+    }
+  },
+  "geometry_sha256": "3e1098c00328e0b7a8e33f995e7543458d03047a5377e19df70adca1994f1368",
+  "study_sha256": "96c27264ad9c2943c4cb9db852d3478220aca9872f571e7249b135e314a18a7d",
+  "checks": {
+    "body": {
+      "cases": 300,
+      "poses": 1200,
+      "issues": 0,
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.907132,
+          "max": 1.000002
+        },
+        "Knee": {
+          "min": 0.955833,
+          "max": 1.000001
+        }
+      }
+    },
+    "matrix": {
+      "cases": 112,
+      "poses": 448,
+      "errors": 0,
+      "review": {},
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.908328,
+          "max": 1.000001
+        },
+        "Knee": {
+          "min": 0.955836,
+          "max": 1.000001
+        }
+      }
+    },
+    "forecast": {
+      "cases": 112,
+      "samples": 672,
+      "obstructed": 16,
+      "forecast_mae": 0.0,
+      "forecast_max_error": 0.0,
+      "proposals": 7,
+      "lower_sum": 7,
+      "lower_peak": 7,
+      "mean_peak_before": 0.32152857142857144,
+      "mean_peak_after": 0.014871428571428572
+    },
+    "fringes": {
+      "cases": 36,
+      "samples": 216,
+      "obstructed": 65,
+      "forecast_mae": 0.0,
+      "forecast_max_error": 0.0,
+      "proposals": 33,
+      "lower_sum": 33,
+      "lower_peak": 33,
+      "mean_peak_before": 0.4476727272727272,
+      "mean_peak_after": 0.06731515151515152
+    },
+    "feet": {
+      "states": 30,
+      "max_drift_mm": 0.000273,
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.966171,
+          "max": 1.000241
+        },
+        "Knee": {
+          "min": 0.999159,
+          "max": 1.0
+        }
+      }
+    },
+    "eyes": {
+      "subjects": 5,
+      "states": 240,
+      "closed": 60,
+      "issues": 0
+    },
+    "framing": {
+      "views": 120,
+      "min_margin": 0.02516
+    },
+    "sweep": {
+      "models": 5,
+      "frames": 1605,
+      "body_self_contacts": 0,
+      "fps": 100,
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.901728,
+          "max": 1.000001
+        },
+        "Knee": {
+          "min": 0.98175,
+          "max": 1.000012
+        }
+      },
+      "max_seam_gap_m": 0.0
+    },
+    "bends": {
+      "models": 5,
+      "mean_area_ratio": {
+        "Elbow.R": {
+          "control": 0.6458724,
+          "assisted": 0.9185272000000001
+        },
+        "Knee.L": {
+          "control": 0.827348,
+          "assisted": 0.9566106
+        }
+      }
+    }
+  },
+  "game": {
+    "Nagi": {
+      "validator": "2.0.0-dev.3.10",
+      "sha256": "c01663622f337f062d1b0e72f468e2c1ec580d2c9eea3cfd03075a582e6068ae",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "features": {
+        "hasSkins": true,
+        "hasMorphTargets": true,
+        "hasTextures": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 72766,
+        "totalTriangleCount": 142644,
+        "maxInfluences": 4,
+        "animationCount": 1
+      }
+    },
+    "Rei": {
+      "validator": "2.0.0-dev.3.10",
+      "sha256": "7c293e41780e9eade54e581f6ab8080f2e32804a4113c62342ff0b09d72bfaa4",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "features": {
+        "hasSkins": true,
+        "hasMorphTargets": true,
+        "hasTextures": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 65890,
+        "totalTriangleCount": 128780,
+        "maxInfluences": 4,
+        "animationCount": 1
+      }
+    },
+    "Sora": {
+      "validator": "2.0.0-dev.3.10",
+      "sha256": "a9a96ebc905ebfec917260f6841f7ebd3b5e885ba61886c637bd539f3de442bb",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "features": {
+        "hasSkins": true,
+        "hasMorphTargets": true,
+        "hasTextures": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 76077,
+        "totalTriangleCount": 149446,
+        "maxInfluences": 4,
+        "animationCount": 1
+      }
+    },
+    "Mei": {
+      "validator": "2.0.0-dev.3.10",
+      "sha256": "1da44b0e6076e0fffecaca508966c060f7c9e8b7ea45058a57d2d95d667981d1",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "features": {
+        "hasSkins": true,
+        "hasMorphTargets": true,
+        "hasTextures": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 59784,
+        "totalTriangleCount": 116840,
+        "maxInfluences": 4,
+        "animationCount": 1
+      }
+    },
+    "Yura": {
+      "validator": "2.0.0-dev.3.10",
+      "sha256": "698a2d998944c829ce1529beb9ea4ace656278cb109280db24d7cd6c22b0c14d",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "features": {
+        "hasSkins": true,
+        "hasMorphTargets": true,
+        "hasTextures": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 98309,
+        "totalTriangleCount": 193682,
+        "maxInfluences": 4,
+        "animationCount": 1
+      }
+    }
+  },
+  "godot": {
+    "adapter_sha256": "b498926b1aebc7cfc7667f36979e4a3196b5975f6ae7236131a99d8f4cde58b1",
+    "renderers": {
+      "gl_compatibility": {
+        "checks": [
+          {
+            "glb_sha256": "c01663622f337f062d1b0e72f468e2c1ec580d2c9eea3cfd03075a582e6068ae",
+            "imported_by_editor": false,
+            "joints": 73,
+            "name": "Nagi",
+            "triangles": 142644,
+            "vertex_flag_initial": false,
+            "vertices": 72766,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.528769016265869,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.512590765953064,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.501767873764038,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.307060122489929,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "7c293e41780e9eade54e581f6ab8080f2e32804a4113c62342ff0b09d72bfaa4",
+            "imported_by_editor": false,
+            "joints": 103,
+            "name": "Rei",
+            "triangles": 128780,
+            "vertex_flag_initial": false,
+            "vertices": 65890,
+            "wave": {
+              "0": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.649858295917511,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.619663536548615,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.608739197254181,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.356391489505768,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "a9a96ebc905ebfec917260f6841f7ebd3b5e885ba61886c637bd539f3de442bb",
+            "imported_by_editor": false,
+            "joints": 78,
+            "name": "Sora",
+            "triangles": 149446,
+            "vertex_flag_initial": false,
+            "vertices": 76077,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.560445308685303,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.539501786231995,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.5287766456604,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.317236423492432,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "1da44b0e6076e0fffecaca508966c060f7c9e8b7ea45058a57d2d95d667981d1",
+            "imported_by_editor": false,
+            "joints": 60,
+            "name": "Mei",
+            "triangles": 116840,
+            "vertex_flag_initial": false,
+            "vertices": 59784,
+            "wave": {
+              "0": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.511387288570404,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.493604958057404,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.483413517475128,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.29251629114151,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "698a2d998944c829ce1529beb9ea4ace656278cb109280db24d7cd6c22b0c14d",
+            "imported_by_editor": false,
+            "joints": 136,
+            "name": "Yura",
+            "triangles": 193682,
+            "vertex_flag_initial": false,
+            "vertices": 98309,
+            "wave": {
+              "0": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.534539818763733,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.511138439178467,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.500276803970337,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.292981863021851,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "gl_compatibility"
+      },
+      "forward_plus": {
+        "checks": [
+          {
+            "glb_sha256": "c01663622f337f062d1b0e72f468e2c1ec580d2c9eea3cfd03075a582e6068ae",
+            "imported_by_editor": false,
+            "joints": 73,
+            "name": "Nagi",
+            "triangles": 142644,
+            "vertex_flag_initial": false,
+            "vertices": 72766,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.528769016265869,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.512590765953064,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.501767873764038,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.307060122489929,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "7c293e41780e9eade54e581f6ab8080f2e32804a4113c62342ff0b09d72bfaa4",
+            "imported_by_editor": false,
+            "joints": 103,
+            "name": "Rei",
+            "triangles": 128780,
+            "vertex_flag_initial": false,
+            "vertices": 65890,
+            "wave": {
+              "0": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.649858295917511,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.619663536548615,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.608739197254181,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.356391489505768,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "a9a96ebc905ebfec917260f6841f7ebd3b5e885ba61886c637bd539f3de442bb",
+            "imported_by_editor": false,
+            "joints": 78,
+            "name": "Sora",
+            "triangles": 149446,
+            "vertex_flag_initial": false,
+            "vertices": 76077,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.560445308685303,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.539501786231995,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.5287766456604,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.317236423492432,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "1da44b0e6076e0fffecaca508966c060f7c9e8b7ea45058a57d2d95d667981d1",
+            "imported_by_editor": false,
+            "joints": 60,
+            "name": "Mei",
+            "triangles": 116840,
+            "vertex_flag_initial": false,
+            "vertices": 59784,
+            "wave": {
+              "0": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.511387288570404,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.493604958057404,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.483413517475128,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.29251629114151,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "698a2d998944c829ce1529beb9ea4ace656278cb109280db24d7cd6c22b0c14d",
+            "imported_by_editor": false,
+            "joints": 136,
+            "name": "Yura",
+            "triangles": 193682,
+            "vertex_flag_initial": false,
+            "vertices": 98309,
+            "wave": {
+              "0": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.534539818763733,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.511138439178467,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.500276803970337,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.292981863021851,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "forward_plus"
+      },
+      "editor": {
+        "checks": [
+          {
+            "glb_sha256": "c01663622f337f062d1b0e72f468e2c1ec580d2c9eea3cfd03075a582e6068ae",
+            "imported_by_editor": true,
+            "joints": 73,
+            "name": "Nagi",
+            "triangles": 142644,
+            "vertex_flag_initial": true,
+            "vertices": 72766,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.527943849563599,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.512585759162903,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.501162528991699,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.306367516517639,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "7c293e41780e9eade54e581f6ab8080f2e32804a4113c62342ff0b09d72bfaa4",
+            "imported_by_editor": true,
+            "joints": 103,
+            "name": "Rei",
+            "triangles": 128780,
+            "vertex_flag_initial": true,
+            "vertices": 65890,
+            "wave": {
+              "0": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.6482213139534,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.619960129261017,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.607900440692902,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.355526626110077,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                -1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "a9a96ebc905ebfec917260f6841f7ebd3b5e885ba61886c637bd539f3de442bb",
+            "imported_by_editor": true,
+            "joints": 78,
+            "name": "Sora",
+            "triangles": 149446,
+            "vertex_flag_initial": true,
+            "vertices": 76077,
+            "wave": {
+              "0": [
+                5.96046447753906e-08,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.559338331222534,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.539611101150513,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.528097748756409,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.316497087478638,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "1da44b0e6076e0fffecaca508966c060f7c9e8b7ea45058a57d2d95d667981d1",
+            "imported_by_editor": true,
+            "joints": 60,
+            "name": "Mei",
+            "triangles": 116840,
+            "vertex_flag_initial": true,
+            "vertices": 59784,
+            "wave": {
+              "0": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.510442197322845,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.493645370006561,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.482805907726288,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.291845381259918,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.19209289550781e-07,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "glb_sha256": "698a2d998944c829ce1529beb9ea4ace656278cb109280db24d7cd6c22b0c14d",
+            "imported_by_editor": true,
+            "joints": 136,
+            "name": "Yura",
+            "triangles": 193682,
+            "vertex_flag_initial": true,
+            "vertices": 98309,
+            "wave": {
+              "0": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.533190846443176,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.511259913444519,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.499575972557068,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.292277932167053,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "headless"
+      }
+    },
+    "swatches": {
+      "gl_compatibility": [
+        [
+          "5a7735",
+          "5a7635",
+          1
+        ],
+        [
+          "e9a066",
+          "e9a066",
+          0
+        ],
+        [
+          "567dce",
+          "567cce",
+          1
+        ],
+        [
+          "346325",
+          "356326",
+          1
+        ],
+        [
+          "3d1e70",
+          "3d206f",
+          2
+        ]
+      ],
+      "forward_plus": [
+        [
+          "5a7635",
+          "5a7635",
+          0
+        ],
+        [
+          "e9a066",
+          "e9a066",
+          0
+        ],
+        [
+          "567cce",
+          "567cce",
+          0
+        ],
+        [
+          "356326",
+          "356326",
+          0
+        ],
+        [
+          "3d206f",
+          "3d206f",
+          0
+        ]
+      ]
+    }
+  },
+  "reimport_error_m": {
+    "Nagi": {
+      "0": 1.3521572554964223e-06,
+      "105": 2.1872751858609263e-06,
+      "129": 2.1872751858609263e-06,
+      "246": 2.4868872969818767e-06
+    },
+    "Rei": {
+      "0": 7.181510227383114e-06,
+      "105": 7.666261808481067e-06,
+      "129": 7.666261808481067e-06,
+      "246": 7.638267561560497e-06
+    },
+    "Yura": {
+      "0": 1.6372473510273267e-06,
+      "105": 4.34025560025475e-06,
+      "129": 4.34025560025475e-06,
+      "246": 4.131600690016057e-06
+    },
+    "Sora": {
+      "0": 6.024659342074301e-06,
+      "105": 7.012271908024559e-06,
+      "129": 7.012271908024559e-06,
+      "246": 6.935818873898825e-06
+    },
+    "Mei": {
+      "0": 2.0306933947722428e-06,
+      "105": 5.863583282916807e-06,
+      "129": 5.863583282916807e-06,
+      "246": 5.748449893872021e-06
+    }
+  }
+}

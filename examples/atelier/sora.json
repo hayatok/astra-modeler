@@ -1,0 +1,154 @@
+{
+  "name": "Sora",
+  "format": "astra-atelier-1",
+  "body": {
+    "height": 1.63,
+    "head": 0.96,
+    "shoulders": 0.973,
+    "torso": 0.977,
+    "hips": 1.08,
+    "thighs": 1.05,
+    "calves": 1.035,
+    "legs": 0.943,
+    "bust": 0.56,
+    "arms": 1.05,
+    "spread": 1.21,
+    "elbow": 0.982,
+    "stance": 1.17,
+    "knees": 1.165,
+    "grip": 0.12,
+    "reach": 1.08,
+    "depth": 0.94
+  },
+  "face": {
+    "jaw": 1.09,
+    "nose": 0.9,
+    "eyes": 1.1,
+    "opening": 1.13,
+    "iris": 1.09,
+    "lash": 1.22,
+    "tilt": -0.68,
+    "blush": 1.2,
+    "mouth": 0,
+    "smile": 0.7,
+    "brow": -0.35,
+    "chin": 0.9,
+    "cheeks": 1.116,
+    "eye_level": 1.32,
+    "lid_curve": 0.91,
+    "pupil_size": 1.24,
+    "mouth_width": 0.88,
+    "mouth_level": -0.83
+  },
+  "hair": {
+    "style": "braids",
+    "fringe": "split",
+    "clips": "none",
+    "part": -0.32,
+    "whorl": 0.16,
+    "length": 1.48,
+    "swing": 0.08,
+    "lift": 0.7,
+    "plaits": 9,
+    "braid_width": 1.2,
+    "ombre": 0.67,
+    "rhythm": 0.84,
+    "volume": 1.13,
+    "feather": 0.83,
+    "shine": 1.16,
+    "bangs": 1.03
+  },
+  "outfit": {
+    "style": "pleated",
+    "sleeve": "puff",
+    "neck": "tie",
+    "shoes": "heel",
+    "sash": "none",
+    "folds": 16,
+    "flare": 1.12,
+    "length": 1.555,
+    "boot": 1.07,
+    "trim": "uniform"
+  },
+  "palette": {
+    "skin": "FFD4B7",
+    "hair": "36376B",
+    "shadow": "211733",
+    "sheen": "808FDC",
+    "iris": "A14D14",
+    "iris_light": "FFE594",
+    "iris_top": "673629",
+    "brow": "392640",
+    "shirt": "FFF6E5",
+    "jacket": "135B66",
+    "ribbon": "DE6E22",
+    "skirt": "235269",
+    "lining": "181832",
+    "tights": "1E223D",
+    "boot": "2A2B44",
+    "leather": "9D5036",
+    "gold": "FFBE56",
+    "gem": "E7782F",
+    "enamel": "CE631F"
+  },
+  "sculpt": [
+    {
+      "scope": "body",
+      "at": [
+        76,
+        -54,
+        964
+      ],
+      "mirror": true,
+      "radius": 65,
+      "delta": [
+        4,
+        6,
+        -1
+      ]
+    },
+    {
+      "scope": "body",
+      "at": [
+        92,
+        12,
+        740
+      ],
+      "mirror": true,
+      "radius": 97,
+      "delta": [
+        2.2,
+        -0.8,
+        0
+      ]
+    },
+    {
+      "scope": "head",
+      "at": [
+        1,
+        -29,
+        62
+      ],
+      "radius": 80,
+      "delta": [
+        0,
+        4.75,
+        3.5
+      ]
+    },
+    {
+      "scope": "body",
+      "at": [
+        0,
+        -47,
+        269
+      ],
+      "radius": 136,
+      "delta": [
+        0,
+        4.5,
+        -2.3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+# Astra アトリエで髪と全身を設計する
+
+Astra Modeler 0.10.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+
+## 1　Blender で最初の一体を作る
+
+「編集 → プリファレンス → エクステンションを入手」の右上のメニューから「ディスクからインストール」を選び、Blender 用 ZIP をそのまま指定します。3D ビューポートで N を押し、Astra → **Astra アトリエ** を開きます。オブジェクトモードで操作します。未保存のファイルで // から始まる相対パスを使うと出力が一時保存になるので、先に作業ファイルを別名保存するか、絶対パスを指定してください。読み込み・保存の **出力フォルダー** を確認します。
+
+1. **体型** で頭の大きさ、肩幅、胴・脚の比率と立ち方を決めます。**顔** で目尻、虹彩、頬、口などを調整します。**衣装** で形を選んでから配色を決めます。
+2. **髪** で長さとまとめ方を選びます。**毛束の設計図を出力** を押し、**最新の出力先を開く** から index.html を開きます。設計画面の詳しい使い方は次節です。Blender 内で編集するなら **別シーンで毛束を設計** を選びます。
+3. **別シーンに生成** を押します。ガイドを編集した場合はそのシーンから生成します。元のシーンは残ります。カメラと **確認ポーズ** を選び、**ポーズを適用** します。表情ではまばたきや笑顔を試せます。色はレンダー表示で確認します。
+4. **ポーズと接続を検査** を押し、出力先の検査記録を読みます。**画像で確認・局所修正** → **確認画像と編集画面を出力** で画像にピンを打てます。設定を再編集する場合は **現在の生成条件を読み込む** を使います。編集内容は次の生成に使う下書きです。
+5. **ゲーム用 GLB を出力** でモデルを書き出します。編集用の .blend は Blender の「名前を付けて保存」で残します。条件を保存する場合は **レシピを新規保存** を使います。レシピには生成後の手作業による頂点やマテリアルの編集は入りません。
+
+**画像で確認・局所修正** の二つの入力欄は空のまま使えます。三面図との輪郭比較には、直立姿勢で **設定画（任意）** と対応する **計測点 JSON** を指定します。案を比べたい場合は **前回の出力先（任意）** に前案の handoff.json があるフォルダーを指定します。撮影条件が一致した画像だけに比較用のつまみが付きます。モデルをポーズさせて確認するときは設定画の欄を空に戻します。確認画像は手動で加えた変更も反映しますが、レシピから再生成すると手修正が失われるので元の .blend も残してください。
+
+0.10 はアトリエ専用です。0.9 以前の生成条件やシーンの移行は扱いません。
+
+## 2　線を拾う前に髪型を決める
+
+正面で髪の外形と目を見せる範囲を決め、横で額から前髪までの距離と後頭部の量を確認します。頭頂でつむじと分け目、後ろで襟足から結び目への流れを追います。絵で隠れた側の設計は仮説として別角度から確認してください。
+
+| 段階 | 決めること | 確認の目安 |
+|---|---|---|
+| 主束 | 前髪の大きな面、後頭部、まとめた髪、左右の量 | 小さなシルエットでも髪型が分かる |
+| 補助束 | 大きな面の重なり、こめかみ、耳、頬、首に沿う束 | 根元の流れをたどれて、横から隙間や不自然な段差が見えない |
+| 毛先 | 束の分岐、細い跳ね、色の移り、空いた形 | 全ての束が同じ太さ・長さにならず、目と表情を読める |
+
+**長い髪の流れ**　flow の waves を上げると、主束が肩の上で広がり、長さと厚みの異なる束が手前と奥に分かれます。束ごとに外したい流れは SVG で指定できます。生成後に nape を撮影すると、設計図の最も長い毛束に合わせた背面が見えます。角度を変えるときは手前の束が奥の束を途中で断ち切っていないかを確認します。
+
+**目が隠れる量を先に確認する**　設計画面の輪郭・眉・まぶた・虹彩は顔の設定に連動します。正面と左右 35° から見た虹彩の隠れを予測し、大きく重なる束があれば、根元を残して毛先を持ち上げた別案を探します。**少し持ち上げた案を見る** が出たら、**元の流れに戻す** と切り替えて比べます。候補は fringe-option.json にも保存します。手を加えたら改めて設計図を出力します。予測には髪飾り・表情・視線の動きは含みません。
+
+**立体から設計へ戻る**　生成後の hair.html では、検出した箇所に「立体で確認した箇所」が付きます。項目を押すと、検査で見つかった束を直接選べます。途中で他の束とつながっていても、根元の断面が表に出ることがあります。元の根元の多角形を保つ束で中心と内周を12方向から調べ、手前に顔・髪・髪飾りがない点が同じ方向で2つ以上あれば報告します。根元を主束に埋め、次の制御点も整えてから再生成してください。髪による虹彩の隠れは正面と左右35°で調べます。意図した片目隠しを残すかは制作者が決めます。判定は撮影した現物に対するもので、図をドラッグしただけでは更新されません。
+
+**ブラウザで編集**　設計用の index.html または生成後の hair.html を開き、段階と領域を選んで束を選択します。制御点をドラッグし、別の投影から奥行きも直します。変更を戻すには「元に戻す」、結果を持ち出すには「生成条件を保存」を使います。保存された hair-recipe.json を **レシピを読み込む** で読みます。hair.svg は立体化前の投影で、最終表面の輪郭や前後の隠れ方には差が出ます。メッシュ生成後の画像でも確認してください。
+
+**毛束を追加する**　ブラウザの「毛束を作る・左右に写す」を開き、こめかみ・分け目・つむじ・襟足から生やす位置と左右を選びます。「1 束追加」で元の束を残したまま加えます。既存の束を起点にする場合は、細い束を分ける「束を複製」、または「反対側に写して追加」を使います。先端の向きや半幅を左右で少し変えてみてください。追加束には主束・補助束・毛先の役割、領域、ねじり、色、描き込み、可動の骨数を指定できます。ねじりや色はモデルを再生成して確認します。組み込み髪型の必須の束は削除できません。
+
+**Blender で編集**　ガイドシーンで主束だけを表示し、対象を選択して Tab で編集します。G で点を動かし、Alt + S で根元や途中の半径を変えます。太さも連動します。先端の半径は 0 を維持します。カーブの本数、制御点数、自動ハンドルを保ち、モディファイアは付けません。Tab で戻って別案を生成します。束の本数自体を変える場合はブラウザまたはレシピの locks を使います。
+
+### 毛束を SVG の曲線で指定する
+
+4 方向の確認には hair.svg を使います。編集用は正面と側面を並べた **strands.svg** です。両方を Codex と SVG & 3D Design に渡せます。例として「後ろ髪の大束を 2 本に分けて隙間を作り、横から見た奥行きを保って」と頼むと、どの投影を直すべきかが伝わります。
+
+1. 既存束を直す場合は strands.svg を複製し、data-plan、グループの位置と倍率、パスの ID を保って、節点を動かします。正面は左右と下方向、側面は奥行きと下方向です。正面だけ直せば、元の奥行きを引き継げます。
+2. 新しい束は front-Orbit と profile-Orbit のように、同じ名前の開いたパスを対にします。節と区間の数、対応する点の高さを揃えます。正面の data-sections に各節の半幅と厚みを空白区切りで並べます。例えば 3 節なら `data-sections="4,2 6,3 0,0"` です。曲線は data-samples で 1 区間あたりの分割数を 1〜16 に調整できます。
+3. 編み込みは独立した束の正面パスに `data-weave="6"` を付けます。1 本の軸の周囲に三つの束を通し、同じ骨で動かします。アトリエのガイド、ブラウザの追加束、レシピでも指定できます。
+4. Blender の **毛束パス SVG** に指定して **SVG の毛束を読み込む** を押すか、次の例を使います。新しい束の根元を既存の髪に埋め、上・斜め後ろ・反対側からも確認してください。
+
+~~~bash
+python agent.py atelier --recipe plan/recipe.json --hair-svg edited-strands.svg --plan-hair -o combed
+python agent.py atelier --recipe combed/recipe.json --views face quarter reverse profile opposite crown nape -o combed-check
+~~~
+
+### 衣装・髪・靴に同じ意匠を載せる
+
+装飾の原画は、正の大きさの viewBox に 1〜8 個の閉じた path を描いた SVG とします。塗りは各パスに `fill="#F0AC54"` のように指定します。穴がある複合パスや自己交差を避け、変換を座標に適用してから保存します。共通で使える命令は M L H V Q T C S とその小文字で、装飾は最後に Z で閉じます。外部参照、スタイルシート、スクリプトは使えません。
+
+Blender の **装飾のSVG** で配置先と倍率を選び、**装飾のSVGを設計に取り込む** で下書きに保存します。CLI は --emblem-svg と --mount に続けて胸 chest、髪 hair.L・hair.R、ブーツ boot.L・boot.R から選びます。L と R はキャラクター自身の左・右です。--emblem-size は 0.45〜1.24 倍。生成時に表面の向きと位置を調べ、厚みと面取りを付けて台座をピンで固定します。既存の飾りと置き換わる場合があります。
+
+リポジトリから実行する例です。ユラの 14 本の軸と三日月を使います。
+
+~~~bash
+python astra_modeler/agent.py atelier --recipe examples/atelier/yura.json --guide examples/atelier/yura-guide.json --fit --hair-svg examples/atelier/yura-locks.svg --emblem-svg examples/atelier/moon.svg --mount chest hair.L boot.L boot.R --plan-hair -o yura-plan
+python astra_modeler/agent.py atelier --recipe yura-plan/recipe.json --guide yura-plan/guide.json --drawing examples/atelier/Yura.png --fit-outline --glb --motion -o yura-model
+~~~
+
+前髪を上げた案を選ぶ場合は 2 行目の入力を yura-plan/fringe-option.json に置き換えます。形状はすでに JSON に含まれます。同じ SVG や --fit を繰り返し適用しません。形状の再編集には出力先の strands.svg と emblem.svg を使えます。
+
+### 毛束や衣服を SVG で塗る
+
+形が決まった段階で、髪の色筋、襟の切り替え、縫い目、手袋などを描きます。画像から色を投影する処理はありません。体型補正前の座標に色を置くため、身長や姿勢が変わっても同じ部位を追います。
+
+1. 最初の全身を生成し、確認フォルダーの `surfaces.json` と `paint-map.svg` を開きます。前者は部品名、範囲、塗れる領域の一覧、後者は立体の面から起こした下絵です。下絵の `data-guide` は読み込み時に無視します。描き込むパスからはこの属性を外してください。
+2. 原点は頭側の中央で、横が X、下が行番号です。左右の数値は正面から見た画面の向きです。用紙の `viewBox="-250 0 500 1000"` を保ち、直下に 1〜96 本の閉じた path を描きます。各パスの塗りは # と6桁の16進色で指定します。重ねる順はファイル順で、`fill-opacity` で濃度を変えられます。
+3. Blender の **配色 → 着色のSVG → 着色のSVGを設計に取り込む** を使うか、レシピと `--paint-svg` で新しい案を生成します。保存したレシピには着色の情報も入ります。再度指定すると着色の一式を置き換えます。手で加工した .blend に後から適用する操作はありません。
+4. `paint.json` で生成時に塗った頂点と、UV を割り当てた領域に重なる画素数を確認します。服の下に隠れた面も含むため、実際の色はレンダーとポーズで確かめます。ソリッド表示ではテクスチャの模様を省きます。書き出した GLB も開き直します。
+
+~~~svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 0 500 1000">
+  <path id="glove" data-chart="hand" fill="#314672" d="M114 416H174V471H114Z"/>
+  <path id="seam" data-chart="bodice" data-mirror="x" fill="#885D46" fill-opacity=".5" d="M18 223Q33 275 22 338L20 338Q31 275 18 223Z"/>
+  <path id="accent" data-pieces="Boot.?.Upper" fill="#175A60" d="M-150 640H150V999H-150Z"/>
+</svg>
+~~~
+
+上の例を colour.svg として保存し、リポジトリのルートから実行できます。
+
+~~~bash
+python astra_modeler/agent.py atelier --recipe examples/atelier/nagi.json --paint-svg colour.svg --views front back turn hand chest boot --glb --motion -o painted
+~~~
+
+- **広い色分け**　`data-pieces` に空白区切りの部品名を指定します。? は1文字に一致します。`data-side` は front、back、both のいずれかです。前後の境界は設計時の Y が 0 の位置です。既定の tint は明暗を残して頂点色を変えます。小さな模様は頂点の間でぼけます。
+- **細い線**　`data-chart` は bodice（前身頃）、back（後ろ身頃）、forehead（額）、arm（肩と腕）、hand（手）、leg（腿と膝）、shorts と seat（フィットしたパンツの前後）から選びます。各 window は左、上、右、下の順です。背面は正面と同じ座標系で、背面図で見ると左右が反転します。下絵は前面を示します。arm、hand、leg は左右と一部の裏表が同じ色になります。finish.accents を 0 より大きくしてください。
+- **対称と塗り方**　右半分を描いて `data-mirror="x"` を付けると対称になります。左右が共有の手足には不要です。`data-effect="multiply"` は乗算で、細い線の既定です。flat はその層の色を置き換えます。元の素材色と陰影も最終色に影響します。各パスは最大36区間です。複雑な線は分け、変換やスタイルは使わず座標と色を明記してください。
+
+## 3　Codex から作る
+
+Codex 用 ZIP は作業先の `.agents/skills/` などに展開し、`astra-modeler/SKILL.md` が見える状態にします。Blender 用の ZIP は展開せずに Blender にインストールします。CLI のみ使う場合はスキル内の scripts/astra_modeler があれば実行できます。Python 3 と Blender を用意し、必要なら環境変数 BLENDER に実行ファイルを指定します。以下は agent.py のあるフォルダーでの表記です。実作業のファイルは配布フォルダーの外に置き、絶対パスを使うと安全です。出力先は毎回未作成のフォルダーを指定します。
+
+例を design.json として保存します。省略した項目は既定値で補われます。
+
+~~~json
+{
+  "format": "astra-atelier-1",
+  "name": "Aoi",
+  "quality": "game",
+  "body": {"height": 1.68, "shoulders": 1.05, "legs": 1.03, "upper_offset": 2},
+  "face": {"eyes": 1.03, "smile": 0.7, "mouth": 0.34},
+  "hair": {"style": "braids", "fringe": "split", "part": 0.28, "whorl": -0.18, "plaits": 7},
+  "outfit": {"style": "pleated", "sleeve": "puff", "trim": "uniform", "sash": "none"},
+  "palette": {"hair": "242F53", "sheen": "88A9D2", "iris": "A86936"}
+}
+~~~
+
+~~~bash
+python agent.py atelier --recipe design.json --plan-hair -o plan
+python agent.py atelier --recipe plan/recipe.json --height 900 --samples 6 --views front turn side back portrait crown nape -o draft
+~~~
+
+一行目で plan/index.html、hair.svg、hair.json、hair.blend と recipe.json ができます。ここでは生成メッシュはありません。設計を確認してから二行目を実行します。ブラウザで変更した場合は plan/recipe.json を hair-recipe.json に置き換えます。hair.blend を編集し別名保存した場合は、以下で再度設計図を書き出してから生成できます。
+
+~~~bash
+python agent.py atelier edited-hair.blend --plan-hair -o adjusted
+python agent.py atelier --recipe adjusted/recipe.json --glb --motion --require-pass -o character
+~~~
+
+新規生成では出力先に model.blend、recipe.json、audit.json、handoff.json ができ、通常は画像と確認画面も付きます。既存の .blend を入力した場合は、アクティブシーンの実物を検査し、ファイルに上書きしません。出力したポーズや表情は確認用です。既存の .blend を使う場合は信頼できるファイルに限ってください。
+
+SVG & 3D Design を利用できる Codex には、例えば次のように依頼します。
+
+> Astra Modeler と SVG & 3D Design を使って、まず設定画から前髪の分け目と主束、横髪、後頭部の流れを設計し、hair.svg を確認して。全身の立ち姿と設定画を同じ縮尺で比べ、顔・肩・腰・膝・手の形を優先して直して。修正は別案にし、斜めと背面、曲げた姿勢でも確認して。最後に保存した .blend と GLB を開き直して。
+
+連携は Codex が画像、設計情報、検査結果とファイルを受け取って行います。Blender が他のスキルを直接起動する機能はありません。足りない視点があれば、どの部位の形を決めるために必要かを作業者と共有します。handoff.json の reference_requests には、足りない角度や衣装・装飾の接続を調べるための依頼文の候補があります。まず指定されたモデル画像と手元の資料を見ます。判断に必要な場合だけ追加の設定画を用意します。補った資料で元の設定画に対する精度を測らないでください。
+
+## 4　仕上がりを設定画に合わせる
+
+全身の正面と、できれば左を向いた横姿、背面がある絵を使います。平行投影に近く、単色または透明の背景が向いています。記号、影、別キャラクターが混ざると輪郭に誤差が出ます。大きな遠近差がある場合は数値に頼らず見た目を比較します。
+
+**設定画の計測画面を出力** を押すか、生成結果の guide-editor.html を開きます。画像を選び、正面を囲み、中央軸、頭頂、接地線を指定します。頭頂はアホ毛や結び目を除いた頭の上です。点は絵が示す身体の位置に置きます。隠れた関節の位置は推定値です。計測点は必要なものだけ選び、横向きも同様に指定して保存します。背面は比較専用です。Blender では **計測点 JSON** を指定し **計測点に体型を合わせる** を押してから生成します。
+
+以下は手作業で書く場合の形式例です。crop は元絵の左上を原点にした x、y、幅、高さです。origin は切り抜き内の中心 x、頭頂 y、接地 y です。marks の座標も切り抜き内です。縦横の単位はピクセルです。
+
+~~~json
+{
+  "format": "astra-measure-1",
+  "views": {
+    "front": {"crop": [0, 0, 440, 1040], "origin": [220, 42, 988],
+              "marks": {"eye": [240, 118], "shoulder": [287, 211], "knee": [262, 631]}},
+    "side": {"crop": [440, 0, 440, 1040], "origin": [218, 42, 988],
+             "marks": {"nape": [239, 172], "waist": [213, 325], "knee": [211, 636]}},
+    "back": {"crop": [880, 0, 440, 1040], "origin": [220, 42, 988]}
+  },
+  "adjust": ["head", "shoulders", "legs", "knees", "knee_offset"],
+  "threshold": 28
+}
+~~~
+
+~~~bash
+python agent.py atelier --plan-hair --recipe design.json --guide marks.json --fit -o fitted
+python agent.py atelier --recipe fitted/recipe.json --guide fitted/guide.json --drawing sheet.png --height 900 --samples 6 --views front side back portrait -o first
+~~~
+
+--guide だけなら提案まで、--fit を付けると新規生成に反映します。既に反映済みのレシピを再度合わせる必要はありません。fit.json の誤差は指定した身体の目印と設計上の位置の差を、身長 1,000 として表した値です。実際の輪郭は --drawing を付けて別に測ります。index.html で実際の画像と差分を見て、comparison.json では重なり率（IoU、共通部分の面積を和集合の面積で割った値）と高さ別の差を確認します。髪や装飾も輪郭に含まれます。顔の魅力、衣装の仕立て、質感はこの数値では判断できません。
+
+### 表情と顔のカメラを分ける
+
+設定画に大きな顔のカットがあれば、guide-editor.html で顔のアップの範囲を囲み、あご、鼻、左右の目を含む 6 点以上を記録します。座標は切り抜きの左上が原点です。顔のカットだけでも使えます。手前の目と奥の目の幅が大きく違う透視図では、正投影による照合に誤差が出ます。
+
+- **瞳の中心は検証に残す** を選んだ場合、瞳の中心を調整には使いません。目・眉・口角などがどれだけ動いたか、検証用の点まで近づいたかは fit.json の portrait で確認します。
+- **このカットだけ左右の視線を合わせる** を使う場合は虹彩の外縁も指定します。顔を向けた角度、画面上の傾き、位置、倍率を先に合わせ、目元や口元がどれだけ違うかを調べます。視線は照合用の画像でだけ動きます。
+- 初回の --fit で保存される guide.json はカメラと視線を固定します。同じ条件で比較するにはそのファイルを次回も指定します。角度の違う顔をそのまま重ねると、形を直してもずれて見えます。
+- 近い表情のカットを使い、目尻、眉、あごの位置を closeup-aligned.png で見ます。横顔とまばたきも確認します。画像から横顔の奥行きを一意には決められません。
+
+リポジトリには各人の全身用 -guide.json と顔用 -portrait.json があります。両方を計測画面で記録すると、ひとつのファイルに views と portrait が入ります。顔だけの場合、--fit-outline は使いません。
+
+~~~bash
+python astra_modeler/agent.py atelier --recipe examples/atelier/rei.json --guide examples/atelier/rei-portrait.json --fit --plan-hair -o rei-face
+python astra_modeler/agent.py atelier --recipe rei-face/recipe.json --guide rei-face/guide.json --drawing examples/atelier/Rei.png --views face quarter profile -o rei-check
+~~~
+
+### 正面・横の輪郭で体型を微調整する
+
+設定画から輪郭を切り出した後、縮尺を変えず周囲に余白を加えます。隣の人物は取り込まず、元の範囲からはみ出したモデルも面積に含めます。comparison.json の origin は切り出し枠内、canvas_origin は余白を含む座標です。model_outside_crop_px は余白側に出た面積です。reference_at_edge が true の画像は元の絵が見切れていないか、cropped が true の画像はモデルが外枠に接していないかを確認してから比較します。
+
+直立した三面図で、計測点を合わせた後にさらに整える場合は、上の2行目の新規生成時に `--fit-outline` を指定します。Blender では設定画と計測点を開いて **正面・横の輪郭で微調整** を押します。正面だけでも使えますが、奥行きの調整は側面があるときに限ります。頭部、顔、毛束の設計は固定し、計測点から大きく離れない範囲で首から下の投影を近づけます。背面は調整に使いません。結果は outline.json に記録されます。最終的な一致度はレンダーから作る comparison.json の各方向で確認します。
+
+姿勢違い、腕の重なり、大きな衣装、背景色に近い部分は誤差を生じます。自動調整は選択式です。数値が改善しても表情や自然さが改善したとは限りません。
+
+## 5　画像上のピンで局所修正する
+
+1. first/index.html で画像を選びます。クリックは部位の照会、短いドラッグは移動案です。半径はその画像で指定します。左右対称を有効にすると中心軸の反対側にも反映します。視線に沿う奥行きの修正は別角度から行います。髪内部の構成を変えるときは毛束の設計に戻ります。
+2. pins.json を保存します。Blender では同じモデルと撮影時の姿勢に戻して **修正ピン** に指定し、**ピンを生成条件に反映** を使います。CLI では一行目で selection.json を確認します。移動案がある場合にだけ proposal.json ができます。
+3. 二行目のように別案を生成します。--against で比較元のフォルダーを指定します。revision.json と画面のつまみで、脚と顔など変更したい場所と保持したい場所の両方を確認します。撮影範囲・解像度の一致、または同一画像・同一計測枠が必要です。照明、姿勢、サンプル数もそろえてください。
+
+~~~bash
+python agent.py atelier first/model.blend --pins pins.json --no-render -o edit
+python agent.py atelier --recipe edit/proposal.json --guide first/guide.json --drawing sheet.png --height 900 --samples 6 --views front side back portrait --against first --glb --motion --require-pass -o second
+python agent.py atelier second/model.blend --pose wave --expression Joy=0.85 --views turn hand portrait -o wave
+python agent.py atelier second/model.blend --pose bend --expression Blink=1 --views other side knees quarter low -o bend
+~~~
+
+修正は立ち姿で行います。撮影後に形やカメラを変えたときは再撮影します。sculpt は最大 32 層で、1 回の移動は半径の 27.5% までです。影響範囲の身体、服、表情形状、骨を生成時に一緒に移動します。既存ファイルを直接修正する機能ではありません。過去の手作業を残すには、元ファイルのコピーを編集対象としてください。
+
+## 6　よく使う生成条件
+
+| 項目 | 値と用途 |
+|---|---|
+| quality | game または studio。studio は細分割などで重くなります。 |
+| body | height は m。head、torso、legs、shoulders、hips、arms、calves は相対量です。knees は左右の膝の位置、stance は足幅、spread は腕の開きです。slope_offset は首から肩先にかけての傾きで、正の値は肩先を下げます。upper_offset、hip_offset、knee_offset は横から見た前後位置で、正の値は後ろです。 |
+| face | 幅と輪郭は width、jaw、cheeks、chin、nose。目元は eyes、spacing、opening、tilt、eye_level、lid_curve、iris、pupil_size、brow、brow_level、brow_arch、lash。頬の色は blush。口元は smile、mouth、mouth_width、mouth_level。上下位置は正で下がります。 |
+| hair.style | tail、bob、crop、flow、braids または free。前髪は fringe を sweep、straight、split から選びます。flow では waves が後ろ髪のうねりの強さです。 |
+| hair | part は分け目、whorl はつむじの左右位置（各 −1〜1）。lift、rhythm、feather、clearance はそれぞれ根元の立ち上がり、束の強弱、枝分かれ、目の周辺の空き（各 0〜1）。tuck は耳にかける側を none、left、right、both で指定します。左右は本人基準です。手動指定の束はその設計を優先します。 |
+| outfit | style は pleated、shorts、tailored、training、sport。sleeve は bare、glove、puff、bolero。tailored はポケット付きのショートパンツで、hem で丈を調整します。bolero の襟は lapel、ブーツの長さは boot で調整します。pleated は trim を piping、uniform、minimal から選べます。wrinkles は胴の布のしわの強さです。training は袖や襟を簡略化します。 |
+| finish | stroke は輪郭、occlusion は接触の陰影、shadow は影の濃さ。accents は筆で入れる細部の強さ、fringe_shadow はそのうち前髪の影の強さです。 |
+| palette | skin、nail、iris、hair など色ごとの RGB 6 桁。未指定は補完されます。 |
+| --views | 全身 front、turn、other、side、back。顔 face、portrait、quarter、reverse、profile、opposite、high、low。髪 crown、nape。部分 chest、knees、boot、hand。 |
+| --expression | Rest、Joy、Resolve、Concern は合計 1 以下。Look.L と Look.R も合計 1 以下。Blink は独立して 0〜1。 |
+
+正確な範囲は atelier/settings.py の LIMITS（既定値、最小、最大）と CHOICES で確認できます。設定は JSON のみです。
+
+### 追加の束を設計する
+
+既定髪型に名前の付いた束を追加できます。既存名を使うとその束の制御点を置き換えます。free を使う場合は全体の束を自分で組みます。自動の前髪や後ろ髪は追加されません。頭に沿うベースの面は残ります。以下はボブに 1 束を足す例です。
+
+~~~json
+{
+  "name": "Aoi",
+  "hair": {"style": "bob"},
+  "locks": {
+    "SideCurl": [[29, -25, 50, 3, 2], [43, -30, 84, 6, 3], [46, -29, 122, 4, 2], [41, -33, 153, 2, 1], [49, -37, 163, 0, 0]]
+  },
+  "lock_style": {
+    "SideCurl": {"rank": "secondary", "zone": "temple", "facing": [0.5, -1, 0], "turn": 12, "tone": 1.04, "detail": 2, "segments": 2}
+  }
+}
+~~~
+
+各点は [左右、奥行き、下方向、半幅、厚み]。正面から見て右が正、奥へ正、頭頂の基準が 42、床が 988 の設計座標です。1 束に 3〜36 点、先端だけ幅と厚みをゼロにします。束名は半角英数字 1〜16 文字、locks は最大 96 束です。rank は primary、secondary、accent。zone は fringe、temple、crown、back、tail、custom。facing は束の表を向ける方向、turn は回転角、tone は明るさ、detail は線や反射の細かさです。独立した束には segments を 0〜4 で指定して変形用の骨を追加できます。weave は 0 で編み込みなし、1〜16 で編み目の数を指定します。既定の結び髪、共有の編み込みや親に従う枝には専用の規則があります。
+
+## 7　書き出した後の確認
+
+audit.json の errors は構造上の問題、review は再確認の候補です。--require-pass は構造上の問題で処理を止めます。検査した姿勢と部品の組み合わせに限るため、すべての動きや布の接触を保証しません。瞳が髪に隠れる割合は視点別に見ます。隠すことが意図されたデザインはそのまま残せます。
+
+GLB にはスキニング、7 つの表情、頂点色が入り、--motion または **手振りの動作を含める** で短い Wave が付きます。--shading cel は陰影を含む固定色、pigment は地色です。Blender の視点依存の縁取りやシェーダーは同じ見た目になりません。対象エンジンで頂点色と KHR_materials_unlit が使えることを確認します。ゲームへの採用前に実際の三角形数、ボーン数、画面上の大きさを確認し、必要ならメッシュ削減、UV 展開、物理設定を別途行います。任意の後付けオブジェクトを出力する汎用エクスポーターではありません。
+
+### 身体と衣装を動かして見る
+
+立ち姿 stand の骨を基準に、present は骨盤の傾きに合わせて両脚を解き、両足の高さを保って手を差し出します。wave は片手を上げ、bend は肘と膝を深く曲げる確認用です。--pose-amount は 0〜1 で、指定した姿勢の強さを変えられます。
+
+~~~bash
+python agent.py atelier second/model.blend --pose present --pose-amount 0.85 --expression Joy=0.48 --views front turn side back knees -o offer
+~~~
+
+- 腰の付け根、足の接地、袖から手首へのつながりを見ます。左右の肘と膝は断面の面積を直立時と比べ、80% 未満、125% 超のときに確認を促します。体積や自然さを保証する値ではありません。
+- 各パーツ内の自己交差と、主な衣服・毛先の接触は別の検査です。重ね着、袖口、靴、独自形状を含めて、違うパーツ同士の全組み合わせは調べません。装飾はピンが台座と支持面の両方に触れているかを調べます。
+- 関節を支える ElbowArc と KneeArc は左右各 1 本です。Blender の回転コピー制約で肘・膝の曲げを半分ずつ受け持ちます。GLB の Wave には補助骨の回転も記録します。ゲーム側で別の動きを付ける場合は、補助骨の動きもベイクするか、対応する骨のローカル回転を単位回転から半分まで球面補間します。対応表はスキンの extras.astraHalfRotation にあります。
+- **Astra • Brush** は 1024 × 1024 の編集用テクスチャです。額、左右の虹彩、主な毛束、肩や膝、布の張りを部分的に描き込んでいます。毛束の筋と反射は断面に沿い、複数の束が同じ模様を共有します。瞳の色はパレットの iris・iris_top・iris_light で調整できます。片方だけ塗り直す場合は、マテリアルプレビューで片目の Face.L.Eye.Iris または Face.R.Eye.Iris を選び、共通の画像をテクスチャペイントします。ソリッド表示の目は軽い確認用の頂点色で、画像の変更はレンダーで確認します。前髪の影は生成時の位置で固定されるため、揺れ幅の大きな前髪では fringe_shadow を下げます。共有領域があり、全身を個別に塗り分ける UV は別途必要です。GLB は埋め込みテクスチャと頂点色の両方を使います。
+
+### 立体プレビュー
+
+同じフォルダーの model.html は、GLB と毛束の編集画面を含む単独のファイルです。ローカルに保存し、WebGL 2 対応のブラウザで開きます。ドラッグで回転、ホイールで拡大縮小、Shift を押しながらドラッグで平行移動できます。視線とまばたきを同時に試せます。髪をクリックしたら、選択した束の編集リンクから設計画面へ移れます。開いた設計を変更して保存し、そのレシピで再度生成してください。GLB 内の形状は自動更新されません。
+
+## 画面上の名称
+
+| 日本語表示 | 英語表示 |
+|---|---|
+| Astra アトリエ | Astra Atelier |
+| 毛束の設計図を出力 | Write hair plan |
+| 別シーンで毛束を設計 | Edit hair in new scene |
+| 別シーンに生成 | Build in new scene |
+| 設定画の計測画面を出力 | Write guide editor |
+| 計測点に体型を合わせる | Fit draft to marks |
+| ポーズと接続を検査 | Inspect deformations |
+| 設定画（任意） | Reference sheet |
+| 前回の出力先（任意） | Compare with folder |
+| 確認画像と編集画面を出力 | Render review board |
+| ピンを生成条件に反映 | Read pins into draft |
+| ゲーム用 GLB を出力 | Export game GLB |
+| 正面・横の輪郭で微調整 | Fit body to outlines |
+| SVG の毛束を読み込む | Read SVG curves into draft |
+| 装飾のSVGを設計に取り込む | Embed SVG in draft |
+| 手を差し出す | Present |

@@ -1,0 +1,48 @@
+{
+  "format": "astra-atelier-1",
+  "name": "Nagi",
+  "quality": "game",
+  "body": {
+    "height": 1.68
+  },
+  "face": {
+    "smile": 0.85,
+    "mouth": 0.94,
+    "cheeks": 1.04,
+    "eye_level": -0.36,
+    "lid_curve": 0.965,
+    "pupil_size": 1.12,
+    "mouth_width": 1.045,
+    "mouth_level": -0.86
+  },
+  "hair": {
+    "style": "tail",
+    "swing": 0.94
+  },
+  "outfit": {
+    "style": "pleated",
+    "sash": "left",
+    "neck": "sun"
+  },
+  "palette": {
+    "hair": "F47865",
+    "sheen": "FFD0AB",
+    "shadow": "9D3D49",
+    "brow": "813C3A",
+    "skin": "FFD3B7",
+    "iris": "198D92",
+    "iris_light": "F8E083",
+    "iris_top": "12334B",
+    "shirt": "FFF2DE",
+    "jacket": "30304E",
+    "skirt": "33334F",
+    "ribbon": "1F9B9D",
+    "lining": "221D38",
+    "boot": "313151",
+    "leather": "FFEFD9",
+    "dark": "342339",
+    "gold": "FFBC4F",
+    "lip": "EF7165",
+    "enamel": "CD454A"
+  }
+}

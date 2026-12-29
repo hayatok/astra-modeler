@@ -1,0 +1,166 @@
+{
+  "addon": "6fc3409d02d570f9bc26f241be4b1f416566f4f9799d262db75d6dc565375351",
+  "archive": "a084bd7a3d6b257d628cb850c2935ac4227c93c85c3e68ed3253fdaa9964bc55",
+  "examples": {
+    "Kohaku-Colour.json": {
+      "recipe": "5b6c1fe6ea4da75002c9639f660f65e9e6f538882239e9f9ca48b45de1d2aea3",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        13,
+        44,
+        73
+      ],
+      "plan": "e16f2f4917ea1c9ccec4b84fbb35a20925c7e725c87c85573af20f00ee82681d",
+      "triangles": 144000,
+      "joints": 126,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 23
+    },
+    "Kohaku.json": {
+      "recipe": "78eb91b12166f966d41d256c1bc029d15a16949c29e33768bc8a55a0ae484f2f",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        13,
+        44,
+        73
+      ],
+      "plan": "e16f2f4917ea1c9ccec4b84fbb35a20925c7e725c87c85573af20f00ee82681d",
+      "triangles": 144000,
+      "joints": 126,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Mei.json": {
+      "recipe": "da3f7a32c05d4fc577053139ffe5640efd3264c9e984a73b57441a5dc4c53055",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        15,
+        36,
+        43
+      ],
+      "plan": "1e82dd3f1ec16cd5faba790a7805c93a8017c5c125cd343d9901e14480094333",
+      "triangles": 116840,
+      "joints": 60,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Nagi.json": {
+      "recipe": "b6586432fd12fcd003168e579fa757a5c20c43cee6a6c51ec3ad0d307a765c41",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        10,
+        51,
+        68
+      ],
+      "plan": "14602b98decd603321bd500dffaa6f000e462b68db88df24c3b0f2bc89541254",
+      "triangles": 142644,
+      "joints": 73,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Rei.json": {
+      "recipe": "d9617e6ba0ea546f8464ea1597e2ce532029eedc95a1153cb43ab30e7a8ac6e0",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        16,
+        33,
+        45
+      ],
+      "plan": "19bef98e85850fce1e07f56db81c61638610edafd1e068726b76ad8cf458adc2",
+      "triangles": 128780,
+      "joints": 103,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Sora-Finish.json": {
+      "recipe": "d3a83bdb8ab8b4f049431ba140491e44c50c792341bd104ccfca711182773fe7",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        16,
+        42,
+        58
+      ],
+      "plan": "c4c61e7d1d9d196a4bddf9bfabaf69091ccbb3160b3c28b6a5c325aa9aec438b",
+      "triangles": 156734,
+      "joints": 78,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Sora.json": {
+      "recipe": "6a2ae2968b5e7fb86931e7940fffbb3aa4226359a470b26835319f9f6855e111",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        16,
+        40,
+        46
+      ],
+      "plan": "7a17b625b72225868ee82f08e3e922e9be32454b6c9d4dfe6964e9d02232d4b1",
+      "triangles": 149446,
+      "joints": 78,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Yura.json": {
+      "recipe": "3c7efc1f7a76f695c768d0c68a325afd6e73745a432e33085100e27c587d87a1",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        25,
+        50,
+        68
+      ],
+      "plan": "c049e4b1ce4f8569dc6507575326e5bc733243ca2ed05afd22947133deee8d86",
+      "triangles": 193682,
+      "joints": 136,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    }
+  }
+}

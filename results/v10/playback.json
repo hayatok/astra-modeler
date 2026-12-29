@@ -1,0 +1,3723 @@
+{
+  "model_sha256": "c3dd02707aff26eb4fe0718dd94cd938b265f22ecc782fede7389ab02951b2bc",
+  "validator": {
+    "plain": {
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-12-29T14:30:37.232Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Astra Modeler / Atelier",
+        "extensionsUsed": [
+          "KHR_materials_unlit"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 6879612
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1024,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 1,
+        "materialCount": 1,
+        "hasMorphTargets": true,
+        "hasSkins": true,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 73410,
+        "totalTriangleCount": 144000,
+        "maxUVs": 1,
+        "maxInfluences": 4,
+        "maxAttributes": 6
+      },
+      "sha256": "835f4580e7d168aa82ba3a9863afd1df63dd2c8a750b4741ea1fc36b88582094"
+    },
+    "model": {
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-12-29T14:30:38.842Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Astra Modeler / Atelier",
+        "extensionsUsed": [
+          "KHR_materials_unlit"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 6909832
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1024,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 1,
+        "materialCount": 1,
+        "hasMorphTargets": true,
+        "hasSkins": true,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 73666,
+        "totalTriangleCount": 144000,
+        "maxUVs": 1,
+        "maxInfluences": 4,
+        "maxAttributes": 6
+      },
+      "sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb"
+    },
+    "reopen": {
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-12-29T14:30:41.619Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Astra Modeler / Atelier",
+        "extensionsUsed": [
+          "KHR_materials_unlit"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 6909832
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1024,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 1,
+        "materialCount": 1,
+        "hasMorphTargets": true,
+        "hasSkins": true,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 73666,
+        "totalTriangleCount": 144000,
+        "maxUVs": 1,
+        "maxInfluences": 4,
+        "maxAttributes": 6
+      },
+      "sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb"
+    }
+  },
+  "trials": {
+    "eyes": {
+      "blender": "4.5.10 LTS",
+      "test": "Rays from ocular vertices towards yaw 0 and ±37° with 0.01 mm tolerance. Test occlusion by head and two lids per eye. Check iris, glints, sclera and lids for self intersections.",
+      "results": [
+        {
+          "source": "model.blend",
+          "model": "Kohaku",
+          "measurements": [
+            {
+              "gaze": "Center",
+              "mood": "Rest",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 659,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 652,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1684,
+                "37": 1685
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Rest",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 3,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 8,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 5,
+                "Face.R.Eye.Light1": 17,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 546,
+                "37": 542
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Rest",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 83,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 18,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 83,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 6,
+                "Face.R.Eye.Light3": 4
+              },
+              "sides": {
+                "-37": 184,
+                "37": 175
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Rest",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Joy",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 659,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 652,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1684,
+                "37": 1685
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Joy",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 3,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 8,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 5,
+                "Face.R.Eye.Light1": 17,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 546,
+                "37": 542
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Joy",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 83,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 18,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 83,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 6,
+                "Face.R.Eye.Light3": 4
+              },
+              "sides": {
+                "-37": 184,
+                "37": 175
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Joy",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Concern",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 659,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 652,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1684,
+                "37": 1685
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Concern",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 3,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 8,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 5,
+                "Face.R.Eye.Light1": 17,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 546,
+                "37": 542
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Concern",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 83,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 18,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 83,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 6,
+                "Face.R.Eye.Light3": 4
+              },
+              "sides": {
+                "-37": 184,
+                "37": 175
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Concern",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Resolve",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 659,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 652,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1684,
+                "37": 1685
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Resolve",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 3,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 8,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 5,
+                "Face.R.Eye.Light1": 17,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 546,
+                "37": 542
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Resolve",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 83,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 18,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 83,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 6,
+                "Face.R.Eye.Light3": 4
+              },
+              "sides": {
+                "-37": 184,
+                "37": 175
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Center",
+              "mood": "Resolve",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Rest",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 635,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 575,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1583,
+                "37": 1580
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Rest",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 212,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 4,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 18,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 529,
+                "37": 499
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Rest",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 67,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 58,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 8
+              },
+              "sides": {
+                "-37": 133,
+                "37": 133
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Rest",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Joy",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 635,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 575,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1583,
+                "37": 1580
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Joy",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 212,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 4,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 18,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 529,
+                "37": 499
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Joy",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 67,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 58,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 8
+              },
+              "sides": {
+                "-37": 133,
+                "37": 133
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Joy",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Concern",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 635,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 575,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1583,
+                "37": 1580
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Concern",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 212,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 4,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 18,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 529,
+                "37": 499
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Concern",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 67,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 58,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 8
+              },
+              "sides": {
+                "-37": 133,
+                "37": 133
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Concern",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Resolve",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 635,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 575,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1583,
+                "37": 1580
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Resolve",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 212,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 4,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 195,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 18,
+                "Face.R.Eye.Light3": 14
+              },
+              "sides": {
+                "-37": 529,
+                "37": 499
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Resolve",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 67,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 58,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 8
+              },
+              "sides": {
+                "-37": 133,
+                "37": 133
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.L",
+              "mood": "Resolve",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Rest",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 581,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 631,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1581,
+                "37": 1587
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Rest",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 4,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 14,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 212,
+                "Face.R.Eye.Light0": 8,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 6
+              },
+              "sides": {
+                "-37": 547,
+                "37": 572
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Rest",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 58,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 5,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 67,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 173,
+                "37": 168
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Rest",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Joy",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 581,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 631,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1581,
+                "37": 1587
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Joy",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 4,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 14,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 212,
+                "Face.R.Eye.Light0": 8,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 6
+              },
+              "sides": {
+                "-37": 547,
+                "37": 572
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Joy",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 58,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 5,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 67,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 173,
+                "37": 168
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Joy",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Concern",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 581,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 631,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1581,
+                "37": 1587
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Concern",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 4,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 14,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 212,
+                "Face.R.Eye.Light0": 8,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 6
+              },
+              "sides": {
+                "-37": 547,
+                "37": 572
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Concern",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 58,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 5,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 67,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 173,
+                "37": 168
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Concern",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Resolve",
+              "blink": 0.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 103,
+                "Face.L.Eye.Iris": 581,
+                "Face.L.Eye.Light0": 22,
+                "Face.L.Eye.Light1": 22,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 22,
+                "Face.R.Eye.Sclera": 103,
+                "Face.R.Eye.Iris": 631,
+                "Face.R.Eye.Light0": 22,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 22
+              },
+              "sides": {
+                "-37": 1581,
+                "37": 1587
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Resolve",
+              "blink": 0.5,
+              "visible": {
+                "Face.L.Eye.Sclera": 42,
+                "Face.L.Eye.Iris": 195,
+                "Face.L.Eye.Light0": 4,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 14,
+                "Face.R.Eye.Sclera": 42,
+                "Face.R.Eye.Iris": 212,
+                "Face.R.Eye.Light0": 8,
+                "Face.R.Eye.Light1": 22,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 6
+              },
+              "sides": {
+                "-37": 547,
+                "37": 572
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Resolve",
+              "blink": 0.8,
+              "visible": {
+                "Face.L.Eye.Sclera": 10,
+                "Face.L.Eye.Iris": 58,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 22,
+                "Face.L.Eye.Light3": 5,
+                "Face.R.Eye.Sclera": 10,
+                "Face.R.Eye.Iris": 67,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 22,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 173,
+                "37": 168
+              },
+              "self_hits": [],
+              "passed": true
+            },
+            {
+              "gaze": "Look.R",
+              "mood": "Resolve",
+              "blink": 1.0,
+              "visible": {
+                "Face.L.Eye.Sclera": 0,
+                "Face.L.Eye.Iris": 0,
+                "Face.L.Eye.Light0": 0,
+                "Face.L.Eye.Light1": 0,
+                "Face.L.Eye.Light2": 0,
+                "Face.L.Eye.Light3": 0,
+                "Face.R.Eye.Sclera": 0,
+                "Face.R.Eye.Iris": 0,
+                "Face.R.Eye.Light0": 0,
+                "Face.R.Eye.Light1": 0,
+                "Face.R.Eye.Light2": 0,
+                "Face.R.Eye.Light3": 0
+              },
+              "sides": {
+                "-37": 0,
+                "37": 0
+              },
+              "self_hits": [],
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    "feet": {
+      "blender": "4.5.10 LTS",
+      "studies": [
+        {
+          "name": "Kohaku",
+          "before_m": {
+            "Boot.L.Sole": -2.6358176086205276e-08,
+            "Boot.R.Sole": -2.6358176086205276e-08
+          },
+          "results": [
+            {
+              "amount": 0.0,
+              "drift_mm": 1.3e-05,
+              "level_error": 1.3e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 1.0,
+                "Elbow.R": 1.0,
+                "Knee.L": 1.0,
+                "Knee.R": 1.0
+              }
+            },
+            {
+              "amount": 0.2,
+              "drift_mm": 8.8e-05,
+              "level_error": 2.6e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 1.000246,
+                "Elbow.R": 0.999524,
+                "Knee.L": 0.999951,
+                "Knee.R": 0.999954
+              }
+            },
+            {
+              "amount": 0.4,
+              "drift_mm": 0.000151,
+              "level_error": 4.1e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 1.000284,
+                "Elbow.R": 0.996043,
+                "Knee.L": 0.999886,
+                "Knee.R": 0.999684
+              }
+            },
+            {
+              "amount": 0.6,
+              "drift_mm": 0.000131,
+              "level_error": 5.8e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 1.000116,
+                "Elbow.R": 0.989621,
+                "Knee.L": 0.999761,
+                "Knee.R": 0.999756
+              }
+            },
+            {
+              "amount": 0.8,
+              "drift_mm": 0.000176,
+              "level_error": 6.9e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 0.99974,
+                "Elbow.R": 0.980383,
+                "Knee.L": 0.999682,
+                "Knee.R": 0.999786
+              }
+            },
+            {
+              "amount": 1.0,
+              "drift_mm": 0.000156,
+              "level_error": 8.5e-07,
+              "self": {},
+              "zero": {},
+              "edges": [],
+              "pins": [],
+              "joints": {
+                "Elbow.L": 0.999157,
+                "Elbow.R": 0.968519,
+                "Knee.L": 0.999668,
+                "Knee.R": 0.999775
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "framing": {
+      "blender": "4.5.10 LTS",
+      "subjects": {
+        "Kohaku": {
+          "stand": {
+            "front": 0.039108,
+            "turn": 0.039109,
+            "other": 0.039109,
+            "side": 0.039109,
+            "back": 0.039109,
+            "nape": 0.065553
+          },
+          "present": {
+            "front": 0.039108,
+            "turn": 0.039109,
+            "other": 0.039109,
+            "side": 0.039109,
+            "back": 0.039109,
+            "nape": 0.049392
+          },
+          "wave": {
+            "front": 0.037889,
+            "turn": 0.037889,
+            "other": 0.037889,
+            "side": 0.037889,
+            "back": 0.037889,
+            "nape": 0.027879
+          },
+          "bend": {
+            "front": 0.037889,
+            "turn": 0.037889,
+            "other": 0.037889,
+            "side": 0.037889,
+            "back": 0.037889,
+            "nape": 0.032641
+          }
+        }
+      }
+    },
+    "sweep": {
+      "blender": "4.5.10 LTS",
+      "fps": 100,
+      "characters": {
+        "Kohaku": {
+          "sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+          "vertices": 7779,
+          "triangles": 15554,
+          "extra_uv_vertices": 443,
+          "largest_seam_gap_m": 0.0,
+          "sections": {
+            "0": {
+              "Elbow.L": 1.0,
+              "Elbow.R": 1.000001,
+              "Knee.L": 0.999986,
+              "Knee.R": 0.999986
+            },
+            "1": {
+              "Elbow.L": 0.999997,
+              "Elbow.R": 0.999938,
+              "Knee.L": 0.999986,
+              "Knee.R": 0.999986
+            },
+            "2": {
+              "Elbow.L": 0.999995,
+              "Elbow.R": 0.999875,
+              "Knee.L": 0.999986,
+              "Knee.R": 0.999986
+            },
+            "3": {
+              "Elbow.L": 0.999991,
+              "Elbow.R": 0.999811,
+              "Knee.L": 0.999985,
+              "Knee.R": 0.999986
+            },
+            "4": {
+              "Elbow.L": 0.999989,
+              "Elbow.R": 0.999747,
+              "Knee.L": 0.999984,
+              "Knee.R": 0.999986
+            },
+            "5": {
+              "Elbow.L": 0.999985,
+              "Elbow.R": 0.999682,
+              "Knee.L": 0.999984,
+              "Knee.R": 0.999986
+            },
+            "6": {
+              "Elbow.L": 0.999981,
+              "Elbow.R": 0.999616,
+              "Knee.L": 0.999982,
+              "Knee.R": 0.999986
+            },
+            "7": {
+              "Elbow.L": 0.999979,
+              "Elbow.R": 0.999549,
+              "Knee.L": 0.999981,
+              "Knee.R": 0.999986
+            },
+            "8": {
+              "Elbow.L": 0.999976,
+              "Elbow.R": 0.999483,
+              "Knee.L": 0.99998,
+              "Knee.R": 0.999986
+            },
+            "9": {
+              "Elbow.L": 0.999972,
+              "Elbow.R": 0.999414,
+              "Knee.L": 0.999978,
+              "Knee.R": 0.999986
+            },
+            "10": {
+              "Elbow.L": 0.99997,
+              "Elbow.R": 0.999346,
+              "Knee.L": 0.999976,
+              "Knee.R": 0.999986
+            },
+            "11": {
+              "Elbow.L": 0.999966,
+              "Elbow.R": 0.999276,
+              "Knee.L": 0.999974,
+              "Knee.R": 0.999986
+            },
+            "12": {
+              "Elbow.L": 0.999963,
+              "Elbow.R": 0.999207,
+              "Knee.L": 0.999972,
+              "Knee.R": 0.999986
+            },
+            "13": {
+              "Elbow.L": 0.999959,
+              "Elbow.R": 0.999137,
+              "Knee.L": 0.999969,
+              "Knee.R": 0.999986
+            },
+            "14": {
+              "Elbow.L": 0.999957,
+              "Elbow.R": 0.999064,
+              "Knee.L": 0.999966,
+              "Knee.R": 0.999986
+            },
+            "15": {
+              "Elbow.L": 0.999954,
+              "Elbow.R": 0.998993,
+              "Knee.L": 0.999963,
+              "Knee.R": 0.999986
+            },
+            "16": {
+              "Elbow.L": 0.99995,
+              "Elbow.R": 0.99892,
+              "Knee.L": 0.99996,
+              "Knee.R": 0.999986
+            },
+            "17": {
+              "Elbow.L": 0.999947,
+              "Elbow.R": 0.998847,
+              "Knee.L": 0.999957,
+              "Knee.R": 0.999986
+            },
+            "18": {
+              "Elbow.L": 0.999943,
+              "Elbow.R": 0.998773,
+              "Knee.L": 0.999954,
+              "Knee.R": 0.999986
+            },
+            "19": {
+              "Elbow.L": 0.99994,
+              "Elbow.R": 0.998698,
+              "Knee.L": 0.99995,
+              "Knee.R": 0.999986
+            },
+            "20": {
+              "Elbow.L": 0.999921,
+              "Elbow.R": 0.99829,
+              "Knee.L": 0.999927,
+              "Knee.R": 0.999986
+            },
+            "21": {
+              "Elbow.L": 0.999903,
+              "Elbow.R": 0.997862,
+              "Knee.L": 0.999898,
+              "Knee.R": 0.999986
+            },
+            "22": {
+              "Elbow.L": 0.999884,
+              "Elbow.R": 0.997414,
+              "Knee.L": 0.999864,
+              "Knee.R": 0.999986
+            },
+            "23": {
+              "Elbow.L": 0.999865,
+              "Elbow.R": 0.996946,
+              "Knee.L": 0.999823,
+              "Knee.R": 0.999986
+            },
+            "24": {
+              "Elbow.L": 0.999844,
+              "Elbow.R": 0.996458,
+              "Knee.L": 0.999777,
+              "Knee.R": 0.999986
+            },
+            "25": {
+              "Elbow.L": 0.999824,
+              "Elbow.R": 0.99595,
+              "Knee.L": 0.999726,
+              "Knee.R": 0.999986
+            },
+            "26": {
+              "Elbow.L": 0.999803,
+              "Elbow.R": 0.995424,
+              "Knee.L": 0.999668,
+              "Knee.R": 0.999986
+            },
+            "27": {
+              "Elbow.L": 0.999781,
+              "Elbow.R": 0.994877,
+              "Knee.L": 0.999605,
+              "Knee.R": 0.999986
+            },
+            "28": {
+              "Elbow.L": 0.999759,
+              "Elbow.R": 0.99431,
+              "Knee.L": 0.999537,
+              "Knee.R": 0.999986
+            },
+            "29": {
+              "Elbow.L": 0.999736,
+              "Elbow.R": 0.993725,
+              "Knee.L": 0.999462,
+              "Knee.R": 0.999986
+            },
+            "30": {
+              "Elbow.L": 0.999713,
+              "Elbow.R": 0.99312,
+              "Knee.L": 0.999382,
+              "Knee.R": 0.999986
+            },
+            "31": {
+              "Elbow.L": 0.999689,
+              "Elbow.R": 0.992496,
+              "Knee.L": 0.999296,
+              "Knee.R": 0.999986
+            },
+            "32": {
+              "Elbow.L": 0.999665,
+              "Elbow.R": 0.991852,
+              "Knee.L": 0.999205,
+              "Knee.R": 0.999986
+            },
+            "33": {
+              "Elbow.L": 0.999641,
+              "Elbow.R": 0.99119,
+              "Knee.L": 0.999107,
+              "Knee.R": 0.999986
+            },
+            "34": {
+              "Elbow.L": 0.999615,
+              "Elbow.R": 0.99051,
+              "Knee.L": 0.999004,
+              "Knee.R": 0.999986
+            },
+            "35": {
+              "Elbow.L": 0.99959,
+              "Elbow.R": 0.989811,
+              "Knee.L": 0.998896,
+              "Knee.R": 0.999986
+            },
+            "36": {
+              "Elbow.L": 0.999563,
+              "Elbow.R": 0.989094,
+              "Knee.L": 0.998782,
+              "Knee.R": 0.999986
+            },
+            "37": {
+              "Elbow.L": 0.999537,
+              "Elbow.R": 0.988359,
+              "Knee.L": 0.998662,
+              "Knee.R": 0.999986
+            },
+            "38": {
+              "Elbow.L": 0.99951,
+              "Elbow.R": 0.987606,
+              "Knee.L": 0.998537,
+              "Knee.R": 0.999986
+            },
+            "39": {
+              "Elbow.L": 0.999482,
+              "Elbow.R": 0.986836,
+              "Knee.L": 0.998406,
+              "Knee.R": 0.999986
+            },
+            "40": {
+              "Elbow.L": 0.999454,
+              "Elbow.R": 0.986048,
+              "Knee.L": 0.998269,
+              "Knee.R": 0.999986
+            },
+            "41": {
+              "Elbow.L": 0.999407,
+              "Elbow.R": 0.984744,
+              "Knee.L": 0.998037,
+              "Knee.R": 0.999986
+            },
+            "42": {
+              "Elbow.L": 0.999358,
+              "Elbow.R": 0.983389,
+              "Knee.L": 0.997789,
+              "Knee.R": 0.999986
+            },
+            "43": {
+              "Elbow.L": 0.999309,
+              "Elbow.R": 0.981982,
+              "Knee.L": 0.997526,
+              "Knee.R": 0.999986
+            },
+            "44": {
+              "Elbow.L": 0.999258,
+              "Elbow.R": 0.980524,
+              "Knee.L": 0.997249,
+              "Knee.R": 0.999986
+            },
+            "45": {
+              "Elbow.L": 0.999206,
+              "Elbow.R": 0.979015,
+              "Knee.L": 0.996956,
+              "Knee.R": 0.999986
+            },
+            "46": {
+              "Elbow.L": 0.999153,
+              "Elbow.R": 0.977458,
+              "Knee.L": 0.996648,
+              "Knee.R": 0.999986
+            },
+            "47": {
+              "Elbow.L": 0.999098,
+              "Elbow.R": 0.97585,
+              "Knee.L": 0.996324,
+              "Knee.R": 0.999986
+            },
+            "48": {
+              "Elbow.L": 0.999042,
+              "Elbow.R": 0.974194,
+              "Knee.L": 0.995986,
+              "Knee.R": 0.999986
+            },
+            "49": {
+              "Elbow.L": 0.998984,
+              "Elbow.R": 0.972491,
+              "Knee.L": 0.995633,
+              "Knee.R": 0.999986
+            },
+            "50": {
+              "Elbow.L": 0.998926,
+              "Elbow.R": 0.97074,
+              "Knee.L": 0.995265,
+              "Knee.R": 0.999986
+            },
+            "51": {
+              "Elbow.L": 0.998865,
+              "Elbow.R": 0.968945,
+              "Knee.L": 0.994882,
+              "Knee.R": 0.999986
+            },
+            "52": {
+              "Elbow.L": 0.998803,
+              "Elbow.R": 0.967105,
+              "Knee.L": 0.994485,
+              "Knee.R": 0.999986
+            },
+            "53": {
+              "Elbow.L": 0.998741,
+              "Elbow.R": 0.965222,
+              "Knee.L": 0.994073,
+              "Knee.R": 0.999986
+            },
+            "54": {
+              "Elbow.L": 0.998676,
+              "Elbow.R": 0.963297,
+              "Knee.L": 0.993646,
+              "Knee.R": 0.999986
+            },
+            "55": {
+              "Elbow.L": 0.998611,
+              "Elbow.R": 0.961333,
+              "Knee.L": 0.993204,
+              "Knee.R": 0.999986
+            },
+            "56": {
+              "Elbow.L": 0.998543,
+              "Elbow.R": 0.959328,
+              "Knee.L": 0.992748,
+              "Knee.R": 0.999986
+            },
+            "57": {
+              "Elbow.L": 0.998475,
+              "Elbow.R": 0.957286,
+              "Knee.L": 0.992278,
+              "Knee.R": 0.999986
+            },
+            "58": {
+              "Elbow.L": 0.998406,
+              "Elbow.R": 0.955208,
+              "Knee.L": 0.991794,
+              "Knee.R": 0.999986
+            },
+            "59": {
+              "Elbow.L": 0.998335,
+              "Elbow.R": 0.953095,
+              "Knee.L": 0.991296,
+              "Knee.R": 0.999986
+            },
+            "60": {
+              "Elbow.L": 0.998264,
+              "Elbow.R": 0.95095,
+              "Knee.L": 0.990785,
+              "Knee.R": 0.999986
+            },
+            "61": {
+              "Elbow.L": 0.99819,
+              "Elbow.R": 0.948773,
+              "Knee.L": 0.990259,
+              "Knee.R": 0.999986
+            },
+            "62": {
+              "Elbow.L": 0.998114,
+              "Elbow.R": 0.946568,
+              "Knee.L": 0.98972,
+              "Knee.R": 0.999986
+            },
+            "63": {
+              "Elbow.L": 0.998076,
+              "Elbow.R": 0.945618,
+              "Knee.L": 0.989438,
+              "Knee.R": 0.999986
+            },
+            "64": {
+              "Elbow.L": 0.998037,
+              "Elbow.R": 0.944661,
+              "Knee.L": 0.989152,
+              "Knee.R": 0.999986
+            },
+            "65": {
+              "Elbow.L": 0.997997,
+              "Elbow.R": 0.943697,
+              "Knee.L": 0.988862,
+              "Knee.R": 0.999986
+            },
+            "66": {
+              "Elbow.L": 0.997958,
+              "Elbow.R": 0.942725,
+              "Knee.L": 0.988569,
+              "Knee.R": 0.999986
+            },
+            "67": {
+              "Elbow.L": 0.997918,
+              "Elbow.R": 0.941747,
+              "Knee.L": 0.988271,
+              "Knee.R": 0.999986
+            },
+            "68": {
+              "Elbow.L": 0.997877,
+              "Elbow.R": 0.94076,
+              "Knee.L": 0.98797,
+              "Knee.R": 0.999986
+            },
+            "69": {
+              "Elbow.L": 0.997836,
+              "Elbow.R": 0.939769,
+              "Knee.L": 0.987665,
+              "Knee.R": 0.999986
+            },
+            "70": {
+              "Elbow.L": 0.997795,
+              "Elbow.R": 0.938768,
+              "Knee.L": 0.987356,
+              "Knee.R": 0.999986
+            },
+            "71": {
+              "Elbow.L": 0.997754,
+              "Elbow.R": 0.937762,
+              "Knee.L": 0.987044,
+              "Knee.R": 0.999986
+            },
+            "72": {
+              "Elbow.L": 0.997712,
+              "Elbow.R": 0.936749,
+              "Knee.L": 0.986727,
+              "Knee.R": 0.999986
+            },
+            "73": {
+              "Elbow.L": 0.99767,
+              "Elbow.R": 0.93573,
+              "Knee.L": 0.986407,
+              "Knee.R": 0.999986
+            },
+            "74": {
+              "Elbow.L": 0.997627,
+              "Elbow.R": 0.934703,
+              "Knee.L": 0.986083,
+              "Knee.R": 0.999986
+            },
+            "75": {
+              "Elbow.L": 0.997584,
+              "Elbow.R": 0.933671,
+              "Knee.L": 0.985755,
+              "Knee.R": 0.999986
+            },
+            "76": {
+              "Elbow.L": 0.997541,
+              "Elbow.R": 0.932632,
+              "Knee.L": 0.985424,
+              "Knee.R": 0.999986
+            },
+            "77": {
+              "Elbow.L": 0.997498,
+              "Elbow.R": 0.931586,
+              "Knee.L": 0.985089,
+              "Knee.R": 0.999986
+            },
+            "78": {
+              "Elbow.L": 0.997453,
+              "Elbow.R": 0.930537,
+              "Knee.L": 0.984751,
+              "Knee.R": 0.999986
+            },
+            "79": {
+              "Elbow.L": 0.997409,
+              "Elbow.R": 0.92948,
+              "Knee.L": 0.984409,
+              "Knee.R": 0.999986
+            },
+            "80": {
+              "Elbow.L": 0.997364,
+              "Elbow.R": 0.928418,
+              "Knee.L": 0.984063,
+              "Knee.R": 0.999986
+            },
+            "81": {
+              "Elbow.L": 0.99732,
+              "Elbow.R": 0.927351,
+              "Knee.L": 0.983714,
+              "Knee.R": 0.999986
+            },
+            "82": {
+              "Elbow.L": 0.997275,
+              "Elbow.R": 0.926277,
+              "Knee.L": 0.983361,
+              "Knee.R": 0.999986
+            },
+            "83": {
+              "Elbow.L": 0.997229,
+              "Elbow.R": 0.925199,
+              "Knee.L": 0.983004,
+              "Knee.R": 0.999986
+            },
+            "84": {
+              "Elbow.L": 0.997183,
+              "Elbow.R": 0.924116,
+              "Knee.L": 0.982645,
+              "Knee.R": 0.999986
+            },
+            "85": {
+              "Elbow.L": 0.997181,
+              "Elbow.R": 0.92333,
+              "Knee.L": 0.982628,
+              "Knee.R": 0.999986
+            },
+            "86": {
+              "Elbow.L": 0.997179,
+              "Elbow.R": 0.922543,
+              "Knee.L": 0.982612,
+              "Knee.R": 0.999986
+            },
+            "87": {
+              "Elbow.L": 0.997176,
+              "Elbow.R": 0.921753,
+              "Knee.L": 0.982595,
+              "Knee.R": 0.999986
+            },
+            "88": {
+              "Elbow.L": 0.997175,
+              "Elbow.R": 0.920959,
+              "Knee.L": 0.982578,
+              "Knee.R": 0.999986
+            },
+            "89": {
+              "Elbow.L": 0.997172,
+              "Elbow.R": 0.920163,
+              "Knee.L": 0.982562,
+              "Knee.R": 0.999986
+            },
+            "90": {
+              "Elbow.L": 0.99717,
+              "Elbow.R": 0.919365,
+              "Knee.L": 0.982545,
+              "Knee.R": 0.999986
+            },
+            "91": {
+              "Elbow.L": 0.997168,
+              "Elbow.R": 0.918563,
+              "Knee.L": 0.982528,
+              "Knee.R": 0.999986
+            },
+            "92": {
+              "Elbow.L": 0.997166,
+              "Elbow.R": 0.917758,
+              "Knee.L": 0.982512,
+              "Knee.R": 0.999986
+            },
+            "93": {
+              "Elbow.L": 0.997164,
+              "Elbow.R": 0.916949,
+              "Knee.L": 0.982496,
+              "Knee.R": 0.999986
+            },
+            "94": {
+              "Elbow.L": 0.997162,
+              "Elbow.R": 0.916139,
+              "Knee.L": 0.982479,
+              "Knee.R": 0.999985
+            },
+            "95": {
+              "Elbow.L": 0.99716,
+              "Elbow.R": 0.915327,
+              "Knee.L": 0.982462,
+              "Knee.R": 0.999986
+            },
+            "96": {
+              "Elbow.L": 0.997158,
+              "Elbow.R": 0.914511,
+              "Knee.L": 0.982446,
+              "Knee.R": 0.999986
+            },
+            "97": {
+              "Elbow.L": 0.997155,
+              "Elbow.R": 0.913691,
+              "Knee.L": 0.982429,
+              "Knee.R": 0.999986
+            },
+            "98": {
+              "Elbow.L": 0.997152,
+              "Elbow.R": 0.91287,
+              "Knee.L": 0.982413,
+              "Knee.R": 0.999986
+            },
+            "99": {
+              "Elbow.L": 0.997151,
+              "Elbow.R": 0.912048,
+              "Knee.L": 0.982396,
+              "Knee.R": 0.999986
+            },
+            "100": {
+              "Elbow.L": 0.997149,
+              "Elbow.R": 0.911221,
+              "Knee.L": 0.982379,
+              "Knee.R": 0.999986
+            },
+            "101": {
+              "Elbow.L": 0.997147,
+              "Elbow.R": 0.910392,
+              "Knee.L": 0.982363,
+              "Knee.R": 0.999986
+            },
+            "102": {
+              "Elbow.L": 0.997145,
+              "Elbow.R": 0.909563,
+              "Knee.L": 0.982346,
+              "Knee.R": 0.999986
+            },
+            "103": {
+              "Elbow.L": 0.997143,
+              "Elbow.R": 0.908729,
+              "Knee.L": 0.98233,
+              "Knee.R": 0.999986
+            },
+            "104": {
+              "Elbow.L": 0.99714,
+              "Elbow.R": 0.907893,
+              "Knee.L": 0.982313,
+              "Knee.R": 0.999986
+            },
+            "105": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.907056,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "106": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.908183,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "107": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.909304,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "108": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.910423,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "109": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.911537,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "110": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.912648,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "111": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.913752,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "112": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.914854,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "113": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.915951,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "114": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.917044,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "115": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918132,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "116": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.919214,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "117": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.920292,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "118": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.921364,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "119": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922431,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "120": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.923493,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "121": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.92455,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "122": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.9256,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "123": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.926646,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "124": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.927685,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "125": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.92872,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "126": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.929748,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "127": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.930769,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "128": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.931784,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "129": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.932793,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "130": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.931636,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "131": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.930469,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "132": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.929294,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "133": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.928112,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "134": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.926921,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "135": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.925723,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "136": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.924516,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "137": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.923304,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "138": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922083,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "139": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.920855,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "140": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.91962,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "141": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918379,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "142": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.917131,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "143": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.915877,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "144": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.914616,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "145": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.91335,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "146": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.912079,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "147": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.9108,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "148": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.909516,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "149": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.908227,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "150": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.906933,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "151": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.905636,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "152": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.904331,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "153": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.905468,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "154": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.9066,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "155": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.90773,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "156": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.908854,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "157": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.909975,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "158": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.911093,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "159": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.912206,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "160": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.913314,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "161": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.914417,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "162": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.915518,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "163": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.916612,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "164": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.9177,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "165": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918786,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "166": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.919865,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "167": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.92094,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "168": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922007,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "169": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.923071,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "170": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.924129,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "171": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.925181,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "172": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.926228,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "173": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.927269,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "174": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.928303,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "175": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.929332,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "176": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.930354,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "177": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.929434,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "178": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.928508,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "179": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.927578,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "180": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.926643,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "181": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.925704,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "182": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.924758,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "183": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.923809,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "184": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922857,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "185": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.921898,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "186": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.920936,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "187": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.91997,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "188": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918999,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "189": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918023,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "190": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.917046,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "191": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.916062,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "192": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.915076,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "193": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.914086,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "194": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.913092,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "195": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.912094,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "196": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.911093,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "197": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.910089,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "198": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.90908,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "199": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.90807,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "200": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.907056,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "201": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.907919,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "202": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.908776,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "203": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.909633,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "204": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.910485,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "205": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.911338,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "206": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.912188,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "207": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.913034,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "208": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.913878,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "209": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.914719,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "210": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.915557,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "211": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.916393,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "212": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.917224,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "213": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918055,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "214": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.918881,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "215": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.919704,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "216": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.920524,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "217": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.921341,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "218": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922156,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "219": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.922968,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "220": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.923775,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "221": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.92458,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "222": {
+              "Elbow.L": 0.997139,
+              "Elbow.R": 0.925381,
+              "Knee.L": 0.982296,
+              "Knee.R": 0.999986
+            },
+            "223": {
+              "Elbow.L": 0.997151,
+              "Elbow.R": 0.925432,
+              "Knee.L": 0.982398,
+              "Knee.R": 0.999986
+            },
+            "224": {
+              "Elbow.L": 0.997164,
+              "Elbow.R": 0.925483,
+              "Knee.L": 0.9825,
+              "Knee.R": 0.999986
+            },
+            "225": {
+              "Elbow.L": 0.997177,
+              "Elbow.R": 0.925535,
+              "Knee.L": 0.982601,
+              "Knee.R": 0.999986
+            },
+            "226": {
+              "Elbow.L": 0.99719,
+              "Elbow.R": 0.925587,
+              "Knee.L": 0.982702,
+              "Knee.R": 0.999986
+            },
+            "227": {
+              "Elbow.L": 0.997203,
+              "Elbow.R": 0.925637,
+              "Knee.L": 0.982803,
+              "Knee.R": 0.999986
+            },
+            "228": {
+              "Elbow.L": 0.997216,
+              "Elbow.R": 0.925689,
+              "Knee.L": 0.982903,
+              "Knee.R": 0.999986
+            },
+            "229": {
+              "Elbow.L": 0.997229,
+              "Elbow.R": 0.925739,
+              "Knee.L": 0.983004,
+              "Knee.R": 0.999986
+            },
+            "230": {
+              "Elbow.L": 0.997241,
+              "Elbow.R": 0.925792,
+              "Knee.L": 0.983103,
+              "Knee.R": 0.999986
+            },
+            "231": {
+              "Elbow.L": 0.997254,
+              "Elbow.R": 0.925841,
+              "Knee.L": 0.983203,
+              "Knee.R": 0.999986
+            },
+            "232": {
+              "Elbow.L": 0.997267,
+              "Elbow.R": 0.925894,
+              "Knee.L": 0.983302,
+              "Knee.R": 0.999986
+            },
+            "233": {
+              "Elbow.L": 0.99728,
+              "Elbow.R": 0.925943,
+              "Knee.L": 0.983401,
+              "Knee.R": 0.999986
+            },
+            "234": {
+              "Elbow.L": 0.997293,
+              "Elbow.R": 0.925993,
+              "Knee.L": 0.9835,
+              "Knee.R": 0.999986
+            },
+            "235": {
+              "Elbow.L": 0.997304,
+              "Elbow.R": 0.926044,
+              "Knee.L": 0.983599,
+              "Knee.R": 0.999986
+            },
+            "236": {
+              "Elbow.L": 0.997317,
+              "Elbow.R": 0.926094,
+              "Knee.L": 0.983697,
+              "Knee.R": 0.999986
+            },
+            "237": {
+              "Elbow.L": 0.99733,
+              "Elbow.R": 0.926144,
+              "Knee.L": 0.983795,
+              "Knee.R": 0.999986
+            },
+            "238": {
+              "Elbow.L": 0.997343,
+              "Elbow.R": 0.926195,
+              "Knee.L": 0.983893,
+              "Knee.R": 0.999986
+            },
+            "239": {
+              "Elbow.L": 0.997355,
+              "Elbow.R": 0.926246,
+              "Knee.L": 0.98399,
+              "Knee.R": 0.999986
+            },
+            "240": {
+              "Elbow.L": 0.997368,
+              "Elbow.R": 0.926294,
+              "Knee.L": 0.984087,
+              "Knee.R": 0.999986
+            },
+            "241": {
+              "Elbow.L": 0.997381,
+              "Elbow.R": 0.926345,
+              "Knee.L": 0.984184,
+              "Knee.R": 0.999986
+            },
+            "242": {
+              "Elbow.L": 0.997393,
+              "Elbow.R": 0.926395,
+              "Knee.L": 0.98428,
+              "Knee.R": 0.999986
+            },
+            "243": {
+              "Elbow.L": 0.997405,
+              "Elbow.R": 0.926446,
+              "Knee.L": 0.984376,
+              "Knee.R": 0.999986
+            },
+            "244": {
+              "Elbow.L": 0.997417,
+              "Elbow.R": 0.926494,
+              "Knee.L": 0.984472,
+              "Knee.R": 0.999986
+            },
+            "245": {
+              "Elbow.L": 0.99743,
+              "Elbow.R": 0.926544,
+              "Knee.L": 0.984568,
+              "Knee.R": 0.999986
+            },
+            "246": {
+              "Elbow.L": 0.997442,
+              "Elbow.R": 0.926593,
+              "Knee.L": 0.984663,
+              "Knee.R": 0.999986
+            },
+            "247": {
+              "Elbow.L": 0.997504,
+              "Elbow.R": 0.928411,
+              "Knee.L": 0.985141,
+              "Knee.R": 0.999986
+            },
+            "248": {
+              "Elbow.L": 0.997566,
+              "Elbow.R": 0.930215,
+              "Knee.L": 0.985611,
+              "Knee.R": 0.999986
+            },
+            "249": {
+              "Elbow.L": 0.997626,
+              "Elbow.R": 0.932006,
+              "Knee.L": 0.986075,
+              "Knee.R": 0.999986
+            },
+            "250": {
+              "Elbow.L": 0.997687,
+              "Elbow.R": 0.933782,
+              "Knee.L": 0.986531,
+              "Knee.R": 0.999986
+            },
+            "251": {
+              "Elbow.L": 0.997746,
+              "Elbow.R": 0.935543,
+              "Knee.L": 0.986981,
+              "Knee.R": 0.999986
+            },
+            "252": {
+              "Elbow.L": 0.997805,
+              "Elbow.R": 0.937288,
+              "Knee.L": 0.987423,
+              "Knee.R": 0.999986
+            },
+            "253": {
+              "Elbow.L": 0.997863,
+              "Elbow.R": 0.939018,
+              "Knee.L": 0.987858,
+              "Knee.R": 0.999986
+            },
+            "254": {
+              "Elbow.L": 0.997921,
+              "Elbow.R": 0.940732,
+              "Knee.L": 0.988286,
+              "Knee.R": 0.999986
+            },
+            "255": {
+              "Elbow.L": 0.997977,
+              "Elbow.R": 0.942425,
+              "Knee.L": 0.988706,
+              "Knee.R": 0.999986
+            },
+            "256": {
+              "Elbow.L": 0.998033,
+              "Elbow.R": 0.944101,
+              "Knee.L": 0.989119,
+              "Knee.R": 0.999986
+            },
+            "257": {
+              "Elbow.L": 0.998088,
+              "Elbow.R": 0.945759,
+              "Knee.L": 0.989525,
+              "Knee.R": 0.999986
+            },
+            "258": {
+              "Elbow.L": 0.998143,
+              "Elbow.R": 0.947397,
+              "Knee.L": 0.989923,
+              "Knee.R": 0.999986
+            },
+            "259": {
+              "Elbow.L": 0.998197,
+              "Elbow.R": 0.949017,
+              "Knee.L": 0.990313,
+              "Knee.R": 0.999986
+            },
+            "260": {
+              "Elbow.L": 0.99825,
+              "Elbow.R": 0.950614,
+              "Knee.L": 0.990696,
+              "Knee.R": 0.999986
+            },
+            "261": {
+              "Elbow.L": 0.998303,
+              "Elbow.R": 0.952192,
+              "Knee.L": 0.991071,
+              "Knee.R": 0.999986
+            },
+            "262": {
+              "Elbow.L": 0.998354,
+              "Elbow.R": 0.953747,
+              "Knee.L": 0.991439,
+              "Knee.R": 0.999986
+            },
+            "263": {
+              "Elbow.L": 0.998405,
+              "Elbow.R": 0.95528,
+              "Knee.L": 0.991799,
+              "Knee.R": 0.999986
+            },
+            "264": {
+              "Elbow.L": 0.998456,
+              "Elbow.R": 0.956792,
+              "Knee.L": 0.992151,
+              "Knee.R": 0.999986
+            },
+            "265": {
+              "Elbow.L": 0.998505,
+              "Elbow.R": 0.95828,
+              "Knee.L": 0.992495,
+              "Knee.R": 0.999986
+            },
+            "266": {
+              "Elbow.L": 0.998555,
+              "Elbow.R": 0.959745,
+              "Knee.L": 0.992831,
+              "Knee.R": 0.999986
+            },
+            "267": {
+              "Elbow.L": 0.998603,
+              "Elbow.R": 0.961186,
+              "Knee.L": 0.99316,
+              "Knee.R": 0.999986
+            },
+            "268": {
+              "Elbow.L": 0.998651,
+              "Elbow.R": 0.962604,
+              "Knee.L": 0.993481,
+              "Knee.R": 0.999986
+            },
+            "269": {
+              "Elbow.L": 0.998697,
+              "Elbow.R": 0.963995,
+              "Knee.L": 0.993794,
+              "Knee.R": 0.999986
+            },
+            "270": {
+              "Elbow.L": 0.998743,
+              "Elbow.R": 0.965364,
+              "Knee.L": 0.994099,
+              "Knee.R": 0.999986
+            },
+            "271": {
+              "Elbow.L": 0.998789,
+              "Elbow.R": 0.966707,
+              "Knee.L": 0.994396,
+              "Knee.R": 0.999986
+            },
+            "272": {
+              "Elbow.L": 0.998845,
+              "Elbow.R": 0.968334,
+              "Knee.L": 0.994753,
+              "Knee.R": 0.999986
+            },
+            "273": {
+              "Elbow.L": 0.998899,
+              "Elbow.R": 0.969932,
+              "Knee.L": 0.995099,
+              "Knee.R": 0.999986
+            },
+            "274": {
+              "Elbow.L": 0.998953,
+              "Elbow.R": 0.971501,
+              "Knee.L": 0.995433,
+              "Knee.R": 0.999986
+            },
+            "275": {
+              "Elbow.L": 0.999005,
+              "Elbow.R": 0.973037,
+              "Knee.L": 0.995756,
+              "Knee.R": 0.999986
+            },
+            "276": {
+              "Elbow.L": 0.999056,
+              "Elbow.R": 0.974541,
+              "Knee.L": 0.996068,
+              "Knee.R": 0.999986
+            },
+            "277": {
+              "Elbow.L": 0.999106,
+              "Elbow.R": 0.976013,
+              "Knee.L": 0.996368,
+              "Knee.R": 0.999986
+            },
+            "278": {
+              "Elbow.L": 0.999155,
+              "Elbow.R": 0.97745,
+              "Knee.L": 0.996656,
+              "Knee.R": 0.999986
+            },
+            "279": {
+              "Elbow.L": 0.999203,
+              "Elbow.R": 0.978853,
+              "Knee.L": 0.996933,
+              "Knee.R": 0.999986
+            },
+            "280": {
+              "Elbow.L": 0.99925,
+              "Elbow.R": 0.980219,
+              "Knee.L": 0.997198,
+              "Knee.R": 0.999986
+            },
+            "281": {
+              "Elbow.L": 0.999296,
+              "Elbow.R": 0.981548,
+              "Knee.L": 0.997451,
+              "Knee.R": 0.999986
+            },
+            "282": {
+              "Elbow.L": 0.999341,
+              "Elbow.R": 0.98284,
+              "Knee.L": 0.997692,
+              "Knee.R": 0.999986
+            },
+            "283": {
+              "Elbow.L": 0.999384,
+              "Elbow.R": 0.984094,
+              "Knee.L": 0.997921,
+              "Knee.R": 0.999986
+            },
+            "284": {
+              "Elbow.L": 0.999427,
+              "Elbow.R": 0.985309,
+              "Knee.L": 0.998138,
+              "Knee.R": 0.999986
+            },
+            "285": {
+              "Elbow.L": 0.999469,
+              "Elbow.R": 0.986484,
+              "Knee.L": 0.998343,
+              "Knee.R": 0.999986
+            },
+            "286": {
+              "Elbow.L": 0.999509,
+              "Elbow.R": 0.98762,
+              "Knee.L": 0.998536,
+              "Knee.R": 0.999986
+            },
+            "287": {
+              "Elbow.L": 0.999548,
+              "Elbow.R": 0.988715,
+              "Knee.L": 0.998717,
+              "Knee.R": 0.999986
+            },
+            "288": {
+              "Elbow.L": 0.999587,
+              "Elbow.R": 0.989768,
+              "Knee.L": 0.998886,
+              "Knee.R": 0.999986
+            },
+            "289": {
+              "Elbow.L": 0.999624,
+              "Elbow.R": 0.990781,
+              "Knee.L": 0.999042,
+              "Knee.R": 0.999986
+            },
+            "290": {
+              "Elbow.L": 0.99966,
+              "Elbow.R": 0.991752,
+              "Knee.L": 0.999187,
+              "Knee.R": 0.999986
+            },
+            "291": {
+              "Elbow.L": 0.999696,
+              "Elbow.R": 0.992681,
+              "Knee.L": 0.999319,
+              "Knee.R": 0.999986
+            },
+            "292": {
+              "Elbow.L": 0.99973,
+              "Elbow.R": 0.993568,
+              "Knee.L": 0.99944,
+              "Knee.R": 0.999986
+            },
+            "293": {
+              "Elbow.L": 0.999762,
+              "Elbow.R": 0.994412,
+              "Knee.L": 0.999548,
+              "Knee.R": 0.999986
+            },
+            "294": {
+              "Elbow.L": 0.999794,
+              "Elbow.R": 0.995215,
+              "Knee.L": 0.999644,
+              "Knee.R": 0.999986
+            },
+            "295": {
+              "Elbow.L": 0.999825,
+              "Elbow.R": 0.995975,
+              "Knee.L": 0.999729,
+              "Knee.R": 0.999986
+            },
+            "296": {
+              "Elbow.L": 0.999833,
+              "Elbow.R": 0.996169,
+              "Knee.L": 0.999749,
+              "Knee.R": 0.999986
+            },
+            "297": {
+              "Elbow.L": 0.99984,
+              "Elbow.R": 0.996361,
+              "Knee.L": 0.999768,
+              "Knee.R": 0.999986
+            },
+            "298": {
+              "Elbow.L": 0.999849,
+              "Elbow.R": 0.996551,
+              "Knee.L": 0.999787,
+              "Knee.R": 0.999986
+            },
+            "299": {
+              "Elbow.L": 0.999856,
+              "Elbow.R": 0.996737,
+              "Knee.L": 0.999804,
+              "Knee.R": 0.999986
+            },
+            "300": {
+              "Elbow.L": 0.999863,
+              "Elbow.R": 0.996921,
+              "Knee.L": 0.999821,
+              "Knee.R": 0.999986
+            },
+            "301": {
+              "Elbow.L": 0.999871,
+              "Elbow.R": 0.997102,
+              "Knee.L": 0.999837,
+              "Knee.R": 0.999986
+            },
+            "302": {
+              "Elbow.L": 0.999879,
+              "Elbow.R": 0.99728,
+              "Knee.L": 0.999853,
+              "Knee.R": 0.999986
+            },
+            "303": {
+              "Elbow.L": 0.999886,
+              "Elbow.R": 0.997455,
+              "Knee.L": 0.999867,
+              "Knee.R": 0.999986
+            },
+            "304": {
+              "Elbow.L": 0.999893,
+              "Elbow.R": 0.997628,
+              "Knee.L": 0.99988,
+              "Knee.R": 0.999986
+            },
+            "305": {
+              "Elbow.L": 0.9999,
+              "Elbow.R": 0.997797,
+              "Knee.L": 0.999893,
+              "Knee.R": 0.999986
+            },
+            "306": {
+              "Elbow.L": 0.999908,
+              "Elbow.R": 0.997964,
+              "Knee.L": 0.999905,
+              "Knee.R": 0.999986
+            },
+            "307": {
+              "Elbow.L": 0.999915,
+              "Elbow.R": 0.998128,
+              "Knee.L": 0.999916,
+              "Knee.R": 0.999986
+            },
+            "308": {
+              "Elbow.L": 0.999922,
+              "Elbow.R": 0.998289,
+              "Knee.L": 0.999927,
+              "Knee.R": 0.999986
+            },
+            "309": {
+              "Elbow.L": 0.999929,
+              "Elbow.R": 0.998447,
+              "Knee.L": 0.999936,
+              "Knee.R": 0.999986
+            },
+            "310": {
+              "Elbow.L": 0.999936,
+              "Elbow.R": 0.998602,
+              "Knee.L": 0.999945,
+              "Knee.R": 0.999986
+            },
+            "311": {
+              "Elbow.L": 0.999942,
+              "Elbow.R": 0.998755,
+              "Knee.L": 0.999953,
+              "Knee.R": 0.999986
+            },
+            "312": {
+              "Elbow.L": 0.999949,
+              "Elbow.R": 0.998905,
+              "Knee.L": 0.99996,
+              "Knee.R": 0.999986
+            },
+            "313": {
+              "Elbow.L": 0.999955,
+              "Elbow.R": 0.999052,
+              "Knee.L": 0.999966,
+              "Knee.R": 0.999986
+            },
+            "314": {
+              "Elbow.L": 0.999963,
+              "Elbow.R": 0.999196,
+              "Knee.L": 0.999971,
+              "Knee.R": 0.999986
+            },
+            "315": {
+              "Elbow.L": 0.999969,
+              "Elbow.R": 0.999337,
+              "Knee.L": 0.999976,
+              "Knee.R": 0.999986
+            },
+            "316": {
+              "Elbow.L": 0.999975,
+              "Elbow.R": 0.999476,
+              "Knee.L": 0.999979,
+              "Knee.R": 0.999986
+            },
+            "317": {
+              "Elbow.L": 0.999982,
+              "Elbow.R": 0.999611,
+              "Knee.L": 0.999982,
+              "Knee.R": 0.999986
+            },
+            "318": {
+              "Elbow.L": 0.999988,
+              "Elbow.R": 0.999744,
+              "Knee.L": 0.999984,
+              "Knee.R": 0.999986
+            },
+            "319": {
+              "Elbow.L": 0.999994,
+              "Elbow.R": 0.999874,
+              "Knee.L": 0.999986,
+              "Knee.R": 0.999986
+            },
+            "320": {
+              "Elbow.L": 1.0,
+              "Elbow.R": 1.000001,
+              "Knee.L": 0.999986,
+              "Knee.R": 0.999986
+            }
+          },
+          "self_contacts": []
+        }
+      }
+    }
+  },
+  "godot": {
+    "adapter_sha256": "b498926b1aebc7cfc7667f36979e4a3196b5975f6ae7236131a99d8f4cde58b1",
+    "renderers": {
+      "gl_compatibility": {
+        "checks": [
+          {
+            "glb_sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+            "imported_by_editor": false,
+            "joints": 126,
+            "name": "Kohaku",
+            "triangles": 144000,
+            "vertex_flag_initial": false,
+            "vertices": 73666,
+            "wave": {
+              "0": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.602700769901276,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.581218063831329,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.569770514965057,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.343724548816681,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "gl_compatibility"
+      },
+      "forward_plus": {
+        "checks": [
+          {
+            "glb_sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+            "imported_by_editor": false,
+            "joints": 126,
+            "name": "Kohaku",
+            "triangles": 144000,
+            "vertex_flag_initial": false,
+            "vertices": 73666,
+            "wave": {
+              "0": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.602700769901276,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.581218063831329,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.569770514965057,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.343724548816681,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "forward_plus"
+      },
+      "editor": {
+        "checks": [
+          {
+            "glb_sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+            "imported_by_editor": true,
+            "joints": 126,
+            "name": "Kohaku",
+            "triangles": 144000,
+            "vertex_flag_initial": true,
+            "vertices": 73666,
+            "wave": {
+              "0": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ],
+              "105": [
+                0.601594865322113,
+                0.860000014305115,
+                0.0
+              ],
+              "129": [
+                0.581319749355316,
+                0.860000014305115,
+                0.0
+              ],
+              "246": [
+                0.569054782390594,
+                0.799800038337708,
+                0.179999887943268
+              ],
+              "271": [
+                0.342929065227509,
+                0.481600046157837,
+                1.00000011920929
+              ],
+              "320": [
+                1.78813934326172e-07,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "failures": [],
+        "godot": "4.7.2-stable (official)",
+        "renderer": "headless"
+      }
+    },
+    "swatches": {
+      "gl_compatibility": [
+        [
+          "5a7735",
+          "5a7635",
+          1
+        ],
+        [
+          "e9a066",
+          "e9a066",
+          0
+        ],
+        [
+          "567dce",
+          "567cce",
+          1
+        ],
+        [
+          "346325",
+          "356326",
+          1
+        ],
+        [
+          "3d1e70",
+          "3d206f",
+          2
+        ]
+      ],
+      "forward_plus": [
+        [
+          "5a7635",
+          "5a7635",
+          0
+        ],
+        [
+          "e9a066",
+          "e9a066",
+          0
+        ],
+        [
+          "567cce",
+          "567cce",
+          0
+        ],
+        [
+          "356326",
+          "356326",
+          0
+        ],
+        [
+          "3d206f",
+          "3d206f",
+          0
+        ]
+      ]
+    }
+  },
+  "reimport_error_m": {
+    "Kohaku": {
+      "0": 7.902168363216333e-06,
+      "105": 8.342552064277697e-06,
+      "129": 8.342552064277697e-06,
+      "246": 8.308948963531293e-06
+    }
+  },
+  "checks": {
+    "feet": {
+      "states": 6,
+      "max_drift_mm": 0.000176,
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.968519,
+          "max": 1.000284
+        },
+        "Knee": {
+          "min": 0.999668,
+          "max": 1.0
+        }
+      }
+    },
+    "eyes": {
+      "subjects": 1,
+      "states": 48,
+      "closed": 12,
+      "issues": 0
+    },
+    "framing": {
+      "views": 24,
+      "min_margin": 0.027879
+    },
+    "sweep": {
+      "models": 1,
+      "frames": 321,
+      "body_self_contacts": 0,
+      "fps": 100,
+      "section_area_ratio": {
+        "Elbow": {
+          "min": 0.904331,
+          "max": 1.000001
+        },
+        "Knee": {
+          "min": 0.982296,
+          "max": 0.999986
+        }
+      },
+      "max_seam_gap_m": 0.0
+    },
+    "max_reimport_error_m": 8.342552064277697e-06
+  }
+}

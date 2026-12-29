@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Yura • moon and evening star</title>
+  <path id="moon" fill="#F0AC54"
+    d="M55 4 C26 3 5 23 5 48 C5 75 27 96 53 96 C73 96 89 83 95 65 C80 80 55 81 40 66 C21 47 28 17 55 4 Z"/>
+  <path id="star" fill="#FFD57F"
+    d="M72 14 L74 34 L94 37 L74 43 L68 62 L64 44 L46 40 L64 34 Z"/>
+</svg>

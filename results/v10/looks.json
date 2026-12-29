@@ -1,0 +1,159 @@
+{
+  "examples": {
+    "base": {
+      "recipe": "0d340ddf423c957b2db62640089a471ff028aefb6eef7a0b281b26873eaea7e4",
+      "frame": "a9e5b74370c3c149a3bb3623e0ba1df97360eb08b0aca419f8f833c7f6368659",
+      "registration": "50afe4b77629a1ea8b3b53ae14b2a5c3ebc25274ee59467dd9a9e842bb7999d9",
+      "gaze": 0.559669,
+      "rms_px": 7.560226104678777,
+      "holdout_rms_px": 7.078998753052154,
+      "per_mark": {
+        "chin": 16.313432843276257,
+        "nose": 12.421795633062809,
+        "inner.R": 2.529187224921699,
+        "outer.R": 0.7362878393264549,
+        "upper.R": 8.25268665095213,
+        "lower.R": 1.3621981890119015,
+        "pupil.R": 6.69288870392214,
+        "rim.R": 2.197570050387428,
+        "inner.L": 6.426983269711837,
+        "outer.L": 5.808102797538231,
+        "upper.L": 5.497496155156112,
+        "lower.L": 5.030433519967286,
+        "pupil.L": 7.445111650495198,
+        "rim.L": 2.896229611379924,
+        "browIn.L": 7.516871951503257,
+        "brow.L": 0.7835247226340987,
+        "browOut.L": 1.4782006291919996,
+        "corner.R": 5.643393931715216,
+        "corner.L": 4.951169038410358,
+        "lip": 7.974239750543213,
+        "open": 6.896749402033524,
+        "jaw.R": 4.9952907178734804,
+        "jaw.L": 19.08816398822005,
+        "cheek.R": 0.45795290785649717
+      },
+      "edits": 0
+    },
+    "colour": {
+      "recipe": "c2b471a941e627f2ca4d17a9196b2b140000b0f43942b098da09484e3ddeb75e",
+      "frame": "b86a93037026479cd34eb380f8c0b3dc5da2480940950bee4bd114d62ad80f18",
+      "registration": "50afe4b77629a1ea8b3b53ae14b2a5c3ebc25274ee59467dd9a9e842bb7999d9",
+      "gaze": 0.559669,
+      "rms_px": 7.560226104678777,
+      "holdout_rms_px": 7.078998753052154,
+      "per_mark": {
+        "chin": 16.313432843276257,
+        "nose": 12.421795633062809,
+        "inner.R": 2.529187224921699,
+        "outer.R": 0.7362878393264549,
+        "upper.R": 8.25268665095213,
+        "lower.R": 1.3621981890119015,
+        "pupil.R": 6.69288870392214,
+        "rim.R": 2.197570050387428,
+        "inner.L": 6.426983269711837,
+        "outer.L": 5.808102797538231,
+        "upper.L": 5.497496155156112,
+        "lower.L": 5.030433519967286,
+        "pupil.L": 7.445111650495198,
+        "rim.L": 2.896229611379924,
+        "browIn.L": 7.516871951503257,
+        "brow.L": 0.7835247226340987,
+        "browOut.L": 1.4782006291919996,
+        "corner.R": 5.643393931715216,
+        "corner.L": 4.951169038410358,
+        "lip": 7.974239750543213,
+        "open": 6.896749402033524,
+        "jaw.R": 4.9952907178734804,
+        "jaw.L": 19.08816398822005,
+        "cheek.R": 0.45795290785649717
+      },
+      "edits": 0
+    },
+    "look": {
+      "recipe": "a9c6adabf7e46e0ef865342571b838c928aee93e4da8d0c84d0213f9ab53b8bb",
+      "frame": "d9bc9566b60e1a90bc23eac02201b54df900783a2e21ed6da3b5c301fbc4b000",
+      "registration": "50afe4b77629a1ea8b3b53ae14b2a5c3ebc25274ee59467dd9a9e842bb7999d9",
+      "gaze": 0.945,
+      "rms_px": 7.824248975105627,
+      "holdout_rms_px": 5.163297488291675,
+      "per_mark": {
+        "chin": 16.313432843276257,
+        "nose": 12.645852868647845,
+        "inner.R": 2.5573443089106944,
+        "outer.R": 0.3573312438068367,
+        "upper.R": 8.172228814609,
+        "lower.R": 1.388103695460736,
+        "pupil.R": 6.038308793300372,
+        "rim.R": 4.093877245222865,
+        "inner.L": 8.38756384249148,
+        "outer.L": 6.327044724721419,
+        "upper.L": 6.335738863040545,
+        "lower.L": 5.801143542099642,
+        "pupil.L": 4.105862737835938,
+        "rim.L": 4.289063819270798,
+        "browIn.L": 5.646948371552901,
+        "brow.L": 1.8728852715349278,
+        "browOut.L": 0.9110965870777677,
+        "corner.R": 6.83753511512947,
+        "corner.L": 2.987823929486527,
+        "lip": 8.659574821833704,
+        "open": 7.532638854557227,
+        "jaw.R": 3.0835456226964886,
+        "jaw.L": 19.73513522684299,
+        "cheek.R": 1.8543656394401073
+      },
+      "edits": 10
+    }
+  },
+  "pairs": {
+    "front": {
+      "width": 492,
+      "height": 800,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 76618
+    },
+    "portrait": {
+      "width": 800,
+      "height": 800,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 239279
+    },
+    "quarter": {
+      "width": 800,
+      "height": 800,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 249794
+    },
+    "profile": {
+      "width": 800,
+      "height": 800,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 222304
+    },
+    "front-aligned": {
+      "width": 552,
+      "height": 1192,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 139542
+    },
+    "side-aligned": {
+      "width": 391,
+      "height": 1192,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 87211
+    },
+    "back-aligned": {
+      "width": 539,
+      "height": 1192,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 115176
+    },
+    "closeup-aligned": {
+      "width": 592,
+      "height": 548,
+      "alpha_changed": 0,
+      "visible_rgb_changed": 195934
+    }
+  }
+}

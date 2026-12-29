@@ -1,0 +1,83 @@
+{
+  "blender": "4.3.2",
+  "light": "clay_studio.exr",
+  "pixels": 1400,
+  "legacy": {
+    "source": "1a0a566c527a68b31c26a288e872fee1efa13a5cd3b930e026e2b6cf8337278f",
+    "crown": 9.515999794006348,
+    "floor": 0.0,
+    "parts": 300,
+    "frames": {
+      "turn": {
+        "yaw": 24,
+        "top": -0.075,
+        "bottom": 1.038,
+        "aspect": 0.537,
+        "sha256": "225b7ad3ff89d3928cc3e2e97c5f970cbfc276243dac1c6f2328762279f5f5bc"
+      },
+      "side": {
+        "yaw": 90,
+        "top": -0.075,
+        "bottom": 1.038,
+        "aspect": 0.537,
+        "sha256": "eaa45e0c0c8db49134ce1ac10af7a9b9b9e02d5c4ab1734fcff592e7d729fbec"
+      },
+      "shoulder": {
+        "yaw": -22,
+        "top": 0.151,
+        "bottom": 0.503,
+        "aspect": 0.995,
+        "sha256": "386a3e204a9c8913c7c7564a4b8c8d91ce76a3f1cef41d968169c127a3a02b5f"
+      },
+      "knees": {
+        "yaw": 38,
+        "top": 0.482,
+        "bottom": 0.849,
+        "aspect": 0.862,
+        "sha256": "0e6d39303e9a6ce2a951e94b4285bf87b041d75849497bb355a4ad9aaec11984"
+      }
+    },
+    "excluded": {
+      "Astra • Ink": 169
+    }
+  },
+  "model": {
+    "source": "9e6cf0f82b7f618a4cadbbe5bc4fd6809c195b575ded26b36db9aee5a4bb941b",
+    "crown": 1.6799999475479126,
+    "floor": 0.0,
+    "parts": 315,
+    "frames": {
+      "turn": {
+        "yaw": 24,
+        "top": -0.075,
+        "bottom": 1.038,
+        "aspect": 0.537,
+        "sha256": "41bc244a7a113d26a572566b826744822c3caf02622e767158d21e7df59ac45d"
+      },
+      "side": {
+        "yaw": 90,
+        "top": -0.075,
+        "bottom": 1.038,
+        "aspect": 0.537,
+        "sha256": "ab7708905456cab73f5a7c440595ab74271229c9fb47af592f713db74ca6c891"
+      },
+      "shoulder": {
+        "yaw": -22,
+        "top": 0.151,
+        "bottom": 0.503,
+        "aspect": 0.995,
+        "sha256": "765e32542e1f88243a77bdb8f61ee55124cb74d514172869ff96bbd32a3bb76b"
+      },
+      "knees": {
+        "yaw": 38,
+        "top": 0.482,
+        "bottom": 0.849,
+        "aspect": 0.862,
+        "sha256": "923f5231c0083f58f2be45c519e1ff493ca241ec105d5ec81645b571d82112d7"
+      }
+    },
+    "excluded": {
+      "Atelier • Line": 178
+    }
+  }
+}

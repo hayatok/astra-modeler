@@ -1,0 +1,277 @@
+{
+  "scope": "Post-hoc redesign. All views seen. Excluded from study.json.",
+  "skill": "db38abfd47b6bd63e58e220ecdc86d7ec048ae3925571c8dd74c00d1a71d682c",
+  "image": "62e2ad0330fed0d7fff1b392907e777f2c9b9475e08be397494bd00e317e1d83",
+  "input_recipe": "6a2ae2968b5e7fb86931e7940fffbb3aa4226359a470b26835319f9f6855e111",
+  "source": "2d2af9e1b85a52fb0bd864c9d53d33032cf8b6134b8e851badaf04b6dd27cd26",
+  "design_id": "c4c61e7d1d9d196a4bddf9bfabaf69091ccbb3160b3c28b6a5c325aa9aec438b",
+  "clumps": {
+    "primary": 16,
+    "secondary": 26,
+    "accent": 16
+  },
+  "worst_eye": {
+    "angle": -35,
+    "eye": "L",
+    "fraction": 0.0,
+    "samples": 228,
+    "by_piece": {}
+  },
+  "checks": {
+    "finish": {
+      "review": [],
+      "views": [
+        "front",
+        "turn",
+        "side",
+        "back",
+        "portrait",
+        "quarter",
+        "face",
+        "profile",
+        "reverse",
+        "nape",
+        "knees"
+      ],
+      "matched_camera": [
+        "portrait",
+        "quarter",
+        "face",
+        "profile",
+        "reverse",
+        "knees"
+      ]
+    },
+    "finish-present": {
+      "review": [],
+      "views": [
+        "front",
+        "turn",
+        "portrait"
+      ],
+      "matched_camera": [
+        "portrait"
+      ]
+    },
+    "finish-wave": {
+      "review": [],
+      "views": [
+        "turn",
+        "portrait"
+      ],
+      "matched_camera": [
+        "portrait"
+      ]
+    },
+    "finish-bend": {
+      "review": [],
+      "views": [
+        "side",
+        "quarter",
+        "knees"
+      ],
+      "matched_camera": [
+        "quarter",
+        "knees"
+      ]
+    }
+  },
+  "hashes": {
+    "recipe.json": "d3a83bdb8ab8b4f049431ba140491e44c50c792341bd104ccfca711182773fe7",
+    "model.blend": "63eacf415edc5dc43af5001202aaee3d7a01c0efcf58f951396ae071e49bb994",
+    "model.glb": "2b039090600102461aed6144dee4c7659ae8ef81c473703df49456c407227fcd",
+    "model.html": "b31cb74dfbb09e2c74eb73e7308c3f777426af4fd2732134d4111567ba430ee1",
+    "guide.json": "3d2486ea0eb1ceafa570d283479fed45fad7797f8610b5574d432a6740a55212",
+    "hair.json": "bd15b64bcb3c24dd6653a18eebe85b2508038a3fda272c95cbb9d2e8fdc25827"
+  },
+  "comparison": {
+    "format": "astra-revision-1",
+    "pairs": [
+      {
+        "view": "portrait",
+        "mode": "camera",
+        "before": "before-portrait.png",
+        "after": "portrait.png",
+        "rgb_mean_change_255": 28.0463
+      },
+      {
+        "view": "quarter",
+        "mode": "camera",
+        "before": "before-quarter.png",
+        "after": "quarter.png",
+        "rgb_mean_change_255": 26.7164
+      },
+      {
+        "view": "face",
+        "mode": "camera",
+        "before": "before-face.png",
+        "after": "face.png",
+        "rgb_mean_change_255": 30.7638
+      },
+      {
+        "view": "profile",
+        "mode": "camera",
+        "before": "before-profile.png",
+        "after": "profile.png",
+        "rgb_mean_change_255": 17.6132
+      },
+      {
+        "view": "reverse",
+        "mode": "camera",
+        "before": "before-reverse.png",
+        "after": "reverse.png",
+        "rgb_mean_change_255": 26.906
+      },
+      {
+        "view": "knees",
+        "mode": "camera",
+        "before": "before-knees.png",
+        "after": "knees.png",
+        "rgb_mean_change_255": 26.0507
+      },
+      {
+        "view": "front-aligned",
+        "mode": "aligned",
+        "before": "before-front-aligned.png",
+        "after": "front-aligned.png",
+        "silhouette_changed_pixels": 21665,
+        "before_iou": 0.8289656254147513,
+        "after_iou": 0.8961866675063765,
+        "delta_iou": 0.06722104209162527,
+        "band_delta": {
+          "head": 0.19154,
+          "torso": 0.04876,
+          "hips": 0.08063,
+          "legs": 0.01425
+        }
+      },
+      {
+        "view": "side-aligned",
+        "mode": "aligned",
+        "before": "before-side-aligned.png",
+        "after": "side-aligned.png",
+        "silhouette_changed_pixels": 16049,
+        "before_iou": 0.7850562447563271,
+        "after_iou": 0.8462192944030731,
+        "delta_iou": 0.061163049646746015,
+        "band_delta": {
+          "head": 0.05532,
+          "torso": 0.06974,
+          "hips": 0.09802,
+          "legs": 0.01556
+        }
+      },
+      {
+        "view": "back-aligned",
+        "mode": "aligned",
+        "before": "before-back-aligned.png",
+        "after": "back-aligned.png",
+        "silhouette_changed_pixels": 21679,
+        "before_iou": 0.7933479587170567,
+        "after_iou": 0.8448339947962255,
+        "delta_iou": 0.051486036079168795,
+        "band_delta": {
+          "head": 0.13174,
+          "torso": 0.06372,
+          "hips": 0.04153,
+          "legs": 0.01623
+        }
+      }
+    ],
+    "skipped": {
+      "front": "No matching camera and pixel size",
+      "turn": "No matching camera and pixel size",
+      "side": "No matching camera and pixel size",
+      "back": "No matching camera and pixel size",
+      "nape": "No matching camera and pixel size",
+      "closeup-aligned": "Different drawing, portrait crop or locked camera"
+    },
+    "scope": "Identical camera matrix and orthographic frame, or identical drawing and registration. Check pose, lighting, colour, occlusion and sampling visually. Pixel change does not measure appeal."
+  },
+  "shape": {
+    "front": {
+      "iou": 0.8961866675063765,
+      "aligned_sha256": "4f35833229b68dc0da9850645bc323d5fef7f7211ba70ac4890db7ce9475cd7e",
+      "registration": "6825a4544ce278a029e36d96edadbafb9deb029327a74b5ba429e0051e17de6f",
+      "bands": {
+        "head": 0.86504,
+        "torso": 0.90977,
+        "hips": 0.90912,
+        "legs": 0.87998
+      },
+      "contour": {
+        "mean_distance_px": 5.703916181773138,
+        "precision": 0.6551884597487203,
+        "recall": 0.5657314629258517,
+        "f1": 0.6071826971482325,
+        "tolerance_px": 3.876
+      },
+      "origin": [
+        202.0,
+        20.0,
+        989.0
+      ],
+      "reference_at_edge": false,
+      "padding_px": 84,
+      "model_outside_crop_px": 0,
+      "reference_pixels": 147690,
+      "model_pixels": 153396
+    },
+    "side": {
+      "iou": 0.8462192944030731,
+      "aligned_sha256": "ced4f5dd0b3a2a9e517534cd2e566fbd4264ddabf59ea784cc206ad58b7a5ead",
+      "registration": "ba9d987fd940b474e0e406eb433c9a507ac31e949daf501bc35b2bc4c3b7f8d8",
+      "bands": {
+        "head": 0.83644,
+        "torso": 0.84935,
+        "hips": 0.88503,
+        "legs": 0.80687
+      },
+      "contour": {
+        "mean_distance_px": 5.726669932605392,
+        "precision": 0.4136533665835411,
+        "recall": 0.4182825484764543,
+        "f1": 0.415955078337857,
+        "tolerance_px": 3.876
+      },
+      "origin": [
+        116.0,
+        20.0,
+        989.0
+      ],
+      "reference_at_edge": false,
+      "padding_px": 84,
+      "model_outside_crop_px": 340,
+      "reference_pixels": 110836,
+      "model_pixels": 108325
+    },
+    "back": {
+      "iou": 0.8448339947962255,
+      "aligned_sha256": "3b747e6a1e22d1decc8d6b7c83df9e03a3c5f7454eebdf0bfe8c53523321152a",
+      "registration": "1b27f2fc69ceafa42527bb14e3e7a7396cabec4c059481a0c734b089a9ecddaf",
+      "bands": {
+        "head": 0.87523,
+        "torso": 0.92835,
+        "hips": 0.89113,
+        "legs": 0.70399
+      },
+      "contour": {
+        "mean_distance_px": 6.308135025980201,
+        "precision": 0.37598699489084997,
+        "recall": 0.3731407630954947,
+        "f1": 0.3745584720146253,
+        "tolerance_px": 3.876
+      },
+      "origin": [
+        175.0,
+        20.0,
+        989.0
+      ],
+      "reference_at_edge": false,
+      "padding_px": 84,
+      "model_outside_crop_px": 0,
+      "reference_pixels": 154323,
+      "model_pixels": 153399
+    }
+  }
+}

@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 def _modules():
-    from . import i18n, ui, workspace_ui
-    from .character import ui as character_ui
-    from .fit import ui as fit_ui
-    from .studio import ui as studio_ui
-    from .surface import ui as surface_ui
+    from . import i18n
+    from .atelier import ui
 
-    return i18n, ui, workspace_ui, character_ui, surface_ui, studio_ui, fit_ui
+    return i18n, ui
 
 
 def register():

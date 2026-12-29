@@ -1,6 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Local frames and mesh primitives. Character builders submit geometry, never context operators."""
-
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -244,25 +242,6 @@ class Frame:
         return self.rings(key, role, surface, colors=colors, smooth=smooth, pivot=surface[0].mean(0))
 
 
-def combine(frame, key, parts):
-    """Group disconnected ornaments of the same material without losing their surface normals."""
-    pieces = [frame.pieces.pop(frame.prefix + p) for p in parts]
-    if len({p.role for p in pieces}) != 1 or any(p.colors is not None for p in pieces):
-        raise ValueError("Combine only unpainted elements with a single material")
-    faces = []
-    offset = 0
-    for p in pieces:
-        faces.extend(tuple(i + offset for i in f) for f in p.faces)
-        offset += len(p.points)
-    first = pieces[0]
-    name = frame.prefix + key
-    if name in frame.pieces:
-        raise ValueError("Duplicate generated part " + name)
-    frame.pieces[name] = Piece(
-        name, first.role, np.concatenate([p.points for p in pieces]), faces, None, first.smooth, first.pivot
-    )
-
-
 def param(spec, key, default, lo, hi):
     return number(spec.get(key, default), lo, hi, key)
 
@@ -287,7 +266,3 @@ def panel(g, key, role, surface, inside, *, smooth=True, colors=None):
     if (np.einsum("ij,ij->", np.cross(a, b), c) + np.einsum("ij,ij->", np.cross(c, d), a)) < 0:
         faces = [f[::-1] for f in faces]
     g.mesh(key, role, pts, faces, smooth=smooth, colors=colors, pivot=pts.mean(0))
-
-
-def border(grid):
-    return np.concatenate((grid[0, :-1], grid[:-1, -1], grid[-1, :0:-1], grid[:0:-1, 0]))

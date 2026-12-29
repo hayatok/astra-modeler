@@ -1,0 +1,3046 @@
+{
+  "study": {
+    "version": "0.10.0",
+    "skill": "db38abfd47b6bd63e58e220ecdc86d7ec048ae3925571c8dd74c00d1a71d682c",
+    "samples": 8,
+    "height": 1800,
+    "characters": [
+      "Nagi",
+      "Rei",
+      "Yura",
+      "Sora",
+      "Mei"
+    ],
+    "baseline": true,
+    "quick": false
+  },
+  "legacy_sha256": "f40f83e14504ddeb02bec359b4ed95cd1773176d40f2220b5bba622d36ec4762",
+  "characters": {
+    "Nagi": {
+      "design_id": "14602b98decd603321bd500dffaa6f000e462b68db88df24c3b0f2bc89541254",
+      "initial_recipe": "4210da3eebbc82da04b512ab0188442ece6e6c65502ba1b087aab82ef2e025ef",
+      "review": [],
+      "clumps": {
+        "primary": 10,
+        "secondary": 41,
+        "accent": 17
+      },
+      "worst_iris": {
+        "angle": -35,
+        "eye": "L",
+        "fraction": 0.0,
+        "samples": 228,
+        "by_piece": {}
+      },
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.028916586386296635
+      },
+      "rig": {
+        "vertices": 71868,
+        "missing_armature": [],
+        "preserve_volume": [],
+        "invalid_weights": {},
+        "unsupported_bends": [],
+        "max_influences": 4,
+        "bones": 73,
+        "missing_bones": []
+      },
+      "meshes": 315,
+      "triangles": 142644,
+      "export": {
+        "file": "model.glb",
+        "bytes": 6842980,
+        "vertices": 72766,
+        "triangles": 142644,
+        "joints": 73,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+        "preview": "model.html"
+      },
+      "postures": {
+        "wave": [
+          "front",
+          "turn",
+          "portrait"
+        ],
+        "bend": [
+          "side",
+          "quarter",
+          "knees"
+        ],
+        "present": [
+          "front",
+          "turn",
+          "other",
+          "portrait"
+        ]
+      },
+      "posts": {
+        "current": 0,
+        "stand": 0,
+        "present": 0,
+        "wave": 0,
+        "bend": 0
+      },
+      "area_ratios": {
+        "current": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "stand": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.000001
+        },
+        "present": {
+          "Elbow.L": 0.998763,
+          "Elbow.R": 0.967436,
+          "Knee.L": 0.999404,
+          "Knee.R": 0.99978
+        },
+        "wave": {
+          "Elbow.L": 0.997161,
+          "Elbow.R": 0.919274,
+          "Knee.L": 0.981755,
+          "Knee.R": 1.0
+        },
+        "bend": {
+          "Elbow.L": 0.996072,
+          "Elbow.R": 0.963307,
+          "Knee.L": 0.955845,
+          "Knee.R": 1.0
+        }
+      },
+      "hashes": {
+        "recipe.json": "b6586432fd12fcd003168e579fa757a5c20c43cee6a6c51ec3ad0d307a765c41",
+        "model.blend": "6b288799f764fee9c4fbe71be3080a5e644460d9afc6b81f49171206e5e9e2f1",
+        "model.glb": "c01663622f337f062d1b0e72f468e2c1ec580d2c9eea3cfd03075a582e6068ae",
+        "hair.json": "5173dfe27acb489fc18a42e9720b9ac492d59fc5fead1174147da529a8e993a9",
+        "model.html": "1f475cf99f3b17c1da60a53f11b4021e69b5ce61c7ed3cd2e803db9191c83762"
+      },
+      "legacy": {
+        "crown": 9.515999794006348,
+        "base": 0.0,
+        "pieces": 300,
+        "bones": 142,
+        "vertices": 546212,
+        "triangles": 1091444
+      },
+      "initial_legacy_recipe": "cdf0f5c2435d88533950502fead5f8559118f3b5d52668380a64579037e51d6a",
+      "matched": {
+        "blender": "4.3.2",
+        "old_source": "cb271d9b5acfc706d59da3a55d3844fe06f85ae976a3694dcccd8ce3cf10baa4",
+        "views": [
+          "front",
+          "turn",
+          "portrait",
+          "side",
+          "back",
+          "quarter",
+          "profile",
+          "face",
+          "knees"
+        ]
+      },
+      "image_sha256": "e307e8dcd01a790d8df7f826329f7e2d90ef611e7c9855862efdc0818267c4b3",
+      "guide_sha256": "a81ef8ea601d09a5d8a301ddb01b062e746c12a26246318048a5189b6bf22d68",
+      "portrait_sha256": "9b390ba45888ecd252c2438713841717349638cec9e4f3ad2670863a9da36686",
+      "shape": {
+        "unfitted": {
+          "front": {
+            "iou": 0.8513835452391265,
+            "aligned_sha256": "26394a82d3d9a6ed13d5e7030efedd39793524be58df761755c57143348cc158",
+            "registration": "8937f8c12ac680f62945bd6774317592344ab9123c94101d84d6077b8df39ad2",
+            "bands": {
+              "head": 0.79635,
+              "torso": 0.86231,
+              "hips": 0.86731,
+              "legs": 0.85968
+            },
+            "contour": {
+              "mean_distance_px": 4.630679704072902,
+              "precision": 0.6429827646851917,
+              "recall": 0.5637410944368653,
+              "f1": 0.6007601568951955,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              183.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 145335,
+            "model_pixels": 145310
+          },
+          "side": {
+            "iou": 0.7441296077659714,
+            "aligned_sha256": "d3234728a0c909277e2f4742dab7cf8bcfde6bb37f31a90799f60a3b322bb805",
+            "registration": "3731a0fb0523ea5264de39491c4673d29b0fbccfcd5355572a5cd01b58e890f6",
+            "bands": {
+              "head": 0.83105,
+              "torso": 0.71622,
+              "hips": 0.69823,
+              "legs": 0.72889
+            },
+            "contour": {
+              "mean_distance_px": 8.449822753183028,
+              "precision": 0.3595238095238095,
+              "recall": 0.312084384315524,
+              "f1": 0.33412864158370126,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              114.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 312,
+            "reference_pixels": 104411,
+            "model_pixels": 108317
+          },
+          "back": {
+            "iou": 0.8008313359021815,
+            "aligned_sha256": "a092324a86b84d5941092d8065c53c22aeca91c6bed6a7794ebdd3c85e089f58",
+            "registration": "74193b59648a0b36b1f6f7ca4ccafb09e94c6c5f7c6545dbc3d42ebcc772779d",
+            "bands": {
+              "head": 0.75971,
+              "torso": 0.83003,
+              "hips": 0.79258,
+              "legs": 0.80511
+            },
+            "contour": {
+              "mean_distance_px": 5.713248451920194,
+              "precision": 0.5056258790436006,
+              "recall": 0.44454463480613166,
+              "f1": 0.4731219680502824,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              192.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 151439,
+            "model_pixels": 145329
+          }
+        },
+        "marks": {
+          "front": {
+            "iou": 0.84092653228282,
+            "aligned_sha256": "8eaa58ee0c37bf263d4add22a9c49045a1bc9a96110129fb234c37d4c6c8911c",
+            "registration": "8937f8c12ac680f62945bd6774317592344ab9123c94101d84d6077b8df39ad2",
+            "bands": {
+              "head": 0.79665,
+              "torso": 0.86617,
+              "hips": 0.82789,
+              "legs": 0.85542
+            },
+            "contour": {
+              "mean_distance_px": 4.83431275864752,
+              "precision": 0.6298507462686567,
+              "recall": 0.552069122328331,
+              "f1": 0.5884005471591711,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              183.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 145335,
+            "model_pixels": 142527
+          },
+          "side": {
+            "iou": 0.7389252649282367,
+            "aligned_sha256": "550a586fa0bd32045eafb7c473b4c721043c00abf25c7f5546a7aac8308a3c4b",
+            "registration": "3731a0fb0523ea5264de39491c4673d29b0fbccfcd5355572a5cd01b58e890f6",
+            "bands": {
+              "head": 0.83118,
+              "torso": 0.71829,
+              "hips": 0.68489,
+              "legs": 0.71933
+            },
+            "contour": {
+              "mean_distance_px": 8.592749740332984,
+              "precision": 0.3548291233283804,
+              "recall": 0.3086448062371016,
+              "f1": 0.33012952321635974,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              114.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 517,
+            "reference_pixels": 104411,
+            "model_pixels": 108583
+          },
+          "back": {
+            "iou": 0.7880273466011386,
+            "aligned_sha256": "801cdb45aff19b395a4da4f0e07b54e09a6aa3b16769f89f9079e864701c5a63",
+            "registration": "74193b59648a0b36b1f6f7ca4ccafb09e94c6c5f7c6545dbc3d42ebcc772779d",
+            "bands": {
+              "head": 0.75971,
+              "torso": 0.83138,
+              "hips": 0.75439,
+              "legs": 0.795
+            },
+            "contour": {
+              "mean_distance_px": 5.936263277754563,
+              "precision": 0.4928044928044928,
+              "recall": 0.43086865043582806,
+              "f1": 0.45976005321211244,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              192.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 151439,
+            "model_pixels": 142527
+          }
+        },
+        "model": {
+          "front": {
+            "iou": 0.8599704635685379,
+            "aligned_sha256": "ac6daf7e3f0d28b642a820433d43233faaa14da01b1eb018194d747816b14fc5",
+            "registration": "8937f8c12ac680f62945bd6774317592344ab9123c94101d84d6077b8df39ad2",
+            "bands": {
+              "head": 0.79514,
+              "torso": 0.87913,
+              "hips": 0.87222,
+              "legs": 0.86957
+            },
+            "contour": {
+              "mean_distance_px": 4.455264099690979,
+              "precision": 0.6751592356687898,
+              "recall": 0.5872366227072912,
+              "f1": 0.6281361376673039,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              183.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 145335,
+            "model_pixels": 145596
+          },
+          "side": {
+            "iou": 0.7532110091743119,
+            "aligned_sha256": "a6b6d4f6374f966f65af67f8d928971726c77f10221ffc57915e1220d40e9eab",
+            "registration": "3731a0fb0523ea5264de39491c4673d29b0fbccfcd5355572a5cd01b58e890f6",
+            "bands": {
+              "head": 0.82715,
+              "torso": 0.74508,
+              "hips": 0.69194,
+              "legs": 0.74637
+            },
+            "contour": {
+              "mean_distance_px": 8.067205808181127,
+              "precision": 0.3785799522673031,
+              "recall": 0.32332033937170374,
+              "f1": 0.3487748904066292,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              114.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 1362,
+            "reference_pixels": 104411,
+            "model_pixels": 109621
+          },
+          "back": {
+            "iou": 0.8085951057339268,
+            "aligned_sha256": "c41d6d5b7fa21aa62b2796f03f6c61d65b9b9156adb989df7b8af50033568512",
+            "registration": "74193b59648a0b36b1f6f7ca4ccafb09e94c6c5f7c6545dbc3d42ebcc772779d",
+            "bands": {
+              "head": 0.75913,
+              "torso": 0.84786,
+              "hips": 0.79889,
+              "legs": 0.80981
+            },
+            "contour": {
+              "mean_distance_px": 5.468794360866594,
+              "precision": 0.5359350167755607,
+              "recall": 0.46498346859032164,
+              "f1": 0.49794449135029784,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              192.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 151439,
+            "model_pixels": 145592
+          }
+        },
+        "v09": {
+          "front": {
+            "iou": 0.759980786302336,
+            "aligned_sha256": "32271c5fd523c6b22ad4ecdccf9d3e60d863f15d0a9e778a00d3a3b8abc9c5bd",
+            "registration": "8937f8c12ac680f62945bd6774317592344ab9123c94101d84d6077b8df39ad2",
+            "bands": {
+              "head": 0.6279,
+              "torso": 0.79095,
+              "hips": 0.76606,
+              "legs": 0.81115
+            },
+            "contour": {
+              "mean_distance_px": 10.089302699208062,
+              "precision": 0.5126159154625836,
+              "recall": 0.3657723207518569,
+              "f1": 0.4269199092673469,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              183.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 145335,
+            "model_pixels": 144122
+          },
+          "side": {
+            "iou": 0.617199391171994,
+            "aligned_sha256": "54f57bd718cc220024f8f4faf7f60ea27b50e92463e300e48a3d8f51b0442cbd",
+            "registration": "3731a0fb0523ea5264de39491c4673d29b0fbccfcd5355572a5cd01b58e890f6",
+            "bands": {
+              "head": 0.53605,
+              "torso": 0.51891,
+              "hips": 0.7543,
+              "legs": 0.70298
+            },
+            "contour": {
+              "mean_distance_px": 16.795804351948657,
+              "precision": 0.16910069177555725,
+              "recall": 0.09928915386379271,
+              "f1": 0.12511549804860014,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              114.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 104411,
+            "model_pixels": 88964
+          },
+          "back": {
+            "iou": 0.7345124434455522,
+            "aligned_sha256": "fa6d12e0819c6e820484d09f66618f064c4efb362d5c62af2c933bb7816d5f6b",
+            "registration": "74193b59648a0b36b1f6f7ca4ccafb09e94c6c5f7c6545dbc3d42ebcc772779d",
+            "bands": {
+              "head": 0.62503,
+              "torso": 0.76237,
+              "hips": 0.72632,
+              "legs": 0.78641
+            },
+            "contour": {
+              "mean_distance_px": 11.412525943149978,
+              "precision": 0.39425361849211493,
+              "recall": 0.2709648331830478,
+              "f1": 0.32118431380702356,
+              "tolerance_px": 3.7840000000000003
+            },
+            "origin": [
+              192.0,
+              42.0,
+              988.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 151439,
+            "model_pixels": 144141
+          }
+        }
+      },
+      "marks_rms_per_1000": [
+        2.7505791847174774,
+        1.5326360550178402,
+        2.7705663464487977
+      ],
+      "adjusted_controls": {
+        "shoulders": 0.962155,
+        "torso": 0.991592,
+        "chest": 0.923271,
+        "thighs": 0.97679,
+        "knees": 1.026724,
+        "waist": 0.980405,
+        "hips": 0.996655,
+        "depth": 1.01203,
+        "legs": 0.98266,
+        "calves": 0.998565,
+        "arms": 1.015727,
+        "reach": 0.990522,
+        "elbow": 1.007399,
+        "stance": 0.984558,
+        "spread": 1.018498,
+        "slope_offset": -0.346373,
+        "upper_offset": -3.850347,
+        "hip_offset": -10.24,
+        "knee_offset": 2.779207
+      },
+      "portrait": {
+        "before": {
+          "registration": "ff785a3ab5269ae9df50e034f9d1e5adc4aba61c9dc511df3fbebaa2dfff2312",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "browIn.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 4.7506859754181034,
+          "holdout_rms_px": 4.126220279066631,
+          "camera": {
+            "yaw": 3.179324,
+            "pitch": -1.333515,
+            "roll": -9.95876648610001,
+            "scale": 3.1262210409624935,
+            "offset": [
+              244.0092459804228,
+              369.87513808846893
+            ]
+          },
+          "gaze": 0.0,
+          "per_mark": {
+            "chin": 3.97672364246225,
+            "nose": 5.006450060887882,
+            "inner.R": 8.419377787017376,
+            "outer.R": 3.7011996749421865,
+            "upper.R": 8.027280933827786,
+            "lower.R": 4.94139945232767,
+            "pupil.R": 2.5094211540161,
+            "rim.R": 1.5467087779397488,
+            "brow.R": 5.933522067160461,
+            "browIn.R": 5.887268174241512,
+            "inner.L": 6.600792466528338,
+            "outer.L": 3.1677694127215177,
+            "upper.L": 7.705541225001288,
+            "lower.L": 2.6467689086185806,
+            "pupil.L": 5.268224848517565,
+            "rim.L": 4.195698763673039,
+            "brow.L": 1.1988013474015213,
+            "browIn.L": 2.8462267487421173,
+            "browOut.L": 3.2310720713851726,
+            "corner.R": 5.324085705113566,
+            "corner.L": 2.557570701474793,
+            "lip": 4.9580906051595175,
+            "open": 1.7966053154194288,
+            "jaw.R": 0.697459877070061,
+            "jaw.L": 3.4290456303759362
+          },
+          "crop": [
+            1024,
+            0,
+            512,
+            620
+          ]
+        },
+        "after": {
+          "registration": "ff785a3ab5269ae9df50e034f9d1e5adc4aba61c9dc511df3fbebaa2dfff2312",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "browIn.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 3.498550198669065,
+          "holdout_rms_px": 2.5769576826850713,
+          "camera": {
+            "yaw": 3.179324,
+            "pitch": -1.333515,
+            "roll": -9.95876648610001,
+            "scale": 3.1262210409624935,
+            "offset": [
+              244.0092459804228,
+              369.87513808846893
+            ]
+          },
+          "gaze": 0.078247,
+          "per_mark": {
+            "chin": 3.970473501666599,
+            "nose": 4.9938042243049106,
+            "inner.R": 4.75649720574923,
+            "outer.R": 4.904449405156546,
+            "upper.R": 3.5929312337478874,
+            "lower.R": 4.119207374973245,
+            "pupil.R": 2.496144473227633,
+            "rim.R": 1.0189548800765302,
+            "brow.R": 6.943952116864922,
+            "browIn.R": 1.3905357379284913,
+            "inner.L": 3.433607553098614,
+            "outer.L": 0.8624642373744739,
+            "upper.L": 3.163254451568149,
+            "lower.L": 3.074843035255684,
+            "pupil.L": 2.655312517477814,
+            "rim.L": 2.0700911849817,
+            "brow.L": 1.4307998038247898,
+            "browIn.L": 4.8098542094499965,
+            "browOut.L": 0.8109228554177735,
+            "corner.R": 3.7211057642849736,
+            "corner.L": 3.4633169275188647,
+            "lip": 3.753889052614688,
+            "open": 0.5480172445139068,
+            "jaw.R": 1.5710265033944588,
+            "jaw.L": 2.8719716335411913
+          },
+          "crop": [
+            1024,
+            0,
+            512,
+            620
+          ]
+        },
+        "paired_views": [
+          "front",
+          "portrait",
+          "quarter",
+          "profile",
+          "front-aligned",
+          "side-aligned",
+          "back-aligned",
+          "closeup-aligned"
+        ]
+      }
+    },
+    "Rei": {
+      "design_id": "19bef98e85850fce1e07f56db81c61638610edafd1e068726b76ad8cf458adc2",
+      "initial_recipe": "b84ed8009db4fd7dde7ed145bc1f1b269f60408789f0b8c317ce82e233586c68",
+      "review": [],
+      "clumps": {
+        "primary": 16,
+        "secondary": 17,
+        "accent": 12
+      },
+      "worst_iris": {
+        "angle": -35,
+        "eye": "L",
+        "fraction": 0.0,
+        "samples": 222,
+        "by_piece": {}
+      },
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.03933030396355145
+      },
+      "rig": {
+        "vertices": 64892,
+        "missing_armature": [],
+        "preserve_volume": [],
+        "invalid_weights": {},
+        "unsupported_bends": [],
+        "max_influences": 4,
+        "bones": 103,
+        "missing_bones": []
+      },
+      "meshes": 275,
+      "triangles": 128780,
+      "export": {
+        "file": "model.glb",
+        "bytes": 6259104,
+        "vertices": 65890,
+        "triangles": 128780,
+        "joints": 103,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+        "preview": "model.html"
+      },
+      "postures": {
+        "wave": [
+          "front",
+          "turn",
+          "portrait"
+        ],
+        "bend": [
+          "side",
+          "quarter",
+          "knees"
+        ],
+        "present": [
+          "front",
+          "turn",
+          "other",
+          "portrait"
+        ]
+      },
+      "posts": {
+        "current": 0,
+        "stand": 0,
+        "present": 0,
+        "wave": 0,
+        "bend": 0
+      },
+      "area_ratios": {
+        "current": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "stand": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "present": {
+          "Elbow.L": 0.999011,
+          "Elbow.R": 0.966924,
+          "Knee.L": 0.999572,
+          "Knee.R": 0.99971
+        },
+        "wave": {
+          "Elbow.L": 0.997044,
+          "Elbow.R": 0.916235,
+          "Knee.L": 0.98242,
+          "Knee.R": 1.0
+        },
+        "bend": {
+          "Elbow.L": 0.995874,
+          "Elbow.R": 0.962416,
+          "Knee.L": 0.957471,
+          "Knee.R": 1.0
+        }
+      },
+      "hashes": {
+        "recipe.json": "d9617e6ba0ea546f8464ea1597e2ce532029eedc95a1153cb43ab30e7a8ac6e0",
+        "model.blend": "ba964c09f7a6c6a2e3c36e51cb274e2a2042e5c6db2f13d9025d0748aa7fc858",
+        "model.glb": "7c293e41780e9eade54e581f6ab8080f2e32804a4113c62342ff0b09d72bfaa4",
+        "hair.json": "e6ab9faf6d656e3445d7c5e4360b638d357b9141f70e9b3484c3a9d72350a2f5",
+        "model.html": "34d83fb0c5d0654bb2a76a845962872d421fc20fca2f3725a5236ba8018da6a2"
+      },
+      "legacy": {
+        "crown": 9.515999794006348,
+        "base": 0.0,
+        "pieces": 287,
+        "bones": 144,
+        "vertices": 529006,
+        "triangles": 1057084
+      },
+      "initial_legacy_recipe": "af829f2f67c82fe4c68bde70c2c9df95dc6c9f6ac486be33644d13b6e190e027",
+      "matched": {
+        "blender": "4.3.2",
+        "old_source": "40c686aa04ec263d0f81d43ffa3404bc11133918c5756ae71dbf805d8a666db5",
+        "views": [
+          "front",
+          "turn",
+          "portrait",
+          "side",
+          "back",
+          "quarter",
+          "profile",
+          "face",
+          "knees"
+        ]
+      },
+      "image_sha256": "803d68caa28d9bb99faeb3b13b1bd699359bc41e7914427afa5664e6718e7e2d",
+      "guide_sha256": "0f2608db2b38138eadb21be353426fe0fd1f07e5f3238a2365e2f9344861caa8",
+      "portrait_sha256": "047d81e111a784dcd7c4c0c20f028a727ff2f352754f86c81a6ade0d02711987",
+      "shape": {
+        "unfitted": {
+          "front": {
+            "iou": 0.8159684610927778,
+            "aligned_sha256": "2850d556de8b59fa80335ccbc95c3fe8d675d8d695b7eb9da9871207b9241bd3",
+            "registration": "7559bbae04db5e82d9f6e3c45136a67f7fef99bd4154d02b0fc384d5c00b1983",
+            "bands": {
+              "head": 0.80589,
+              "torso": 0.82603,
+              "hips": 0.79974,
+              "legs": 0.82462
+            },
+            "contour": {
+              "mean_distance_px": 6.425718765250653,
+              "precision": 0.3956709956709957,
+              "recall": 0.38301347488770926,
+              "f1": 0.3892393612408704,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              193.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 144149,
+            "model_pixels": 144205
+          },
+          "side": {
+            "iou": 0.8323004734086468,
+            "aligned_sha256": "9d0803deda0e7036e1a08fdb09e6d5d76f924b987384d43b423c9be44f2616b2",
+            "registration": "79f55ae72cf6cf68fb09241ad2b5a2fadeda09804ffbc631e1557c584ae27904",
+            "bands": {
+              "head": 0.83405,
+              "torso": 0.78836,
+              "hips": 0.80966,
+              "legs": 0.87707
+            },
+            "contour": {
+              "mean_distance_px": 6.838250873155749,
+              "precision": 0.4049657534246575,
+              "recall": 0.3894899536321484,
+              "f1": 0.39707712116088995,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              112.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 89142,
+            "model_pixels": 86189
+          },
+          "back": {
+            "iou": 0.8232939788966538,
+            "aligned_sha256": "72d8965c2f5f3c2bbafa318c0880a039d0b410889945a74cdf815a7a991fcfdc",
+            "registration": "0f38c5a1b59f734c0e7c002b5d62ae403c6dea5c5ade9eb62d7c69cef4635e6f",
+            "bands": {
+              "head": 0.80612,
+              "torso": 0.81854,
+              "hips": 0.79382,
+              "legs": 0.86029
+            },
+            "contour": {
+              "mean_distance_px": 6.135791611900294,
+              "precision": 0.41151016875811336,
+              "recall": 0.39801816680429397,
+              "f1": 0.4046517355730121,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              188.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 146432,
+            "model_pixels": 144212
+          }
+        },
+        "marks": {
+          "front": {
+            "iou": 0.8581505963223037,
+            "aligned_sha256": "aafc114fecead923aa130793ad86b791d505190f67328412d3c9940b3e992396",
+            "registration": "7559bbae04db5e82d9f6e3c45136a67f7fef99bd4154d02b0fc384d5c00b1983",
+            "bands": {
+              "head": 0.75217,
+              "torso": 0.90171,
+              "hips": 0.86852,
+              "legs": 0.85192
+            },
+            "contour": {
+              "mean_distance_px": 4.886975703325861,
+              "precision": 0.5166489925768822,
+              "recall": 0.4963250306247448,
+              "f1": 0.5062831251141066,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              193.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 144149,
+            "model_pixels": 144550
+          },
+          "side": {
+            "iou": 0.8372344558905376,
+            "aligned_sha256": "4a0291f704096a65dec55e4b8c74ff2c1c3729969d220aa735e778ad67c5996a",
+            "registration": "79f55ae72cf6cf68fb09241ad2b5a2fadeda09804ffbc631e1557c584ae27904",
+            "bands": {
+              "head": 0.82238,
+              "torso": 0.80547,
+              "hips": 0.80506,
+              "legs": 0.88837
+            },
+            "contour": {
+              "mean_distance_px": 6.710803458226167,
+              "precision": 0.4373127941805734,
+              "recall": 0.4169242658423493,
+              "f1": 0.42687521810938384,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              112.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 89142,
+            "model_pixels": 85816
+          },
+          "back": {
+            "iou": 0.8564720893141946,
+            "aligned_sha256": "c00fa2dbc9f454b7252602aeaf9f63df48c32f87efddbf12c0edc8f9c8e6c06d",
+            "registration": "0f38c5a1b59f734c0e7c002b5d62ae403c6dea5c5ade9eb62d7c69cef4635e6f",
+            "bands": {
+              "head": 0.75501,
+              "torso": 0.89729,
+              "hips": 0.85381,
+              "legs": 0.8625
+            },
+            "contour": {
+              "mean_distance_px": 4.884366345636117,
+              "precision": 0.5099576271186441,
+              "recall": 0.49752270850536745,
+              "f1": 0.5036634282492316,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              188.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 146432,
+            "model_pixels": 144570
+          }
+        },
+        "model": {
+          "front": {
+            "iou": 0.8675976791159027,
+            "aligned_sha256": "d6f154741c815ad28ffdb602b548ae82784c2512b95e8680c0f09b68c259abd2",
+            "registration": "7559bbae04db5e82d9f6e3c45136a67f7fef99bd4154d02b0fc384d5c00b1983",
+            "bands": {
+              "head": 0.74324,
+              "torso": 0.90047,
+              "hips": 0.89039,
+              "legs": 0.86753
+            },
+            "contour": {
+              "mean_distance_px": 4.678353444277896,
+              "precision": 0.5797377326565144,
+              "recall": 0.5624744793793385,
+              "f1": 0.570975648686718,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              193.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 144149,
+            "model_pixels": 146184
+          },
+          "side": {
+            "iou": 0.879360556475099,
+            "aligned_sha256": "821cb588791fd53ac0874f67474cba88930f41150f99fdad0b2fcc1f762bc0a3",
+            "registration": "79f55ae72cf6cf68fb09241ad2b5a2fadeda09804ffbc631e1557c584ae27904",
+            "bands": {
+              "head": 0.80979,
+              "torso": 0.90029,
+              "hips": 0.8966,
+              "legs": 0.89511
+            },
+            "contour": {
+              "mean_distance_px": 5.1963710399083105,
+              "precision": 0.4980777445536096,
+              "recall": 0.4679289026275116,
+              "f1": 0.482532854431711,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              112.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 89142,
+            "model_pixels": 90258
+          },
+          "back": {
+            "iou": 0.8621266792671364,
+            "aligned_sha256": "ac678153e922c3666272ae92df455cd9df618f2945d52d55cfc04ed35a36d271",
+            "registration": "0f38c5a1b59f734c0e7c002b5d62ae403c6dea5c5ade9eb62d7c69cef4635e6f",
+            "bands": {
+              "head": 0.74765,
+              "torso": 0.89714,
+              "hips": 0.88578,
+              "legs": 0.85569
+            },
+            "contour": {
+              "mean_distance_px": 4.758265216741451,
+              "precision": 0.5733983877810777,
+              "recall": 0.5660611065235343,
+              "f1": 0.5697061238043408,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              188.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 146432,
+            "model_pixels": 146177
+          }
+        },
+        "v09": {
+          "front": {
+            "iou": 0.7856715860265272,
+            "aligned_sha256": "33b7b5007f86f850baf4e8d4ffa03144ae38d9ecdf36432dfe90077c6c327e92",
+            "registration": "7559bbae04db5e82d9f6e3c45136a67f7fef99bd4154d02b0fc384d5c00b1983",
+            "bands": {
+              "head": 0.64801,
+              "torso": 0.82212,
+              "hips": 0.8029,
+              "legs": 0.79884
+            },
+            "contour": {
+              "mean_distance_px": 8.619316256396134,
+              "precision": 0.344675209898365,
+              "recall": 0.3129848917925684,
+              "f1": 0.3280665285798887,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              193.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 144149,
+            "model_pixels": 142612
+          },
+          "side": {
+            "iou": 0.7109734374694149,
+            "aligned_sha256": "61954be3f14fe5dd0fbf090e31a8b9ac71e2956c08bc9d2f26e9673adc512672",
+            "registration": "79f55ae72cf6cf68fb09241ad2b5a2fadeda09804ffbc631e1557c584ae27904",
+            "bands": {
+              "head": 0.72671,
+              "torso": 0.68909,
+              "hips": 0.71051,
+              "legs": 0.71871
+            },
+            "contour": {
+              "mean_distance_px": 11.90276944386031,
+              "precision": 0.20758483033932135,
+              "recall": 0.1989953632148377,
+              "f1": 0.20319936566590852,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              112.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 89142,
+            "model_pixels": 85675
+          },
+          "back": {
+            "iou": 0.7787042107918849,
+            "aligned_sha256": "7a74cc137a6bb0be92328b09c5f82af21e2db35a319b1afd011a0498e8ee150c",
+            "registration": "0f38c5a1b59f734c0e7c002b5d62ae403c6dea5c5ade9eb62d7c69cef4635e6f",
+            "bands": {
+              "head": 0.65828,
+              "torso": 0.814,
+              "hips": 0.79608,
+              "legs": 0.78439
+            },
+            "contour": {
+              "mean_distance_px": 8.847689732331556,
+              "precision": 0.31617322138753867,
+              "recall": 0.2943848059454996,
+              "f1": 0.3048902422261136,
+              "tolerance_px": 3.8200000000000003
+            },
+            "origin": [
+              188.0,
+              25.0,
+              980.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 146432,
+            "model_pixels": 142627
+          }
+        }
+      },
+      "marks_rms_per_1000": [
+        13.715219186764498,
+        4.454365428070091,
+        4.536694312230532
+      ],
+      "adjusted_controls": {
+        "chest": 1.2,
+        "thighs": 1.129114,
+        "waist": 1.153913,
+        "depth": 1.12,
+        "legs": 1.00554,
+        "arms": 1.120506,
+        "reach": 1.241074,
+        "elbow": 0.912204,
+        "stance": 1.333854,
+        "spread": 0.952522,
+        "slope_offset": 7.036392,
+        "upper_offset": 10.721502,
+        "hip_offset": -10.24,
+        "knee_offset": -0.585295
+      },
+      "portrait": {
+        "before": {
+          "registration": "62975f3388bade397077f31ea24e2c724f9dc8523edd970355c46714b36b4c2c",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "browIn.L",
+            "brow.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 8.69874375235395,
+          "holdout_rms_px": 12.355503744015401,
+          "camera": {
+            "yaw": 26.596901,
+            "pitch": -7.959999999999999,
+            "roll": -12.761383435099381,
+            "scale": 3.087979268504681,
+            "offset": [
+              311.0358840901267,
+              268.57275960295425
+            ]
+          },
+          "gaze": 0.0,
+          "per_mark": {
+            "chin": 18.815499139215735,
+            "nose": 15.4825992536279,
+            "inner.R": 5.031489349349457,
+            "outer.R": 2.1558300904312486,
+            "upper.R": 10.555831443894313,
+            "lower.R": 0.5416074892009582,
+            "pupil.R": 9.151369599562027,
+            "rim.R": 4.065908239619568,
+            "inner.L": 6.711995983515519,
+            "outer.L": 7.9863031924562335,
+            "upper.L": 7.840384593890942,
+            "lower.L": 6.607261806143986,
+            "pupil.L": 14.885206749957124,
+            "rim.L": 9.149047786355796,
+            "browIn.L": 5.958361991802268,
+            "brow.L": 1.3731987843423803,
+            "browOut.L": 0.5194385607361146,
+            "corner.R": 5.510565961804281,
+            "corner.L": 5.523672502463895,
+            "lip": 8.898011383218176,
+            "open": 7.788194235896822,
+            "jaw.R": 7.300964261065792,
+            "jaw.L": 17.809876305246462,
+            "cheek.R": 2.495092108232955
+          },
+          "crop": [
+            944,
+            0,
+            592,
+            548
+          ]
+        },
+        "after": {
+          "registration": "62975f3388bade397077f31ea24e2c724f9dc8523edd970355c46714b36b4c2c",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "browIn.L",
+            "brow.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 7.5602261046788115,
+          "holdout_rms_px": 7.078998753052177,
+          "camera": {
+            "yaw": 26.596901,
+            "pitch": -7.959999999999999,
+            "roll": -12.761383435099381,
+            "scale": 3.087979268504681,
+            "offset": [
+              311.0358840901267,
+              268.57275960295425
+            ]
+          },
+          "gaze": 0.559669,
+          "per_mark": {
+            "chin": 16.3134328432763,
+            "nose": 12.421795633062796,
+            "inner.R": 2.5291872249217313,
+            "outer.R": 0.7362878393263261,
+            "upper.R": 8.252686650952493,
+            "lower.R": 1.3621981890118746,
+            "pupil.R": 6.692888703922221,
+            "rim.R": 2.1975700503874602,
+            "inner.L": 6.426983269711786,
+            "outer.L": 5.808102797538219,
+            "upper.L": 5.497496155156318,
+            "lower.L": 5.0304335199673105,
+            "pupil.L": 7.445111650495169,
+            "rim.L": 2.8962296113798387,
+            "browIn.L": 7.516871951503249,
+            "brow.L": 0.7835247226341103,
+            "browOut.L": 1.4782006291919458,
+            "corner.R": 5.643393931715252,
+            "corner.L": 4.951169038410421,
+            "lip": 7.974239750543213,
+            "open": 6.896749402033574,
+            "jaw.R": 4.995290717873647,
+            "jaw.L": 19.08816398822004,
+            "cheek.R": 0.4579529078566243
+          },
+          "crop": [
+            944,
+            0,
+            592,
+            548
+          ]
+        },
+        "paired_views": [
+          "front",
+          "portrait",
+          "quarter",
+          "profile",
+          "front-aligned",
+          "side-aligned",
+          "back-aligned",
+          "closeup-aligned"
+        ]
+      }
+    },
+    "Sora": {
+      "design_id": "7a17b625b72225868ee82f08e3e922e9be32454b6c9d4dfe6964e9d02232d4b1",
+      "initial_recipe": "8e4668b9796817b121274699de3a99a0f8f858a40537c792a792191e4cd83d02",
+      "review": [],
+      "clumps": {
+        "primary": 16,
+        "secondary": 24,
+        "accent": 6
+      },
+      "worst_iris": {
+        "angle": -35,
+        "eye": "L",
+        "fraction": 0.0,
+        "samples": 227,
+        "by_piece": {}
+      },
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.02762080082356711
+      },
+      "rig": {
+        "vertices": 75187,
+        "missing_armature": [],
+        "preserve_volume": [],
+        "invalid_weights": {},
+        "unsupported_bends": [],
+        "max_influences": 4,
+        "bones": 78,
+        "missing_bones": []
+      },
+      "meshes": 270,
+      "triangles": 149446,
+      "export": {
+        "file": "model.glb",
+        "bytes": 7136884,
+        "vertices": 76077,
+        "triangles": 149446,
+        "joints": 78,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+        "preview": "model.html"
+      },
+      "postures": {
+        "wave": [
+          "front",
+          "turn",
+          "portrait"
+        ],
+        "bend": [
+          "side",
+          "quarter",
+          "knees"
+        ],
+        "present": [
+          "front",
+          "turn",
+          "other",
+          "portrait"
+        ]
+      },
+      "posts": {
+        "current": 0,
+        "stand": 0,
+        "present": 0,
+        "wave": 0,
+        "bend": 0
+      },
+      "area_ratios": {
+        "current": {
+          "Elbow.L": 1.000001,
+          "Elbow.R": 1.0,
+          "Knee.L": 0.999999,
+          "Knee.R": 1.0
+        },
+        "stand": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "present": {
+          "Elbow.L": 0.999018,
+          "Elbow.R": 0.966171,
+          "Knee.L": 0.999463,
+          "Knee.R": 0.99949
+        },
+        "wave": {
+          "Elbow.L": 0.997013,
+          "Elbow.R": 0.915236,
+          "Knee.L": 0.982368,
+          "Knee.R": 1.0
+        },
+        "bend": {
+          "Elbow.L": 0.995778,
+          "Elbow.R": 0.961803,
+          "Knee.L": 0.957342,
+          "Knee.R": 1.0
+        }
+      },
+      "hashes": {
+        "recipe.json": "6a2ae2968b5e7fb86931e7940fffbb3aa4226359a470b26835319f9f6855e111",
+        "model.blend": "6e9b35f82d4907a492f2d0b77dae2f9324310400d3db98b6365430ac027022d8",
+        "model.glb": "a9a96ebc905ebfec917260f6841f7ebd3b5e885ba61886c637bd539f3de442bb",
+        "hair.json": "2a38811cd8d167f5416aa4e320266b49c6a1dc16827dd17a45338ea58204615b",
+        "model.html": "1c4376d37a713e9ae0803bccb36fd21cddcb2ce2140ab4862380809b53a7114b"
+      },
+      "legacy": {
+        "crown": 9.515999794006348,
+        "base": 0.0,
+        "pieces": 296,
+        "bones": 142,
+        "vertices": 546004,
+        "triangles": 1091044
+      },
+      "initial_legacy_recipe": "3089dd4560bcba873f095574674e73b8a39baa27c77ef18130e0bacc8fc88a2b",
+      "matched": {
+        "blender": "4.3.2",
+        "old_source": "b5d0d76c4c796958295f8aee1b666df4c5cc53dcf51bf175d1b53adbd5215ddb",
+        "views": [
+          "front",
+          "turn",
+          "portrait",
+          "side",
+          "back",
+          "quarter",
+          "profile",
+          "face",
+          "knees"
+        ]
+      },
+      "image_sha256": "62e2ad0330fed0d7fff1b392907e777f2c9b9475e08be397494bd00e317e1d83",
+      "guide_sha256": "40c03e3e84257a02aee6f393d11020e50e39263afb9241cdeba779314347e35b",
+      "portrait_sha256": "097262ad6ba76ef198c7f60cd8130701f99db28dd2ff91e1129a651418d4f510",
+      "shape": {
+        "unfitted": {
+          "front": {
+            "iou": 0.7462888363098371,
+            "aligned_sha256": "4ee932075c47e93f4150113b5360d5e3b2ae7287533b9dd701dab02b99bb0e66",
+            "registration": "6825a4544ce278a029e36d96edadbafb9deb029327a74b5ba429e0051e17de6f",
+            "bands": {
+              "head": 0.63501,
+              "torso": 0.8026,
+              "hips": 0.74184,
+              "legs": 0.73963
+            },
+            "contour": {
+              "mean_distance_px": 9.016417602070295,
+              "precision": 0.19940029985007496,
+              "recall": 0.19739478957915832,
+              "f1": 0.19839247651751202,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              202.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 147690,
+            "model_pixels": 167461
+          },
+          "side": {
+            "iou": 0.6923328607263606,
+            "aligned_sha256": "4ef0fecfee1bd10bd8387977b847f2b0cfc56fdf60f454670483816146353a94",
+            "registration": "ba9d987fd940b474e0e406eb433c9a507ac31e949daf501bc35b2bc4c3b7f8d8",
+            "bands": {
+              "head": 0.72537,
+              "torso": 0.58045,
+              "hips": 0.77969,
+              "legs": 0.71556
+            },
+            "contour": {
+              "mean_distance_px": 10.366434410491692,
+              "precision": 0.20366915422885573,
+              "recall": 0.21274238227146813,
+              "f1": 0.20810691956334945,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              116.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 110836,
+            "model_pixels": 106402
+          },
+          "back": {
+            "iou": 0.7120497119113868,
+            "aligned_sha256": "e6849d764da2236d466acd765a3524a46dbb4115b6969f8308aa7952182e894a",
+            "registration": "1b27f2fc69ceafa42527bb14e3e7a7396cabec4c059481a0c734b089a9ecddaf",
+            "bands": {
+              "head": 0.70407,
+              "torso": 0.84496,
+              "hips": 0.78837,
+              "legs": 0.51917
+            },
+            "contour": {
+              "mean_distance_px": 11.054336603631494,
+              "precision": 0.14545844044558698,
+              "recall": 0.18366027161026083,
+              "f1": 0.16234225342804712,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              175.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 1062,
+            "reference_pixels": 154323,
+            "model_pixels": 167479
+          }
+        },
+        "marks": {
+          "front": {
+            "iou": 0.8119947426225671,
+            "aligned_sha256": "37d762ee2de20d99a664871b4a0f7e8fbe77444723ada8b5d85794c50aaecd16",
+            "registration": "6825a4544ce278a029e36d96edadbafb9deb029327a74b5ba429e0051e17de6f",
+            "bands": {
+              "head": 0.66842,
+              "torso": 0.83062,
+              "hips": 0.80595,
+              "legs": 0.86393
+            },
+            "contour": {
+              "mean_distance_px": 6.328165411456293,
+              "precision": 0.4851159926093205,
+              "recall": 0.49438877755511024,
+              "f1": 0.4897084932384643,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              202.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 147690,
+            "model_pixels": 154230
+          },
+          "side": {
+            "iou": 0.7671195741464857,
+            "aligned_sha256": "6e16708ce98876f129d51ca7e833d6710fb848ee273345811e0ddd33693b132c",
+            "registration": "ba9d987fd940b474e0e406eb433c9a507ac31e949daf501bc35b2bc4c3b7f8d8",
+            "bands": {
+              "head": 0.78923,
+              "torso": 0.77047,
+              "hips": 0.7575,
+              "legs": 0.76057
+            },
+            "contour": {
+              "mean_distance_px": 8.10313086413517,
+              "precision": 0.3139280125195618,
+              "recall": 0.3105263157894737,
+              "f1": 0.3122178988326848,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              116.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 2,
+            "reference_pixels": 110836,
+            "model_pixels": 104279
+          },
+          "back": {
+            "iou": 0.7753107019562716,
+            "aligned_sha256": "6c543d5890a17b771756c6c40729baa13c39737dcb9d26b8dcb5f688c0fdc154",
+            "registration": "1b27f2fc69ceafa42527bb14e3e7a7396cabec4c059481a0c734b089a9ecddaf",
+            "bands": {
+              "head": 0.73878,
+              "torso": 0.84436,
+              "hips": 0.81866,
+              "legs": 0.67754
+            },
+            "contour": {
+              "mean_distance_px": 8.473173496814422,
+              "precision": 0.273621643779463,
+              "recall": 0.3073938348782065,
+              "f1": 0.289526215657344,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              175.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 154323,
+            "model_pixels": 154226
+          }
+        },
+        "model": {
+          "front": {
+            "iou": 0.8289656254147513,
+            "aligned_sha256": "2e13ec0be65f78e956c83b08425680d47a9e7fb3dda2266f8aefaa7cc01453f2",
+            "registration": "6825a4544ce278a029e36d96edadbafb9deb029327a74b5ba429e0051e17de6f",
+            "bands": {
+              "head": 0.6735,
+              "torso": 0.86101,
+              "hips": 0.82849,
+              "legs": 0.86573
+            },
+            "contour": {
+              "mean_distance_px": 5.829388894580962,
+              "precision": 0.5170752147496334,
+              "recall": 0.5230460921843687,
+              "f1": 0.5200435153807496,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              202.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 147690,
+            "model_pixels": 155483
+          },
+          "side": {
+            "iou": 0.7850562447563271,
+            "aligned_sha256": "8ca9fe790c877f95870c3005552e2838e00b03d5e0ff87d9cfe9292258b36662",
+            "registration": "ba9d987fd940b474e0e406eb433c9a507ac31e949daf501bc35b2bc4c3b7f8d8",
+            "bands": {
+              "head": 0.78112,
+              "torso": 0.77961,
+              "hips": 0.78701,
+              "legs": 0.79131
+            },
+            "contour": {
+              "mean_distance_px": 7.66093939212511,
+              "precision": 0.3490772599311855,
+              "recall": 0.35761772853185597,
+              "f1": 0.3532958880894723,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              116.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 195,
+            "reference_pixels": 110836,
+            "model_pixels": 108310
+          },
+          "back": {
+            "iou": 0.7933479587170567,
+            "aligned_sha256": "e73ed16bed5f9527eeade0fbf8ae3879833d1f789859baaf89d16425349f00e7",
+            "registration": "1b27f2fc69ceafa42527bb14e3e7a7396cabec4c059481a0c734b089a9ecddaf",
+            "bands": {
+              "head": 0.74349,
+              "torso": 0.86463,
+              "hips": 0.8496,
+              "legs": 0.68776
+            },
+            "contour": {
+              "mean_distance_px": 7.97116863134157,
+              "precision": 0.29151832460732985,
+              "recall": 0.3334770424660487,
+              "f1": 0.31108924589291004,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              175.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 154323,
+            "model_pixels": 155494
+          }
+        },
+        "v09": {
+          "front": {
+            "iou": 0.8308775055679287,
+            "aligned_sha256": "fbfae3e10cf683fded56b376356f66ccf2c09264fc666d75771a9bd0c4496560",
+            "registration": "6825a4544ce278a029e36d96edadbafb9deb029327a74b5ba429e0051e17de6f",
+            "bands": {
+              "head": 0.70863,
+              "torso": 0.86018,
+              "hips": 0.83466,
+              "legs": 0.8505
+            },
+            "contour": {
+              "mean_distance_px": 11.72643109628479,
+              "precision": 0.4136874361593463,
+              "recall": 0.32685370741482966,
+              "f1": 0.3651796349005265,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              202.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 50,
+            "reference_pixels": 147690,
+            "model_pixels": 160584
+          },
+          "side": {
+            "iou": 0.7516276093737503,
+            "aligned_sha256": "5b2c1af2a9a4f84eaac19b8eb6f8e1aea5ccb01681a85074fb4b1c172a293840",
+            "registration": "ba9d987fd940b474e0e406eb433c9a507ac31e949daf501bc35b2bc4c3b7f8d8",
+            "bands": {
+              "head": 0.70516,
+              "torso": 0.70343,
+              "hips": 0.84849,
+              "legs": 0.73677
+            },
+            "contour": {
+              "mean_distance_px": 14.275756671938218,
+              "precision": 0.24597701149425288,
+              "recall": 0.16759002770083103,
+              "f1": 0.19935483374265722,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              116.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 60,
+            "reference_pixels": 110836,
+            "model_pixels": 108170
+          },
+          "back": {
+            "iou": 0.8047353217634517,
+            "aligned_sha256": "757d08fb040b4679df81af38a8fa8d402e64c8807098025b8a2d22b76b30cbc0",
+            "registration": "1b27f2fc69ceafa42527bb14e3e7a7396cabec4c059481a0c734b089a9ecddaf",
+            "bands": {
+              "head": 0.77796,
+              "torso": 0.91275,
+              "hips": 0.84212,
+              "legs": 0.66499
+            },
+            "contour": {
+              "mean_distance_px": 11.138372899446544,
+              "precision": 0.30043356286661566,
+              "recall": 0.2569519292951067,
+              "f1": 0.27699674530165685,
+              "tolerance_px": 3.876
+            },
+            "origin": [
+              175.0,
+              20.0,
+              989.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 84,
+            "model_outside_crop_px": 50,
+            "reference_pixels": 154323,
+            "model_pixels": 160560
+          }
+        }
+      },
+      "marks_rms_per_1000": [
+        19.603904956633105,
+        7.519488386875945,
+        7.473369629553911
+      ],
+      "adjusted_controls": {
+        "shoulders": 0.94652,
+        "chest": 0.941369,
+        "thighs": 0.961599,
+        "knees": 1.097336,
+        "waist": 0.942483,
+        "hips": 1.037763,
+        "depth": 1.049781,
+        "legs": 0.90744,
+        "calves": 0.976681,
+        "arms": 0.933766,
+        "reach": 1.079654,
+        "elbow": 0.976491,
+        "stance": 1.078756,
+        "spread": 0.997884,
+        "slope_offset": 4.101918,
+        "upper_offset": -5.688319,
+        "knee_offset": -11.708717
+      },
+      "portrait": {
+        "before": {
+          "registration": "21a71f5bd02a9751ed1cf7f337eda0c36fd05112bdc7d8f335b6e76d67957302",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "browIn.R",
+            "browOut.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 9.613542573955836,
+          "holdout_rms_px": 8.830658998469318,
+          "camera": {
+            "yaw": 11.462313,
+            "pitch": 4.061883,
+            "roll": -15.021253694816364,
+            "scale": 3.166581528635252,
+            "offset": [
+              289.58310057445294,
+              237.65955598813898
+            ]
+          },
+          "gaze": 0.0,
+          "per_mark": {
+            "chin": 11.453370826825664,
+            "nose": 9.66278589229379,
+            "inner.R": 7.354675350505825,
+            "outer.R": 8.99037471505533,
+            "upper.R": 10.860365333836967,
+            "lower.R": 2.7129788054683126,
+            "pupil.R": 8.831810680760997,
+            "rim.R": 10.022732954080492,
+            "brow.R": 8.889466128885838,
+            "browIn.R": 3.7565756975527815,
+            "browOut.R": 8.45209829817377,
+            "inner.L": 13.37879224376158,
+            "outer.L": 5.2797759942294205,
+            "upper.L": 14.201116867683902,
+            "lower.L": 2.960149672142899,
+            "pupil.L": 8.829507165957237,
+            "rim.L": 5.5166556682088475,
+            "brow.L": 8.825774677604413,
+            "browIn.L": 12.337588035708842,
+            "browOut.L": 22.5586326158786,
+            "corner.R": 3.749937050970942,
+            "corner.L": 8.781676321622584,
+            "lip": 5.393871886927773,
+            "open": 5.0001289095339585,
+            "jaw.R": 2.6278234747707496,
+            "jaw.L": 7.455446559372487,
+            "cheek.R": 12.891863885432096
+          },
+          "crop": [
+            992,
+            0,
+            544,
+            578
+          ]
+        },
+        "after": {
+          "registration": "21a71f5bd02a9751ed1cf7f337eda0c36fd05112bdc7d8f335b6e76d67957302",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "browIn.R",
+            "browOut.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 6.254570366251592,
+          "holdout_rms_px": 3.388360932709559,
+          "camera": {
+            "yaw": 11.462313,
+            "pitch": 4.061883,
+            "roll": -15.021253694816364,
+            "scale": 3.166581528635252,
+            "offset": [
+              289.58310057445294,
+              237.65955598813898
+            ]
+          },
+          "gaze": 0.503373,
+          "per_mark": {
+            "chin": 9.39696847726258,
+            "nose": 8.121097967591734,
+            "inner.R": 1.941010539709197,
+            "outer.R": 3.8952381515042895,
+            "upper.R": 5.962592312112476,
+            "lower.R": 0.7824379854202341,
+            "pupil.R": 2.8319050360556397,
+            "rim.R": 1.376826611772113,
+            "brow.R": 3.0489036653554114,
+            "browIn.R": 4.750646779312137,
+            "browOut.R": 8.713929794253504,
+            "inner.L": 9.060694442266609,
+            "outer.L": 4.82066617498673,
+            "upper.L": 10.725930848850302,
+            "lower.L": 4.232033020265335,
+            "pupil.L": 3.8655262885391806,
+            "rim.L": 3.1432182175641286,
+            "brow.L": 2.8285252105198984,
+            "browIn.L": 9.441899750808325,
+            "browOut.L": 12.808363598944554,
+            "corner.R": 4.286012020290667,
+            "corner.L": 4.710909385337152,
+            "lip": 4.341177643887452,
+            "open": 3.813508210122743,
+            "jaw.R": 2.3584964250784375,
+            "jaw.L": 8.129086008503133,
+            "cheek.R": 1.9919101538599315
+          },
+          "crop": [
+            992,
+            0,
+            544,
+            578
+          ]
+        },
+        "paired_views": [
+          "front",
+          "portrait",
+          "quarter",
+          "profile",
+          "front-aligned",
+          "side-aligned",
+          "back-aligned",
+          "closeup-aligned"
+        ]
+      }
+    },
+    "Mei": {
+      "design_id": "1e82dd3f1ec16cd5faba790a7805c93a8017c5c125cd343d9901e14480094333",
+      "initial_recipe": "e488c366f293203410085691b50f520b853b0af974038a41436534a1147c7e0e",
+      "review": [],
+      "clumps": {
+        "primary": 15,
+        "secondary": 21,
+        "accent": 7
+      },
+      "worst_iris": {
+        "angle": -35,
+        "eye": "L",
+        "fraction": 0.0,
+        "samples": 226,
+        "by_piece": {}
+      },
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.02609310617353158
+      },
+      "rig": {
+        "vertices": 58790,
+        "missing_armature": [],
+        "preserve_volume": [],
+        "invalid_weights": {},
+        "unsupported_bends": [],
+        "max_influences": 4,
+        "bones": 60,
+        "missing_bones": []
+      },
+      "meshes": 209,
+      "triangles": 116840,
+      "export": {
+        "file": "model.glb",
+        "bytes": 4999012,
+        "vertices": 59784,
+        "triangles": 116840,
+        "joints": 60,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+        "preview": "model.html"
+      },
+      "postures": {
+        "wave": [
+          "front",
+          "turn",
+          "portrait"
+        ],
+        "bend": [
+          "side",
+          "quarter",
+          "knees"
+        ],
+        "present": [
+          "front",
+          "turn",
+          "other",
+          "portrait"
+        ]
+      },
+      "posts": {
+        "current": 0,
+        "stand": 0,
+        "present": 0,
+        "wave": 0,
+        "bend": 0
+      },
+      "area_ratios": {
+        "current": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 0.999999,
+          "Knee.R": 1.0
+        },
+        "stand": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 0.999999,
+          "Knee.R": 1.0
+        },
+        "present": {
+          "Elbow.L": 0.998734,
+          "Elbow.R": 0.969088,
+          "Knee.L": 0.999159,
+          "Knee.R": 0.999372
+        },
+        "wave": {
+          "Elbow.L": 0.997319,
+          "Elbow.R": 0.923775,
+          "Knee.L": 0.981944,
+          "Knee.R": 1.000001
+        },
+        "bend": {
+          "Elbow.L": 0.996349,
+          "Elbow.R": 0.965081,
+          "Knee.L": 0.956307,
+          "Knee.R": 1.000001
+        }
+      },
+      "hashes": {
+        "recipe.json": "da3f7a32c05d4fc577053139ffe5640efd3264c9e984a73b57441a5dc4c53055",
+        "model.blend": "6f2cd7c7de08ea0e7e7868cbbd4cd1769b7c2a6c7c8a4b025d485d60d7a54dae",
+        "model.glb": "1da44b0e6076e0fffecaca508966c060f7c9e8b7ea45058a57d2d95d667981d1",
+        "hair.json": "76bbb0b82df517a5ccfc58f53c9c6d7a7b0a8d85d64606aeb2c85764154c8bd6",
+        "model.html": "dcf5ebc7db07773fc0ca0f32fa8722eb43cfc6f130087f68215c63593b0f588a"
+      }
+    },
+    "Yura": {
+      "design_id": "c049e4b1ce4f8569dc6507575326e5bc733243ca2ed05afd22947133deee8d86",
+      "initial_recipe": "48e520f6ecb80be5922f5cec7019c1531e28e5c8e803219fc7e9eeb8d8ab4f83",
+      "review": [],
+      "clumps": {
+        "primary": 25,
+        "secondary": 25,
+        "accent": 18
+      },
+      "worst_iris": {
+        "angle": -35,
+        "eye": "R",
+        "fraction": 0.0179,
+        "samples": 223,
+        "by_piece": {
+          "Hair.TipCenter": 4
+        }
+      },
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.031266197754292145
+      },
+      "rig": {
+        "vertices": 97415,
+        "missing_armature": [],
+        "preserve_volume": [],
+        "invalid_weights": {},
+        "unsupported_bends": [],
+        "max_influences": 4,
+        "bones": 136,
+        "missing_bones": []
+      },
+      "meshes": 318,
+      "triangles": 193682,
+      "export": {
+        "file": "model.glb",
+        "bytes": 9116156,
+        "vertices": 98309,
+        "triangles": 193682,
+        "joints": 136,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+        "preview": "model.html"
+      },
+      "postures": {
+        "wave": [
+          "front",
+          "turn",
+          "portrait"
+        ],
+        "bend": [
+          "side",
+          "quarter",
+          "knees"
+        ],
+        "present": [
+          "front",
+          "turn",
+          "other",
+          "portrait"
+        ]
+      },
+      "posts": {
+        "current": 8,
+        "stand": 8,
+        "present": 8,
+        "wave": 8,
+        "bend": 8
+      },
+      "area_ratios": {
+        "current": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "stand": {
+          "Elbow.L": 1.0,
+          "Elbow.R": 1.0,
+          "Knee.L": 1.0,
+          "Knee.R": 1.0
+        },
+        "present": {
+          "Elbow.L": 0.998877,
+          "Elbow.R": 0.967377,
+          "Knee.L": 0.999365,
+          "Knee.R": 0.999829
+        },
+        "wave": {
+          "Elbow.L": 0.997086,
+          "Elbow.R": 0.918116,
+          "Knee.L": 0.981854,
+          "Knee.R": 1.0
+        },
+        "bend": {
+          "Elbow.L": 0.995964,
+          "Elbow.R": 0.963001,
+          "Knee.L": 0.956088,
+          "Knee.R": 1.0
+        }
+      },
+      "hashes": {
+        "recipe.json": "3c7efc1f7a76f695c768d0c68a325afd6e73745a432e33085100e27c587d87a1",
+        "model.blend": "4d84a122368454f4bfb13341115d8b27e5abb04cbcd85e9eebe54c79fcf3ae80",
+        "model.glb": "698a2d998944c829ce1529beb9ea4ace656278cb109280db24d7cd6c22b0c14d",
+        "hair.json": "4994cf4e86f973d78575cfe749de34ef3b3c23a5eeea9a3740236bc8410e0972",
+        "model.html": "9208e9889e776c4f4b0ca1dcd03b4775c534fda1f1e92b70939932fb0949424f"
+      },
+      "legacy": {
+        "crown": 9.515999794006348,
+        "base": 0.0,
+        "pieces": 291,
+        "bones": 144,
+        "vertices": 532350,
+        "triangles": 1063756
+      },
+      "initial_legacy_recipe": "fc831371523cc55d7aaa5996e353570aaa0bd3dffc7d9630b93f6e05f1cbfc4f",
+      "matched": {
+        "blender": "4.3.2",
+        "old_source": "21586a10d64f394b5193fc937d2f99a305469e8f1ee4a507daf24f2b38e0baf5",
+        "views": [
+          "front",
+          "turn",
+          "portrait",
+          "side",
+          "back",
+          "quarter",
+          "profile",
+          "face",
+          "knees"
+        ]
+      },
+      "unlifted": {
+        "angle": -35,
+        "eye": "R",
+        "fraction": 0.3587,
+        "samples": 223,
+        "by_piece": {
+          "Hair.TipCenter": 56,
+          "Hair.Center": 24
+        }
+      },
+      "svg": {
+        "moon.svg": "1a9bd09fd0724928403d50146196a9c80e310807abb665ffd3bc136487ce532a",
+        "yura-locks.svg": "b0f63e7484d0dfd9a490f25c145e5dfbc626ead53d397ac93f25a5db7419ad82"
+      },
+      "image_sha256": "2a180d9903d3d5a87bec8d2f6c1441d45b584f2e127929da8b55931408c4bb66",
+      "guide_sha256": "3ff620bd87a8d3ded775e2506e9d7add474ed8a1e2298be4033f34b12d1bc991",
+      "portrait_sha256": "0b97746de38aeafd3bd5fe67fce0f85eef3e30b7bf95e0a495979922777aa82b",
+      "shape": {
+        "unfitted": {
+          "front": {
+            "iou": 0.7523404900035984,
+            "aligned_sha256": "b150c06bd5bcb95c753305c3da630a61af6eec575fb8f387000e29ea0b7c6c4a",
+            "registration": "8087b80676a0c994f0cb11f3771452bf6c910ec5bb3a6c19bdf808bc6ce897dd",
+            "bands": {
+              "head": 0.78899,
+              "torso": 0.69721,
+              "hips": 0.71945,
+              "legs": 0.8307
+            },
+            "contour": {
+              "mean_distance_px": 7.455184554496786,
+              "precision": 0.36346029696578436,
+              "recall": 0.33781883912432215,
+              "f1": 0.3501707929693386,
+              "tolerance_px": 3.712
+            },
+            "origin": [
+              182.0,
+              39.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 396,
+            "reference_pixels": 131396,
+            "model_pixels": 146187
+          },
+          "side": {
+            "iou": 0.7354187248271146,
+            "aligned_sha256": "0f58c4a38bff106af9c3d5e09f3afc92e6b3dc003102f52be4fc09e88bb140b0",
+            "registration": "3a4837007422db1f77eb01eb2e392e4a4bf8d9a0c6c9f2e371e402c5b57b421a",
+            "bands": {
+              "head": 0.74937,
+              "torso": 0.687,
+              "hips": 0.68556,
+              "legs": 0.82208
+            },
+            "contour": {
+              "mean_distance_px": 9.732643371601444,
+              "precision": 0.3278533038254821,
+              "recall": 0.3253682487725041,
+              "f1": 0.326606049343344,
+              "tolerance_px": 3.696
+            },
+            "origin": [
+              109.0,
+              40.0,
+              964.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 197,
+            "reference_pixels": 90379,
+            "model_pixels": 92312
+          },
+          "back": {
+            "iou": 0.7024794406628269,
+            "aligned_sha256": "8715f5c3e58cb84af8b797c0cbe6a7de189770a48c837fe62b17d9aa371243bd",
+            "registration": "b92ce5a6740b550f242178a734a51a1e502319158cfe7ecebe1c5939a0a7e587",
+            "bands": {
+              "head": 0.75476,
+              "torso": 0.6708,
+              "hips": 0.70345,
+              "legs": 0.71428
+            },
+            "contour": {
+              "mean_distance_px": 9.155395280215824,
+              "precision": 0.23550880206097038,
+              "recall": 0.22219955111201795,
+              "f1": 0.22866067327855338,
+              "tolerance_px": 3.72
+            },
+            "origin": [
+              184.0,
+              37.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 1230,
+            "reference_pixels": 129535,
+            "model_pixels": 146837
+          }
+        },
+        "marks": {
+          "front": {
+            "iou": 0.812561134926835,
+            "aligned_sha256": "a9c9b4df3ca9372d4d7a3457efbc9d7a69250002acebe047b1f7cfe5cc259425",
+            "registration": "8087b80676a0c994f0cb11f3771452bf6c910ec5bb3a6c19bdf808bc6ce897dd",
+            "bands": {
+              "head": 0.7827,
+              "torso": 0.81002,
+              "hips": 0.83033,
+              "legs": 0.81616
+            },
+            "contour": {
+              "mean_distance_px": 6.619027309453756,
+              "precision": 0.39907854322071085,
+              "recall": 0.3635268126129745,
+              "f1": 0.3804739887793114,
+              "tolerance_px": 3.712
+            },
+            "origin": [
+              182.0,
+              39.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 54,
+            "reference_pixels": 131396,
+            "model_pixels": 144706
+          },
+          "side": {
+            "iou": 0.7780573065362618,
+            "aligned_sha256": "42db25d46c4811ceb4001338f38cc286ec4bfd65dc064afff907eab5f02adcf9",
+            "registration": "3a4837007422db1f77eb01eb2e392e4a4bf8d9a0c6c9f2e371e402c5b57b421a",
+            "bands": {
+              "head": 0.72693,
+              "torso": 0.73583,
+              "hips": 0.87867,
+              "legs": 0.81242
+            },
+            "contour": {
+              "mean_distance_px": 9.07165936217619,
+              "precision": 0.3559587112918361,
+              "recall": 0.37774140752864155,
+              "f1": 0.3665267080551186,
+              "tolerance_px": 3.696
+            },
+            "origin": [
+              109.0,
+              40.0,
+              964.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 1347,
+            "reference_pixels": 90379,
+            "model_pixels": 98328
+          },
+          "back": {
+            "iou": 0.7668524339369163,
+            "aligned_sha256": "bd737971eb84a4cd15e1d03d7c804cb9e75595982b85391e545843776c0f2080",
+            "registration": "b92ce5a6740b550f242178a734a51a1e502319158cfe7ecebe1c5939a0a7e587",
+            "bands": {
+              "head": 0.74807,
+              "torso": 0.76936,
+              "hips": 0.84058,
+              "legs": 0.71792
+            },
+            "contour": {
+              "mean_distance_px": 7.861776361894912,
+              "precision": 0.31137855579868706,
+              "recall": 0.28830850846765965,
+              "f1": 0.29939977811914686,
+              "tolerance_px": 3.72
+            },
+            "origin": [
+              184.0,
+              37.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 111,
+            "reference_pixels": 129535,
+            "model_pixels": 145336
+          }
+        },
+        "model": {
+          "front": {
+            "iou": 0.8311821430979837,
+            "aligned_sha256": "78a4c378ad54a32a753e3dc26ac50784aa3be4f77ca24aa13175da7091263c2d",
+            "registration": "8087b80676a0c994f0cb11f3771452bf6c910ec5bb3a6c19bdf808bc6ce897dd",
+            "bands": {
+              "head": 0.79076,
+              "torso": 0.80751,
+              "hips": 0.86109,
+              "legs": 0.85608
+            },
+            "contour": {
+              "mean_distance_px": 5.868311872346915,
+              "precision": 0.5038486914449087,
+              "recall": 0.4631452098815023,
+              "f1": 0.48264028889465144,
+              "tolerance_px": 3.712
+            },
+            "origin": [
+              182.0,
+              39.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 32,
+            "reference_pixels": 131396,
+            "model_pixels": 140150
+          },
+          "side": {
+            "iou": 0.7914773056914657,
+            "aligned_sha256": "3b947006773f5aa9cfb362f87016a6b85ef84e3e8f179c3f165cddaac56026ae",
+            "registration": "3a4837007422db1f77eb01eb2e392e4a4bf8d9a0c6c9f2e371e402c5b57b421a",
+            "bands": {
+              "head": 0.73713,
+              "torso": 0.75095,
+              "hips": 0.89277,
+              "legs": 0.8267
+            },
+            "contour": {
+              "mean_distance_px": 8.439973844627467,
+              "precision": 0.3721446700507614,
+              "recall": 0.38690671031096563,
+              "f1": 0.37938214401371206,
+              "tolerance_px": 3.696
+            },
+            "origin": [
+              109.0,
+              40.0,
+              964.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 719,
+            "reference_pixels": 90379,
+            "model_pixels": 94892
+          },
+          "back": {
+            "iou": 0.7731697078616311,
+            "aligned_sha256": "856322c9bfaa45f6767b39212b14a5e9f1472d90b88477f266343e1e733fa9d1",
+            "registration": "b92ce5a6740b550f242178a734a51a1e502319158cfe7ecebe1c5939a0a7e587",
+            "bands": {
+              "head": 0.75682,
+              "torso": 0.76461,
+              "hips": 0.85938,
+              "legs": 0.7262
+            },
+            "contour": {
+              "mean_distance_px": 7.392395085861705,
+              "precision": 0.34383891442328735,
+              "recall": 0.3178943072842277,
+              "f1": 0.3303580051063664,
+              "tolerance_px": 3.72
+            },
+            "origin": [
+              184.0,
+              37.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 82,
+            "reference_pixels": 129535,
+            "model_pixels": 140806
+          }
+        },
+        "v09": {
+          "front": {
+            "iou": 0.7899044664850704,
+            "aligned_sha256": "f1a71c5d7c25048abaec811eed42739f964203575c1b74d00fdfb1971bfd2e90",
+            "registration": "8087b80676a0c994f0cb11f3771452bf6c910ec5bb3a6c19bdf808bc6ce897dd",
+            "bands": {
+              "head": 0.70295,
+              "torso": 0.82576,
+              "hips": 0.81033,
+              "legs": 0.77736
+            },
+            "contour": {
+              "mean_distance_px": 7.485232226461038,
+              "precision": 0.3291276919730259,
+              "recall": 0.31070496083550914,
+              "f1": 0.3196511031298102,
+              "tolerance_px": 3.712
+            },
+            "origin": [
+              182.0,
+              39.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 131396,
+            "model_pixels": 143272
+          },
+          "side": {
+            "iou": 0.7197787854470217,
+            "aligned_sha256": "06cb56d97c5750c7f416d74b5323e53f6334fbfbe9426634e92042894a3b2ea7",
+            "registration": "3a4837007422db1f77eb01eb2e392e4a4bf8d9a0c6c9f2e371e402c5b57b421a",
+            "bands": {
+              "head": 0.71789,
+              "torso": 0.72867,
+              "hips": 0.631,
+              "legs": 0.78297
+            },
+            "contour": {
+              "mean_distance_px": 11.672851844438647,
+              "precision": 0.2971774193548387,
+              "recall": 0.2392798690671031,
+              "f1": 0.2651043262068465,
+              "tolerance_px": 3.696
+            },
+            "origin": [
+              109.0,
+              40.0,
+              964.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 90379,
+            "model_pixels": 87496
+          },
+          "back": {
+            "iou": 0.7470823086013606,
+            "aligned_sha256": "147da51fb30e783a13adb209675679fe827dd26f7b28e9853202947d19f16ef4",
+            "registration": "b92ce5a6740b550f242178a734a51a1e502319158cfe7ecebe1c5939a0a7e587",
+            "bands": {
+              "head": 0.67823,
+              "torso": 0.78123,
+              "hips": 0.82042,
+              "legs": 0.68636
+            },
+            "contour": {
+              "mean_distance_px": 8.772098079124529,
+              "precision": 0.3127724498692241,
+              "recall": 0.29463374821465005,
+              "f1": 0.30343226504423376,
+              "tolerance_px": 3.72
+            },
+            "origin": [
+              184.0,
+              37.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 129535,
+            "model_pixels": 143962
+          }
+        },
+        "initial": {
+          "front": {
+            "iou": 0.8193988150394519,
+            "aligned_sha256": "7f0bd7343b3ef07963a40afbcc29d7456f820cbb58f45456c303a74c0baf300c",
+            "registration": "8087b80676a0c994f0cb11f3771452bf6c910ec5bb3a6c19bdf808bc6ce897dd",
+            "bands": {
+              "head": 0.79671,
+              "torso": 0.79723,
+              "hips": 0.84347,
+              "legs": 0.83401
+            },
+            "contour": {
+              "mean_distance_px": 6.012962159488998,
+              "precision": 0.5167251461988304,
+              "recall": 0.43884314119301066,
+              "f1": 0.4746103220110872,
+              "tolerance_px": 3.712
+            },
+            "origin": [
+              182.0,
+              39.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 131396,
+            "model_pixels": 127781
+          },
+          "side": {
+            "iou": 0.812190292394134,
+            "aligned_sha256": "a7a2894b438a01dccc95327460d41af62f623cd00e2f75cd7afe685647701098",
+            "registration": "3a4837007422db1f77eb01eb2e392e4a4bf8d9a0c6c9f2e371e402c5b57b421a",
+            "bands": {
+              "head": 0.73339,
+              "torso": 0.81767,
+              "hips": 0.89062,
+              "legs": 0.81652
+            },
+            "contour": {
+              "mean_distance_px": 7.795236037245714,
+              "precision": 0.4467857142857143,
+              "recall": 0.40523731587561374,
+              "f1": 0.42499847356104825,
+              "tolerance_px": 3.696
+            },
+            "origin": [
+              109.0,
+              40.0,
+              964.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 90379,
+            "model_pixels": 89914
+          },
+          "back": {
+            "iou": 0.7806109411366572,
+            "aligned_sha256": "65dfd07b81abc7de58170d2742feb5f4239c11d9d86bbca9000102e9489dbd50",
+            "registration": "b92ce5a6740b550f242178a734a51a1e502319158cfe7ecebe1c5939a0a7e587",
+            "bands": {
+              "head": 0.78353,
+              "torso": 0.78123,
+              "hips": 0.84758,
+              "legs": 0.72861
+            },
+            "contour": {
+              "mean_distance_px": 6.876895265145654,
+              "precision": 0.375,
+              "recall": 0.3280963068761477,
+              "f1": 0.3499836761345086,
+              "tolerance_px": 3.72
+            },
+            "origin": [
+              184.0,
+              37.0,
+              967.0
+            ],
+            "reference_at_edge": false,
+            "padding_px": 80,
+            "model_outside_crop_px": 0,
+            "reference_pixels": 129535,
+            "model_pixels": 128285
+          }
+        }
+      },
+      "marks_rms_per_1000": [
+        14.01211810080641,
+        6.883740599423692,
+        6.305422786865621
+      ],
+      "adjusted_controls": {
+        "shoulders": 0.956618,
+        "torso": 0.931071,
+        "thighs": 0.987218,
+        "knees": 0.988761,
+        "waist": 0.980871,
+        "hips": 0.974301,
+        "depth": 1.042196,
+        "legs": 0.973368,
+        "calves": 0.893571,
+        "arms": 0.958721,
+        "reach": 0.942132,
+        "elbow": 0.962903,
+        "stance": 0.917863,
+        "spread": 0.919302,
+        "upper_offset": 7.966812,
+        "knee_offset": -5.171456
+      },
+      "portrait": {
+        "before": {
+          "registration": "453203d2b9cb4c144fb4d2f734e0116e674b961d8dbdc95d187cdec3022a3ea0",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 7.947217777360002,
+          "holdout_rms_px": 8.77023846521723,
+          "camera": {
+            "yaw": 24.513257,
+            "pitch": -8.959999999999999,
+            "roll": -16.166163149994336,
+            "scale": 2.3662496869743275,
+            "offset": [
+              228.3637440245548,
+              216.30931625392108
+            ]
+          },
+          "gaze": 0.0,
+          "per_mark": {
+            "chin": 17.044083590366807,
+            "nose": 16.462482818647306,
+            "inner.R": 2.577004960245042,
+            "outer.R": 3.9872981447810565,
+            "upper.R": 10.81433945077378,
+            "lower.R": 3.3940920234422434,
+            "pupil.R": 7.922511094574591,
+            "rim.R": 4.670125979203045,
+            "brow.R": 10.994754608180328,
+            "inner.L": 12.265290890341657,
+            "outer.L": 6.4460067180443925,
+            "upper.L": 9.56177739961854,
+            "lower.L": 5.54049363051764,
+            "pupil.L": 9.542954648844049,
+            "rim.L": 4.584992980067037,
+            "brow.L": 3.2097573539119693,
+            "browIn.L": 7.521701527284118,
+            "browOut.L": 3.212389324277302,
+            "corner.R": 2.3235148773975642,
+            "corner.L": 7.047831679319448,
+            "lip": 5.907335995970468,
+            "open": 5.6550242733479985,
+            "jaw.R": 1.6043615202529096,
+            "jaw.L": 6.9881980832104365,
+            "cheek.R": 3.42541488133447
+          },
+          "crop": [
+            992,
+            0,
+            544,
+            508
+          ]
+        },
+        "after": {
+          "registration": "453203d2b9cb4c144fb4d2f734e0116e674b961d8dbdc95d187cdec3022a3ea0",
+          "fit": [
+            "chin",
+            "nose",
+            "inner.R",
+            "outer.R",
+            "upper.R",
+            "lower.R",
+            "rim.R",
+            "brow.R",
+            "inner.L",
+            "outer.L",
+            "upper.L",
+            "lower.L",
+            "rim.L",
+            "brow.L",
+            "browIn.L",
+            "browOut.L",
+            "corner.R",
+            "corner.L",
+            "lip",
+            "open",
+            "jaw.R",
+            "jaw.L",
+            "cheek.R"
+          ],
+          "holdout": [
+            "pupil.L",
+            "pupil.R"
+          ],
+          "rms_px": 6.800771804783692,
+          "holdout_rms_px": 5.758634026851008,
+          "camera": {
+            "yaw": 24.513257,
+            "pitch": -8.959999999999999,
+            "roll": -16.166163149994336,
+            "scale": 2.3662496869743275,
+            "offset": [
+              228.3637440245548,
+              216.30931625392108
+            ]
+          },
+          "gaze": 0.387218,
+          "per_mark": {
+            "chin": 13.9152204526514,
+            "nose": 13.644063451577724,
+            "inner.R": 0.7124618636592004,
+            "outer.R": 3.921796774553432,
+            "upper.R": 7.212041832522324,
+            "lower.R": 4.792551866931075,
+            "pupil.R": 6.831758643595112,
+            "rim.R": 3.4617640599570514,
+            "brow.R": 10.286026860982703,
+            "inner.L": 9.252645927369931,
+            "outer.L": 5.312439163611932,
+            "upper.L": 7.337962429426647,
+            "lower.L": 2.7348814324630726,
+            "pupil.L": 4.432922912264096,
+            "rim.L": 3.0351545516941383,
+            "brow.L": 5.401632781930925,
+            "browIn.L": 9.127069634170365,
+            "browOut.L": 3.944353561859165,
+            "corner.R": 4.238412743525253,
+            "corner.L": 3.8111866596635218,
+            "lip": 5.297061923076764,
+            "open": 4.673325823673736,
+            "jaw.R": 1.2100371079938954,
+            "jaw.L": 8.885389439612187,
+            "cheek.R": 0.31453680493663466
+          },
+          "crop": [
+            992,
+            0,
+            544,
+            508
+          ]
+        },
+        "paired_views": [
+          "front",
+          "portrait",
+          "quarter",
+          "profile",
+          "front-aligned",
+          "side-aligned",
+          "back-aligned",
+          "closeup-aligned"
+        ]
+      }
+    }
+  },
+  "mean_iou": {
+    "matched_four": {
+      "v09": {
+        "front": 0.7916085860954656,
+        "side": 0.6998948058655452,
+        "back": 0.7662585711505624
+      },
+      "model": {
+        "front": 0.8469289777992939,
+        "side": 0.802276279024301,
+        "back": 0.8093098628949378
+      }
+    },
+    "fit_four": {
+      "unfitted": {
+        "front": 0.7914953331613349,
+        "side": 0.7510454166820233,
+        "back": 0.7596636168432622
+      },
+      "marks": {
+        "front": 0.8309082515386315,
+        "side": 0.7803341503753805,
+        "back": 0.7966656429521303
+      },
+      "model": {
+        "front": 0.8469289777992939,
+        "side": 0.802276279024301,
+        "back": 0.8093098628949378
+      }
+    }
+  },
+  "masks_sha256": "f526b6bd19c8b3446a8ffa2c9b48ea5fa22bf06146c246bdf188ee6092ee1b1d"
+}

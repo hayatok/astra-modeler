@@ -1,0 +1,527 @@
+{
+  "inputs": {
+    "skill": "16123bc1eb0a1adec5b157a6cf43ada692e7e5b4825340fe2c7a1c8ab4782fdb",
+    "addon": "6fc3409d02d570f9bc26f241be4b1f416566f4f9799d262db75d6dc565375351",
+    "recipe": "78eb91b12166f966d41d256c1bc029d15a16949c29e33768bc8a55a0ae484f2f",
+    "paint": "bcbdca183c8fb2f7079cbca24d4dc8a9baed2396c2ddf7f0e26bfec550d4c9e5",
+    "height": 1800
+  },
+  "products": {
+    "recipe.json": "5b6c1fe6ea4da75002c9639f660f65e9e6f538882239e9f9ca48b45de1d2aea3",
+    "model.blend": "c3dd02707aff26eb4fe0718dd94cd938b265f22ecc782fede7389ab02951b2bc",
+    "model.glb": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+    "paint.svg": "3e25027bf0d59053aa430613815cc0ebf68c84ec32468646f45595cead4c8b3e",
+    "paint.json": "bfffac346370c31eee20916f761701ba58ac977c8b349c84e9d8b5cf07528794",
+    "paint-map.svg": "6dfa37f92fef34387334bc7086f209ce517d4bec20ec5a9b401451f439c4dabc",
+    "model.html": "2b883b033f6787d986b48b784a9d2f6ca2683e9fc5312e061c75505446689d65",
+    "surfaces.json": "a3db7362675159b817a8d3b71a7db1a657dfe9f049bb7703697689f6e1c41955"
+  },
+  "export": {
+    "plain": {
+      "file": "model.glb",
+      "bytes": 6927040,
+      "vertices": 73410,
+      "triangles": 144000,
+      "joints": 126,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "animated": true,
+      "preserve_volume_unsupported": [],
+      "shading": "cel",
+      "skipped": [],
+      "textures": 1,
+      "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+      "preview": "model.html"
+    },
+    "model": {
+      "file": "model.glb",
+      "bytes": 6957260,
+      "vertices": 73666,
+      "triangles": 144000,
+      "joints": 126,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "animated": true,
+      "preserve_volume_unsupported": [],
+      "shading": "cel",
+      "skipped": [],
+      "textures": 1,
+      "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+      "preview": "model.html"
+    },
+    "reopen": {
+      "file": "model.glb",
+      "bytes": 6957260,
+      "vertices": 73666,
+      "triangles": 144000,
+      "joints": 126,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "animated": true,
+      "preserve_volume_unsupported": [],
+      "shading": "cel",
+      "skipped": [],
+      "textures": 1,
+      "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+      "preview": "model.html"
+    }
+  },
+  "poses": {
+    "plain": {
+      "triangles": 144000,
+      "shots": {
+        "front": "5004cf8d2da21c0d30c47a89a3ea6ea2491518a905786e15587ef53f29a7ab81",
+        "turn": "97d0d2b359e7311e21ec2f24ee1bf3cb30406f24746aa3639cecd89f4abfaaa9",
+        "side": "3818a0c715382fd90cf17473484d03a1739ecf0f70cff90afb3893d06976fbdc",
+        "back": "a013ee7d0fd2c3dbea849ca98d89674527a1f3774e182c4c591e2a704ce8e06b",
+        "chest": "0cf9022171f60855d3b5b92bbe678445e82b434f8d0e2d7d30c144327e5ebaf8",
+        "portrait": "015f87833f849d0d0869f3a436b32656d6dc218decef3911a86ff517eec2cb4d",
+        "hand": "038ff98436a0dad8e26ffbde2411fe177bdced5dbca64d7e0bef80885c941420",
+        "boot": "c6c506551b867a24a0f79f735ef571add227818512cbb901bdc73b1ca7f1fdcc",
+        "quarter": "aebc4dc3dc50593e559ee48970ae8aaf4534e9a74c6bf2ae7778028c077a05c3",
+        "nape": "0fcad8f99e8f9d8e7eb9bdc49cdcdf456e0ec58c5f73ea492d4287a562280cec"
+      },
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "model": {
+      "triangles": 144000,
+      "shots": {
+        "front": "da5a82eee7f8fd3e83eb119c55c4928262131329ab3fbed5a6e84510f477c25c",
+        "turn": "f8ece23ee779603bbe4cda02fab178ff89af9a28c3a0c985afb6d2481c235de4",
+        "other": "6089a756e83a7234b829e822a5a7ffbe578bc8d4d5372d74e208746205793453",
+        "side": "510b807469e24cd4dae1dfe37f5a45feca30d0afdf2c9aedf8691d77220545af",
+        "back": "cc96b795709a3e1efa5c0a3fe3bf02720f9cea0f7d63ce8baf43a8fd9f0bcf56",
+        "face": "2141c464f62389dbb71d2b443f73f371f80c8a46356e6b28ffb09246312521c7",
+        "portrait": "665e2db99aafb3b61dd4d5531affad88c747b4fafefd367f0a542ec7672c831e",
+        "quarter": "ea457f7eaf841da4fa0d0624caa4e47a0c46be0a0d7eb18fb5507b141e14d7b7",
+        "reverse": "72e1b0897fcd03fa191aecba42a54e18fa78fec1640e23154803a0d0468fc105",
+        "profile": "fa8110cde51dc167c4f9471ac0b18de575b7bf2b4f12d10d9c980d17ae2d1f0e",
+        "opposite": "4624217cdbdfb1e72e594e09c03a97fdfd451d023f99a7e01055fec081c7fb06",
+        "high": "21403bd83f72c200559eeed8761981dd75fd99b25139d4408be0ae3b2d3f397a",
+        "crown": "a196f58a0970d6fb303337376a964cacd41984b0d016f78c0be747ab01d52f0c",
+        "nape": "e2b8bba105fc496739a45c98c0c57a7650e10917735782928ad2b0b744f97171",
+        "low": "82ab2e68dd3e90164901cfb2f3827f54d6e7847dda8324422936c9a2fd8f6991",
+        "chest": "d69f1173e1a740c1ce2557f73082b4fa834eb078ec8bdda82836d5d598e022c6",
+        "knees": "e71c008d3300aa984615a8b2afcddf13bf4e848281ee02f07db54566e683992f",
+        "boot": "8474cd8e94985c2bb0cf045891fec7370190a8ef5482fc998f27dca4fadb3a8d",
+        "hand": "4fd3d34a98a88808e336e415d918928fa5a2070402daf0da9f3cba1535d3254b"
+      },
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "reopen": {
+      "triangles": 144000,
+      "shots": {},
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "wave": {
+      "triangles": 144000,
+      "shots": {
+        "front": "0257cdafb4bdfa139d734eda92d8c4547247413a5bfd77b2808c0729c61d954b",
+        "turn": "cb06ec9a262ddc9dc9cd05c25d99af5859eca819679555b6a23a83f680d777d1",
+        "portrait": "57e292278a72aa402dd26f1ce8718a7c5adf389770daf18fe91ce6d96461e36f",
+        "hand": "179f28d1488de65850c90afad37ecc444e27b346efdd1b622b5e47900a5512c6"
+      },
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "present": {
+      "triangles": 144000,
+      "shots": {
+        "turn": "dbbcfb85f773aa6d0cf79247e10fae0689bafa21d9a1701267b5906f661c5995",
+        "other": "ef24b063484a55356fa61c11ce1d39b455f05352d6804ce4ae8fc5d92ed1b800",
+        "portrait": "5dbb622064de251402b5fba4f7b7c2e105661d7ec67e9c02e7d8fe17a36221e3",
+        "hand": "98057a553072ceada4af8cb60772b7a2bcef25f94302c6483d3f7092d91a3ef5"
+      },
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "bend": {
+      "triangles": 144000,
+      "shots": {
+        "side": "cb0c3e6181d2a2eb8463283b988a56861eafe480b1665746f4706a94a644bf1c",
+        "quarter": "e906491b339eec2c4d5eca8f241c9732a50e265bf27cf0359adbf81738015d46",
+        "knees": "36f9f814c931a915a079e0cb1c17a09b7e715924a21de8cc13d692b9a83826e1"
+      },
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    }
+  },
+  "operations": [
+    {
+      "path": "clasps",
+      "pigment": "#D89033",
+      "opacity": 1.0,
+      "effect": "tint",
+      "vertices": {
+        "Hair.Bind0L": 385,
+        "Hair.Bind0R": 385,
+        "Hair.Bind2L": 385,
+        "Hair.Bind2R": 385
+      }
+    },
+    {
+      "path": "links",
+      "pigment": "#FFDF78",
+      "opacity": 1.0,
+      "effect": "tint",
+      "vertices": {
+        "Hair.Bind1L": 385,
+        "Hair.Bind1R": 385
+      }
+    },
+    {
+      "path": "flight",
+      "pigment": "#FF9A18",
+      "opacity": 0.86,
+      "effect": "flat",
+      "vertices": {
+        "Hair.FlashL": 337,
+        "Hair.FlashR": 337,
+        "Hair.WakeL": 337,
+        "Hair.WakeR": 337
+      }
+    },
+    {
+      "path": "light",
+      "pigment": "#FFD468",
+      "opacity": 1.0,
+      "effect": "flat",
+      "vertices": {
+        "Hair.FlashL.Lite0": 27,
+        "Hair.FlashL.Lite1": 27,
+        "Hair.FlashR.Lite0": 27,
+        "Hair.FlashR.Lite1": 27
+      }
+    },
+    {
+      "path": "undertone",
+      "pigment": "#F77921",
+      "opacity": 0.8,
+      "effect": "tint",
+      "vertices": {
+        "Hair.PulseL": 241,
+        "Hair.PulseR": 241
+      }
+    },
+    {
+      "path": "wrap",
+      "pigment": "#1E2F51",
+      "opacity": 1.0,
+      "effect": "flat",
+      "vertices": {
+        "Uniform.Collar": 400
+      }
+    },
+    {
+      "path": "cape",
+      "pigment": "#202F59",
+      "opacity": 1.0,
+      "effect": "multiply",
+      "chart": "back",
+      "pixels": 16328,
+      "mapped_pixels": 5880
+    },
+    {
+      "path": "border",
+      "pigment": "#EAB963",
+      "opacity": 1.0,
+      "effect": "multiply",
+      "chart": "back",
+      "pixels": 774,
+      "mapped_pixels": 572
+    },
+    {
+      "path": "centre",
+      "pigment": "#936741",
+      "opacity": 0.38,
+      "effect": "multiply",
+      "chart": "back",
+      "pixels": 306,
+      "mapped_pixels": 306
+    },
+    {
+      "path": "pleat",
+      "pigment": "#765C59",
+      "opacity": 0.38,
+      "effect": "multiply",
+      "chart": "back",
+      "pixels": 836,
+      "mapped_pixels": 836
+    },
+    {
+      "path": "yoke",
+      "pigment": "#202F59",
+      "opacity": 1.0,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 46296,
+      "mapped_pixels": 17122
+    },
+    {
+      "path": "welt",
+      "pigment": "#E9B765",
+      "opacity": 1.0,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 1526,
+      "mapped_pixels": 1526
+    },
+    {
+      "path": "dart",
+      "pigment": "#885D46",
+      "opacity": 0.4,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 2242,
+      "mapped_pixels": 2242
+    },
+    {
+      "path": "shadow",
+      "pigment": "#775449",
+      "opacity": 0.2,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 3370,
+      "mapped_pixels": 3370
+    },
+    {
+      "path": "fold",
+      "pigment": "#674D47",
+      "opacity": 0.25,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 1118,
+      "mapped_pixels": 1118
+    },
+    {
+      "path": "seam",
+      "pigment": "#825034",
+      "opacity": 0.35,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 742,
+      "mapped_pixels": 742
+    },
+    {
+      "path": "ridge",
+      "pigment": "#886660",
+      "opacity": 0.23,
+      "effect": "multiply",
+      "chart": "bodice",
+      "pixels": 421,
+      "mapped_pixels": 421
+    },
+    {
+      "path": "waist",
+      "pigment": "#154659",
+      "opacity": 1.0,
+      "effect": "flat",
+      "vertices": {
+        "Shorts.Belt": 480
+      }
+    },
+    {
+      "path": "gloves",
+      "pigment": "#172B5E",
+      "opacity": 1.0,
+      "effect": "multiply",
+      "chart": "hand",
+      "pixels": 13486,
+      "mapped_pixels": 6250
+    },
+    {
+      "path": "inset",
+      "pigment": "#364574",
+      "opacity": 1.0,
+      "effect": "flat",
+      "chart": "hand",
+      "pixels": 2878,
+      "mapped_pixels": 2767
+    },
+    {
+      "path": "foil",
+      "pigment": "#FFD78C",
+      "opacity": 1.0,
+      "effect": "flat",
+      "chart": "hand",
+      "pixels": 601,
+      "mapped_pixels": 532
+    },
+    {
+      "path": "cuffs",
+      "pigment": "#1B294D",
+      "opacity": 1.0,
+      "effect": "tint",
+      "vertices": {
+        "Arm.L.Cuff": 288,
+        "Arm.L.Hem": 144,
+        "Arm.R.Cuff": 288,
+        "Arm.R.Hem": 144
+      }
+    },
+    {
+      "path": "leather",
+      "pigment": "#FFE8BE",
+      "opacity": 1.0,
+      "effect": "tint",
+      "vertices": {
+        "Boot.L.Ankle": 304,
+        "Boot.L.Guard": 128,
+        "Boot.L.Lip": 228,
+        "Boot.L.Strap": 128,
+        "Boot.L.Toe": 96,
+        "Boot.R.Ankle": 304,
+        "Boot.R.Guard": 128,
+        "Boot.R.Lip": 228,
+        "Boot.R.Strap": 128,
+        "Boot.R.Toe": 96
+      }
+    }
+  ],
+  "camera_changes": {
+    "front": 2.0996,
+    "turn": 1.4165,
+    "side": 0.8992,
+    "back": 1.7017,
+    "portrait": 7.0907,
+    "quarter": 5.3715,
+    "nape": 3.2498,
+    "chest": 7.541,
+    "boot": 3.6738,
+    "hand": 6.005
+  },
+  "silhouette_changed": {
+    "front-aligned": 0,
+    "side-aligned": 0,
+    "back-aligned": 0
+  },
+  "reopen_sha256": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+  "streams": {
+    "plain": {
+      "file": "835f4580e7d168aa82ba3a9863afd1df63dd2c8a750b4741ea1fc36b88582094",
+      "vertices": 73410,
+      "triangles": 144000,
+      "layers": {
+        "POSITION": "067fec911a75a2b0747a867e78c203594855272ba0caee08e03c6240921b3fdd",
+        "NORMAL": "ad4822de796eadcd66c2ccc562a8752a25e3c7ab88692d1d6d6e6091604e732f",
+        "COLOR_0": "8a5c7cde5f96ec28c28d5ff422db8a070a740f567307a49e9d1521467af4b592",
+        "JOINTS_0": "197d37a44680ab377b838b7990cb22876772e3a8f76e041d386db7f931d46869",
+        "WEIGHTS_0": "8fd861fc59047be5bc9c7aeb749a91e82b09a82ce45af98dbad904867fa43ae4",
+        "TEXCOORD_0": "2e7cefb9f466fd124b380afe148fa49543b5c1024934a12d667cc94d3eef49e9"
+      },
+      "expressions": {
+        "Joy": "4c094e3251bc829d282725fa72e16a1185ccf9dd489d3ed03581a61233fb42b1",
+        "Concern": "80ea9ef18592be5cf994df656c024e2a074bb1d21318e8b1d8819dbb5d0819bb",
+        "Resolve": "2c587c178b1a9118d23daadd7fdeb02be849bff80cfbb6180d92d97be39c001f",
+        "Blink": "d5e0ac3d57c91152d1b48036e619ae9ab3641035b744dccf8970b2488b306573",
+        "Look.L": "32f127625c2fc722d213963da99fa88eeb9c5dd153e468d508b682eb805b95aa",
+        "Look.R": "9f6c233e894e084262f5c3914f48efe9633f8fb0c61c2e76b1d27de93e0105b8",
+        "Rest": "59eae2ffea70f94909d180165ae44cef2e609f17d3cb7637a0b7ab4c8c6585d7"
+      },
+      "skeleton_and_animation": "5393fdfc9dc07749b9a81a06c7d1fcfefe582e7bddf74b3b793bdc0a6aba9f45",
+      "image": "767696d6f1b7c0211c5768f0c7f01995ae33f55abbfe81fd580876f9f4047a83"
+    },
+    "model": {
+      "file": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+      "vertices": 73666,
+      "triangles": 144000,
+      "layers": {
+        "POSITION": "067fec911a75a2b0747a867e78c203594855272ba0caee08e03c6240921b3fdd",
+        "NORMAL": "ad4822de796eadcd66c2ccc562a8752a25e3c7ab88692d1d6d6e6091604e732f",
+        "COLOR_0": "17d2e1107820ada2e132767e53201c893283f4bc21e0a08a4994a1cd9db2b01b",
+        "JOINTS_0": "197d37a44680ab377b838b7990cb22876772e3a8f76e041d386db7f931d46869",
+        "WEIGHTS_0": "8fd861fc59047be5bc9c7aeb749a91e82b09a82ce45af98dbad904867fa43ae4",
+        "TEXCOORD_0": "1aad5ee7cb2cca67d6864cbfe62519884f4607612151eeea5188e6626e6b0ca7"
+      },
+      "expressions": {
+        "Joy": "4c094e3251bc829d282725fa72e16a1185ccf9dd489d3ed03581a61233fb42b1",
+        "Concern": "80ea9ef18592be5cf994df656c024e2a074bb1d21318e8b1d8819dbb5d0819bb",
+        "Resolve": "2c587c178b1a9118d23daadd7fdeb02be849bff80cfbb6180d92d97be39c001f",
+        "Blink": "d5e0ac3d57c91152d1b48036e619ae9ab3641035b744dccf8970b2488b306573",
+        "Look.L": "32f127625c2fc722d213963da99fa88eeb9c5dd153e468d508b682eb805b95aa",
+        "Look.R": "9f6c233e894e084262f5c3914f48efe9633f8fb0c61c2e76b1d27de93e0105b8",
+        "Rest": "59eae2ffea70f94909d180165ae44cef2e609f17d3cb7637a0b7ab4c8c6585d7"
+      },
+      "skeleton_and_animation": "5393fdfc9dc07749b9a81a06c7d1fcfefe582e7bddf74b3b793bdc0a6aba9f45",
+      "image": "0d6f476b29b95c50ecf802a51bedaa580ac91cadb5b020f987ed89e8c27cf387"
+    },
+    "reopen": {
+      "file": "4cb2cc4ded5e6c98560920418d5465b59da7ca90b2db970c2c7266108f41f1bb",
+      "vertices": 73666,
+      "triangles": 144000,
+      "layers": {
+        "POSITION": "067fec911a75a2b0747a867e78c203594855272ba0caee08e03c6240921b3fdd",
+        "NORMAL": "ad4822de796eadcd66c2ccc562a8752a25e3c7ab88692d1d6d6e6091604e732f",
+        "COLOR_0": "17d2e1107820ada2e132767e53201c893283f4bc21e0a08a4994a1cd9db2b01b",
+        "JOINTS_0": "197d37a44680ab377b838b7990cb22876772e3a8f76e041d386db7f931d46869",
+        "WEIGHTS_0": "8fd861fc59047be5bc9c7aeb749a91e82b09a82ce45af98dbad904867fa43ae4",
+        "TEXCOORD_0": "1aad5ee7cb2cca67d6864cbfe62519884f4607612151eeea5188e6626e6b0ca7"
+      },
+      "expressions": {
+        "Joy": "4c094e3251bc829d282725fa72e16a1185ccf9dd489d3ed03581a61233fb42b1",
+        "Concern": "80ea9ef18592be5cf994df656c024e2a074bb1d21318e8b1d8819dbb5d0819bb",
+        "Resolve": "2c587c178b1a9118d23daadd7fdeb02be849bff80cfbb6180d92d97be39c001f",
+        "Blink": "d5e0ac3d57c91152d1b48036e619ae9ab3641035b744dccf8970b2488b306573",
+        "Look.L": "32f127625c2fc722d213963da99fa88eeb9c5dd153e468d508b682eb805b95aa",
+        "Look.R": "9f6c233e894e084262f5c3914f48efe9633f8fb0c61c2e76b1d27de93e0105b8",
+        "Rest": "59eae2ffea70f94909d180165ae44cef2e609f17d3cb7637a0b7ab4c8c6585d7"
+      },
+      "skeleton_and_animation": "5393fdfc9dc07749b9a81a06c7d1fcfefe582e7bddf74b3b793bdc0a6aba9f45",
+      "image": "0d6f476b29b95c50ecf802a51bedaa580ac91cadb5b020f987ed89e8c27cf387"
+    }
+  }
+}

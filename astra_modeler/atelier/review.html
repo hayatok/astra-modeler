@@ -1,0 +1,153 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>$name ・ Astra Modeler</title>
+<style>
+*{box-sizing:border-box} body{margin:0 auto;padding:3vw;max-width:1460px;background:#f5f2eb;color:#1e3034;font:15px/1.65 system-ui,sans-serif} header{border-block:1px solid #abb8af;display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:1.1em}
+small,b,i,span{font:600 12px monospace;letter-spacing:.12em;color:#247369;text-transform:uppercase}h1{font:normal clamp(36px,5vw,72px) Georgia;margin:.1em 0}nav{display:flex;gap:.6em;flex-wrap:wrap}a{color:inherit;text-decoration:none}nav a{background:#fff;padding:.44em 1em;border:1px solid #e4e2d8;border-radius:5px}nav a:hover{background:#183c3c;color:white}p{color:#59696a;font-size:14px}main{display:flex;flex-wrap:wrap;gap:12px}main a{flex:1 0 210px;position:relative;overflow:hidden;background:#fbf9f6;border-radius:5px}main img{width:100%;height:clamp(320px,33vw,520px);display:block;object-fit:contain}main span{position:absolute;bottom:8px;left:12px;padding:.32em .57em;background:#ffffffea}article:not(:has(section)){display:none}h2{margin-top:2em;font-size:22px}h3{font-size:17px;letter-spacing:.08em;text-transform:uppercase}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:16px}
+.panes{display:grid;grid-template-columns:repeat(3,1fr);background:white}.panes img{display:block;width:100%}.wipe{position:relative}.over{position:absolute;inset:0;opacity:0}label{display:flex;align-items:center;gap:.9em;font-size:13px;margin:10px 0}input{flex:1;accent-color:#277867}strong{color:#c2482f}em{color:#138a80;font-style:normal}
+button,.download{background:#174d47;color:#fff;border:0;border-radius:5px;cursor:pointer;font:inherit;padding:8px 14px;font-weight:600;font-size:13px}button:hover,.download:hover{background:#0c3232}button:disabled{cursor:auto;color:#657570;background:#dddeda}button.sub{background:white;border:1px solid #ccd6ce;color:#254642}button.sub:disabled{opacity:.42}
+:focus-visible{outline:3px solid #dc8156;outline-offset:2px}dialog{border:0;max-width:min(1100px,96vw);color:inherit;padding:0;background:#f6f4ed;border-radius:10px}dialog::backdrop{background:#102527cc}figure{display:grid;grid-template-columns:minmax(0,1fr) 285px;margin:0}aside{padding:20px}aside label{font-size:14px;gap:.6em}aside label input[type=checkbox]{flex:none}aside h2{margin:0}aside p{line-height:1.56}aside header{padding-top:0;border-top:0}aside footer{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}small{letter-spacing:.09em}#screen{display:flex;justify-content:center;align-items:center;min-height:280px;background:#fffdfb}canvas{display:block;max-width:100%;max-height:87vh;width:auto;height:auto;cursor:crosshair;touch-action:none}#radius{width:76px}#status{min-height:54px;color:#245950}#shift{font-family:monospace;font-size:13px;letter-spacing:.04em}main a:hover{box-shadow:0 0 0 2px #247369}a.plain{text-decoration:underline}#queue{font:12px/1.65 monospace;background:#fff;border-radius:4px;max-height:114px;overflow:auto;padding:8px 16px;white-space:pre-wrap}#queue:empty{display:none}#openHint{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+@media(max-width:760px){figure{grid-template-columns:minmax(0,1fr)}canvas{max-height:52vh}aside{padding:14px}aside header{padding-bottom:5px}aside p{font-size:12px;margin-block:5px}#status{min-height:20px}#queue{max-height:48px}#screen{min-height:120px}}
+.revisions img{display:block;width:100%;background:white}.revisions .over{opacity:1;clip-path:inset(0 50% 0 0)}.revisions section{align-self:start;margin-bottom:18px}
+.reference{background:#fffdf9;border:1px solid #d1dbd4;padding:18px clamp(14px,3vw,28px);margin:24px 0;border-radius:9px}.reference summary{cursor:pointer;color:#1c5e54}.reference blockquote{max-width:62em;margin:0 0 2em;padding-left:1em;border-left:3px solid #e09770;line-height:1.8}
+.closeup{display:grid;grid-template-columns:1fr 1fr minmax(230px,.78fr);gap:18px;align-items:start;margin-bottom:2rem}
+.closeup figure{display:block;margin:0;position:relative;background:white;border-radius:6px;overflow:hidden}
+.closeup img,.closeup svg{display:block;width:100%;height:auto}.closeup .over{background:white}
+.closeup svg{position:absolute;inset:0;pointer-events:none}.closeup input[type=checkbox]{flex:none}
+.closeup h3{margin-top:.12em}.closeup ol{padding-left:1.25em;font-size:14px;line-height:1.85}.closeup .mark{color:#8252b1}
+.closeup figure[hidden],.closeup svg[hidden]{display:none}
+@media(max-width:860px){.closeup{grid-template-columns:repeat(2,1fr)}.closeup>div{grid-column:1/-1}}
+@media(max-width:500px){.closeup{grid-template-columns:1fr}.closeup>.still{display:none}}
+</style></head><body>
+<header><div><small>ASTRA　/　ATELIER　　$mode</small><h1>$name</h1><b>$stats</b></div><nav>$links</nav></header>
+<p>素体・ウェイト・衣装の検査　$issues　　検査範囲は audit.json に記録しています。仕上がりは画像でも確認してください。</p>
+<p id="openHint">画像を開いて修正したい箇所にピンを置けます。Ctrl または ⌘ を押しながらクリックすると元の画像を開きます。</p>
+<main>$shots</main>
+$briefs
+$paired
+$closeup
+<article><h2>同じ縮尺で照らし合わせる</h2><p>各組の左は設定画、中央はモデル、右は輪郭の差です。<strong>赤は設定画だけ</strong>、<em>緑はモデルだけ</em>の領域です。IoU は両者の重なりを和集合で割った値で、衣装や髪も含みます。</p><div class="columns">$comparisons</div></article>
+<dialog id="pick" aria-labelledby="current"><figure>
+  <div id="screen"><canvas aria-label="部品の指定と局所修正"></canvas></div>
+  <aside><header><h2 id="current"></h2><button class="sub" id="close">閉じる</button></header>
+  <p>輪郭の内側を押して部品を指定します。<span id="drag">動かしたい場所までドラッグすると修正案を追加できます。</span></p>
+  <label>半径 <input type="range" id="radius" min="4" max="100" step="1"><output id="readout"></output></label>
+  <label><input type="checkbox" id="mirror">左右対称に反映</label>
+  <p id="shift">　</p>
+  <p id="status" aria-live="polite"></p>
+  <div id="queue"></div>
+  <footer><button id="undo" class="sub" disabled>1つ戻す</button>
+  <button id="export" disabled>ピンを保存</button></footer>
+  <p>保存した pins.json を同じモデル・姿勢で <code>--pins</code> に渡します。手作業の編集は生成案に含まれません。</p>
+  <a class="plain" id="direct" target="_blank" rel="noopener">PNG を開く</a>
+  </aside>
+</figure></dialog>
+<script>
+"use strict";
+const manifest=$manifest;
+const byId=id=>document.getElementById(id), dialog=byId('pick'), canvas=document.querySelector("canvas");
+const ctx=canvas.getContext("2d"), radius=byId('radius'), undo=byId('undo'), save=byId('export');
+const pins=[];
+let shot,source,pointer=null,active=null;
+function drawOne(p,preview) {
+  const [x,y]=p.at, [dx,dy]=p.move||[0,0], r=p.radius||0;
+  const scale=canvas.width/Math.max(1,canvas.getBoundingClientRect().width);
+  ctx.save();ctx.translate(x+.5,y+.5);
+  ctx.lineWidth=1.65*scale;ctx.strokeStyle=preview?'#de4a2d':'#006d68';
+  ctx.fillStyle=preview?'#de4a2d1f':'#006d6810';
+  if(r) {
+    ctx.setLineDash([5*scale,4*scale]);ctx.beginPath();
+    ctx.arc(0,0,r,0,2*Math.PI);ctx.stroke();ctx.fill();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dx,dy);ctx.stroke();
+  }
+  ctx.beginPath();ctx.arc(0,0,4*scale,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();ctx.stroke();
+  if(r&&p.move) {
+    ctx.beginPath();ctx.arc(dx,dy,2.7*scale,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+  }
+  ctx.restore();
+}
+function refresh(message) {
+  ctx.drawImage(source,0,0);
+  pins.filter(p=>p.view===shot.view).forEach(p=>drawOne(p,false));
+  if(active) drawOne(active,true);
+  save.disabled=undo.disabled=!pins.length;
+  byId("queue").textContent=pins.map((p,i)=>(i+1)+'  '+p.view+'  '+p.at.join(',')+(p.move?'  Δ '+p.move.join(','):'')).join('\n');
+  byId("status").textContent=message||('全画像で '+pins.length+' / 32 点。'+(manifest.can_move?'半径の27%まで移動できます。':'ポーズ中は部品の特定のみ可能です。'));
+  byId("readout").textContent=radius.value+' px';
+}
+function position(e) {
+  const box=canvas.getBoundingClientRect();
+  return [Math.floor((e.clientX-box.left)*canvas.width/box.width),Math.floor((e.clientY-box.top)*canvas.height/box.height)];
+}
+document.querySelectorAll("main a").forEach((a,i)=>{
+  a.onclick=e=>{
+    if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey) return;
+    e.preventDefault();
+    shot=manifest.views[i];source=a.querySelector('img');
+    if(!source.naturalWidth||source.naturalWidth!==shot.size[0]||source.naturalHeight!==shot.size[1]) {location.href=a.href;return;}
+    byId("direct").href=a.href;byId("current").textContent=shot.view;
+    canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
+    radius.min=Math.ceil(3.02/shot.units_per_pixel);
+    radius.max=Math.floor(229.98/shot.units_per_pixel);
+    radius.value=Math.max(7,Math.round(Math.min(48/shot.units_per_pixel,canvas.height*.12)));
+    byId("mirror").disabled=radius.disabled=!manifest.can_move;
+    byId("drag").hidden=!manifest.can_move;byId("shift").textContent='　';
+    dialog.showModal();refresh();
+  };
+});
+canvas.onpointerdown=e=>{
+  if(pointer!==null||e.button!==0) return;
+  if(pins.length>=32){refresh("一度に32点までです。");return;}
+  const at=position(e);
+  if(at.some((v,i)=>v<0||v>=shot.size[i]))return;
+  pointer=e.pointerId;
+  canvas.setPointerCapture(pointer);
+  active={view:shot.view,size:shot.size,at};
+  if(manifest.can_move)active.radius=Number(radius.value);
+  refresh();
+};
+canvas.onpointermove=e=>{
+  if(e.pointerId!==pointer||!active)return;
+  if(manifest.can_move) {
+    const move=position(e).map((v,i)=>v-active.at[i]);
+    const dist=Math.hypot(...move);
+    if(dist>=1)active.move=move;else delete active.move;
+    byId('shift').textContent='Δ '+move.join(', ')+' px';
+    refresh(dist>active.radius*.27?'半径を広げるか、移動量を小さくしてください。':null);
+  }
+};
+function cancel(){pointer=null;active=null;}
+canvas.onpointerup=e=>{
+  if(e.pointerId!==pointer||!active)return;
+  const p=active;cancel();
+  if(p.move&&Math.hypot(...p.move)>p.radius*.27){refresh("移動量が上限を超えたため、この点は追加されませんでした。");return;}
+  if(p.move&&pins.filter(p=>p.move).length>=manifest.room){refresh('修正案は元のレイヤーと合わせて32個までです。');return;}
+  if(p.move)p.mirror=byId('mirror').checked;
+  else delete p.radius;
+  pins.push(p);refresh();
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===pointer){cancel();refresh();}};
+radius.oninput=()=>refresh();
+undo.onclick=()=>{pins.pop();refresh()};
+save.onclick=()=>{
+  if(!pins.length) return;
+  const job={format:'astra-pins-1',recipe_id:manifest.stamp,capture_id:manifest.capture_id,pins};
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)+'\n'],{type:'application/json'}));
+  link.download="pins.json";link.href=url;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+byId('close').onclick=()=>dialog.close();
+dialog.onclose=()=>cancel();
+window.onresize=()=>{if(dialog.open)refresh()};
+for(const box of document.querySelectorAll(".closeup")){
+ const put=e=>box.querySelector(".over").style.opacity=e.target.value/100;
+ box.querySelector("input[type=range]").oninput=put;
+ box.querySelector("input[type=checkbox]").onchange=e=>box.querySelector("svg").toggleAttribute("hidden",!e.target.checked);
+}
+for(const box of document.querySelectorAll("article section"))box.querySelector("input").oninput=e=>box.querySelector(".over").style.opacity=e.target.value/100;
+for(const box of document.querySelectorAll(".revisions section"))box.querySelector("input").oninput=e=>box.querySelector(".over").style.clipPath="inset(0 "+(100-e.target.value)+"% 0 0)";
+if(manifest.views.length===0)byId("openHint").remove();
+</script>
+</body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+<title>髪の設計から動く一体まで ｜ Astra Modeler 0.10.0</title>
+<style>
+:root{color:#162f34;background:#f7f5ef;font-family:system-ui,"Yu Gothic",sans-serif;line-height:1.8;--green:#126456;--line:#c6cbc2}
+body{max-width:940px;margin:auto;padding:4vw}header{border-block:2px solid var(--green);padding:2.5em 0 1em}h1,h2{line-height:1.35;letter-spacing:.015em}h1{font-size:clamp(30px,5vw,50px);margin:.35em 0 .7em}h2{font-size:clamp(21px,4vw,27px);margin:.3em 0 .8em}small{font-family:monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--green);font-weight:bold}a{color:#126456;text-underline-offset:.25em;overflow-wrap:anywhere}
+nav,footer{display:flex;gap:1.2em;flex-wrap:wrap;font-weight:600}nav{margin-top:2em}footer{font-size:.88rem}section{padding:2.4em 0;border-bottom:1px solid var(--line);scroll-margin-top:1em}section:last-of-type{border-bottom:2px solid var(--green)}.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1em}.tips p,blockquote{border-left:3px solid #c06344;background:#fffcf6;padding:.65em 1em;margin:.5em 0}.tips b{display:block;color:#983f28}code{background:#edeae0;padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}pre{white-space:pre-wrap;color:white;background:#19393b;padding:1.2em;border-radius:.4em;overflow-wrap:anywhere;line-height:1.55}
+li+li{margin-top:.6em}summary{cursor:pointer;font-weight:bold;color:var(--green)}details{margin-top:1.3em}dl{display:grid;grid-template-columns:1fr 1fr}dt,dd{margin:0;border-bottom:1px solid var(--line);padding:.45em 0}footer{margin:2em 0}
+@media print{body{font-size:10pt;padding:0}section{break-inside:avoid}nav{display:none}pre{color:#163838}}
+</style>
+</head>
+<body>
+<header><small>Astra Modeler　 /　 0.10.0　 ・　 Blender 4.3+</small>
+<h1>髪の設計から、動く一体まで</h1>
+<p>まず顔の見せ方と髪の流れを決めます。身体と服を重ねたら、横から見た姿勢、動かした腕と膝、目の隠れ方を順に確認しましょう。最初の一体は設定画や API キーがなくても作れます。</p>
+<nav><a href="#install">01　準備</a><a href="#hair">02　毛束</a><a href="#shape">03　全身</a><a href="#review">04　修正</a><a href="#game">05　出力</a><a href="#agent">06　Codex</a></nav>
+</header>
+<main>
+<section id="install"><small>01　installation</small><h2>ファイルを選ぶ</h2>
+<p>Blender で使う場合は <code>astra_modeler-0.10.0.zip</code> を用意します。Codex から作る場合は <code>astra-modeler-codex-0.10.0.zip</code> を使います。こちらのページは保存してオフラインでも読めます。</p>
+<ol><li>作業中の .blend を別名保存します。</li>
+<li>Blender の「編集 → プリファレンス → エクステンションを入手」の右上から「ディスクからインストール」を選び、Blender 用 ZIP を展開せず指定します。</li>
+<li>3D ビューポートで N キーを押し、Astra → <b>Astra アトリエ</b> を開きます。オブジェクトモードで操作し、出力フォルダーを指定します。未保存のシーンでは絶対パスを使います。</li></ol>
+<p>完成した作例を試す場合は <code>Astra-0.10.0-Kohaku.zip</code> を展開し、index.html を開きます。Blender では model.blend で全身を、hair.blend で毛束を編集できます。</p>
+<p>0.10 は新規制作専用です。0.9 以前からの移行は扱いません。</p>
+</section>
+<section id="hair"><small>02　hair planning</small><h2>毛束の順番を決める</h2>
+<p>髪の種類、つむじ、分け目、根元の高さを決め、<b>毛束の設計図を出力</b> → <b>最新の出力先を開く</b> → index.html の順に進みます。4 つの投影から同じ制御点を動かせます。</p>
+<div class="tips"><p><b>主束</b>目をどこまで見せるか、後頭部にどれだけ厚みが必要か、結び目にどう集まるかを決めます。</p>
+<p><b>補助束</b>横から額や耳との間隔を見て、裏側からも流れを確認します。必要なら束を複製し、反対側に写します。</p>
+<p><b>毛先</b>隣の束と先端の高さや向きに差を付け、束の間に小さな隙間を残します。</p></div>
+<p>前髪が虹彩を隠す場合は、<b>少し持ち上げた案を見る</b> が出ることがあります。片目を隠すなら元の案を使います。追加した束は編み込みにもできます。</p>
+<p>SVG で直すときは strands.svg の正面と横のパスを編集します。ボタンやピンの意匠は、単純な閉じた輪郭を描いた別の SVG から読み込めます。</p>
+<p>ブラウザから「生成条件を保存」で JSON を保存して <b>レシピを読み込む</b> を押します。Blender だけで進める場合は <b>別シーンで毛束を設計</b> を選び、Tab、G、Alt + S で点と半径を編集します。先端の半径は 0、自動ハンドルと点の数は維持してください。</p></section>
+<section id="shape"><small>03　volume</small><h2>身体と顔を横からも見る</h2>
+<ol><li>体型の頭身と肩幅を調整します。横から見て胸郭と骨盤を前後にずらし、膝の位置を足の接地に合わせます。</li>
+<li>顔のあご、目の幅と開き、口元を調整します。衣装と配色を選び、<b>別シーンに生成</b> を押します。ガイドを編集した場合はそのシーンから生成します。</li>
+<li>カメラを正面、斜め、真横、背面、頭頂部に切り替えます。顔は俯瞰やあおりでも目が自然に見えるか確認します。</li></ol>
+<p>顔のアップでは、あご・鼻・左右の目を含む 6 点以上を記録します。虹彩の外縁から視線を合わせ、瞳の中心だけを照合のために残せます。</p>
+<p>設定画がある場合は生成前に <b>設定画の計測画面を出力</b> で立ち姿を囲み、中心、頭頂、接地と必要な目印を入力します。保存した計測点 JSON を指定して <b>計測点に体型を合わせる</b> を使います。背面は合わせ込みに使わず、後で確かめます。</p></section>
+<section id="review"><small>04　revision</small><h2>修正する範囲を絞る</h2>
+<p>例として、下の「新旧比較」で <b>レイ → 顔の仕上げ</b> を開きます。「配色と光」では形を固定し、「目元と髪」では眉や前髪も直しています。「重ねる」で境界を動かし、次に横顔を比べてみてください。</p>
+<p>「画像で確認・局所修正」から <b>確認画像と編集画面を出力</b> します。立ち姿の画像で一度クリックすると部位の照会、短くドラッグすると修正案を作れます。ピンを書き出し、同じ撮影状態で pins.json を指定して <b>ピンを生成条件に反映</b> を押します。</p>
+<p>色を描き足すときは、出力先の surfaces.json で部品名を確認し、paint-map.svg に閉じたパスを描きます。<b>配色 → 着色のSVG → 着色のSVGを設計に取り込む</b> を選びます。別シーンに生成し、レンダー表示で襟の縁や手のひら、髪の裏も確認します。</p>
+<p>別案を作ってから同じ角度で比べます。顔の印象が保てたか、袖や靴が身体に付いてきたかも確認します。生成後に直接彫り込んだ形はレシピだけでは復元できません。元の .blend を必ず残します。</p></section>
+<section id="game"><small>05　export</small><h2>動かしてから書き出す</h2>
+<p>手を差し出す姿勢で靴底と腕の流れを見ます。手振り、膝曲げ、まばたきも確認します。<b>ポーズと接続を検査</b> で対象範囲と要確認箇所を調べたら、<b>ゲーム用 GLB を出力</b> を押します。手振りの動作を含める場合は対応する項目を有効にします。</p>
+<p>model.html は単独で開ける3Dプレビューです。回転、表情と手振りの確認、毛束から設計画面への移動ができます。</p>
+<p>GLB を空のシーンに読み込み、色、骨、表情を確認します。頂点色と部分的な描き込み用のテクスチャを使います。前髪の影は生成時の位置で固定されます。新しい動きを付ける場合は肘と膝の補助骨 4 本も動かしてください。Blender の輪郭線や視点で変わる縁の光は含まれません。実際のゲームでは対象エンジンの頂点色とボーン数、処理負荷も確認してください。</p>
+<details class="labels"><summary>英語表示で探す</summary><dl>
+<dt>Astra アトリエ</dt><dd lang="en">Astra Atelier</dd>
+<dt>着色のSVGを設計に取り込む</dt><dd lang="en">Apply SVG paint to draft</dd>
+<dt>毛束の設計図を出力</dt><dd lang="en">Write hair plan</dd>
+<dt>別シーンで毛束を設計</dt><dd lang="en">Edit hair in new scene</dd>
+<dt>別シーンに生成</dt><dd lang="en">Build in new scene</dd>
+<dt>レシピを読み込む</dt><dd lang="en">Load recipe</dd>
+<dt>ピンを生成条件に反映</dt><dd lang="en">Read pins into draft</dd>
+<dt>ポーズと接続を検査</dt><dd lang="en">Inspect deformations</dd>
+<dt>ゲーム用 GLB を出力</dt><dd lang="en">Export game GLB</dd>
+</dl></details></section>
+<section id="agent"><small>06　codex</small><h2>Codex に作業を渡す</h2>
+<p>Codex 用 ZIP の中身をプロジェクトの <code>.agents/skills/</code> に置きます。<code>astra-modeler/SKILL.md</code> が読めて、Blender を実行できることを確認します。SVG &amp; 3D Design を利用できる環境では、次のように依頼できます。</p>
+<blockquote>Astra Modeler と SVG &amp; 3D Design を使って、設定画の立ち姿と毛束の設計を見直して。正面の印象を残し、横顔と膝を調整して、直す前後を同じ大きさで比較して。最後に保存したモデルを開き直して確認して。</blockquote>
+<p>下の例は agent.py があるフォルダーを基準にした書き方です。出力は毎回新しい場所を選びます。</p>
+<pre>python agent.py atelier --plan-hair -o plan
+python agent.py atelier --recipe plan/recipe.json --glb --motion -o first
+python agent.py atelier first/model.blend --pose present --views front turn side -o offer
+python agent.py atelier first/model.blend --pose wave --views turn hand portrait -o wave</pre>
+</section>
+</main>
+<p>一括版を展開したフォルダーで開くか、必要なファイルをこのページと同じ場所に保存すると、下のリンクから開けます。Blender に指定するのは中の astra_modeler-0.10.0.zip です。</p>
+<footer>
+<a href="Astra-0.10.0-Guide-ja.html">計測画面</a>
+<a href="astra_modeler-0.10.0.zip">Blender 用 ZIP</a>
+<a href="astra-modeler-codex-0.10.0.zip">Codex 用 ZIP</a>
+<a href="Astra-0.10.0-Review-ja.html">新旧比較</a>
+<a href="Astra-0.10.0-Kohaku-ja.html">コハクの制作過程</a>
+<a href="Astra-0.10.0-Kohaku.zip">コハクの立体</a>
+<a href="Astra-0.10.0-Recipes.zip">完成レシピ集</a>
+<a href="ATELIER-ja.md">全身と毛束の手引き</a>
+<a href="results-ja.md">検証結果</a>
+<a href="astra_modeler_godot-0.10.0.zip">Godot 用 ZIP</a>
+<a href="SHA256SUMS.txt">配布物の照合</a>
+</footer></body></html>

@@ -19,7 +19,7 @@ import zipfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from package import EXT, ROOT, SKILL, VERSION, package
+from package import DIST, EXT, ROOT, SKILL, VERSION, package
 
 LTS = "4.5.10"
 ARCHIVES = {
@@ -95,7 +95,7 @@ def blender(folder, local):
         yield next(folder.glob("blender-*/blender"))
 
 
-def verify(exe):
+def verify(exe, examples=False):
     for target in (EXT, SKILL):
         package(target, validate=True)
     env = {
@@ -107,32 +107,27 @@ def verify(exe):
     env.update(
         BLENDER=str(exe),
         PYTHONUTF8="1",
-        ASTRA_TEST_CV_PYTHON=python,
         OPENBLAS_NUM_THREADS="1",
         OMP_NUM_THREADS="1",
     )
 
+    timeout = int(os.environ.get("ASTRA_TEST_TIMEOUT", "1200"))
+
     def run(*args):
         print("+", *args, flush=True)
-        subprocess.run(list(map(str, args)), env=env, cwd=ROOT, check=True, timeout=420)
+        subprocess.run(list(map(str, args)), env=env, cwd=ROOT, check=True, timeout=timeout)
 
     print("Testing", VERSION, "on", platform.system(), platform.machine(), flush=True)
     run(exe, "--version")
     run(exe, "--command", "extension", "validate", EXT)
-    for name in ("gates", "protection", "vision"):
-        run(python, "tests/fit/" + name + ".py")
-    run(python, "tests/shape/kernels.py")
-    run(python, "tests/turn/stability.py")
-    run(python, "tests/fit/install.py", EXT)
-    run(python, "tests/fit/upgrade.py", EXT)
+    run(python, "tests/atelier/install.py", EXT, SKILL)
     for name in (
-        "fit/blender",
-        "fit/roundtrip",
-        "fit/flow",
-        "shape/blender_checks",
-        "shape/integration",
-        "turn/geometry",
-        "turn/integration",
+        "atelier/suite",
+        "atelier/outline",
+        "atelier/portrait",
+        "atelier/vectors",
+        "atelier/pigment",
+        "atelier/roundtrip",
     ):
         run(
             exe,
@@ -147,6 +142,31 @@ def verify(exe):
             "-P",
             f"tests/{name}.py",
         )
+    if examples:
+        # Exercise the actual handoff, including opening individual files on an
+        # unconfigured Blender and rebuilding the whole recipe pack after install.
+        run(
+            exe,
+            "-b",
+            "--factory-startup",
+            "--disable-autoexec",
+            "--offline-mode",
+            "-t",
+            "2",
+            "--python-exit-code",
+            "1",
+            "-P",
+            "tests/atelier/portable.py",
+            "--",
+            DIST / f"Astra-{VERSION}-Kohaku.zip",
+        )
+        with tempfile.TemporaryDirectory(prefix="examples-") as folder:
+            run(
+                python,
+                "tests/atelier/recipes.py",
+                DIST / f"Astra-{VERSION}-Recipes.zip",
+                Path(folder) / "installed.json",
+            )
     print("PLATFORM PASS", VERSION, platform.system(), platform.machine(), flush=True)
 
 
@@ -157,8 +177,11 @@ if __name__ == "__main__":
         "--download", action="store_true", help="Download the pinned official Blender LTS archive"
     )
     group.add_argument("--blender", help="Blender executable or absolute path")
+    args.add_argument(
+        "--examples", action="store_true", help="Also open the distributed scenes and rebuild all recipes"
+    )
     opts = args.parse_args()
     if not __debug__:
         raise SystemExit("Do not skip assertions")
     with tempfile.TemporaryDirectory(prefix="astra-") as target, blender(Path(target), opts.blender) as exe:
-        verify(exe)
+        verify(exe, opts.examples)

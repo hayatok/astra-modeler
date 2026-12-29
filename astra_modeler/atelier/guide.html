@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>設定画に計測点を置く ・ Astra Atelier</title>
+<style>
+:root{--ink:#152e30;--dim:#576563;--paper:#f5f3ed;--line:#d4dcd7;--jade:#176b62;--clay:#aa3d27}
+*{box-sizing:border-box}body{font:14px/1.6 system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0 auto;max-width:2000px;padding:20px 3vw}
+header,nav,footer,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:0 0 18px;border-bottom:1px solid var(--line)}header>div{margin-right:auto}
+small{font:600 12px/1.6 monospace;letter-spacing:.12em;color:var(--jade)}h1,h2{font-size:21px;margin:0;letter-spacing:.04em}h2{font-size:15px}p{font-size:13px;color:var(--dim);margin:.6em 0 1em}
+input[type=file]{width:1px;height:1px;position:absolute;opacity:0}button,.file{color:inherit;background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:5px;cursor:pointer;font:inherit;font-weight:550}
+button:hover,.file:hover,button[aria-pressed=true]{background:#e0efe8;color:var(--jade);border-color:var(--jade)}button.primary,.file{background:var(--jade);color:white}button.primary:hover,.file:hover{background:#10574c;color:white}button:disabled{opacity:.44;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid #d67555;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,323px);gap:22px;margin-top:20px}
+section{min-width:0}aside{border-left:1px solid var(--line);padding-left:21px}nav button{flex:1}hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+#board{background:#fff;min-height:280px;height:calc(100vh - 194px);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px}
+canvas{display:block;touch-action:none;cursor:crosshair;max-height:100%;max-width:100%;width:auto;height:auto}
+[hidden]{display:none!important}footer{margin:.8em 0;font-size:12px;color:var(--dim)}footer span:last-child{margin-left:auto;font:12px monospace}
+#help{border-left:3px solid var(--jade);padding-left:9px;min-height:46px}#err{color:var(--clay);font-size:13px}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#steps button{font-size:13px;padding:6px 2px}#steps button.done::before{content:'✓ ';color:#126459}
+#empty{max-width:310px;text-align:center;padding:22px}#empty p{margin-bottom:0}#clear{color:var(--clay)}
+@media(max-width:820px){body{padding:12px}main{grid-template-columns:1fr;gap:6px;margin-top:12px}aside{border:0;padding-left:0}#board{height:48vh}h1{font-size:17px}header>div{width:100%}button,.file{font-size:13px;padding:6px 8px}#steps{grid-template-columns:repeat(4,minmax(0,1fr))}#help{min-height:0}}
+.angles{display:flex;gap:12px}.angles input{display:block;max-width:90px;border:1px solid var(--line,#ccc);padding:6px;font:inherit}#portrait-inputs label{font-size:13px}nav{flex-wrap:wrap}#recalibrate{margin-top:5px}
+</style>
+</head>
+<body>
+<header>
+  <div><small>ASTRA　 /　 ATELIER　　 01　 MEASURE</small><h1>設定画に計測点を置く</h1></div>
+  <label class="file">設定画を開く<input id="image" type="file" accept="image/png,image/jpeg"></label>
+  <label class="file">続きから<input id="resume" type="file" accept=".json"></label>
+  <button class="primary" id="download" disabled>guide.json を保存</button>
+</header>
+<main>
+<section>
+  <div id="board">
+    <div id="empty"><h2>1枚の設定画から開始</h2><p>正面の全身や顔のアップが入った PNG または JPEG を選んでください。横と背面が同じ絵にあれば追加できます。画像は端末内で処理します。</p></div>
+    <canvas hidden aria-label="設定画に測定点を指定"></canvas>
+  </div>
+  <footer><span id="file"></span><span id="coords" aria-live="off"></span></footer>
+  <div id="err" role="alert"></div>
+</section>
+<aside>
+  <nav><button data-view="front">正面</button><button data-view="side">左向き</button><button data-view="back">背面</button><button data-view="portrait">顔</button></nav>
+  <div id="portrait-inputs" hidden>
+    <p>本人から見た左右で指定します。正面では右目が画面左です。最初にあご・鼻・両目の目頭と目尻を置きます。隠れた点は飛ばせます。</p>
+    <div class="angles"><label>左右の角度<input type="number" id="yaw" min="-48" max="48" step="1" value="0"></label>
+    <label>上下の角度<input type="number" id="pitch" min="-23" max="23" step="1" value="0"></label></div>
+    <p>正面は 0°。顔が画面左を向く場合と見下ろすカメラが正です。斜め45°くらいまでが目安です。</p>
+    <label><input id="reserve" type="checkbox" checked>瞳の中心は検証に残す</label>
+    <label><input id="look" type="checkbox">このカットだけ左右の視線を合わせる</label>
+    <p>瞳を検証用に残して視線も合わせるときは、虹彩の外縁を1点以上示します。左右は本人から見た向きです。</p>
+    <button id="recalibrate" hidden>保存したカメラを解除</button>
+  </div>
+  <p id="help" aria-live="polite">設定画を開き、ひとり分の範囲をドラッグしてください。</p>
+  <div id="steps"></div>
+  <hr>
+  <div class="actions"><button id="undo" disabled>戻す</button><button id="del" disabled>点を消す</button><button id="clear" disabled>この向きを消す</button></div>
+  <p>全身は正面の範囲、中心、頭頂、床を指定します。顔だけでも保存できます。身体の点は <code>--fit</code> で体型を調整するときに使います。左右どちらか一方を測り、隠れた点は飛ばしてください。</p>
+  <p>頭頂は頭蓋の上端です。髪やリボンの最上部は除きます。膝・肘などは関節の中心、太さは衣装の内側にある身体の外縁を指定します。背面は結果の確認用に残します。</p>
+</aside>
+</main>
+<script>
+"use strict";
+const id=k=>document.getElementById(k), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const views=['front','side','back','portrait'];
+const portrait={crop:['範囲','あごまで含めて顔のアップを囲んでください。正面か両目が見える斜め向きにします。'],chin: ['あご','あご先'],nose:['鼻','鼻先']};
+for(const [key,label] of Object.entries({inner:'目頭',outer:'目尻',upper:'上まぶた',lower:'下まぶた',pupil:'瞳',rim:'虹彩外縁',corner:'口角',browIn:'眉頭',brow:'眉中央',browOut:'眉尻',cheek:'頬',jaw:'あご線'})){
+  for(const [side,where] of [['R','右'],['L','左']]){
+    const details={upper:'目頭と目尻の中間の上まぶたの内縁',lower:'目頭と目尻の中間の下まぶたの内縁',pupil:'瞳孔の中心',rim:'瞳の中心を通る高さの虹彩の耳側の縁',jaw:'口から下の顔の輪郭',cheek:'鼻の高さ付近の顔の輪郭'};
+    portrait[key+'.'+side]=[where+label,'本人の'+where+'の'+(details[key]||label)];
+  }
+}
+portrait.lip=['上唇','唇の中央の合わせ目。開いている場合は上端'];
+portrait.open=['下唇','口の開きの下端。閉じている場合は合わせ目'];
+const facial=()=>view==='portrait';
+const scale={crop:['範囲','ひとり分を縦長に囲んでください。上下に少し余白を残し、足先や髪を入れます。'],axis:['中心','正面・背面は身体の中心線、横は骨盤中央の横位置を押します。'],crown:['頭頂','頭蓋の頂点の高さを押します。髪飾りや結び目は除きます。'],floor:['床','靴底が地面に触れる高さを押します。']};
+const front={eye:['瞳','目の中央'],chin:['あご','あご先'],temple:['こめかみ','目の高さの顔の外縁'],shoulder:['肩','肩の関節の中心'],elbow:['肘','肘関節の中心'],wrist:['手首','手首の中心'],bicep:['上腕','上腕の上から3割程度の高さの外縁'],forearm:['前腕','前腕の上から3割程度の高さの外縁'],chest:['胸郭','脇下の胸郭の外縁'],waist:['腰','胴の最も細い位置の外縁'],hip:['骨盤','腰回りの最も広い位置の外縁'],thigh:['太もも','付け根と膝の中間の外縁'],knee:['膝','膝関節の中心'],shin:['ふくらはぎ','ふくらはぎの外側の最も広い部分'],ankle:['足首','足首の中心']};
+const side={eye:front.eye,chin:front.chin,nape:['首','うなじ側の外縁'],bust:['胸','胸の前端'],stomach:['腹部','ウエストの前端'],seat:['臀部','腰回りの後端'],shoulder:front.shoulder,elbow:front.elbow,wrist:front.wrist,knee:front.knee,ankle:front.ankle};
+let book={},extra={},view='front',mode='crop',pic=null,box=null,drag=null,historyStack=[];
+const entry=()=>book[view];
+const fields=()=>facial()?portrait:({...scale,...(view==='front'?front:view==='side'?side:{})});
+const index=k=>['axis','crown','floor'].indexOf(k);
+function exists(k) {
+ const item=entry();
+ if(!item)return false;
+ if(k==='crop')return true;
+ return index(k)>=0?item.origin[index(k)]!=null:k in item.marks;
+}
+function check(all) {
+ if(!all.front&&(!all.portrait||all.side||all.back))throw Error('全身は正面の範囲を設定してください。');
+ const out={};
+ for(const [v,item] of Object.entries(all)) {
+   const [x,y,w,h]=item.crop||[], [c,t,g]=item.origin||[];
+   if(v==='portrait'){
+     if(item.crop.length!==4||![x,y,w,h].every(Number.isInteger)||Math.min(x,y)<0||Math.min(w,h)<64||Math.max(w,h)>4096||w*h>6000000||x+w>pic.width||y+h>pic.height)throw Error('顔の範囲を画像内に指定してください。');
+     const yaw=item.yaw??0,pitch=item.pitch??0,marks=item.marks,check=item.check||[];
+     if(!Number.isFinite(yaw)||!Number.isFinite(pitch)||Math.abs(yaw)>48||Math.abs(pitch)>23)throw Error('顔の角度を確認してください。左右48度、上下23度までです。');
+     for(const [k,p] of Object.entries(marks)){
+       if(!Object.hasOwn(portrait,k)||k==='crop'||!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>=w||p[1]<0||p[1]>=h)throw Error('顔の計測点を確認してください。');
+     }
+     if(!Array.isArray(check)||new Set(check).size!==check.length||check.some(k=>!Object.hasOwn(marks,k)))throw Error('顔の検証用の点を確認してください。');
+     const keys=Object.keys(marks).filter(k=>!check.includes(k)&&!/^(jaw|cheek)\./.test(k));
+     if(keys.length<6||!keys.includes('chin')||!keys.includes('nose')||!['.L','.R'].every(s=>['inner','outer','upper','lower','pupil'].some(k=>keys.includes(k+s))))throw Error('あご・鼻・両目を含む6点以上が必要です。');
+     if(Math.hypot(marks.chin[0]-marks.nose[0],marks.chin[1]-marks.nose[1])<6)throw Error('あごと鼻先は6px以上離してください。');
+     if(item.gaze==='fit'&&!keys.some(k=>/^(pupil|rim)\./.test(k)))throw Error('視線を合わせるときは、調整に使う瞳か虹彩外縁を指定してください。');
+     out.portrait={crop:[x,y,w,h],yaw,pitch,marks,check};
+     for(const key of ['camera','adjust','gaze'])if(key in item)out.portrait[key]=item[key];
+     continue;
+   }
+   if(!views.includes(v)||item.crop.length!==4||![x,y,w,h].every(Number.isInteger)||Math.min(x,y)<0||w<32||h<w||h>4096||w*h>6000000||x+w>pic.width||y+h>pic.height)throw Error('画像内の縦長の範囲を指定してください。最小幅32px、最長辺4096px、面積600万画素までです。');
+   if(item.origin.length!==3||![c,t,g].every(Number.isFinite)||c<=0||c>=w||t<0||g>h||g-t<.53*h)throw Error('各方向の中心、頭頂、床の位置を確認してください。身長が範囲の53%以上になるように囲みます。');
+   const marks={};
+   for(const [k,p] of Object.entries(item.marks||{})) {
+     if(!(Object.hasOwn(front,k)||Object.hasOwn(side,k))||v==='back'||!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>=w||p[1]<0||p[1]>=h)throw Error('計測点を確認してください。');
+     marks[k]=p;
+   }
+   out[v]={crop:[x,y,w,h],origin:[c,t,g],marks};
+ }
+ return out;
+}
+function saveState() {
+ historyStack.push(JSON.stringify({view,mode,book,extra}));
+ if(historyStack.length>120)historyStack.shift();
+}
+function step(k) {
+ mode=k;id('err').textContent='';
+ id('steps').replaceChildren();
+ for(const [key,[title]] of Object.entries(fields())){
+   const b=document.createElement('button');b.id='set-'+key;
+   b.textContent=title;b.className=exists(key)?'done':'';
+   b.disabled=(!pic||(!entry()&&key!=='crop'));
+   b.setAttribute('aria-pressed',key===mode);
+   b.onclick=()=>step(key);id('steps').appendChild(b);
+ }
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===view);
+ id('help').textContent=fields()[k][1]+(k in scale?'':'を押します。ほかの点に移るか、そのまま保存できます。');
+ id('clear').disabled=!entry();id('undo').disabled=!historyStack.length;id('del').disabled=!exists(k)||k==='crop';
+ id('portrait-inputs').hidden=!facial();
+ if(facial()){
+   const cell=entry();
+   for(const key of ['yaw','pitch']){id(key).value=cell?.[key]??0;id(key).disabled=!cell||!!cell.camera;}
+   id('reserve').disabled=!cell;id('reserve').checked=cell?.reserve??true;
+   id('look').disabled=!cell;id('look').checked=cell?.gaze!==undefined;
+   id('recalibrate').hidden=!cell?.camera;
+ }
+ id('download').disabled=true;
+ try {check(book);id('download').disabled=false;} catch(e){if(book.portrait||book.front&&Object.values(book).every(item=>item.origin.every(Number.isFinite)))id('err').textContent=e.message;}
+ paint();
+}
+function paint() {
+ if(!pic)return;
+ box=mode==='crop'||!entry()?[0,0,pic.width,pic.height]:entry().crop;
+ const [sx,sy,w,h]=box;
+ const ratio=Math.min(1,3000/w,2600/h);
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ ctx.drawImage(pic,sx,sy,w,h,0,0,canvas.width,canvas.height);
+ ctx.scale(canvas.width/w,canvas.height/h);
+ const s=w/Math.max(1,canvas.getBoundingClientRect().width);
+ ctx.lineWidth=1.8*s;ctx.font=(13*s)+'px system-ui';
+ if(mode==='crop'){
+   for(const [v,item] of Object.entries(book)){
+     ctx.strokeStyle=(v===view?'#c7462f':'#157263');ctx.strokeRect(...item.crop);
+   }
+   if(drag){ctx.strokeStyle='#147560';ctx.fillStyle='#14756020';ctx.strokeRect(...drag.rect);ctx.fillRect(...drag.rect);}
+   return;
+ }
+ const {marks,origin:[x,a,b]=[]}=entry();
+ ctx.strokeStyle='#d44b2c';ctx.setLineDash([5*s,4*s]);
+ if(x!=null){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(const y of [a,b])if(y!=null){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ ctx.setLineDash([]);
+ for(const [key,[u,v]] of Object.entries(marks)){
+    ctx.beginPath();ctx.arc(u,v,4.25*s,0,Math.PI*2);
+    ctx.fillStyle=key===mode?'#de3b2f':entry().check?.includes(key)?'#7255b0':'#076d6b';ctx.strokeStyle='white';ctx.fill();ctx.stroke();
+    if(key===mode&&fields()[key]){ctx.strokeText(fields()[key][0],u+6*s,v-6*s);ctx.fillText(fields()[key][0],u+6*s,v-6*s);}
+ }
+}
+function locate(e,edge=false){
+ const r=canvas.getBoundingClientRect();
+ return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map((v,i)=>Math.max(0,Math.min(Math.round(v*box[i+2]),box[i+2]-(edge?0:1))));
+}
+function reserveEyes(){
+ const item=entry(),active=item.reserve??true;
+ item.check=Object.keys(item.marks).filter(k=>k.startsWith('pupil.')?active:item.check?.includes(k));
+}
+for(const key of ['yaw','pitch'])id(key).onchange=e=>{saveState();entry()[key]=Number(e.target.value);step(mode)};
+id('reserve').onchange=e=>{saveState();entry().reserve=e.target.checked;reserveEyes();step(mode)};
+id('look').onchange=e=>{saveState();if(e.target.checked)entry().gaze='fit';else delete entry().gaze;step(mode)};
+id('recalibrate').onclick=()=>{saveState();delete entry().camera;if('gaze' in entry())entry().gaze='fit';step(mode)};
+function progress(){
+ const k=Object.keys(fields()).find(key=>!exists(key));
+ step(k||(Object.hasOwn(fields(),mode)?mode:facial()?'chin':'axis'));
+}
+canvas.onpointerdown=e=>{
+ if(drag||e.button!==0||!pic)return;
+ if(mode==='crop'){
+  const start=locate(e,true);canvas.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,start,rect:[...start,0,0]};
+ }else{
+  const p=locate(e);
+  saveState();
+  if(index(mode)>=0)entry().origin[index(mode)]=p[mode==='axis'?0:1];
+  else entry().marks[mode]=p;
+  if(facial())reserveEyes();
+  progress();
+ }
+};
+canvas.onpointermove=e=>{
+ if(!pic)return;
+ const [x,y]=locate(e,!!drag);
+ id('coords').textContent=(mode==='crop'?'Sheet  ':'Crop  ')+x+' × '+y+' px';
+ if(!drag||drag.id!==e.pointerId)return;
+ const [a,b]=drag.start;
+ drag.rect=[Math.min(a,x),Math.min(b,y),Math.abs(x-a),Math.abs(y-b)];
+ paint();
+};
+canvas.onpointerup=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ canvas.onpointermove(e);
+ const crop=drag.rect;drag=null;
+ const [x,y,w,h]=crop;
+ if((facial()?Math.min(w,h)<64:w<32||h<w)||Math.max(w,h)>4096||w*h>6000000){id('err').textContent=facial()?'顔の一辺は64〜4096px、面積は600万画素までです。':'縦長にドラッグしてください。最小幅32px、最長辺4096px、面積600万画素までです。';paint();return;}
+ saveState();
+ const prev=entry(),item={crop,marks:{},...(facial()?{
+    yaw:prev?.yaw??0,pitch:prev?.pitch??0,check:prev?.check??[],reserve:prev?.reserve??true
+  }:{origin:[null,null,null]})};
+ if(prev) {
+   const dx=prev.crop[0]-x,dy=prev.crop[1]-y;
+   if(facial()&&'gaze' in prev)item.gaze='fit';
+   if(facial()&&prev.adjust)item.adjust=prev.adjust;
+   if(!facial())item.origin=prev.origin.map((n,i)=>n==null?null:n+(i===0?dx:dy));
+   for(const [k,[a,b]] of Object.entries(prev.marks)){
+     if(a+dx>=0&&a+dx<w&&b+dy>=0&&b+dy<h)item.marks[k]=[a+dx,b+dy];
+   }
+ }
+ book[view]=item;if(facial())reserveEyes();progress();
+};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null;paint()};
+id('undo').onclick=()=>{if(historyStack.length){({book,extra,view,mode}=JSON.parse(historyStack.pop()));step(mode)}};
+id('del').onclick=()=>{
+ if(!exists(mode)||mode==='crop')return;
+ saveState();if(index(mode)>=0)entry().origin[index(mode)]=null;
+ else delete entry().marks[mode];
+ if(facial())reserveEyes();step(mode);
+};
+id('clear').onclick=()=>{if(entry()){saveState();delete book[view];step('crop')}};
+for(const el of document.querySelectorAll('[data-view]'))el.onclick=()=>{view=el.dataset.view;progress()};
+id('image').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.value='';
+ try{
+  if(!['image/png','image/jpeg'].includes(f.type))throw Error('PNG または JPEG を開いてください。');
+  const next=await createImageBitmap(f);
+  if(next.width*next.height>32000000){next.close();throw Error('3200万画素以内の画像を使ってください。');}
+  if(pic)pic.close();pic=next;canvas.hidden=false;id('empty').hidden=true;
+  id('file').textContent=f.name+'   ・   '+pic.width+' × '+pic.height;
+  book={};extra={};view='front';historyStack=[];step('crop');
+ }catch(e){id('err').textContent=e.message}
+};
+id('resume').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.value='';
+ try{
+   if(!pic)throw Error('先に同じ設定画を開いてください。');
+   const data=JSON.parse(await f.text());
+   if(data.format!=='astra-measure-1')throw Error('astra-measure-1 のファイルを選んでください。');
+   const cells={...(data.views||{})};
+   if(data.portrait)cells.portrait=data.portrait;
+   const clean=check(cells);saveState();extra={};
+   for(const key of ['adjust','threshold'])if(key in data)extra[key]=data[key];
+   if(clean.portrait){
+    const item=clean.portrait, hasEyes=Object.keys(item.marks).some(k=>k.startsWith('pupil.'));
+    item.reserve=!hasEyes||item.check.some(k=>k.startsWith('pupil.'));
+   }
+   book=clean;view=clean.front?'front':'portrait';progress();
+ }catch(e){id('err').textContent=e.message}
+};
+id('download').onclick=()=>{
+ try{
+  const {portrait,...registered}=check(book);
+  const data={format:'astra-measure-1',views:registered,...extra,...(portrait?{portrait}:{})};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='guide.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){id('err').textContent=e.message}
+};
+window.onresize=paint;
+step('crop');
+</script></body></html>

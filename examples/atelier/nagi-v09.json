@@ -1,0 +1,240 @@
+{
+  "character": [
+    {
+      "name": "Nagi",
+      "part": "figure",
+      "style": "courier",
+      "quality": "studio",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "face": {
+        "eyes": 1.095,
+        "spacing": 1.0,
+        "jaw": 1.0,
+        "openness": 1.0,
+        "gaze": [
+          0.0,
+          0.0
+        ],
+        "brow": 0.0,
+        "smile": 1.0,
+        "tilt": 0.02,
+        "earrings": false
+      },
+      "hair": {
+        "style": "long",
+        "wave": 1.0,
+        "part": 0.0,
+        "bangs": 0.91,
+        "sweep": 0.0,
+        "tuft": false,
+        "stars": true,
+        "length": 1.75
+      },
+      "hands": {
+        "pose": "relaxed",
+        "spread": 0.72,
+        "nails": true,
+        "wrist": [
+          1.385,
+          -0.06,
+          5.57
+        ],
+        "size": 1.05
+      },
+      "skirt": {
+        "style": "knife",
+        "folds": 16,
+        "length": 1.56,
+        "hem": 1.111,
+        "clearance": 0.053,
+        "trim": true,
+        "lace": false
+      },
+      "sleeve": {
+        "style": "fitted",
+        "puff": 0.48,
+        "gathers": 9,
+        "twist": 12
+      },
+      "outfit": {
+        "bow": true,
+        "bow_scale": 1.0,
+        "drape": true,
+        "hair_gap": 0.026,
+        "bag": false
+      },
+      "palette": {
+        "hair": "F47865",
+        "sheen": "FFD0AB",
+        "shadow": "9D3D49",
+        "brow": "813C3A",
+        "skin": "FFD3B7",
+        "iris": "198D92",
+        "iris_light": "F8E083",
+        "iris_top": "12334B",
+        "shirt": "FFF2DE",
+        "jacket": "30304E",
+        "skirt": "33334F",
+        "ribbon": "1F9B9D",
+        "lining": "221D38",
+        "tights": "FFD3B7",
+        "boot": "313151",
+        "leather": "FFEFD9",
+        "dark": "342339",
+        "gold": "FFBC4F",
+        "lip": "EF7165",
+        "enamel": "CD454A"
+      },
+      "art": {
+        "shoulders": 1.028,
+        "waist": 1.05,
+        "stance": 0.892,
+        "calves": 1.105,
+        "softness": 0.57,
+        "contact": 0.8,
+        "gradient": 0.72,
+        "chin": 0.33,
+        "shine": 0.91,
+        "face_line": 1.12,
+        "hair_line": 1.08
+      },
+      "profiles": [
+        {
+          "match": "Tights.L",
+          "pivot": [
+            0.52,
+            0.0
+          ],
+          "rows": [
+            [
+              1.5,
+              1.0,
+              1.0,
+              0,
+              0,
+              1.5
+            ],
+            [
+              2.58,
+              1.0,
+              1.03,
+              0,
+              0,
+              2.58
+            ],
+            [
+              3.42,
+              0.99,
+              1.0,
+              -0.027,
+              0,
+              3.42
+            ],
+            [
+              4.1,
+              1.02,
+              1.07,
+              0.026,
+              0,
+              4.1
+            ],
+            [
+              4.86,
+              1.074,
+              1.14,
+              0.076,
+              0,
+              4.86
+            ],
+            [
+              5.45,
+              1.06,
+              1.13,
+              0.056,
+              0,
+              5.45
+            ],
+            [
+              6.13,
+              1.0,
+              1.0,
+              0.0,
+              0,
+              6.13
+            ]
+          ]
+        },
+        {
+          "match": "Tights.R",
+          "pivot": [
+            -0.52,
+            0.0
+          ],
+          "rows": [
+            [
+              1.5,
+              1.0,
+              1.0,
+              0,
+              0,
+              1.5
+            ],
+            [
+              2.58,
+              1.0,
+              1.03,
+              0,
+              0,
+              2.58
+            ],
+            [
+              3.42,
+              0.99,
+              1.0,
+              0.027,
+              0,
+              3.42
+            ],
+            [
+              4.1,
+              1.02,
+              1.07,
+              -0.026,
+              0,
+              4.1
+            ],
+            [
+              4.86,
+              1.074,
+              1.14,
+              -0.076,
+              0,
+              4.86
+            ],
+            [
+              5.45,
+              1.06,
+              1.13,
+              -0.056,
+              0,
+              5.45
+            ],
+            [
+              6.13,
+              1.0,
+              1.0,
+              -0.0,
+              0,
+              6.13
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

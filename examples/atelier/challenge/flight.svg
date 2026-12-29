@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1600" viewBox="-250 0 500 1000">
+<title>Kohaku • flight jacket and ribbon streaks</title>
+<path id="clasps" data-pieces="Hair.Bind0? Hair.Bind2?" fill="#D89033" d="M-80 22H80V89H-80Z"/>
+<path id="links" data-pieces="Hair.Bind1?" fill="#FFDF78" d="M-80 22H80V89H-80Z"/>
+<path id="flight" data-pieces="Hair.Flash? Hair.Wake?" fill="#FF9A18" fill-opacity=".86" data-effect="flat" d="M-210 12H210V400H-210Z"/>
+<path id="light" data-pieces="Hair.Flash?.Lite?" fill="#FFD468" data-effect="flat" d="M-160 20H160V185H-160Z"/>
+<path id="undertone" data-pieces="Hair.Pulse?" fill="#F77921" fill-opacity=".8" d="M-210 84H210V400H-210Z"/>
+<path id="wrap" data-pieces="Uniform.Collar" fill="#1E2F51" data-effect="flat" d="M-60 150H60V220H-60Z"/>
+<path id="cape" data-chart="back" fill="#202F59" d="M-68 176H68V254Q35 238 14 229L0 236L-14 229Q-35 238 -68 254Z"/>
+<path id="border" data-chart="back" data-mirror="x" fill="#EAB963" d="M0 236L14 229Q35 238 68 254V256.3Q35 240.3 14 231.3L0 238Z"/>
+<path id="centre" data-chart="back" fill="#936741" fill-opacity=".38" d="M-0.73 238H0.73V350H-0.73Z"/>
+<path id="pleat" data-chart="back" data-mirror="x" fill="#765C59" fill-opacity=".38" d="M14 231Q27 257 18 337L16 336Q25 256 14 231Z"/>
+<path id="yoke" data-chart="bodice" fill="#202F59" d="M-63 178H63V258L24 222L0 235L-24 222L-63 258Z"/>
+<path id="welt" data-chart="bodice" data-mirror="x" fill="#E9B765" d="M0 235L24 222L49 245V246.8L24 224L0 237Z"/>
+<path id="dart" data-chart="bodice" data-mirror="x" fill="#885D46" fill-opacity=".40" d="M24 224Q33 235 33 250C33 272 19 283 27 328L25.4 330C18 282 33 266 32 240Q31 229 24 224Z"/>
+<path id="shadow" data-chart="bodice" fill="#775449" fill-opacity=".20" d="M-39 278Q-31 272 -14 271C-8 270 25 269 39 281L35 286Q8 265 -35 286Z"/>
+<path id="fold" data-chart="bodice" fill="#674D47" fill-opacity=".25" d="M-41 271Q-3 256 30 269C18 267 -8 263 -41 271Z"/>
+<path id="seam" data-chart="bodice" fill="#825034" fill-opacity=".35" d="M-0.48 236H0.48L0.4 341H-0.4Z"/>
+<path id="ridge" data-chart="bodice" fill="#886660" fill-opacity=".23" d="M-30 255Q-17 252 -13 254Q-9 255 10 253Q-17 258 -30 255Z"/>
+<path id="waist" data-pieces="Shorts.Belt" data-effect="flat" fill="#154659" d="M-68 315H68V380H-68Z"/>
+<path id="gloves" data-chart="hand" fill="#172B5E" d="M114 416H174V472L150 475L138 475L131 467L120 469L114 468Z"/>
+<path id="inset" data-chart="hand" data-effect="flat" fill="#364574" d="M123 433L144 433L156 455L147 465L132 462Z"/>
+<path id="foil" data-chart="hand" data-effect="flat" fill="#FFD78C" d="M132 434H135L145 458L163 456L164 458.8L143.5 461Z"/>
+<path id="cuffs" data-pieces="Arm.?.Cuff Arm.?.Hem" fill="#1B294D" d="M-210 400H210V450H-210Z"/>
+<path id="leather" data-pieces="Boot.?.Guard Boot.?.Strap Boot.?.Ankle Boot.?.Lip Boot.?.Toe" fill="#FFE8BE" d="M-130 800H130V999H-130Z"/>
+</svg>

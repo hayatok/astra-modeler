@@ -1,88 +1,85 @@
-# Astra Modeler 0.9.0
+# Astra Modeler 0.10.0
 
-正面では見えていた目が、横を向くと髪に隠れてしまう。横顔の鼻やあごが、設定画より平らに見える。**Astra Modeler** は、制作者が Blender で同じ原型を一周見ながら、違いが出る角度と部位を探し、修正前後の形を比べられる拡張です。
+Blender でアニメ調のキャラクターを作る拡張と、同じ生成処理を Codex から使うためのスキルです。**Astra アトリエ** では髪を立体化する前に束の流れを決め、リグ付きの全身を作ってから、同じカメラで修正前後を比べられます。
 
-[**Blender 用 ZIP**](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra_modeler-0.9.0.zip)　[**日本語のスタートガイド**](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/Astra-0.9.0-Start-ja.html)　[Codex 用 ZIP](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/astra-modeler-codex-0.9.0.zip)　[変更点と配布ファイル](https://github.com/hayatok/astra-modeler/releases/tag/v0.9.0)
+[Blender 用 ZIP](dist/astra_modeler-0.10.0.zip)　[Codex 用 ZIP](dist/astra-modeler-codex-0.10.0.zip)　[完成レシピ8点](dist/Astra-0.10.0-Recipes.zip)　[日本語マニュアル](astra_modeler/ATELIER-ja.md)　[比較ギャラリー](dist/Astra-0.10.0-Review-ja.html)　[検証結果](docs/v10/results-ja.md)
 
-## 手元の資料から作業を選ぶ
+[**一括ダウンロード**](https://github.com/hayatok/astra-modeler/releases/download/v0.10.0/Astra-0.10.0-Complete-ja.zip)　[**v0.10.0 の変更点一覧**](https://github.com/hayatok/astra-modeler/releases/tag/v0.10.0)　[コハクの作例一式](https://github.com/hayatok/astra-modeler/releases/download/v0.10.0/Astra-0.10.0-Kohaku.zip)
 
-| 制作者が持っているもの | 制作者が行う最初の操作 | Astra が用意するもの |
-|---|---|---|
-| デザイン案や正面画 | [角度別の設定画の第1節](astra_modeler/TURNAROUND-ja.md)で「原型を作る前に台紙を用意」を選びます。 | 正面、左右の斜め、左右の横、背面の台紙と作画指示文。制作者は描いた図の目印が一致するかを調べられます。 |
-| 初めて作るキャラクター | [下の第2節](#first)で頭部を作ります。 | 目の形を変えた候補と、同じ方向から見た比較画像。 |
-| すでに作った原型や仕上げシーン | [第2節「同じモデルを一周確認する」](astra_modeler/TURNAROUND-ja.md)で「15度ごとに一周（24枚）」を選びます。 | 同じ縮尺で撮影した画像と、ドラッグして修正前後を見比べる画面。 |
-| 横を向くと目が髪に隠れる原型 | [第3節「目を隠す毛束だけを調整する」](astra_modeler/TURNAROUND-ja.md)で、動かしてよい毛束を選びます。 | OpenCV が目の隠れ方を測り、Astra が条件を満たす毛束の移動案を示します。 |
-| 正面と斜め、または正面と横の原画 | [第4・5節](astra_modeler/TURNAROUND-ja.md)で原画を各カメラに合わせ、対象部位の輪郭を指定します。 | Astra が複数の方向から形を調べ、顔、目、髪のいずれかの奥行きを調整する案を示します。 |
+**新規制作向けの非互換版です。** 以前の作品には[当時の配布物](https://github.com/hayatok/astra-modeler/releases)を使ってください。
 
-最初の3つの作業には Blender 4.3 以降と拡張を使います。最後の2つの調整案には [OpenCV の設定](astra_modeler/FIT-ja.md) も必要です。制作者が採用を決めるまで、Astra は原型を変更しません。
+![新旧のモデルを同じ設定画とともに確認する](docs/v10/characters.jpg)
 
-制作者は [作画用のページ](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/Astra-0.9.0-Design-ja.html) を保存して開くと、Blender を起動する前に台紙と日本語の指示文を用意できます。[日本語の作画指示文の例](docs/v9/design-ja.md) には、制作者が横顔と背面を描く前に決めておく項目と、下絵を読み込んで確認する手順があります。
+新旧比較は0.9.0 と0.10.0 の初期候補で実施しました。ベルトや着色を直した後の追加例は [検証結果](docs/v10/results-ja.md) に分けてあります。比較ギャラリーを保存して開くと、ナギ、レイ、ユラ、ソラの設定画と両バージョンのレンダーを同じ角度で切り替えられます。[色と輪郭線を外した比較](docs/v10/clay.jpg) では、肩から腕と膝からふくらはぎのつながりを確認できます。5人目のメイは毛束を一から組み立てた例です。「好みで比べる」では、版名を伏せて顔・身体・髪を各4回見比べられます。回答は送信されません。「0.10の条件を保存」で、比較に使った造形を Blender で再生成できます。
 
-**原画と下絵の区別**　制作者は台紙に手描きしたり、台紙と指示文を画像生成サービスに渡したりできます。Astra は端末内で台紙を作ります。制作者は生成した下絵と元のデザインの違いを確認し、形の判断に使う原画を自分で選びます。モデルから描いた別角度の画像だけでは、元のデザインの奥行きは分かりません。
+[レイの顔の仕上げ](docs/v10/looks.jpg) は、顔の目印が同じでも配色と光でどう印象が変わるかを試した例です。ギャラリーの **レイ → 顔の仕上げ** から、目元や髪を調整した案のレシピと影の SVG も保存できます。
 
-## 1　更新する方がインストール前に確認すること
+## 髪型を設計してから立体にする
 
-制作者は Blender 拡張でも Codex スキルでも、自分の資料を指定します。どちらの ZIP にも作例のモデル、設定画、調整済みレシピ、作例を呼び出すボタン、特定の検証を再実行する機能は入っていません。
+![ユラの髪と衣装。輪郭の一致率とデザイン上の判断](docs/v10/design.jpg)
 
-旧版の作例を直接参照している場合、制作者は更新前に `.blend` を別名で保存し、旧版の `demo` フォルダー全体を拡張の外にある制作フォルダーへコピーします。Blender が拡張を更新すると旧版のファイルが置き換わります。更新後は制作者が各入力欄でコピー先を選び直します。Astra は保存済みのパスを自動で変更しません。
+ユラでは設定画の分け目とつむじを見て、頭頂の編み込みと後ろ髪のうねりを [正面と側面の SVG](examples/atelier/yura-locks.svg) で設計しました。全身の輪郭の平均値は初期案が上でしたが、髪の流れと短い上着、三日月の金具を再現できる右の案を選びました。[前髪だけを変えた比較](docs/v10/fringe.jpg) も確認できます。
 
-すべての資料が手元の制作フォルダーにある場合、制作者は資料を移動する必要がありません。[移行時に確認する入力欄](astra_modeler/FIT-ja.md) に各項目をまとめています。
+### 毛束を少しずつ増やす
 
-<a id="first"></a>
+[Blender の画面で見る手順　コハクの前髪を1束だけ直す](docs/v10/blender-ja.md)
 
-## 2　最初の原型を作り、目の形を比べる
+![コハクの設定画と、13束、44束、73束の立体を比較](docs/v10/kohaku.jpg)
 
-この手順では、制作者が新しい頭部を作り、目の形を変えた2案を比較します。Blender 4.3 以降と Blender 用 ZIP があれば、制作者は設定画や OpenCV を用意する前に、この流れを試せます。
+新しい設定画を使い、左右の高い位置で束ねた髪をゼロから設計しました。[コハクの制作過程](dist/Astra-0.10.0-Kohaku-ja.html) を保存してブラウザで開くと、同じ身体・顔・衣装で束を増やす過程と、前髪を動かしたときの目元を確認できます。最終案の生成条件も保存できます。
 
-下の表では、制作者が行う操作と、その操作によって Blender や Astra が表示する内容を順番に示します。制作者がプリファレンスで「日本語」を選び、インターフェイスの翻訳を有効にすると、Astra の操作名も日本語に変わります。Blender を英語で使う方は、[最初の操作の付録](astra_modeler/QUICKSTART.md) で英語の項目名を確認できます。
+### 形を決めてから髪と衣装に色を置く
 
-| 順番 | 制作者が行う操作 | 画面で確認できる結果 |
-|---|---|---|
-| 1 | Blender の「編集 → プリファレンス → エクステンションを入手」で、右上のメニューから「ディスクからインストール」を選び、`astra_modeler-0.9.0.zip` を展開せずに指定します。 | Blender が Astra Modeler を登録します。 |
-| 2 | 新しいシーンを保存し、3D ビューポートのオブジェクトモードで **N → Astra → Astra Character** を開きます。**「名前」** に未使用の名前を入力し、**「作る部位 → 頭部」** を選んで **「原型を作る」** を押します。 | Astra が頭部を作ります。**「原型を選択」** とテンキーのピリオドで、Blender が頭部を大きく表示します。 |
-| 3 | 原型を保存します。**Astra Studio • Parts** で **「調整部位 → 目」**、**「変更案 → 両方向」**、**「撮影方法 → 正面と左右の斜め」** を選び、**「比較画像を作る」** を押します。 | Studio が正面と左右の斜めから原型と候補を描きます。原型の形は変わりません。 |
-| 4 | **「比較フォルダーを開く」** を押し、フォルダー内の `index.html` をブラウザーで開きます。目の開きや前髪の重なりを比べてから、**「案名を確認」** を押します。 | 比較画面が A と B の ID と形状検査の結果を表示します。`base` が原型です。 |
-| 5 | 変更を採用する場合だけ、Blender の **「採用ID」** に合格した変更案の ID を入力し、**「採用案を原型に反映」** を押します。 | Studio が原型を更新します。制作者が変更後のファイルを別名で保存すると、変更前のファイルも残ります。 |
+![同じ73束のコハクで、髪の色筋、胸元、手袋、背面を比較](docs/v10/paint.jpg)
 
-[初めて使う方の手順書](astra_modeler/QUICKSTART.md) では、初期キューブを避けて原型を置く方法や、既存の原型を選ぶ方法も説明しています。
+[コハクの ZIP](dist/Astra-0.10.0-Kohaku.zip) を展開して `index.html` を開くと、立体化の過程と、着色前後を確認できます。完成したモデルは `model.blend`、ゲーム用は `model.glb`、毛束だけを動かすファイルは `hair.blend` です。`model.html` で全身を回転させ、手振りや視線を試せます。三面図の衣装を元に、Codex が色分けの [SVG](examples/atelier/challenge/flight.svg) を設計しました。画面を回して側面や背面も確認してください。
 
-## 3　自分の設定画に合わせる
+## Blender で始める
 
-制作者が設定画の向きと縮尺を登録し、目や前髪の範囲を囲むと、**Reference Fit** が絵とモデルのずれを測ります。基本の計測には **「標準」** を使えます。制作者が外部の Python に OpenCV を用意すると、Astra は画像から境界を取り出し、輪郭のずれから目の開きや傾き、毛束の幅や曲がり方の変更量を推定できます。
+1. 作業中のファイルの控えを保存します。新しいプロジェクトにインストールします。
+2. Blender 4.3 以降の「編集 → プリファレンス → エクステンションを入手」で右上のメニューから「ディスクからインストール」を選び、Blender 用 ZIP を展開せずに指定します。
+3. 3D ビューポートのオブジェクトモードで N キーを押し、Astra → **Astra アトリエ** を開きます。「読み込み・保存」で出力先を決め、髪の設定から「別シーンで毛束を設計」を選びます。
+4. 主束、補助束、毛先の順に流れを確認し、カーブを編集してから「別シーンに生成」を押します。確認ポーズ、まばたき、横顔も確認します。
 
-例えば、正面の絵で前髪の輪郭が近づいても、斜めから見たときに目が隠れすぎると、Astra は候補を保留します。制作者はレポートで該当する目と角度を確認し、動かす毛束を選び直せます。採用後は、制作者が **「仕上げを再計測」** で、輪郭線を加えた後にも改善が残るかを確認できます。
+初回は設定画がなくても作れます。具体例から始めるには [完成レシピ集](dist/Astra-0.10.0-Recipes.zip) を別のフォルダーに展開し、「読み込み・保存」から好きな人物の JSON を読み込んでください。[各作例の特徴](docs/v10/recipes-ja.md) も参照できます。[スタートガイド](docs/v10/start.html) は保存してブラウザで読めます。0.10 はアトリエ専用です。0.9 以前の生成条件やシーンの移行には対応していません。
 
-自動補正の対象は Astra が生成した編集用の原型です。Astra は原型に記録した造形パラメーターを変更します。一般のメッシュを使う場合、制作者は共通の検査や投影の機能を利用できます。
+## Codex で始める
 
-| 制作者が進めたい作業 | 手順書 |
-|---|---|
-| 手元の設定画を登録し、目や髪を調整する | [Reference Fit の計測、候補の比較、仕上げ後の再評価](astra_modeler/FIT-ja.md) |
-| 頭部や全身を作り、絵の上で顔や手の位置を指定する | [Astra Character の使い方](astra_modeler/CHARACTER-ja.md) |
-| 同じ角度から部位ごとに候補を比較する | [Astra Studio の使い方](astra_modeler/STUDIO-ja.md) |
-| 三面図や法線図を利用し、材質やリグを仕上げる | [Astra Surface の使い方](astra_modeler/SURFACE-ja.md) |
-| 投票を保存し、判断の理由を記録する | [好みの記録と任意の外部評価](astra_modeler/DECISIONS-ja.md) |
-| 自作のメッシュを点検し、追加資料を用意する | [プロジェクト、形状検査、画像の管理](astra_modeler/MANUAL-ja.md) |
+[設定画から始める依頼文と、同じカメラで前髪や目元を直す手順](docs/v10/codex-ja.md)
 
-## 4　Codex から操作する場合
+Codex 用 ZIP の中身をプロジェクトの `.agents/skills/` に展開し、`.agents/skills/astra-modeler/SKILL.md` があることを確認します。Python 3 と Blender を使います。Blender の実行ファイルが PATH 上にないときは環境変数 BLENDER に指定します。
 
-制作者は Codex 用 ZIP を展開し、プロジェクト内の `.agents/skills/astra-modeler/` に `SKILL.md` と `scripts` を一緒に置きます。制作者は新しいセッションで、例えば次のように Codex に作業を依頼できます。
+> Astra Modeler と SVG & 3D Design を使って、この設定画からリグ付きの全身を作って。最初に髪型を設計し、主束と補助束を4方向で確認して。顔と体の印象を優先して直し、食い込みがないか手を振る姿勢でも確認して。最後に .blend と GLB を開き直して。
 
-> $astra-modeler を使って、頭部の原型を作ってください。15度ごとに原型を一周撮影してください。正面と横顔で前髪が目にかかる場所を比べてください。私は画像を確認して、どの毛束を調整するかを決めます。原型と比較画像は別々に保存してください。
+Codex が設計図・確認用画像・`handoff.json` を読み、必要な修正を選びます。Blender から外部サービスを自動起動する仕組みはありません。作業はローカルで完結でき、アトリエに API キーや OpenCV は不要です。
 
-Astra による通常の造形、画像の計測、ブラウザーでの比較は端末内で完結します。外部評価を使う場合に限り、コマンドラインで `--live` を指定した操作が画像を OpenAI Decisions API に送り、API 料金が発生します。
+### ソースから試す
 
-## 5　どの効果を確認できたか
+下はリポジトリのルートで実行する例です。出力先には新しいフォルダー名を指定します。例の設定画とレシピはリポジトリの [examples/atelier](examples/atelier) にあり、配布用の2つの ZIP には含めていません。
 
-開発者は、奥行きにずれがある原型で、補正に使わなかった角度からも見本に近づくかを調べました。開発者は、髪が目を隠す原型でも、調整に使わなかった角度から虹彩の見える割合を測りました。これらの検査で分かるのは形の一致度と目の見え方です。最終的な表情や髪型は制作者が判断します。
+~~~bash
+python astra_modeler/agent.py atelier --recipe examples/atelier/nagi.json --guide examples/atelier/nagi-guide.json --fit --plan-hair -o plan
+python astra_modeler/agent.py atelier --recipe plan/recipe.json --guide plan/guide.json --drawing examples/atelier/Nagi.png --fit-outline --glb --motion --require-pass -o first
+python astra_modeler/agent.py atelier first/model.blend --pose wave --expression Joy=0.86 --views turn portrait hand -o wave
+~~~
 
-- [検証の条件と結果、改善しなかった例](docs/v9/results-ja.md)
-- [動作環境、テスト、配布ファイルの確認方法](docs/v9/testing-ja.md)
-- [配布ファイルの SHA-256 一覧](https://github.com/hayatok/astra-modeler/releases/download/v0.9.0/SHA256SUMS.txt)
+- 最初に plan/index.html を開きます。分け目、つむじ、結び目を見て、束を増やしたり太さや流れを調整したりします。変更した場合は保存した hair-recipe.json を2行目の入力に使います。
+- 前髪で目が隠れる場合は、根元を保った別案を比較できます。**strands.svg** で毛束を描き直す方法と、三日月を立体にして胸・髪・ブーツに留める例は [SVG の使い方](astra_modeler/ATELIER-ja.md#毛束を-svg-の曲線で指定する) にあります。
+- 髪の色筋、襟、縫い目などは、全身の生成後にできる paint-map.svg を元に描けます。部品名と範囲は surfaces.json にあります。[着色の手順](astra_modeler/ATELIER-ja.md#毛束や衣服を-svg-で塗る) を参照してください。
+- 大きな顔のカットがある場合は、全身とは別に目・眉・あごを測れます。設定画との照合にだけ使う目線と、保存したキャラクターの目線を分けられます。
+- first/model.html を保存してブラウザで開くと、GLB を回転し、目線やまばたき、手振りを確認できます。髪を選択するとその束の設計を開けます。
+- first/index.html から確認画像を開き、部位の照会や変更を指定できます。条件、修正の手順、ポーズ検査と出力の範囲は [アトリエの手引き](astra_modeler/ATELIER-ja.md) を参照してください。
+- 作業の元になるのは編集用 .blend です。GLB は頂点色と、額・関節・服の部分的な描き込みを使います。色と前髪の影は固定です。視点に依存する輪郭線と光、物理シミュレーションは含みません。実際に使うエンジンで骨数と描画負荷を確認してください。
 
-## 開発者向けの資料
+## ゲームエンジンでの見え方
 
-開発者は、開発時の入力資料、テスト、過去の検証結果をリポジトリに保管しています。配布用の ZIP を作るときは、ビルド処理が [拡張のファイル一覧](astra_modeler/blender_manifest.toml) に明記したファイルだけを拡張に収めます。
+![5人の異なる髪の流れ、肩と脚の形、手の表情](docs/v10/movement.jpg)
 
-- [0.9.0 の変更点](docs/v9/release-ja.md) ・ [GitHub Actions の実行履歴](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml)
-- [0.8.1 の検証](docs/v81/results-ja.md) ・ [0.8.0 の実験記録](docs/v8/results-ja.md) ・ [0.7.0 の検査記録](docs/v7/testing-ja.md) ・ [0.6 の検証](docs/v6/verification-ja.md) ・ [0.3.1 の記録](docs/v31/verification-ja.md)
-- [ライセンス](astra_modeler/LICENSE) は拡張のソースコードに適用されます。
+上は Blender でポーズを付けた例です。書き出した GLB を使って [Godot での表示](docs/v10/godot.jpg) も検証しました。Godot 4.7.2 で頂点色が反映されない場合や、輪郭を重ねたい場合は [任意の表示用スクリプト](dist/astra_modeler_godot-0.10.0.zip) と [導入手順](integrations/godot/README-ja.md) を使えます。Blender と Codex には不要です。
+
+## 資料と開発
+
+- [変更点](docs/v10/release-ja.md) ・ [検証結果と限界](docs/v10/results-ja.md) ・ [テストの再現方法](docs/v10/testing-ja.md) ・ [開発用コマンド](scripts/atelier_examples.py)
+- [0.9.0 時点のソース一式](https://github.com/hayatok/astra-modeler/tree/v0.9.0)
+- 過去の検証　[0.9](docs/v9/results-ja.md) ・ [0.8.1](docs/v81/results-ja.md) ・ [0.8](docs/v8/results-ja.md) ・ [0.7](docs/v7/testing-ja.md) ・ [0.6](docs/v6)
+- [ファイル照合用 SHA-256](SHA256SUMS.txt) ・ [CI](https://github.com/hayatok/astra-modeler/actions/workflows/verify.yml) ・ [ソースコードのライセンス](astra_modeler/LICENSE)

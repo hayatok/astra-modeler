@@ -1,0 +1,529 @@
+{
+  "software": {
+    "astra_modeler-0.10.0.zip": "dbfb93717434c8f4bc5801a4895ec616234772a82680eb0a1b8412a59431cee7",
+    "astra-modeler-codex-0.10.0.zip": "db38abfd47b6bd63e58e220ecdc86d7ec048ae3925571c8dd74c00d1a71d682c"
+  },
+  "inputs": {
+    "design.py": "5ca62a8a6a48197a93d51dd6f8be318a179afb6b1c20b636e11b998028c98dc6",
+    "Kohaku.png": "9e46e91a9e198e3a05cab34e848f2a618c6fd8012357fd301099c85c201ae53c",
+    "guide.json": "1268d182755d8bfeb4123da45efe787a1102d9b76f891ef73b183e7d7399a12e",
+    "kite.svg": "69304a70c227f20cabd68136d9960177573f3fcc59209e45d7f1625eacbfed3e"
+  },
+  "stages": {
+    "mass": {
+      "plan": "bc453a1d6fe3ab82952106dd2c06c0227a859ae1de7731d957f10f09de1997de",
+      "counts": {
+        "primary": 13,
+        "secondary": 0,
+        "accent": 0
+      },
+      "recipe_sha256": "f63f9d043737481dd4a1958089be4f8916f284f7a77a8c0812da75e7a63f2502",
+      "worst_iris": {
+        "angle": 35,
+        "eye": "R",
+        "fraction": 0.0136,
+        "samples": 220,
+        "by_piece": {
+          "Hair.Hook": 3
+        }
+      },
+      "comparison": {
+        "front": {
+          "registration": "01ba50e6a8f113d62ee46e9f2192cd805573f2b6f6c381710420ce0e02a9f795",
+          "aligned_sha256": "2c1bca75cc914ad466de64654922f28c2254073ee0e409408936b5642b9d8c7d",
+          "iou": 0.8536882009935902,
+          "bands": {
+            "head": 0.80502,
+            "torso": 0.82177,
+            "hips": 0.90573,
+            "legs": 0.88779
+          },
+          "contour": {
+            "mean_distance_px": 4.208263926825858,
+            "precision": 0.6504182754182755,
+            "recall": 0.5079439252336448,
+            "f1": 0.570419186112466,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 192075,
+          "model_pixels": 185905,
+          "origin": [
+            245.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            329.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "side": {
+          "registration": "ef242433a22f7c5c65631f6c78041d11d13dbe76106db4e6ff6413d1c80cc809",
+          "aligned_sha256": "b6c61ea99c775153ee8e1338cc50b3e53b9209f2c17d0566397d6a867f35630e",
+          "iou": 0.8050058117008911,
+          "bands": {
+            "head": 0.68942,
+            "torso": 0.78912,
+            "hips": 0.906,
+            "legs": 0.85013
+          },
+          "contour": {
+            "mean_distance_px": 8.400302259707477,
+            "precision": 0.42944,
+            "recall": 0.28608752449379493,
+            "f1": 0.3434037750134956,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 120741,
+          "model_pixels": 112195,
+          "origin": [
+            159.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            243.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "back": {
+          "registration": "437e73b7db0ed6a4909a8e4bfd2464929a8e6cdd945ddfd82b8927058e9209c3",
+          "aligned_sha256": "e1fc5b0d97adb7fea15977a2f1a05070b6cb5c7242fdb2a7fb74545c2b19d8ed",
+          "iou": 0.8274760383386581,
+          "bands": {
+            "head": 0.78209,
+            "torso": 0.80962,
+            "hips": 0.89361,
+            "legs": 0.82843
+          },
+          "contour": {
+            "mean_distance_px": 5.037794444526516,
+            "precision": 0.5545191379864909,
+            "recall": 0.4400612341026849,
+            "f1": 0.4907041864968812,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 195050,
+          "model_pixels": 185902,
+          "origin": [
+            246.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            330.0,
+            116.0,
+            1098.0
+          ]
+        }
+      },
+      "triangles": 98228,
+      "bones": 74,
+      "review": [],
+      "matched_cameras": [],
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.035652841648079914
+      }
+    },
+    "layer": {
+      "plan": "bd03f94c08c61d8ecac4aa42c7154ae0f2969cfbc45a31b7123b00bd68f3367e",
+      "counts": {
+        "primary": 13,
+        "secondary": 31,
+        "accent": 0
+      },
+      "recipe_sha256": "eac3a98174c0e56dc727528abf5cd8ca8727f900121202f23d6fa8b574a5da0d",
+      "worst_iris": {
+        "angle": -35,
+        "eye": "R",
+        "fraction": 0.0136,
+        "samples": 221,
+        "by_piece": {
+          "Hair.Break": 3
+        }
+      },
+      "comparison": {
+        "front": {
+          "registration": "01ba50e6a8f113d62ee46e9f2192cd805573f2b6f6c381710420ce0e02a9f795",
+          "aligned_sha256": "9cda2f0d706deaee90649fc48de7d93dbca68fa6742800dbfe132db1b38df558",
+          "iou": 0.8676448827429509,
+          "bands": {
+            "head": 0.85917,
+            "torso": 0.83372,
+            "hips": 0.90573,
+            "legs": 0.88779
+          },
+          "contour": {
+            "mean_distance_px": 3.6329839110133078,
+            "precision": 0.6745051346926626,
+            "recall": 0.5718457943925234,
+            "f1": 0.6189475461028822,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 192075,
+          "model_pixels": 199191,
+          "origin": [
+            245.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            329.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "side": {
+          "registration": "ef242433a22f7c5c65631f6c78041d11d13dbe76106db4e6ff6413d1c80cc809",
+          "aligned_sha256": "3ad67974b81ce6007e9e7f24d40db912e9d34be0cf94c9dca415d65ccb7756f2",
+          "iou": 0.841607744363184,
+          "bands": {
+            "head": 0.78535,
+            "torso": 0.83665,
+            "hips": 0.906,
+            "legs": 0.85013
+          },
+          "contour": {
+            "mean_distance_px": 5.963423388090985,
+            "precision": 0.5014810426540285,
+            "recall": 0.37600696712388415,
+            "f1": 0.4297730882184658,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 120741,
+          "model_pixels": 122005,
+          "origin": [
+            159.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            243.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "back": {
+          "registration": "437e73b7db0ed6a4909a8e4bfd2464929a8e6cdd945ddfd82b8927058e9209c3",
+          "aligned_sha256": "bd26d7f9cb51bd9c164e17882c249485dcca3ecfce95e07384d0b63e9bf5dfc7",
+          "iou": 0.8484747606410412,
+          "bands": {
+            "head": 0.84768,
+            "torso": 0.83479,
+            "hips": 0.89361,
+            "legs": 0.82843
+          },
+          "contour": {
+            "mean_distance_px": 4.231775455062098,
+            "precision": 0.5839036001190122,
+            "recall": 0.5202543570419218,
+            "f1": 0.5502444466106468,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 195050,
+          "model_pixels": 199189,
+          "origin": [
+            246.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            330.0,
+            116.0,
+            1098.0
+          ]
+        }
+      },
+      "triangles": 125946,
+      "bones": 108,
+      "review": [],
+      "matched_cameras": [
+        "front",
+        "turn",
+        "side",
+        "back",
+        "face",
+        "quarter",
+        "profile"
+      ],
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.035652841648079914
+      }
+    },
+    "model": {
+      "plan": "e16f2f4917ea1c9ccec4b84fbb35a20925c7e725c87c85573af20f00ee82681d",
+      "counts": {
+        "primary": 13,
+        "secondary": 31,
+        "accent": 29
+      },
+      "recipe_sha256": "78eb91b12166f966d41d256c1bc029d15a16949c29e33768bc8a55a0ae484f2f",
+      "worst_iris": {
+        "angle": -35,
+        "eye": "L",
+        "fraction": 0.0318,
+        "samples": 220,
+        "by_piece": {
+          "Hair.Arc": 7
+        }
+      },
+      "comparison": {
+        "front": {
+          "registration": "01ba50e6a8f113d62ee46e9f2192cd805573f2b6f6c381710420ce0e02a9f795",
+          "aligned_sha256": "9f74cd937ad4e23b404932de09dc92253452f8943d2df7f42eba02ae7565a22c",
+          "iou": 0.8646116452261733,
+          "bands": {
+            "head": 0.84978,
+            "torso": 0.83118,
+            "hips": 0.90573,
+            "legs": 0.88779
+          },
+          "contour": {
+            "mean_distance_px": 3.7550917425208166,
+            "precision": 0.6540985895824606,
+            "recall": 0.5788551401869159,
+            "f1": 0.6141809244368667,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 192075,
+          "model_pixels": 203769,
+          "origin": [
+            245.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            329.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "side": {
+          "registration": "ef242433a22f7c5c65631f6c78041d11d13dbe76106db4e6ff6413d1c80cc809",
+          "aligned_sha256": "52ab3f2c2dbee5342ffb27cc6099c9d01defe8eea446694b0dfc0d9e096775b2",
+          "iou": 0.8397801287602124,
+          "bands": {
+            "head": 0.78615,
+            "torso": 0.83086,
+            "hips": 0.906,
+            "legs": 0.85013
+          },
+          "contour": {
+            "mean_distance_px": 5.674209853937698,
+            "precision": 0.5098369870713885,
+            "recall": 0.39995645547572395,
+            "f1": 0.4482612968689005,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 120741,
+          "model_pixels": 123591,
+          "origin": [
+            159.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            243.0,
+            116.0,
+            1098.0
+          ]
+        },
+        "back": {
+          "registration": "437e73b7db0ed6a4909a8e4bfd2464929a8e6cdd945ddfd82b8927058e9209c3",
+          "aligned_sha256": "8c7b124571f49438291a32a7740fe7086968c3c47d28e65b75c3bda255068e21",
+          "iou": 0.8466011955198104,
+          "bands": {
+            "head": 0.8486,
+            "torso": 0.82885,
+            "hips": 0.89361,
+            "legs": 0.82843
+          },
+          "contour": {
+            "mean_distance_px": 4.313317353748641,
+            "precision": 0.5756983240223463,
+            "recall": 0.5280263777673104,
+            "f1": 0.5508328303739692,
+            "tolerance_px": 3.928
+          },
+          "cropped": false,
+          "reference_at_edge": false,
+          "padding_px": 84,
+          "model_outside_crop_px": 0,
+          "reference_pixels": 195050,
+          "model_pixels": 203766,
+          "origin": [
+            246.0,
+            32.0,
+            1014.0
+          ],
+          "canvas_origin": [
+            330.0,
+            116.0,
+            1098.0
+          ]
+        }
+      },
+      "triangles": 144000,
+      "bones": 126,
+      "review": [],
+      "matched_cameras": [
+        "front",
+        "turn",
+        "side",
+        "back",
+        "face",
+        "quarter",
+        "profile"
+      ],
+      "body": {
+        "components": 1,
+        "bad_edges": 0,
+        "bad_vertices": 0,
+        "vertices": 7779,
+        "faces": 7693,
+        "quads": 7680,
+        "euler": 2,
+        "volume_m3": 0.035652841648079914
+      }
+    }
+  },
+  "change": {
+    "only": "Hook",
+    "before": {
+      "angle": 35,
+      "eye": "R",
+      "fraction": 0.1727,
+      "samples": 220,
+      "by_piece": {
+        "Hair.Hook": 38
+      }
+    },
+    "after": {
+      "angle": -35,
+      "eye": "L",
+      "fraction": 0.0318,
+      "samples": 220,
+      "by_piece": {
+        "Hair.Arc": 7
+      }
+    }
+  },
+  "reopen": {
+    "wave": {
+      "review": [],
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "bend": {
+      "review": [],
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "present": {
+      "review": [],
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    },
+    "reopen": {
+      "review": [],
+      "checks": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ]
+    }
+  },
+  "game": {
+    "file": "model.glb",
+    "bytes": 6933424,
+    "vertices": 73498,
+    "triangles": 144000,
+    "joints": 126,
+    "targets": [
+      "Joy",
+      "Concern",
+      "Resolve",
+      "Blink",
+      "Look.L",
+      "Look.R",
+      "Rest"
+    ],
+    "animated": true,
+    "preserve_volume_unsupported": [],
+    "shading": "cel",
+    "skipped": [],
+    "textures": 1,
+    "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours.",
+    "preview": "model.html"
+  },
+  "files": {
+    "model.glb": "c5610a3ab087e3d716b891103f2b70dbac42ab667ff169358646050875b77ee4",
+    "model.blend": "06601497fc6516a69a769bd5b76e47a9ce18f2bef68efece2d790243d6264273",
+    "model.html": "aeeb4fc471a35cd60e93c95f3dc5f19d3325117a1de657c87534c5443b8eee81"
+  }
+}

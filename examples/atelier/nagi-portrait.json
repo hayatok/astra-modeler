@@ -1,0 +1,45 @@
+{
+  "format": "astra-measure-1",
+  "portrait": {
+    "crop": [
+      1024,
+      0,
+      512,
+      620
+    ],
+    "yaw": 5,
+    "pitch": 0,
+    "marks": {
+      "chin": [260, 516],
+      "nose": [238, 414],
+      "inner.R": [201, 375],
+      "outer.R": [145, 377],
+      "upper.R": [174, 365],
+      "lower.R": [174, 395],
+      "pupil.R": [176, 376],
+      "rim.R": [161, 380],
+      "brow.R": [173, 329],
+      "browIn.R": [193, 334],
+      "inner.L": [268, 363],
+      "outer.L": [328, 349],
+      "upper.L": [297, 342],
+      "lower.L": [300, 374],
+      "pupil.L": [297, 358],
+      "rim.L": [314, 355],
+      "brow.L": [287, 309],
+      "browIn.L": [257, 322],
+      "browOut.L": [318, 305],
+      "corner.R": [224, 451],
+      "corner.L": [281, 443],
+      "lip": [252, 445],
+      "open": [254, 471],
+      "jaw.R": [191, 484],
+      "jaw.L": [310, 480]
+    },
+    "check": [
+      "pupil.L",
+      "pupil.R"
+    ],
+    "gaze": "fit"
+  }
+}

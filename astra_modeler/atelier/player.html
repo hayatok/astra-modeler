@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:">
+<title>Astra ・ GLB の確認</title>
+<style>
+:root{font:14px/1.5 system-ui,sans-serif;color:#203937;background:#f5f3ed;--ink:#1d3937;--teal:#066c5e;--edge:#d5dcd4;--quiet:#59706c;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0}button,a,input,select{font:inherit;accent-color:var(--teal);color:inherit}
+button,a,select{background:var(--paper);border:1px solid var(--edge);border-radius:6px;line-height:1.45;cursor:pointer;padding:8px 13px;text-decoration:none;text-align:center}
+button:hover,a:hover,select:hover{background:#e6f2ed}
+button[aria-pressed=true]{color:var(--teal);background:#e2f1ea;border-color:#62968e;font-weight:650}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #bc542a;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100dvh;min-height:470px;display:grid;grid-template-rows:auto 1fr;max-width:2100px;margin:auto}
+header,footer,.line,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:13px 22px;border-bottom:1px solid var(--edge);justify-content:space-between}
+header .brand,small{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:var(--teal)}
+h1{font-size:21px;line-height:1.15;letter-spacing:.03em;font-weight:600;margin:0 12px 0 0;word-break:break-word}
+h2,summary{font-size:14px;margin:0 0 9px;letter-spacing:.03em;font-weight:680}
+main{display:grid;grid-template-columns:minmax(0,1fr) 296px;min-height:0}
+#stage{min-height:0;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 39%,#fffefa 4%,#f3f2ee 65%,#e5e6e0 100%)}
+#stage[data-bg=dark]{background:radial-gradient(ellipse at center,#374146,#172327);color:white}
+#stage[data-bg=white]{background:#fff}
+#stage[data-bg=gray]{background:#818181;color:white}
+#stage[data-bg=dark] #angle,#stage[data-bg=gray] #angle{color:white}
+#image{position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#angle{position:absolute;top:16px;left:18px;font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;color:var(--quiet);pointer-events:none}
+#tool{position:absolute;right:15px;top:13px;display:flex;gap:6px;flex-direction:column;color:var(--ink)}
+#tool button{width:36px;height:36px;font-size:18px;padding:0}
+#problem{padding:2em;position:absolute;inset:0;background:var(--paper);color:#813f29;white-space:pre-wrap;overflow:auto}
+footer{padding:13px 20px;background:var(--paper);border-top:1px solid var(--edge);color:var(--ink);flex-wrap:nowrap}
+#play{min-width:79px}
+#time{flex:1;min-width:60px;cursor:pointer}
+#elapsed,output{font:12px/1.5 ui-monospace,monospace;color:var(--quiet);font-variant-numeric:tabular-nums}
+aside{overflow-y:auto;padding:0 18px 18px;border-left:1px solid var(--edge);background:var(--paper)}
+section,details{padding-block:17px;border-bottom:1px solid var(--edge)}
+section:last-child{border:0}
+p{font-size:13px;color:var(--quiet);margin:6px 0}
+label{display:flex;align-items:center;gap:8px}
+label input{min-width:30px;flex:1;cursor:pointer}
+label output{width:24px;text-align:right}
+summary{cursor:pointer;margin:0}
+nav,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav button,.pair button{padding-inline:0}
+#target{display:block;max-width:100%;color:var(--teal);font-size:15px;overflow-wrap:anywhere;margin:6px 0}
+#choice{display:block;width:100%;min-width:0;text-align:left}
+#jump{display:inline-flex;margin:6px 0 0;border:0;background:#e2f1ea;color:var(--teal)}
+#stats{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;color:var(--quiet);margin:9px 0 0}
+dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+#turn,#clear{white-space:nowrap}
+#play,#save{background:var(--teal);color:white;border-color:var(--teal)}
+#play:hover,#save:hover{background:#004e46}
+@media(max-width:800px){
+ #app{display:block;height:auto}header{padding:10px 12px;gap:6px}h1{font-size:17px;max-width:49vw;margin:0}header .brand{font-size:10px}
+ main{display:block}#stage{height:min(78dvh,870px);min-height:420px}
+ #angle{font-size:11px;left:10px;top:9px}#tool{right:8px;top:8px}
+ aside{overflow:visible;border:0;border-top:1px solid var(--edge);padding:0 12px 14px}
+ footer{padding:10px;gap:6px}footer button{padding:7px}#play{min-width:58px}
+ header button,header a{padding:6px 9px}
+ section,details{padding-block:10px}
+}
+</style></head>
+<body><div id="app">
+<header>
+<div class="line"><div class="brand">ASTRA<br>ATELIER</div><h1 id="name"></h1></div>
+<div class="actions"><button id="shot">PNG を保存</button><button id="save">GLB を保存</button></div>
+</header>
+<main>
+<div id="stage">
+ <div id="image">
+ <canvas id="model" tabindex="0" aria-label="立体。ドラッグで回転、矢印キーで向きを調整、クリックで部品を選択"></canvas>
+ <span id="angle"></span>
+ <div id="tool"><button id="plus" title="拡大" aria-label="拡大">＋</button><button id="minus" title="縮小" aria-label="縮小">−</button><button id="home" title="全身に戻す" aria-label="全身に戻す">⌂</button></div>
+ <div id="problem" role="alert" hidden></div>
+ </div>
+ <footer><button id="play" aria-pressed="false">再生</button>
+ <input id="time" type="range" min="0" step="0.001" value="0" aria-label="再生位置">
+ <output id="elapsed"></output>
+ <button id="turn" aria-pressed="false">回転</button></footer>
+</div>
+<aside>
+<section>
+<h2>視点</h2>
+<nav id="views">
+<button data-view="0,0">正面</button><button data-view="35,0">斜め</button><button data-view="90,0">横</button>
+<button data-view="180,0">後ろ</button><button data-view="0,77">頭頂</button><button data-view="-32,-19">あおり</button>
+</nav>
+<div style="height:12px"></div>
+<nav id="regions">
+<button data-frame="full">全身</button><button data-frame="face">顔</button><button data-frame="hair">髪</button>
+<button data-frame="chest">上半身</button><button data-frame="hands">手</button><button data-frame="legs">脚</button>
+</nav>
+</section>
+<section id="features">
+<h2>表情を試す</h2>
+<nav id="moods"></nav>
+<div id="blend" style="margin-top:10px"></div>
+</section>
+<section><h2>部品を調べる</h2>
+<select id="choice" aria-label="選択する部品"><option value="0">部品を選択</option></select>
+<output id="target"></output><a id="jump" hidden>毛束の設計に戻る ↗</a>
+<p>クリックで部品を選択、余白で解除。ドラッグで回転、Shift ＋ ドラッグか 2 本指で移動できます。</p>
+</section>
+<section><div class="line"><label>背景<select id="bg"><option value="light">淡色</option><option value="dark">暗色</option><option value="white">白</option><option value="gray">グレー</option></select></label>
+<label><input type="checkbox" id="shadow">シルエット</label></div></section>
+<details><summary>書き出し内容</summary>
+<dl id="stats"></dl>
+<p id="material"></p>
+<p>このファイルに収録した GLB そのものを読み込みます。Blender の輪郭線とリムライトは含みません。</p>
+</details>
+</aside></main></div>
+<script id="design" type="application/octet-stream">__ATELIER_EDITOR__</script>
+<script id="source" type="application/octet-stream">__ATELIER_GLB__</script>
+<script>
+"use strict";
+// An offline reader for Atelier's own single-primitive GLB writer. No external files.
+const $=id=>document.getElementById(id);
+function alertError(text){$("problem").textContent=text;$("problem").hidden=false;}
+function save(blob,ext){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=($("name").textContent.replace(/[^A-Za-z0-9_\-\u3040-\u9fff]/g,"_")||"character")+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function decode(){
+ const str=atob($("source").textContent.trim()), bytes=new Uint8Array(str.length);
+ for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);
+ const header=new DataView(bytes.buffer);
+ if(header.getUint32(0,true)!==0x46546c67 || header.getUint32(4,true)!==2 || header.getUint32(8,true)!==bytes.length)throw Error("GLB の内容が不正です");
+ const n=header.getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+n)));
+ if(doc.asset.generator!=="Astra Modeler / Atelier")throw Error("Astra の GLB を確認してください");
+ const item={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array};
+ function view(id,kind){
+   const a=doc.bufferViews[id],type=item[kind];
+   return new type(bytes.buffer,28+n+(a.byteOffset||0),a.byteLength/type.BYTES_PER_ELEMENT);
+ }
+ function data(id){
+   const a=doc.accessors[id];
+   if(a.bufferView===undefined)return new Float32Array(a.count*3);
+   return view(a.bufferView,a.componentType);
+ }
+ function sparse(id){
+   const a=doc.accessors[id],b=a.sparse;
+   if(!b)return {index:null,offset:data(id)};
+   return {index:view(b.indices.bufferView,b.indices.componentType),offset:view(b.values.bufferView,a.componentType)};
+ }
+ return {bytes,doc,data,sparse,view};
+}
+// Column-major glTF transforms and shortest-path quaternion interpolation.
+function product(a,b){
+ const m=new Float32Array(16);
+ for(let i=0;i<16;i++){
+   const r=i%4,c=i-r;
+   m[i]=a[r]*b[c]+a[r+4]*b[c+1]+a[r+8]*b[c+2]+a[r+12]*b[c+3];
+ }
+ return m;
+}
+function local(node,q){
+ const [x,y,z,w]=q||node.rotation,[a,b,c]=node.scale||[1,1,1];
+ return [
+   a*(1-2*(y*y+z*z)),a*2*(x*y+w*z),a*2*(x*z-w*y),0,
+   b*2*(x*y-w*z),b*(1-2*(x*x+z*z)),b*2*(y*z+w*x),0,
+   c*2*(x*z+w*y),c*2*(y*z-w*x),c*(1-2*(x*x+y*y)),0,
+   ...node.translation,1
+ ];
+}
+function tween(track,time){
+ const {keys,values,kind,size}=track;
+ let i=1;
+ while(i+1<keys.length&&keys[i]<time)i++;
+ const t=Math.max(0,Math.min(1,(time-keys[i-1])/(keys[i]-keys[i-1])));
+ const a=values.subarray((i-1)*size,i*size),b=values.subarray(i*size,(i+1)*size);
+ let x=1-t,y=t;
+ if(kind==="rotation"){
+    const dot=a.reduce((sum,v,k)=>sum+v*b[k],0);
+    if(Math.abs(dot)<0.999999){
+      const r=Math.acos(Math.abs(dot)),d=Math.sin(r);
+      x=Math.sin((1-t)*r)/d;y=Math.sin(t*r)/d;
+    }
+    if(dot<0)y=-y;
+ }
+ const out=a.map((v,j)=>v*x+b[j]*y);
+ if(kind==="rotation"){
+    const len=Math.hypot(...out);
+    return out.map(n=>n/len);
+ }
+ return out;
+}
+function actor(file){
+ const {doc,data,sparse}=file;
+ const mesh=doc.meshes[0],prim=mesh.primitives[0],skeleton=doc.skins[0];
+ const ranges=mesh.extras.astraRanges,labels=mesh.extras.targetNames||[];
+ const pos=data(prim.attributes.POSITION),vertices=pos.slice();
+ const jointCount=skeleton.joints.length,palette=new Float32Array(16*jointCount);
+ const offsets=data(skeleton.inverseBindMatrices);
+ const targets=(prim.targets||[]).map(a=>sparse(a.POSITION));
+ const clip=doc.animations?.[0];
+ const tracks=(clip?.channels||[]).map(c=>{
+   const s=clip.samplers[c.sampler],kind=c.target.path;
+   if(!["rotation","weights"].includes(kind)||s.interpolation!=="LINEAR")throw Error("未対応の動作です");
+   return {node:c.target.node,kind,keys:data(s.input),values:data(s.output),size:kind==="rotation"?4:labels.length};
+ });
+ const length=tracks.length?tracks[0].keys.at(-1):0;
+ const previous=new Float32Array(labels.length).fill(-1);
+ function evaluate(t,manual){
+   let factors=mesh.weights||[];
+   const rotation=[];
+   for(const row of tracks){
+     if(row.kind==="rotation")rotation[row.node]=tween(row,t);
+     else factors=tween(row,t);
+   }
+   if(manual)factors=manual;
+   function update(i,parent){
+      const node=doc.nodes[i],m=local(node,rotation[i]);
+      const w=parent?product(parent,m):m;
+      palette.set(product(w,offsets.subarray(i*16,i*16+16)),i*16);
+      for(const j of node.children||[])update(j,w);
+   }
+   update(skeleton.skeleton,null);
+   const dirty=factors.some((f,k)=>Math.abs(f-previous[k])>1e-7);
+   if(dirty){
+     vertices.set(pos);
+     targets.forEach(({index,offset},k)=>{
+       const f=factors[k];if(!f)return;
+       for(let p=0;p<offset.length;p+=3){
+         const j=index?index[p/3]*3:p;
+         vertices[j]+=f*offset[p];vertices[j+1]+=f*offset[p+1];vertices[j+2]+=f*offset[p+2];
+       }
+     });
+     previous.set(factors);
+   }
+   return {dirty,factors};
+ }
+ // Frame the model using the actual exported bounds and feature locations.
+ const bounds=doc.accessors[prim.attributes.POSITION];
+ const height=bounds.max[1]-bounds.min[1];
+ function group(match,defaultAt){
+   let low=[Infinity,Infinity,Infinity],high=low.map(x=>-x);
+   for(const [name,i,n] of ranges)if(match.test(name)){
+     for(let j=i*3;j<3*(i+n);j++)
+       {const k=j%3;low[k]=Math.min(low[k],pos[j]);high[k]=Math.max(high[k],pos[j]);}
+   }
+   return isFinite(low[0])?{center:low.map((a,k)=>(a+high[k])/2),size:high.map((a,k)=>a-low[k])}:
+     {center:defaultAt,size:[height*.18,height*.22,height*.14]};
+ }
+ const head=group(/^Face\.Head$/, [0,height*.90,0]);
+ const hand=group(/^Hand\.R\./,[-height*.14,height*.58,0]);
+ const hair=group(/^Hair\./,head.center);
+ const regions={
+   full:[[0,(bounds.max[1]+bounds.min[1])/2,0],1.09*height],
+   face:[head.center,1.88*head.size[1]],
+   hair:[hair.center,1.17*Math.max(...hair.size)],
+   chest:[[0,height*.727,0],height*.51],
+   hands:[hand.center,Math.max(height*.18,1.9*hand.size[1])],
+   legs:[[0,height*.28,0],height*.62]
+ };
+ const headNode=doc.nodes.findIndex(n=>n.name==="Head"),handNode=doc.nodes.findIndex(n=>n.name==="Hand.R");
+ function focus(region){
+   const [where,size]=regions[region],id=region==="hands"?handNode:["face","hair"].includes(region)?headNode:-1;
+   const [x,y,z]=where,m=palette.subarray(16*id);
+   return [id<0?where:[0,1,2].map(r=>m[r]*x+m[r+4]*y+m[r+8]*z+m[r+12]),size];
+ }
+ const ids=new Uint16Array(pos.length/3);
+ ranges.forEach(([,start,n],i)=>ids.fill(i+1,start,start+n));
+ return {prim,ranges,labels,height,focus,palette,vertices,ids,evaluate,length,
+         unlit:!!doc.materials[0].extensions?.KHR_materials_unlit};
+}
+function renderer(canvas,file,model){
+ const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
+ if(!gl)throw Error("WebGL 2 を使えるブラウザで開いてください。GLB は右上から保存できます。");
+ canvas.addEventListener("webglcontextlost",()=>alertError("画面を再読み込みしてください。"));
+ const program=gl.createProgram();
+ function shader(type,src){
+    const s=gl.createShader(type);
+    gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ layout(location=0) in vec3 pos;
+ layout(location=1) in vec3 color;
+ layout(location=2) in vec3 normal;
+ layout(location=3) in uvec4 joints;
+ layout(location=4) in vec4 weights;
+ layout(location=5) in uint groupID;
+ layout(location=6) in vec2 uv;
+ out vec2 atlas;
+ uniform highp sampler2D transforms;
+ uniform vec3 center, right, up, back;
+ uniform vec4 frame;
+ out vec3 shade, norm;
+ flat out highp uint id;
+ mat4 bindAt(uint i) {
+    int k=int(i);
+    return mat4(texelFetch(transforms,ivec2(0,k),0),texelFetch(transforms,ivec2(1,k),0),
+                texelFetch(transforms,ivec2(2,k),0),texelFetch(transforms,ivec2(3,k),0));
+ }
+ void main(){
+   mat4 bone=bindAt(joints.x)*weights.x+bindAt(joints.y)*weights.y+
+             bindAt(joints.z)*weights.z+bindAt(joints.w)*weights.w;
+   vec3 p=(bone*vec4(pos,1)).xyz-center;
+   gl_Position=vec4(dot(right,p)*frame.x+frame.z,dot(up,p)*frame.y+frame.w,-dot(back,p),1.);
+   shade=color;atlas=uv;
+   norm=mat3(bone)*normal;
+   id=groupID;
+ }`);
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 shade,norm;
+ in vec2 atlas;
+ uniform sampler2D paper;
+ flat in highp uint id;
+ uniform highp uint selected;
+ uniform bool pick,unlit,silhouette;
+ uniform vec3 flatColor;
+ out vec4 result;
+ vec3 srgb(vec3 c){
+   return mix(1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,c*12.92,lessThanEqual(c,vec3(.0031308)));
+ }
+ void main(){
+    if(pick){result=vec4(float(id & 255u)/255.,float(id>>8u)/255.,0.,1.);return;}
+    vec3 c=shade*texture(paper,atlas).rgb;
+    if(!unlit) c*=.66+.48*max(dot(normalize(norm),normalize(vec3(-.48,.80,.70))),0.);
+    c=silhouette?flatColor:srgb(c);
+    if(selected!=0u) {
+        if(selected==id)c=mix(c,vec3(.04,.94,.73),.65);
+        else c=mix(vec3(dot(c,vec3(.26,.6,.14))),c,.16)*.74;
+    }
+    result=vec4(c,1.);
+ }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.disable(gl.DITHER);
+ const {prim,palette,ids,vertices}=model;
+ const loc=name=>gl.getUniformLocation(program,name);
+ const U=Object.fromEntries(["center","right","up","back","frame","selected","pick","silhouette","flatColor"].map(n=>[n,loc(n)]));
+ const transforms=gl.createTexture();
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,transforms);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,4,palette.length/16);
+ gl.uniform1i(loc("transforms"),0);gl.uniform1i(loc("unlit"),model.unlit?1:0);
+ function buffer(type,data,dynamic=false){
+   const b=gl.createBuffer();
+   gl.bindBuffer(type,b);
+   gl.bufferData(type,data,dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+   return b;
+ }
+ function attr(i,array,count,type){
+   const b=buffer(gl.ARRAY_BUFFER,array,i===0);
+   gl.enableVertexAttribArray(i);
+   if(type===gl.FLOAT)gl.vertexAttribPointer(i,count,type,false,0,0);
+   else gl.vertexAttribIPointer(i,count,type,0,0);
+   return b;
+ }
+ const mutable=attr(0,vertices,3,gl.FLOAT);
+ ["COLOR_0","NORMAL","JOINTS_0","WEIGHTS_0"].forEach((name,k)=>{
+   const ref=prim.attributes[name],a=file.doc.accessors[ref];
+   attr(k+1,file.data(ref),k<2?3:4,a.componentType);
+ });
+ attr(5,ids,1,gl.UNSIGNED_SHORT);
+ gl.activeTexture(gl.TEXTURE1);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ if(file.paint){
+   attr(6,file.data(prim.attributes.TEXCOORD_0),2,gl.FLOAT);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,file.paint);
+   file.paint.close();
+ }else{
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+ }
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.uniform1i(loc("paper"),1);
+ gl.activeTexture(gl.TEXTURE0);
+ buffer(gl.ELEMENT_ARRAY_BUFFER,file.data(prim.indices));
+ const elements=file.doc.accessors[prim.indices];
+ // The ID buffer is single-sampled so a silhouette edge cannot average two IDs.
+ const picking=gl.createFramebuffer(),tag=gl.createRenderbuffer(),depth=gl.createRenderbuffer();
+ function resize(){
+   const box=canvas.getBoundingClientRect();
+   const scale=Math.min(2,devicePixelRatio||1,2400/Math.max(1,box.width,box.height));
+   const w=Math.max(1,Math.round(box.width*scale)),h=Math.max(1,Math.round(box.height*scale));
+   if(canvas.width===w&&canvas.height===h&&canvas.dataset.sized)return;
+   canvas.width=w;canvas.height=h;canvas.dataset.sized="yes";
+   gl.viewport(0,0,w,h);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,picking);
+   for(const [rb,attachment,fmt] of [[tag,gl.COLOR_ATTACHMENT0,gl.RGBA8],[depth,gl.DEPTH_ATTACHMENT,gl.DEPTH_COMPONENT24]]){
+     gl.bindRenderbuffer(gl.RENDERBUFFER,rb);
+     gl.renderbufferStorage(gl.RENDERBUFFER,fmt,w,h);
+     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,attachment,gl.RENDERBUFFER,rb);
+   }
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ }
+ function draw(state,click){
+   resize();
+   const w=canvas.width,h=canvas.height;
+   const {dirty,factors}=model.evaluate(state.time,state.manual);
+   gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,4,palette.length/16,gl.RGBA,gl.FLOAT,palette);
+   if(dirty){
+     gl.bindBuffer(gl.ARRAY_BUFFER,mutable);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);
+   }
+   const [center,size]=model.focus(state.frame);
+   const yaw=state.yaw*Math.PI/180,pitch=state.pitch*Math.PI/180;
+   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
+   const z=2.2*model.height;
+   gl.uniform3fv(U.center,center);
+   gl.uniform3f(U.right,a,0,-b);gl.uniform3f(U.up,-b*d,c,-a*d);
+   gl.uniform3f(U.back,b*c/z,d/z,a*c/z);
+   const span=state.frame==="full" ? .42 : state.frame==="legs" ? .52 : .96;
+   const extent=Math.max(size,size*span*h/w);
+   const zoom=2*state.zoom/extent;
+   gl.uniform4f(U.frame,zoom*h/w,zoom,state.x,state.y);
+   gl.uniform1ui(U.selected,state.selected);
+   gl.uniform1i(U.silhouette,$("shadow").checked?1:0);
+   gl.uniform3fv(U.flatColor,$("bg").value==="dark"?[.98,.97,.93]:[.11,.18,.18]);
+   gl.uniform1i(U.pick,click?1:0);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,click?picking:null);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.drawElements(gl.TRIANGLES,elements.count,elements.componentType,0);
+   if(click){
+      const pixel=new Uint8Array(4);
+      gl.readPixels(Math.min(w-1,Math.max(0,Math.floor(click.x*w))),Math.min(h-1,Math.max(0,Math.floor((1-click.y)*h))),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);return pixel[0]+pixel[1]*256;
+   }
+   return factors;
+ }
+ return draw;
+}
+async function start(){
+ const file=decode(),model=actor(file),canvas=$("model");
+ $("name").textContent=file.doc.meshes[0].name;
+ document.title=$("name").textContent+" ・ Astra";
+ $("save").onclick=()=>save(new Blob([file.bytes],{type:"model/gltf-binary"}),".glb");
+ if(file.doc.images?.length){
+   const png=file.doc.images[0];
+   file.paint=await createImageBitmap(new Blob([file.view(png.bufferView,5121)],{type:png.mimeType}),{colorSpaceConversion:"none"});
+ }
+ const draw=renderer(canvas,file,model);
+ const {labels,length,ranges}=model;
+ const state={yaw:22,pitch:0,frame:"full",zoom:1,x:0,y:0,time:0,play:false,turn:false,selected:0,manual:null};
+ const buttons=[...document.querySelectorAll("button[data-view]")];
+ const regions=[...document.querySelectorAll("button[data-frame]")];
+ const manualInputs=new Map(),moodButtons=new Map();
+ const names={Rest:"無表情",Joy:"笑顔",Concern:"心配",Resolve:"決意",Blink:"閉じる","Look.L":"左を見る","Look.R":"右を見る"};
+ const mark=(el,on)=>el.setAttribute("aria-pressed",on?"true":"false");
+ const clamp=(n,low,high)=>Math.min(high,Math.max(low,n));
+ const count=new Intl.NumberFormat("ja-JP");
+ const material=model.unlit?"セルカラー":"頂点色";
+ const stats={"三角形":file.doc.accessors[model.prim.indices].count/3,"頂点":model.vertices.length/3,
+   "ボーン":model.palette.length/16,"表情キー":labels.length,"部品":model.ranges.length,"メッシュ":1,
+   "描画単位":1,"色":material,"テクスチャ":file.doc.images?.length||0,"サイズ":(file.bytes.length/1048576).toFixed(2)+" MiB"};
+ for(const [label,number] of Object.entries(stats)){
+   const dt=document.createElement("dt"),dd=document.createElement("dd");
+   dt.textContent=label;dd.textContent=typeof number==="number"?count.format(number):number;$("stats").append(dt,dd);
+ }
+ $("material").textContent=model.unlit?"glTF の KHR_materials_unlit と頂点カラーを表示しています。":"色素材の確認用に簡易光源を使います。実際のゲーム側の照明も確認してください。";
+ for(const [j,[key]] of ranges.entries()){
+   const o=document.createElement("option");
+   o.value=String(j+1);o.textContent=key;$("choice").append(o);
+ }
+ function highlight(n){
+    state.selected=(n>0&&n<=ranges.length)?n:0;
+    $("choice").value=String(state.selected);
+    const item=ranges[state.selected-1];
+    $("target").textContent=item?count.format(item[2])+" vertices":"";
+    const lock=item&&item[0].startsWith("Hair.")?item[0].split(".")[1]:"";
+    $("jump").hidden=true;
+    if(lock&&Object.hasOwn(guides,lock)){
+       $("jump").href=editor+"#lock="+encodeURIComponent(lock);
+       $("jump").target="_blank";$("jump").rel="noopener";
+       $("jump").textContent=lock+" の毛束を編集 ↗";
+       $("jump").hidden=false;
+    }
+    redraw();
+ }
+ const guides=__ATELIER_KEYS__;
+ const editor=$("design").textContent.trim()?URL.createObjectURL(new Blob([
+   Uint8Array.from(atob($("design").textContent.trim()),c=>c.charCodeAt(0))
+ ],{type:"text/html;charset=utf-8"})):"hair.html";
+ $("choice").onchange=event=>highlight(Number(event.target.value));
+ $("time").max=length;
+ for(const el of [$("play"),$("time"),$("elapsed")])el.hidden=!length;
+ function resetFocus(frame){
+    state.frame=frame;state.zoom=1;state.x=0;state.y=0;redraw();
+ }
+ function redraw(){
+    state.yaw=((state.yaw+180)%360+360)%360-180;
+    state.pitch=clamp(state.pitch,-88,88);
+    state.zoom=clamp(state.zoom,.28,8);
+    state.x=clamp(state.x,-10,10);state.y=clamp(state.y,-10,10);
+    const factors=draw(state,null);
+    $("angle").textContent=Math.round(state.yaw)+"° / "+Math.round(state.pitch)+"°";
+    $("elapsed").textContent=state.time.toFixed(2)+" / "+length.toFixed(2)+" s";
+    $("time").value=state.time;
+    $("play").textContent=state.play?"停止":"再生";
+    mark($("play"),state.play);mark($("turn"),state.turn);
+    for(const btn of buttons){
+       const [yaw,pitch]=btn.dataset.view.split(",").map(Number);
+       mark(btn, Math.abs((state.yaw-yaw)%360)<.01&&Math.abs(state.pitch-pitch)<.01);
+    }
+    for(const btn of regions)mark(btn,btn.dataset.frame===state.frame);
+    for(const [key,{el,out}] of manualInputs){
+       const value=Math.round(factors[labels.indexOf(key)]*100);el.value=value;out.textContent=value;
+    }
+    for(const [key,btn] of moodButtons)mark(btn,key===""?state.manual===null:factors[labels.indexOf(key)]>.99);
+    return factors;
+ }
+ function changeFace(key,weight){
+    state.play=false;
+    if(!key)state.manual=null;
+    else{
+       const values=Array.from(state.manual||draw(state,null));
+       if(key==="Look.L"||key==="Look.R"){
+           const j=labels.indexOf(key==="Look.L"?"Look.R":"Look.L");if(j>=0)values[j]=0;
+       }else if(key!=="Blink"){
+           labels.forEach((name,k)=>{if(!manualInputs.has(name))values[k]=0;});
+       }
+       values[labels.indexOf(key)]=weight;state.manual=values;
+    }
+    redraw();
+ }
+ $("features").hidden=!labels.length;
+ for(const key of ["",...labels]){
+    if(["Blink","Look.L","Look.R"].includes(key)){
+       const label=document.createElement("label"),el=document.createElement("input"),out=document.createElement("output");
+       el.type="range";el.min=0;el.max=100;el.value=0;el.setAttribute("aria-label",names[key]);
+       label.append(names[key],el,out);$("blend").append(label);
+       manualInputs.set(key,{el,out});el.oninput=()=>changeFace(key,Number(el.value)/100);
+    }else{
+       const btn=document.createElement("button");btn.textContent=key?names[key]||key:"元に戻す";
+       btn.onclick=()=>changeFace(key,1);$("moods").append(btn);moodButtons.set(key,btn);
+    }
+ }
+ let last=0,scheduled=false;
+ function tick(now){
+    scheduled=false;
+    if(!state.play&&!state.turn)return;
+    const dt=last?Math.min(.12,(now-last)/1000):0;
+    last=now;
+    if(state.play&&length)state.time=(state.time+dt)%length;
+    if(state.turn)state.yaw+=dt*25;
+    redraw();schedule();
+ }
+ function schedule(){
+    if((state.play||state.turn)&&!scheduled){scheduled=true;requestAnimationFrame(tick);}
+ }
+ $("play").onclick=()=>{state.play=!state.play;state.manual=null;last=0;redraw();schedule();};
+ $("turn").onclick=()=>{state.turn=!state.turn;last=0;redraw();schedule();};
+ $("time").oninput=()=>{state.play=false;state.time=Number($("time").value);state.manual=null;redraw();};
+ for(const btn of buttons)btn.onclick=()=>{
+   state.turn=false;[state.yaw,state.pitch]=btn.dataset.view.split(",").map(Number);redraw();
+ };
+ for(const btn of regions)btn.onclick=()=>resetFocus(btn.dataset.frame);
+ $("bg").onchange=()=>{$("stage").dataset.bg=$("bg").value;redraw();};
+ $("shadow").onchange=redraw;
+ $("home").onclick=()=>{state.turn=false;state.yaw=0;state.pitch=0;highlight(0);resetFocus("full");};
+ $("plus").onclick=()=>{state.zoom*=1.25;redraw();};
+ $("minus").onclick=()=>{state.zoom/=1.25;redraw();};
+ $("shot").onclick=()=>{redraw();canvas.toBlob(b=>{if(b)save(b,".png");});};
+ const drag=new Map();let moved=false;
+ function pan(dx,dy){
+    state.x+=2*dx/canvas.clientWidth;state.y-=2*dy/canvas.clientHeight;
+ }
+ function gesture(){
+    const [a,b]=Array.from(drag.values());
+    if(!b)return null;
+    return [(a.x+b.x)/2,(a.y+b.y)/2,Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))];
+ }
+ canvas.onpointerdown=e=>{
+   if(!drag.size)moved=false;
+   else moved=true;
+   state.turn=false;
+   canvas.setPointerCapture(e.pointerId);
+   drag.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.shiftKey||e.button>0});
+ };
+ canvas.onpointermove=e=>{
+   if(!drag.has(e.pointerId))return;
+   const p=drag.get(e.pointerId),prior=gesture(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+   if(!moved&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<4)return;
+   moved=true;p.x=e.clientX;p.y=e.clientY;
+   if(prior){
+      const now=gesture();
+      state.zoom*=now[2]/prior[2];pan(now[0]-prior[0],now[1]-prior[1]);
+   }else if(p.pan)pan(dx,dy);
+   else{state.yaw-=dx*.40;state.pitch+=dy*.32;}
+   redraw();
+ };
+ canvas.onpointerup=e=>{
+   if(!drag.delete(e.pointerId))return;
+   if(!moved){
+      const box=canvas.getBoundingClientRect();
+      const i=draw(state,{x:(e.clientX-box.left)/box.width,y:(e.clientY-box.top)/box.height});
+      highlight(i===state.selected?0:i);
+   }
+ };
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>drag.delete(e.pointerId);
+ canvas.oncontextmenu=e=>e.preventDefault();
+ canvas.addEventListener("wheel",e=>{
+    e.preventDefault();
+    state.zoom*=Math.exp(-clamp(e.deltaY*(e.deltaMode===1?20:1),-200,200)*.0018);
+    redraw();
+ },{passive:false});
+ canvas.onkeydown=e=>{
+    const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];
+    if(e.key==="Escape"){highlight(0);return;}
+    if(!delta)return;
+    e.preventDefault();state.turn=false;state.yaw+=delta[0];state.pitch+=delta[1];redraw();
+ };
+ const ro=new ResizeObserver(redraw);ro.observe($("image"));redraw();
+ canvas.dataset.ready="yes";
+}
+start().catch(err=>alertError("プレビューを表示できませんでした。\n"+err.message));
+</script>
+</body></html>
