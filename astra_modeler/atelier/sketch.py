@@ -14,7 +14,7 @@ from .face import Face
 
 def guides(params):
     face = Face(None, params)
-    t = np.linspace(42, 165, 53)
+    t = np.linspace(42, face.chin, 53)
     width, _, back, _ = face.head(t)
     zeros = np.zeros_like(t)
     front = face.surface(zeros, t)
@@ -39,7 +39,7 @@ def guides(params):
     x = face.center + face.half * lids[:, 0]
     t = lids[:, 2]
     brow_u = u[1:-1:2]
-    brow_x = face.center + face.half * brow_u
+    brow_x = face.brow_x(brow_u)
     brow_t = face.brow_row(brow_u)
     for sign, key in ((1, "L"), (-1, "R")):
         result["eyelid." + key] = stack(sign * x, face.eye_y(x, t) - 0.48, t)
@@ -48,10 +48,10 @@ def guides(params):
             sign * (36.3 * params["width"] + 3.1 + 4.5 * s + 1.86 * c), 6.9 * s - 2.0, 126 - 11.5 * c
         )
         w = face.iris_radius
-        x0 = face.center - 0.91
+        x0 = face.iris_x
         tx = x0 + w * s
         lo, hi = face.bounds((tx - face.center) / face.half)
-        ty = np.clip(face.iris_row - 1.14 * w * c, lo, hi)
+        ty = np.clip(face.iris_row - face.iris_height * c, lo, hi)
         result["iris." + key] = stack(sign * tx, face.eye_y(tx, ty) - 0.34, ty)
     x, lip, opening = face.mouth_curve(u * 0.997)
     t = lip + opening * 0.5
@@ -62,7 +62,7 @@ def guides(params):
 def targets(params, studio=False):
     """Cross-sections of the two coloured irises, including their rims."""
     face = Face(None, params)
-    x, t, _, _ = face.iris_grid(face.center - 0.91, 36 if studio else 23, 6)
+    x, t, _, _ = face.iris_grid(face.iris_x, 36 if studio else 23, 6)
     y = face.eye_y(x, t) - 0.34
     targets = {}
     for key, sign in (("L", 1), ("R", -1)):

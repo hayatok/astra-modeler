@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ..observe import dump
 from ..spec import digest, fingerprint
-from . import references
+from . import balance, references
 from .geometry import Proportions
 from .stage import SHOTS
 
@@ -76,6 +76,8 @@ def suggest(views, report, comparison):
                     },
                     gaze_in_comparison_only=close["gaze"],
                     holdout=close["holdout"],
+                    intervals=close.get("intervals", []),
+                    sampled=close.get("sampled", []),
                 )
             )
     seen = set()
@@ -219,6 +221,8 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
         ("surfaces.json", "部品と座標"),
         ("paint-map.svg", "着色の下絵"),
     ]
+    if (folder / "face-guide.html").exists():
+        links.insert(0, ("face-guide.html", "顔の点を直す"))
     if colours:
         links.extend([("paint.svg", "着色の SVG"), ("paint.json", "着色範囲")])
     if artwork:
@@ -371,7 +375,10 @@ def portrait_panel(cell):
     w, h = cell["crop"][2:]
     points = []
     errors = []
+    from .portrait import DETAIL
+
     names = {
+        **DETAIL,
         "chin": "あご先",
         "nose": "鼻先",
         "inner": "目頭",
@@ -394,14 +401,15 @@ def portrait_panel(cell):
         x, y = cell["observed"][key]
         u, v = cell["projected"][key]
         reserve = key in cell["holdout"]
-        color = "#8252b1" if reserve else "#d84031"
+        sampled = key in cell.get("sampled", [])
+        color = "#8252b1" if reserve else "#b76d0d" if sampled else "#d84031"
         main, _, side = key.partition(".")
         name = {"L": "左", "R": "右", "": ""}[side] + names[main]
         points.append(f"""<path d="M{x} {y} L{u} {v}" stroke="#382e2d" stroke-width="{radius * 0.54}"/>
         <circle cx="{x}" cy="{y}" r="{radius * 1.1}" fill="{color}" stroke="white" stroke-width="{radius * 0.29}"/>
         <circle cx="{u}" cy="{v}" r="{radius * 0.84}" stroke="#0e7065" fill="none" stroke-width="{radius * 0.57}"/>""")
         if len(errors) < 5:
-            hold = "（検証）" if reserve else ""
+            hold = "（検証）" if reserve else "（自動）" if sampled else ""
             errors.append(f"<li>{name}{hold}　{value:.1f} px</li>")
     holdout = cell["holdout_rms_px"]
     holdout = f"　検証用 {holdout:.1f} px" if holdout is not None else ""
@@ -415,7 +423,7 @@ def portrait_panel(cell):
     <div><h3>基準点のずれ</h3>
     <label>3D<input type="range" min="0" max="100" value="0">設定画</label>
     <label><input type="checkbox">基準点を重ねる</label>
-    <p><em>緑の輪は設計上の位置</em>、<strong>赤は設定画の点</strong>、<span class="mark">紫は検証用の点</span>です。左右は本人から見た向きです。</p>
+    <p><em>緑の輪は設計上の位置</em>、<strong>赤は手動の点</strong>、<span style="color:#985408">黄土色は自動点</span>、<span class="mark">紫は検証用の点</span>です。左右は本人から見た向きです。</p>
     <p>二乗平均平方根　調整用 {cell["rms_px"]:.1f} px{holdout}</p>
     <ol>{"".join(errors)}</ol><p>視線の表示値　{direction}　{abs(gaze):.2f}</p>
-    <p>画像は実際のメッシュです。緑の輪は生成条件と視線から計算した目安で、手作業の変形やほかの表情は含みません。横顔でも曲面を確認します。</p></div></section>"""
+    <p>画像は実際のメッシュです。緑の輪は生成条件と視線から計算した目安で、手作業の変形やほかの表情は含みません。横顔でも曲面を確認します。</p></div></section>{balance.table(cell.get("intervals", []))}"""

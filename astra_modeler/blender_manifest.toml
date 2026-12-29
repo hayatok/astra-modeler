@@ -1,8 +1,8 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.10.0"
+version = "0.11.0"
 name = "Astra Modeler"
-tagline = "Design rigged anime characters, plan hair and compare edits"
+tagline = "Fit anime faces, plan hair and build rigged characters"
 maintainer = "Astra Modeler contributors"
 type = "add-on"
 tags = ["Mesh", "3D View"]
@@ -24,6 +24,7 @@ paths = [
     "atelier/activewear.py",
     "atelier/assembly.py",
     "atelier/audit.py",
+    "atelier/balance.py",
     "atelier/body.py",
     "atelier/bolero.py",
     "atelier/brush.py",
@@ -67,6 +68,7 @@ paths = [
     "atelier/sketch.py",
     "atelier/stage.py",
     "atelier/tailor.py",
+    "atelier/trace.py",
     "atelier/ui.py",
     "atelier/vector.py",
     "character/__init__.py",

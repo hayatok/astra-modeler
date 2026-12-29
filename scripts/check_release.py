@@ -1,452 +1,326 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the Atelier archives and recount the published measurements offline."""
+"""Offline release checks for Astra 0.11.0. Requires only the Python standard library."""
 
-import gzip
+import base64
 import hashlib
+import itertools
 import json
-import math
 import re
-import statistics
-import xml.etree.ElementTree as ET
+import struct
 import zipfile
+from pathlib import Path
 
-from atelier_evidence import EXPECTED, clip_sources, engine, metrics, playback
-from atelier_examples import INPUTS, NAMES
-from atelier_extras import inspect as separate_studies
-from atelier_kit import verify_kohaku
-from atelier_masks import verify
-from atelier_report import digest, read, summary, verify_renderer, verify_study
-from package import DIST, EXT, GODOT, ROOT, SKILL, VERSION, package
-from release import COLLECTION, files, verify_bundle
+from package import DIST, EXT, GODOT, ROOT, SKILL, SOURCE, VERSION, package
+from portrait_kit import PORTRAITS, RECIPES, REVIEW, VIEWER, viewer
+from portrait_report import (
+    ART,
+    EVIDENCE,
+    SUBJECTS,
+    VARIANTS,
+    digest,
+    marks_error,
+    means,
+    read,
+    regions,
+    score,
+)
+from release import COLLECTION, files, sums, verify_bundle
 
-RESULT = ROOT / "results/v10"
+DOC = ROOT / "docs/v11"
+BLENDER = "4.5.10 LTS"
+TARGETS = {"Joy", "Blink", "Look.L", "Look.R", "Concern", "Rest", "Resolve"}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
 
 def check_hashes():
-    index = (ROOT / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
     seen = set()
-    for row in index:
-        expected, name = row.split("  ", 1)
+    for line in (ROOT / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+        signature, name = line.split("  ", 1)
         path = ROOT / name
-        assert name not in seen and not path.is_symlink() and path.resolve().is_relative_to(ROOT), name
-        assert digest(path) == expected, name
+        assert (
+            name not in seen
+            and path.is_file()
+            and not path.is_symlink()
+            and path.resolve().is_relative_to(ROOT)
+        ), name
+        assert digest(path) == signature, name
         seen.add(name)
-    assert {
-        "README.md",
-        "README-ja.md",
-        "codex/SKILL.md",
-        "dist/" + EXT.name,
-        "dist/" + SKILL.name,
-        "dist/" + GODOT.name,
-        "integrations/godot/README-ja.md",
-        "dist/astra_modeler-0.9.0.zip",
-        "dist/astra-modeler-codex-0.9.0.zip",
-        "docs/v10/start.html",
-        "docs/v10/characters.jpg",
-        "docs/v10/movement.jpg",
-        "docs/v10/bends.jpg",
-        "docs/v10/clay.jpg",
-        "docs/v10/looks.jpg",
-        "docs/v10/design.jpg",
-        "examples/atelier/rei/base.json",
-        "examples/atelier/rei/colour.json",
-        "examples/atelier/rei/look.json",
-        "examples/atelier/rei/frame.json",
-        "examples/atelier/rei/look-frame.json",
-        "examples/atelier/rei/shadows.svg",
-        "examples/atelier/rei/soft.svg",
-        "docs/v10/shadow.jpg",
-        "results/v10/looks.json",
-        "results/v10/capture-inputs.zip",
-        "results/v10/supplement.json",
-        "tests/atelier/clay.py",
-        "tests/atelier/portable.py",
-        "tests/atelier/recipes.py",
-        "results/v10/recipes.json",
-        "results/v10/clay-Nagi.json",
-        "results/v10/clay-Rei.json",
-        "docs/v10/fringe.jpg",
-        "docs/v10/godot.jpg",
-        "docs/v10/kit-ja.md",
-        "docs/v10/recipes-ja.md",
-        "docs/v10/kohaku-ja.md",
-        "docs/v10/kohaku.jpg",
-        "docs/v10/sora.jpg",
-        f"dist/Astra-{VERSION}-Recipes.zip",
-        f"dist/Astra-{VERSION}-Kohaku-ja.html",
-        f"dist/Astra-{VERSION}-Kohaku.zip",
-        "scripts/atelier_colour.py",
-        "examples/atelier/challenge/flight.svg",
-        "docs/v10/paint.jpg",
-        "docs/v10/playback.jpg",
-        "docs/v10/density.jpg",
-        "docs/v10/blender-ja.md",
-        "docs/v10/codex-ja.md",
-        "docs/v10/primary.png",
-        "docs/v10/layers.png",
-        "docs/v10/hook.png",
-        "docs/v10/wave.png",
-        "results/v10/colour.json",
-        "results/v10/playback.json",
-        "results/v10/extra-masks.zip",
-        "results/v10/revision.json",
-        "results/v10/kohaku.json",
-        "scripts/atelier_sora.py",
-        "scripts/atelier_challenge.py",
-        "scripts/atelier_extras.py",
-        "examples/atelier/challenge/protocol.md",
-        f"dist/Astra-{VERSION}-Review-ja.html",
-        "docs/v10/results-ja.md",
-        "docs/v10/testing-ja.md",
-        "docs/v10/release-ja.md",
-        "results/v10/validation.json",
-        "results/v10/study.json",
-        "results/v10/geometry.json.gz",
-        "results/v10/masks.zip",
-        "astra_modeler/ATELIER-ja.md",
-        "scripts/check_release.py",
-    } <= seen
-    print("File hashes", len(index))
-
-
-def check_documentation():
-    notes = (ROOT / "docs/v10/release-ja.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| ([A-Za-z0-9][A-Za-z0-9._-]*) \|", notes, re.MULTILINE)
-    assert sorted(rows) == sorted([*files(), "SHA256SUMS.txt"])
-    start = files()[f"Astra-{VERSION}-Start-ja.html"].decode("utf-8")
-    links = {link for link in re.findall(r'<a href="([^"]+)"', start) if not link.startswith("#")}
-    assert links == set(rows) - {f"Astra-{VERSION}-Start-ja.html", COLLECTION}
-    for name in rows:
-        assert f"](https://github.com/hayatok/astra-modeler/releases/download/v{VERSION}/{name})" in notes
-    verify_bundle(files())
-    report = files()["results-ja.md"].decode("utf-8")
-    resources = re.findall(r"\[[^\]]+\]\(([^\s)]+)\)", report)
-    assert resources and all(href.startswith("https://") for href in resources)
-    assert (
-        f"https://raw.githubusercontent.com/hayatok/astra-modeler/v{VERSION}/docs/v10/playback.jpg"
-        in resources
-    )
-    pages = [
+    required = [
         ROOT / "README.md",
         ROOT / "README-ja.md",
-        ROOT / "astra_modeler/ATELIER-ja.md",
         ROOT / "codex/SKILL.md",
-        ROOT / "integrations/godot/README-ja.md",
-        *(ROOT / "docs/v10").glob("*.md"),
+        ROOT / ".github/workflows/publish.yml",
+        Path(__file__).resolve(),
+        ROOT / "scripts/release.py",
+        DIST / "astra_modeler-0.10.0.zip",
+        EXT,
+        SKILL,
+        GODOT,
+        RECIPES,
+        PORTRAITS,
+        VIEWER,
+        REVIEW,
     ]
-    for page in pages:
-        for link in re.findall(r"\[[^\]]+\]\(([^\s)]+)\)", page.read_text(encoding="utf-8")):
-            target = link.partition("#")[0]
-            if not target or target.startswith("https://"):
+    for folder in (DOC, ART, EVIDENCE):
+        required.extend(p for p in folder.iterdir() if p.is_file())
+    for path in required:
+        assert path.relative_to(ROOT).as_posix() in seen, path
+    print("Checksums verified", len(seen))
+
+
+def documentation(study):
+    assets = files()
+    verify_bundle(assets)
+    start = f"Astra-{VERSION}-Start-ja.html"
+    links = set(re.findall(r'href="([^"]+)"', assets[start].decode("utf-8")))
+    assert links == (set(assets) - {start, COLLECTION}) | {"SHA256SUMS.txt"}
+    notes = (DOC / "release-ja.md").read_text(encoding="utf-8")
+    for name in [*assets, "SHA256SUMS.txt"]:
+        assert (
+            f"](https://github.com/hayatok/astra-modeler/releases/download/v{VERSION}/{name})" in notes
+        ), name
+    prefix = f"https://raw.githubusercontent.com/hayatok/astra-modeler/v{VERSION}/docs/v11/"
+    for plate in ("front", "default", "turn", "eyes"):
+        assert prefix + plate + ".jpg" in notes
+        assert (DOC / (plate + ".jpg")).read_bytes().startswith(b"\xff\xd8")
+    for path in [
+        ROOT / "README.md",
+        ROOT / "README-ja.md",
+        *DOC.glob("*.md"),
+        SOURCE / "ATELIER-ja.md",
+        ROOT / "codex/SKILL.md",
+    ]:
+        page = path.read_text(encoding="utf-8")
+        assert VERSION in page, path
+        for link in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", page):
+            if link.startswith(("https://", "#")):
                 continue
-            path = (page.parent / target).resolve()
-            assert path.is_relative_to(ROOT) and path.exists(), (page, target)
-    print("Checked release notes, start guide and links", len(pages), "pages")
+            out = (path.parent / link.split("#", 1)[0]).resolve()
+            assert out.exists() and out.is_relative_to(ROOT), (path, link)
+    results = (DOC / "results-ja.md").read_text(encoding="utf-8")
+    for variant, row in study["means"].items():
+        overlap = row["overlap"]["120"]
+        part = f"| {row['common']:.2f} px | {row['pupils']:.2f} px | {overlap['eyes']:.1%} |"
+        assert part + f" {overlap['brows']:.1%} | {overlap['mouth']:.1%} |" in results, variant
+        assert variant == "trace" or part in notes, variant
+    print("Public documentation, figures, download links and measurements verified")
 
 
-def archives(validation):
-    sample = DIST / f"Astra-{VERSION}-Kohaku.zip"
-    verify_kohaku(sample)
-    with zipfile.ZipFile(sample) as linked:
-        for tag in ("colour", "kohaku"):
-            file = "colour.json" if tag == "colour" else "evidence.json"
-            assert json.loads(linked.read(file)) == read(RESULT / f"{tag}.json")
-    for package_path in (EXT, SKILL, GODOT):
-        package(package_path, validate=True)
-        with zipfile.ZipFile(package_path) as z:
-            assert len(z.infolist()) == validation["zip_members"][package_path.name]
-    assert validation["assets_sha256"] == {
-        name: hashlib.sha256(blob).hexdigest() for name, blob in files().items()
-    }
-    old = read(ROOT / "results/v9/validation.json")
-    for filename, count in old["zip_members"].items():
-        path = DIST / filename
-        with zipfile.ZipFile(path) as z:
-            assert len(z.infolist()) == count
-        assert digest(path) == old["assets_sha256"][filename]
+def archive_manifest(z):
+    names = z.namelist()
+    assert len(names) == len(set(names)) and not z.testzip()
+    assert all(
+        not name.startswith("/") and "\\" not in name and ".." not in name.split("/") for name in names
+    )
+    values = {k: z.read(k) for k in names if k != "SHA256SUMS.txt"}
+    assert sums(values) == z.read("SHA256SUMS.txt")
+    return values
 
 
-def portrait(result):
-    a, b = result["before"], result["after"]
-    for key in ("camera", "registration", "holdout", "fit", "crop"):
-        assert a[key] == b[key]
-    assert not set(a["fit"]).intersection(a["holdout"])
-    assert set(a["holdout"]) == {"pupil.R", "pupil.L"}
-    for item in (a, b):
-        for label, field in (("holdout", "holdout_rms_px"), ("fit", "rms_px")):
-            measured = math.sqrt(statistics.fmean(item["per_mark"][key] ** 2 for key in item[label]))
-            assert math.isclose(measured, item[field], abs_tol=1e-10)
+def evidence():
+    study = read(EVIDENCE / "study.json")
+    assert study["version"] == VERSION and study["baseline"] == "0.10.0"
+    assert digest(DIST / "astra_modeler-0.10.0.zip") == study["baseline_sha256"]
+    assert tuple(study["subjects"]) == SUBJECTS
+    assert digest(EVIDENCE / "regions.zip") == study["regions_sha256"]
+    expected = set()
+    with zipfile.ZipFile(EVIDENCE / "regions.zip") as z:
+        for name, entry in study["subjects"].items():
+            base = read(ART / (name + "-guide.json"))["portrait"]
+            add = read(ART / (name + "-details.json"))
+            paths = [ART / (name + s) for s in (".png", ".json", "-guide.json", "-details.json")]
+            assert entry["inputs"] == {path.name: digest(path) for path in paths}
+            assert struct.unpack_from(">II", paths[0].read_bytes(), 16) == (1774, 887)
+            observed = base["marks"]
+            assert base["crop"] == [0, 0, 887, 887] and len(observed) == 28
+            assert set(entry["holdout"]) == set(base["check"]) == {"pupil.L", "pupil.R"}
+            assert not (set(observed) & set(add["marks"]))
+            assert entry["regions"] == regions(observed)
+            assert tuple(entry["variants"]) == VARIANTS
+            corners = [observed[k + "." + s] for k in ("inner", "outer") for s in ("L", "R")]
+            x, y = [sum(p[i] for p in corners) / 4 for i in (0, 1)]
+            camera = dict(yaw=0, pitch=0, roll=0, scale=(observed["chin"][1] - y) / 47, offset=[x, y])
+
+            def pixels(phase):
+                parts = {}
+                for kind, boxes in entry["regions"].items():
+                    key = f"{name}/{phase}/{kind}.u8"
+                    expected.add(key)
+                    parts[kind] = z.read(key)
+                    assert len(parts[kind]) == sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in boxes)
+                return parts
+
+            reference = pixels("drawing")
+            turn = entry["variants"]["base"]["capture"]["frames"]["turn"]["camera"]
+            for phase, row in entry["variants"].items():
+                cap = row["capture"]
+                assert cap["blender"] == BLENDER and cap["render_samples"] == 8
+                assert (
+                    cap["seed"] == entry["inputs"][name + ".json"]
+                    and cap["guide"] == entry["inputs"][name + "-guide.json"]
+                )
+                assert cap["camera"] == cap["frames"]["front"]["camera"] == camera
+                assert cap["frames"]["turn"]["camera"] == turn and turn["yaw"] == 35
+                for frame in cap["frames"].values():
+                    assert re.fullmatch("[0-9a-f]{64}", frame["sha256"])
+                marks = observed if phase != "finish" else {**observed, **add["marks"]}
+                assert all(row["measured"][k] == p for k, p in marks.items())
+                assert set(row["projected"]) == set(row["measured"])
+                assert set(row["measured"]) - set(marks) == set(row["sampled"])
+                assert not set(row["sampled"]).intersection(marks)
+                if phase in ("base", "fit"):
+                    assert not row["sampled"]
+                if phase == "eyes":
+                    assert not any(k.startswith("brow") for k in row["sampled"])
+                assert row["error_px"] == marks_error(observed, row["projected"], base["check"])
+                assert row["ink"] == score(pixels(phase), reference)
+            baseline = entry["variants"]["base"]
+            improved = entry["variants"]["fit"]
+            assert improved["error_px"]["common"] < baseline["error_px"]["common"]
+            assert improved["ink"]["120"]["eyes"]["iou"] > baseline["ink"]["120"]["eyes"]["iou"]
+        assert set(z.namelist()) == expected and len(expected) == len(z.namelist())
+    assert study["means"] == means(study)
+    assert study["means"]["eyes"]["pupils"] < study["means"]["fit"]["pupils"]
+    print("Recomputed common and held-out RMS and three thresholds from", len(expected), "pixel buffers")
+    return study
 
 
-def published_tables(study):
-    """Check the numbers people read, including the two views with lower agreement."""
-    text = (ROOT / "docs/v10/results-ja.md").read_text(encoding="utf-8")
-    notes = (ROOT / "docs/v10/release-ja.md").read_text(encoding="utf-8")
-    names = {"Nagi": "ナギ", "Rei": "レイ", "Yura": "ユラ", "Sora": "ソラ", "Mei": "メイ"}
-    mean = statistics.fmean
-    rows = study["characters"]
-    sides, pupils, fitted = [], [], []
-    for key, item in rows.items():
-        name, out = names[key], item["export"]
-        total = sum(item["clumps"].values())
-        assert f"| {name} | {total} | {out['triangles']:,} | {out['joints']} |" in text
-        if "shape" not in item:
-            continue
-        pairs = [
-            [100 * item["shape"][step][angle]["iou"] for step in ("v09", "model")]
-            for angle in ("front", "side", "back")
-        ]
-        sides.extend(pairs)
-        averages = [mean(c) for c in zip(*pairs, strict=True)]
-        cells = " | ".join(f"{a:.2f} → {b:.2f}" for a, b in [*pairs, averages])
-        assert f"| {name} | {cells} |" in text
-        portrait = item["portrait"]
-        a, b = portrait["before"], portrait["after"]
-        fit = (a["rms_px"], b["rms_px"])
-        gaze = (a["holdout_rms_px"], b["holdout_rms_px"])
-        fitted.append(fit)
-        pupils.append(gaze)
-        assert f"| {name} | {fit[0]:.2f} → {fit[1]:.2f} | {gaze[0]:.2f} → {gaze[1]:.2f} |" in text
-    for group in (fitted, pupils):
-        first, last = (mean(c) for c in zip(*group, strict=True))
-        assert f"**{first:.2f} → {last:.2f}**" in text
-    yura = rows["Yura"]["shape"]
-    start, selected = (100 * mean(view["iou"] for view in yura[p].values()) for p in ("initial", "model"))
-    assert f"**{start:.2f}% → {selected:.2f}%**" in text
-    old, new = (mean(c) for c in zip(*sides, strict=True))
-    assert f"**{old:.2f} → {new:.2f}**" in text
-    assert f"**{old:.2f}% → {new:.2f}%**" in notes
-    assert f"{len(sides)}組中{sum(a < b for a, b in sides)}組で上昇" in text
-    print("Checked silhouette, portrait and GLB tables against the study")
-
-
-def compare_looks(after):
-    """Keep the colour-only example separate from manual facial and hair edits."""
-    base = INPUTS / "rei"
-    report = read(RESULT / "looks.json")
-    expected = {"base", "colour", "look"}
-    rows = report["examples"]
-    assert set(rows) == expected
-    source = read(base / "frame.json")
-    manual = read(base / "look-frame.json")
-    assert manual["portrait"]["gaze"] == rows["look"]["gaze"] != after["gaze"]
-    manual["portrait"]["gaze"] = after["gaze"]
-    assert manual == source
-    assert len({row["frame"] for row in rows.values()}) == 3
-    recipes = {}
-    for key, row in rows.items():
-        path = base / (key + ".json")
-        assert digest(path) == row["recipe"]
-        recipes[key] = read(path)
-        assert row["registration"] == after["registration"]
-        assert set(row["per_mark"]) == set(after["per_mark"])
-        if key in {"base", "colour"}:
-            for field in ("gaze", "rms_px", "holdout_rms_px", "per_mark"):
-                assert row[field] == after[field]
-        for field, metric in (("fit", "rms_px"), ("holdout", "holdout_rms_px")):
-            recomputed = math.sqrt(statistics.fmean(row["per_mark"][name] ** 2 for name in after[field]))
-            assert math.isclose(recomputed, row[metric], abs_tol=1e-10)
-        assert row["edits"] == len(recipes[key]["locks"])
-    reference, colour, look = (recipes[key] for key in ("base", "colour", "look"))
-    assert {k for k, v in colour.items() if v != reference.get(k)} == {"palette", "light"}
-    assert {**colour, "palette": reference["palette"], "light": reference["light"]} == reference
-    for k in ("body", "outfit", "hair"):
-        assert reference[k] == look[k]
-    assert len(look["locks"]) == 10 and len(look["paint"]) == 6
-    strokes = ET.parse(base / "shadows.svg").getroot()
-    assert [el.attrib for el in strokes.findall("{http://www.w3.org/2000/svg}path")] == look["paint"]
-    soft = ET.parse(base / "soft.svg").getroot()
-    updates = [el.attrib for el in soft.findall("{http://www.w3.org/2000/svg}path")]
-    edits = [(a, b) for a, b in zip(look["paint"], updates, strict=True) if a != b]
-    (pair,) = edits
-    assert pair[0]["id"] == pair[1]["id"] == "bridge"
-    assert float(pair[0]["fill-opacity"]) > float(pair[1]["fill-opacity"])
-    views = {"front", "portrait", "quarter", "profile"}
-    views.update(f"{v}-aligned" for v in ("front", "side", "back", "closeup"))
-    assert set(report["pairs"]) == views
-    for pair in report["pairs"].values():
-        assert pair["alpha_changed"] == 0
-        assert 0 < pair["visible_rgb_changed"] <= pair["height"] * pair["width"]
-    closeup = report["pairs"]["closeup-aligned"]
-    assert [closeup["width"], closeup["height"]] == after["crop"][2:]
-    assert closeup["visible_rgb_changed"] == 195934
-    print("Verified colour and expression variants", len(views), "image pairs")
-
-
-def compare_sculpture(name, row):
-    """Match the neutral render witnesses to both actual dressed character files."""
-    record = read(RESULT / f"clay-{name}.json")
-    assert record["light"] == "clay_studio.exr"
-    assert record["pixels"] >= 1200
-    assert record["blender"] == row["matched"]["blender"]
-    assert record["legacy"]["source"] == row["matched"]["old_source"]
-    assert record["model"]["source"] == row["hashes"]["model.blend"]
-    shots = ("turn", "side", "shoulder", "knees")
-    for mode, modifier in (("legacy", "Astra • Ink"), ("model", "Atelier • Line")):
-        figure = record[mode]
-        assert figure["crown"] > figure["floor"]
-        assert 0 < figure["excluded"][modifier] <= figure["parts"]
-        assert set(figure["frames"]) == set(shots)
-    for frame, yaw in zip(shots, (24, 90, -22, 38), strict=True):
-        a, b = (record[phase]["frames"][frame] for phase in ("legacy", "model"))
-        assert a["yaw"] == b["yaw"] == yaw
-        assert all(a[k] == b[k] for k in ("top", "bottom", "aspect"))
-        assert a["sha256"] != b["sha256"]
-
-
-def check_fringe(row):
-    test = row["fringe_trial"]
-    assert test["changed"] == ["Center", "TipCenter"]
-    assert test["before"]["recipe"] != test["after"]["recipe"]
-    assert set(test["views"]) == {"face", "quarter", "reverse", "profile", "opposite"}
-    for name, view in test["views"].items():
-        assert view["projection"]
-        if name in ("face", "reverse"):
-            assert view["before"] != view["after"]
-    a, b = (test[key]["eyes"] for key in ("before", "after"))
-    for yaw in ("-35", "0", "35"):
-        for side in ("L", "R"):
-            left, right = a[yaw][side], b[yaw][side]
-            assert left["samples"] == right["samples"] and left["fraction"] >= right["fraction"]
-            for eye in (left, right):
-                assert round(sum(eye["by_piece"].values()) / eye["samples"], 4) == eye["fraction"]
-    assert (a["-35"]["R"]["fraction"], b["-35"]["R"]["fraction"]) == (0.3587, 0.0179)
-
-
-def figures(study, validation):
-    assert study["study"]["version"] == VERSION
-    verify_study(study["study"]["skill"])
-    extra = read(RESULT / "supplement.json")
-    verify_renderer(SKILL, extra["skill"])
-    supplemental = extra["characters"]
-    assert study["legacy_sha256"] == digest(DIST / "astra_modeler-0.9.0.zip")
-    assert study["masks_sha256"] == digest(RESULT / "masks.zip")
-    rows = study["characters"]
-    assert set(rows) == set(NAMES) == set(validation["game"]) == set(validation["reimport_error_m"])
-    guides = {}
-    for name, row in rows.items():
-        path = name.lower()
-        assert row["initial_recipe"] == digest(INPUTS / (path + ".json"))
-        assert row["body"]["components"] == 1
-        assert not row["body"]["bad_edges"] and not row["body"]["bad_vertices"]
-        assert sum(row["clumps"].values()) > 0
-        if name != "Mei":
-            assert row["image_sha256"] == digest(INPUTS / (name + ".png"))
-            guide = INPUTS / (path + "-guide.json")
-            guides[name] = read(guide)
-            assert row["guide_sha256"] == digest(guide)
-            guide_bytes = (INPUTS / (path + "-portrait.json")).read_bytes()
-            # The frozen drawings had a trailing blank line, removed during packaging.
-            if study["study"]["skill"] == digest(INPUTS / "challenge/frozen" / SKILL.name):
-                guide_bytes += b"\n"
-            assert row["portrait_sha256"] == hashlib.sha256(guide_bytes).hexdigest()
-            portrait(row["portrait"])
-            expected = {"unfitted", "marks", "model", "v09"}
-            assert row["initial_legacy_recipe"] == digest(INPUTS / (path + "-v09.json"))
-            if name in ("Nagi", "Rei"):
-                compare_sculpture(name, supplemental[name])
-            if name == "Yura":
-                expected.add("initial")
-                check_fringe(supplemental[name])
-                assert row["svg"] == {k: digest(INPUTS / k) for k in ("moon.svg", "yura-locks.svg")}
-                assert set(row["posts"].values()) == {8}
-            assert set(row["shape"]) == expected
-        else:
-            assert "shape" not in row
-        export = row["export"]
-        game = validation["game"][name]
-        assert game["sha256"] == row["hashes"]["model.glb"]
-        assert not game["issues"]["messages"] and not game["issues"]["truncated"]
-        features = game["features"]
-        assert features["totalTriangleCount"] == row["triangles"] == export["triangles"]
-        assert features["totalVertexCount"] == export["vertices"]
-        assert features["hasSkins"] and features["hasMorphTargets"] and features["hasTextures"]
-        assert features["animationCount"] == 1 and features["maxInfluences"] <= 4
-        assert features["drawCallCount"] == 1 and not export["skipped"] and len(export["targets"]) == 7
-        frames = validation["reimport_error_m"][name]
-        assert set(frames) == {"0", "105", "129", "246"} and 0 <= max(frames.values()) < 0.00008
-    compare_looks(supplemental["Rei"]["portrait"]["after"])
-    verify(RESULT / "masks.zip", rows, guides)
-    means = summary(rows)
-    for group, entries in means.items():
-        for phase, views in entries.items():
-            expected = study["mean_iou"][group][phase]
-            for view, score in views.items():
-                assert math.isclose(score, expected[view], abs_tol=1e-12)
-    print("Verified comparison", len(rows), "characters")
-
-
-def installed_examples(study):
-    archive = DIST / f"Astra-{VERSION}-Recipes.zip"
-    tests = read(RESULT / "recipes.json")
-    verify_renderer(EXT, tests["addon"])
-    assert tests["archive"] == digest(archive)
-    info = tests["examples"]
-    assert len(info) == 8
-    alt = read(RESULT / "revision.json")
-    kohaku = read(RESULT / "kohaku.json")["stages"]["model"]
-    with zipfile.ZipFile(archive) as z:
-        assert set(info) == {k for k in z.namelist() if k.endswith(".json")}
-        for file, result in info.items():
-            recipe = z.read(file)
-            assert result["recipe"] == hashlib.sha256(recipe).hexdigest()
-            assert result["blender"] == "4.5.10 LTS"
-            assert result["poses"] == ["current", "stand", "present", "wave", "bend"]
-            assert result["paint"] == len(json.loads(recipe).get("paint", []))
-            if file.startswith("Kohaku"):
-                plan, counts = kohaku["plan"], kohaku["counts"]
-                assert result["joints"] == kohaku["bones"]
-                assert result["triangles"] == kohaku["triangles"]
+def eyelids():
+    test = read(EVIDENCE / "eyelids.json")
+    assert test["blender"] == BLENDER and [r["model"] for r in test["results"]] == list(SUBJECTS)
+    cases = set(
+        itertools.product(
+            ["Center", "Look.L", "Look.R"], ["Rest", "Joy", "Concern", "Resolve"], [0, 0.5, 0.8, 1]
+        )
+    )
+    for subject in test["results"]:
+        rows = subject["measurements"]
+        assert len(rows) == 48 and {(r["gaze"], r["mood"], r["blink"]) for r in rows} == cases
+        for row in rows:
+            assert row["passed"] and not row["self_hits"]
+            assert set(row["sides"]) == {"-37", "37"} and len(row["visible"]) == 12
+            if row["blink"] == 1:
+                assert not any(row["visible"].values()) and not any(row["sides"].values())
+            elif row["blink"] == 0:
+                assert all(row["visible"].values())
             else:
-                if file == "Sora-Finish.json":
-                    subject = alt
-                else:
-                    subject = study["characters"][file[:-5]]
-                    assert result["joints"] == subject["export"]["joints"]
-                    assert result["triangles"] == subject["export"]["triangles"]
-                plan, counts = subject["design_id"], subject["clumps"]
-            assert result["plan"] == plan
-            assert result["clumps"] == [
-                counts["primary"],
-                counts["primary"] + counts["secondary"],
-                sum(counts.values()),
+                assert all(row["visible"]["Face." + suffix + ".Eye.Iris"] > 0 for suffix in ("L", "R"))
+    print("Verified 192 blink, gaze and expression combinations")
+
+
+def glb(raw, game):
+    assert len(raw) == game["bytes"]
+    magic, version, size, length, kind = struct.unpack_from("<4sIIII", raw)
+    assert (magic, version, size, kind) == (b"glTF", 2, len(raw), 0x4E4F534A)
+    header = json.loads(raw[20 : 20 + length])
+    assert len(header["skins"]) == len(header["meshes"]) == len(header["animations"]) == 1
+    assert len(header["skins"][0]["joints"]) == game["joints"]
+    assert header["animations"][0]["name"] == "Wave"
+    mesh = header["meshes"][0]
+    assert set(mesh["extras"]["targetNames"]) == set(game["targets"]) == TARGETS
+    primitive = mesh["primitives"][0]
+    assert len(primitive["targets"]) == len(TARGETS)
+    assert header["accessors"][primitive["indices"]]["count"] == game["triangles"] * 3
+    assert header["accessors"][primitive["attributes"]["POSITION"]]["count"] == game["vertices"]
+    assert all("uri" not in row for row in header["buffers"] + header["images"])
+    assert len(header["images"]) == game["textures"] == 1
+    assert game["animated"] and not game["skipped"]
+
+
+def models(study):
+    validator = read(EVIDENCE / "gltf.json")["subjects"]
+    checks = read(EVIDENCE / "roundtrip.json")
+    assert checks["blender"] == BLENDER
+    imported = {row["name"]: row for row in checks["subjects"]}
+    assert set(validator) == set(imported) == set(SUBJECTS)
+    with zipfile.ZipFile(RECIPES) as z:
+        recipes = archive_manifest(z)
+    with zipfile.ZipFile(PORTRAITS) as z:
+        scenes = archive_manifest(z)
+    assert scenes["README-ja.md"] == (DOC / "portraits-ja.md").read_bytes()
+    assert recipes["README-ja.md"] == (DOC / "recipes-ja.md").read_bytes()
+    assert len(scenes) == 1 + len(SUBJECTS) * 6 and len(recipes) == 1 + len(SUBJECTS) * 8
+    for name in SUBJECTS:
+        row = study["subjects"][name]["variants"]["finish"]
+        prefix = name + "/"
+        for ext in (".json", ".png", "-guide.json", "-details.json"):
+            path = name + ext
+            assert recipes[prefix + path] == (ART / path).read_bytes()
+        for key in ("recipe.json", "guide.json"):
+            assert recipes[prefix + key] == scenes[prefix + key]
+        recipe = json.loads(recipes[prefix + "recipe.json"])
+        guide = json.loads(recipes[prefix + "guide.json"])["portrait"]
+        assert len(recipe["face"]) == 49 and recipe["face"] == row["settings"]
+        assert guide["marks"] == row["measured"] and guide["check"] == study["subjects"][name]["holdout"]
+        trace = json.loads(recipes[prefix + "trace.json"])
+        assert trace["source_sha256"] == study["subjects"][name]["inputs"][name + ".png"]
+        assert trace["added"] == {k: row["measured"][k] for k in row["sampled"]}
+        fit = json.loads(recipes[prefix + "fit.json"])["portrait"]
+        assert fit["proposal"]["projected"] == row["projected"]
+        assert not set(fit["holdout"]).intersection(fit["fit"])
+        assert fit["camera"] == guide["camera"] == row["capture"]["camera"]
+        assert all(
+            r["uses_holdout"] == bool(set(r["keys"]) & set(fit["holdout"])) for r in row["intervals"]
+        )
+        audit = json.loads(scenes[prefix + "audit.json"])
+        assert audit["passed"] and not audit["errors"] and audit["body"]["components"] == 1
+        game = json.loads(scenes[prefix + "export.json"])
+        assert game == row["capture"]["game"]
+        report, geo = validator[name], imported[name]
+        assert not report["numErrors"] and not report["numWarnings"]
+        assert game["triangles"] == audit["triangles"] == report["triangles"] == geo["triangles"]
+        assert set(geo["targets"]) == TARGETS
+        distances = geo["max_distance_metres"]
+        assert set(distances) == {"0", "105", "129", "246"} and all(
+            0 <= d < 0.000008 for d in distances.values()
+        )
+        assert sha(scenes[prefix + "model.blend"]) == row["blender_file"] == geo["blend_sha256"]
+        data = scenes[prefix + "model.glb"]
+        assert sha(data) == row["glb"] == report["sha256"] == geo["glb_sha256"]
+        glb(data, game)
+    assert viewer(scenes["Ruri/model.glb"]) == VIEWER.read_bytes()
+    print("Verified all native scenes, source art, recipes, GLBs, validator and reimport evidence")
+
+
+def gallery(study):
+    html = REVIEW.read_text(encoding="utf-8")
+    template = Path(__file__).with_name("portrait_gallery.html").read_text(encoding="utf-8")
+    start, tail = template.split("__PORTRAITS__")
+    assert html.startswith(start) and html.endswith(tail) and "default-src 'none'" in html
+    items = json.loads(html[len(start) : -len(tail)])
+    assert tuple(items) == SUBJECTS
+    for name, person in items.items():
+        expected = {"art.front", "art.turn"}
+        for phase, results in study["subjects"][name]["variants"].items():
+            expected.update(phase + "." + k for k in results["capture"]["frames"])
+            dist = results["error_px"]
+            numbers = [
+                dist["common"],
+                dist["pupils"],
+                *[results["ink"]["120"][region]["iou"] for region in ("eyes", "brows", "mouth")],
             ]
-    print("Checked installed extension reports for", len(info), "recipes")
-
-
-def validation_results(validation):
-    assert validation["version"] == VERSION
-    assert validation["study_sha256"] == digest(RESULT / "study.json")
-    assert validation["geometry_sha256"] == digest(RESULT / "geometry.json.gz")
-    tested = validation["platforms"]
-    assert set(tested) == {"4.3.2", "4.5.10", "5.0.1", "5.2.0"}
-    assert all(entry["checks"] == list(EXPECTED) for entry in tested.values())
-    with gzip.open(RESULT / "geometry.json.gz", "rt", encoding="utf-8") as f:
-        archive = json.load(f)
-    clip_sources(archive, validation["game"])
-    models = read(RESULT / "study.json")["characters"]
-    for name, entry in archive["bends"]["characters"].items():
-        assert entry["source"] == models[name]["hashes"]["model.blend"]
-    engine(validation["godot"], validation["game"])
-    results = metrics(archive)
-    assert results == validation["checks"]
-    print("Geometry and animation checks", VERSION)
+            assert numbers == person["scores"][phase]
+        assert set(person["images"]) == expected
+        for image in person["images"].values():
+            mimetype, data = image.split(",", 1)
+            assert mimetype == "data:image/jpeg;base64"
+            raw = base64.b64decode(data, validate=True)
+            assert raw.startswith(b"\xff\xd8") and raw.endswith(b"\xff\xd9")
+    print("Verified offline gallery, images and displayed scores")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Do not skip assertions")
     check_hashes()
-    check_documentation()
-    record = read(RESULT / "validation.json")
-    archives(record)
-    replay = read(RESULT / "playback.json")
-    assert playback(replay, read(RESULT / "colour.json")) == replay["checks"]
-    print("Verified game playback for the published Kohaku sample")
-    validation_results(record)
-    study = read(RESULT / "study.json")
-    figures(study, record)
-    published_tables(study)
-    installed_examples(study)
-    separate_studies()
+    for archive in (EXT, SKILL, GODOT):
+        package(archive, validate=True)
+    study = evidence()
+    models(study)
+    eyelids()
+    gallery(study)
+    documentation(study)
     print("RELEASE PASS", VERSION)

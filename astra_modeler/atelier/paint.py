@@ -144,7 +144,42 @@ def contour(key, role):
     return None
 
 
+def portrait_normals(figure, head):
+    # Blend toward the broad facial plane around the bridge and lips.
+    # Preserve geometric normals at the silhouette, behind the head, and
+    # on every separate detail. The rig carries these split normals.
+    from ..scene import array
+    from .geometry import ramp, unit
+
+    amount = figure.cfg["face"]["softness"]
+    if not amount:
+        return
+    x, y, t = figure.local["Face.Head"].T
+    region = ramp(np.abs(x), 22, 7) * ramp(t, 96, 117) * ramp(t, 158, 147) * ramp(y, -24, -38)
+    weight = (amount * region)[:, None]
+    raw = array(head.vertices, "normal", 3)
+    plane = unit(np.column_stack((x / 70, -np.ones_like(y), (123 - t) / 145)))
+    broad = unit(raw * (1 - weight) + plane * weight)
+    head.normals_split_custom_set_from_vertices(broad.tolist())
+
+
+def vertex_normals(mesh):
+    # Export the actual custom shading from the saved mesh. The head is
+    # smooth and all face corners at a vertex share its normal.
+    from ..scene import array
+
+    if mesh.has_custom_normals:
+        ids = array(mesh.loops, "vertex_index", 1, np.int32).ravel()
+        vectors = array(mesh.corner_normals, "vector", 3)
+        if len(ids) == len(vectors):
+            result = np.zeros((len(mesh.vertices), 3))
+            np.add.at(result, ids, vectors)
+            return result
+    return array(mesh.vertices, "normal", 3)
+
+
 def apply(figure, objects):
+    portrait_normals(figure, objects["Face.Head"].data)
     frame = figure.frame
     finish = figure.cfg["finish"]
     group = cel.lighting(frame, figure.cfg["light"])

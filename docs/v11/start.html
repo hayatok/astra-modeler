@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Astra Modeler 0.11.0 を始める</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1150px;padding:clamp(16px,4vw,58px);font:16px/1.8 system-ui,sans-serif;background:#f8f6f1;color:#202f38}
+small{color:#9b3c50;font-weight:bold;letter-spacing:.16em}h1,h2{margin:.4em 0;line-height:1.45}h1{font-size:clamp(28px,4vw,43px)}h2{font-size:21px}
+p{margin:7px 0 19px;color:#516269}section{border-top:1px solid #d9d8d2;padding:18px 0;margin:20px 0}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+nav a{color:#202f38;text-decoration:none;padding:19px;background:white;border:1px solid #e7e1d8;border-radius:6px}
+nav a:first-child{background:#263b44;color:white}a:hover,a:focus-visible{outline:2px solid #9b3c50}
+b{display:block;font-size:18px}span{display:block;font-size:14px;opacity:.88;margin-top:6px}
+pre{background:#eeeae3;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;font:14px/1.8 monospace}
+</style></head>
+<body><small>ASTRA　 /　 ATELIER　　 0.11.0</small>
+<h1>原画の表情を立体にする</h1>
+<p>まず「顔の比較室」で4人の原画と新旧のモデルを見比べられます。下のリンクは一括版の ZIP を展開した後、同じフォルダーで開くと使えます。</p>
+<nav>
+<a href="Astra-0.11.0-Review-ja.html"><b>顔の比較室</b><span>原画と新旧の顔を並べ、正面、斜め、横顔、表情を切り替えます。</span></a>
+<a href="Astra-0.11.0-Ruri-ja.html"><b>ルリの立体を見る</b><span>WebGL 2 対応ブラウザーで顔を回し、まばたきと視線を確認します。</span></a>
+<a href="Astra-0.11.0-Portraits.zip"><b>4人の .blend と GLB</b><span>生成済みの編集用シーンとゲーム用の書き出しです。</span></a>
+<a href="astra_modeler-0.11.0.zip"><b>Blender 用アドオン</b><span>Blender 4.3 以降で「ディスクからインストール」に指定します。</span></a>
+<a href="astra-modeler-codex-0.11.0.zip"><b>Codex 用スキル</b><span>プロジェクトの .agents/skills/ に展開します。</span></a>
+<a href="Astra-0.11.0-Recipes.zip"><b>原画とレシピ</b><span>初期条件、計測点、仕上げ、測定結果が入っています。</span></a>
+<a href="Astra-0.11.0-Guide-ja.html"><b>設定画の計測画面</b><span>原画を開いて目や眉の位置を記録します。画像は端末内で処理します。</span></a>
+<a href="ATELIER-ja.md"><b>日本語マニュアル</b><span>顔、毛束、全身、衣装の調整と書き出しを説明します。</span></a>
+<a href="results-ja.md"><b>検証結果</b><span>同じ入力での比較と、手仕上げ後の比較を分けて掲載しています。</span></a>
+<a href="astra_modeler_godot-0.11.0.zip"><b>Godot 連携</b><span>頂点色の表示や関節の補正に使います。</span></a>
+<a href="SHA256SUMS.txt"><b>SHA-256 一覧</b><span>受け取ったファイルの照合に使います。</span></a>
+</nav>
+<section><h2>Blender で制作する</h2>
+<p>プリファレンスの「エクステンションを入手」から「ディスクからインストール」を選択し、astra_modeler-0.11.0.zip を指定します。3D ビューポートで N → Astra → Astra アトリエを開きます。Recipes.zip を展開して各人物の recipe.json を読み込みます。</p>
+<p>自分の原画の場合は計測画面で顔を囲んでから、あご先と鼻先、左右の目頭と目尻を置きます。まぶた、虹彩、眉、口角を追加して JSON を保存します。計測点と画像をアトリエに指定し、目元の線を読み取ります。顔の角度を変えてから印象を判断してください。</p></section>
+<section><h2>Codex で制作する</h2><p>Codex 用 ZIP をプロジェクトの .agents/skills/ に展開してください。Blender の実行ファイルを環境変数 BLENDER に設定してから、「Astra Modeler と SVG &amp; 3D Design で、顔の計測と髪型の設計から始めて」と依頼できます。</p>
+<p>リポジトリを用意した場合は次のコマンドで顔の調整だけを先に試せます。recipe.json、guide.json、fit.json と、計測点を修正する face-guide.html が出力されます。</p>
+<pre>python astra_modeler/agent.py atelier --study-face --fit --trace-face --recipe examples/portraits/Sumire.json --guide examples/portraits/Sumire-guide.json --drawing examples/portraits/Sumire.png -o study</pre>
+</section></body></html>

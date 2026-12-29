@@ -93,6 +93,7 @@ def markers(body, face, sculpt=(), sleeve="bare"):
             p[0, 0] *= face["spacing"]
             p[0, 2] += face["eye_level"]
             p[1, 1] -= face["chin"]
+            p[1, 2] += face["chin_length"]
             p[2, 0] *= face["width"]
         if region == "torso":
             p[-1, 1] = -50.0 - 36.0 * body["bust"]
@@ -180,6 +181,24 @@ def dimensions(settings, layout, *, apply=False):
         bounds=[d for d, v, lo, hi in zip(dims, final, low, high) if min(v - lo, hi - v) < 1.0e-5],
         meaning="Construction stations per 1,000 units of crown-to-floor height. Not measured mesh error.",
     )
+
+
+def face_only(layout, parts=None):
+    """Restrict this pass to requested facial controls, respecting an artist's locks."""
+    from .settings import FEATURES
+
+    if not layout or "portrait" not in layout:
+        raise ValueError("A portrait crop with face marks is required")
+    cell = layout["portrait"]
+    if parts:
+        allowed = {key for part in parts for key in FEATURES[part]}
+        dims = [k for k in cell["adjust"] if k in allowed]
+        if not dims:
+            raise ValueError("No unlocked controls for the selected facial region")
+        cell = {**cell, "adjust": dims}
+        if "irises" not in parts and cell.get("gaze") == "fit":
+            raise ValueError("Include irises or lock the gaze before selecting another region")
+    return {**layout, "adjust": [], "portrait": cell}
 
 
 def solve(settings, layout, *, apply=False):

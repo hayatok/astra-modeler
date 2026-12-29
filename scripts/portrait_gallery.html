@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Astra Modeler 0.11.0　顔の比較室</title>
+<style>
+:root{--ink:#202f38;--soft:#516269;--a:#9b3c50;--paper:#f8f6f1;--line:#d9d8d2;--green:#197266;font:15px/1.65 system-ui,"Noto Sans CJK JP",sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dt,dd{margin:0}main{max-width:1690px;margin:0 auto;padding:24px 3.1vw 56px}
+header,.tools,nav,.views,.legend,.action,.sub,.control,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}header>div+div{max-width:580px}
+p,.legend,details,dt{color:var(--soft);font-size:.93rem}small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.115em;color:var(--a)}
+h1{font-size:clamp(24px,2.1vw,36px);letter-spacing:.065em}h2{font-size:20px;letter-spacing:.06em}
+nav{gap:6px}button,select,input{font:inherit;color:inherit;accent-color:var(--a)}
+button,select{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer;font-size:.92rem}
+button:hover,select:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #c1763d;outline-offset:3px}.tools{justify-content:space-between;margin:18px 0}.tools label{font-size:14px}
+.subject button{font-size:16px;font-weight:650;min-width:85px}.subject [aria-pressed=true]{background:var(--a);border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.frame{overflow:hidden;position:relative;background:#e6e3df;aspect-ratio:1.18}
+.frame img{display:block;position:absolute;height:auto;max-width:none}.veil{opacity:0;pointer-events:none}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 7px;font-size:15px;font-weight:650}
+figcaption span{font:12px/1.4 ui-monospace,monospace;color:var(--soft)}figure:last-child figcaption,.em{color:var(--a)}
+.action{margin:12px 0 18px;justify-content:space-between}.control{gap:9px;color:var(--soft);font-size:14px}.control input{width:min(224px,35vw)}
+output{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,1fr);gap:3vw;border-top:1px solid var(--line);padding-top:19px;align-items:start}
+.sub p{margin-top:6px;max-width:59em}#hint{color:var(--ink);font-size:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;text-align:right}th,td{padding:5px 8px;border-bottom:1px solid var(--line)}th{font-weight:550}th:first-child{text-align:left}thead th{font-size:13px;color:var(--soft)}tr.current{background:#f3e2e3;color:#802e42}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:24px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}#policy{margin-top:9px}
+[hidden]{display:none!important}#print{width:1500px;padding:36px;background:#f8f6f1}
+#print .grid{gap:9px}#print header{border:0;padding-bottom:21px}#print header p{font-size:19px;max-width:710px}#print h1{font-size:37px}
+#print figcaption{font-size:21px}#print figcaption span{font-size:16px}
+#print .row{margin-top:9px}#print .frame{background:white}#print footer{display:flex;justify-content:space-between;color:#52626a;margin-top:18px;font-size:17px}
+.name{position:absolute;left:9px;bottom:10px;display:block;background:#213339e8;color:white;font:600 13px/1.2 ui-monospace,monospace;letter-spacing:.09em;padding:6px 10px;border-radius:3px}
+@media(max-width:880px){main{padding:18px}.sub{grid-template-columns:1fr}.tools{margin:14px 0}figcaption span{display:none}.frame{aspect-ratio:1}nav{gap:5px}
+.subject button{min-width:auto}button,select{padding:7px 9px}.tools,.action{gap:9px}header>div+div{max-width:none}}
+@media(max-width:600px){:root{font-size:14px}main{padding:14px}.subject{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.subject button{padding:7px 4px;font-size:14px}.tools label{display:flex;align-items:center;gap:8px}.tools label select{max-width:69vw}main .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 5px}main figure:last-child{grid-column:1/-1}main figure .frame{aspect-ratio:1.22}figcaption{margin:0 0 3px;font-size:14px}th,td{font-size:12px;padding:5px 3px}thead th{font-size:11px}.sub{gap:16px}}
+</style></head>
+<body>
+<main>
+<header><div><small>ASTRA　/　ATELIER　　0.11.0</small><h1>顔の比較室</h1></div>
+<div><p>原画と、同じ初期設定から新しく作った2つの3Dモデルを見比べます。正面では原画を重ねて、眉と目の間隔や口角の違いを確かめられます。</p></div>
+</header>
+<div class="tools">
+<nav id="subjects" class="subject" aria-label="人物"></nav>
+<nav id="views" aria-label="角度と表情"><button data-view="front">正面</button><button data-view="turn">斜め</button><button data-view="side">横顔</button><button data-view="mood">表情</button></nav>
+<label>新版の条件　<select id="condition" aria-label="新版の条件"></select></label>
+</div>
+<div id="panels" class="grid"></div>
+<div class="action">
+<nav id="zoom" aria-label="拡大する範囲"><button data-crop="face">顔</button><button data-crop="eyes">目と眉</button><button data-crop="mouth">鼻と口</button><button data-crop="full">頭部全体</button></nav>
+<label class="control" id="opacity">原画を重ねる<input type="range" min="0" max="100" value="0" id="blend"><output id="amount" for="blend">0 %</output></label>
+<span id="notice" class="legend"></span>
+</div>
+<section class="sub">
+<div aria-live="polite"><small id="number"></small><h2 id="persona"></h2><p id="hint"></p><p id="basis"></p></div>
+<div><table><thead><tr><th>正面で比較</th><th>共通点 ↓</th><th>瞳孔 ↓</th><th>目元 ↑</th><th>眉 ↑</th><th>口元 ↑</th></tr></thead><tbody id="metrics"></tbody></table><p id="policy">左の2列は位置のずれ（px）、右の3列は暗い画素の重なり（%）です。数値はすべて正面で測定しました。</p></div>
+</section>
+<details><summary>実験の条件と読み方</summary>
+<p>以前のモデルは使用していません。今回作った4枚の原画を使い、Blender 4.5.10 LTS で新しく生成しました。すべて同一人物内で初期設定、照明、カメラ、レンダーサイズとサンプル数をそろえています。右向き・左向きの呼び分けは人物本人が基準です。原画は ImageGen で制作したオリジナルの成人キャラクターです。</p>
+<p>共通の調整点は26点です。追加の自動点や仕上げ用の点は、この列の集計には含めません。瞳孔の中心2点はカメラ合わせにもパラメーター調整にも使わず、調整後に比較しました。虹彩外縁や周辺の線は利用しているため、眼の領域すべてを隠した試験ではありません。</p>
+<p>画像の重なりは、正面の原画で決めた範囲を8ビットのグレーに変換し、120未満の暗い画素の共通部分を和集合で割った値（IoU）です。手で置いた点の一致と違い、実際に見える線、髪による遮りや色、影響を受ける周囲の明るさも反映します。ここで表示する圧縮画像への変換前に計算しています。好みや魅力を表す点数ではありません。</p>
+<p>斜めの絵は照合に使っていません。モデルは35°回転して描画しています。イラストと厳密な角度や縮尺は異なります。横顔では斜めの絵を参考に並べます。表情は仕上げ後のモデルを別角度で動かしたものです。</p>
+</details>
+</main><section id="print" hidden></section>
+<script>
+"use strict";
+const data=__PORTRAITS__;
+const $=k=>document.getElementById(k), names=Object.keys(data);
+const variants={
+ base:["0.10.0","共通の26点"],
+ fit:["共通点","0.11.0 で同じ26点だけを使います。原画の線を追加で読み取りません。"],
+ eyes:["目の線","同じ26点に、原画から読み取れたまぶたや虹彩、光の点を追加します。眉の自動読み取りはオフです。"],
+ trace:["目＋眉","目の線に加えて眉の太さも推定します。眉の線が隠れる場合、推定を省くほうが近いことがあります。"],
+ finish:["手仕上げ","原画を見てまつ毛の先端やあごの輪郭などを補い、瞳・鼻筋・唇などの造形を調整しました。追加の人手を含む比較です。"]
+};
+const labels={Sumire:["スミレ","小さな笑み","琥珀色の虹彩と上まぶたの間を見てください。大きく目を開けながらも、口角の上がり方を控えめにしています。"],Shion:["シオン","鋭い視線","目尻の上がり方と、上まぶたが虹彩を隠す量を比べてください。細い目の虹彩内縁と小さな光は仕上げで指定しました。"],Hinata:["ヒナタ","開いた笑顔","下まぶたの丸みと、口の開き、歯の見える量を比べてください。瞳孔中心は旧版のほうが近く、口の内部には原画との差が残ります。"],Ruri:["ルリ","戸惑い","眉頭の反りと下がった口角が手掛かりです。最初の3人で設計した後に追加した原画で、仕上げでは眉頭と光を手動で調整しました。"]};
+let name="Shion",v="front",crop="face",variant="finish";
+function button(value,title){const b=document.createElement("button");b.textContent=title;b.dataset.name=value;return b;}
+for(const key of names)$("subjects").appendChild(button(key,labels[key][0]));
+for(const [key,[text]] of Object.entries(variants))if(key!=="base")$("condition").add(new Option(text,key));
+$("condition").value=variant;
+const f=(row,src)=>row.images[src];
+function renderFrame(row,src,alt,box,overlay=false){
+ const rect=document.createElement("div");rect.className="frame";
+ const [x,y,w,h]=box;
+ rect.style.aspectRatio=w+"/"+h;
+ function insert(url,label,cls){
+  const img=new Image();img.alt=label;img.src=url;img.className=cls;img.draggable=false;
+  img.style.width=(887/w*100)+"%";img.style.left=(-x/w*100)+"%";img.style.top=(-y/h*100)+"%";rect.appendChild(img);
+ }
+ insert(f(row,src),alt,"base");
+ if(overlay)insert(f(row,"art.front"),"","veil");
+ return rect;
+}
+function bounds(row,src,part){
+ if(part==="full")return [0,0,887,887];
+ if(src==="art.turn")return row.oblique;
+ if(!src.endsWith(".front"))return src.endsWith(".side")?[45,201,651,625]:[109,190,663,640];
+ return row.boxes[part];
+}
+function column(who,src,title,sub,part,overlay=false,stamp=false){
+ const row=data[who],fig=document.createElement("figure");
+ const cap=document.createElement("figcaption");cap.textContent=title;
+ const small=document.createElement("span");small.textContent=sub; cap.appendChild(small);if(title)fig.appendChild(cap);
+ const frame=renderFrame(row,src,labels[who][0]+" "+title,bounds(row,src,part),overlay);
+ if(stamp){const label=document.createElement("span");label.textContent=who.toUpperCase();label.className="name";frame.appendChild(label)}
+ fig.appendChild(frame);return fig;
+}
+function mark(){
+ for(const [key,selected] of [["name",name],["view",v],["crop",crop]])for(const el of document.querySelectorAll("[data-"+key+"]"))el.setAttribute("aria-pressed",el.dataset[key]===selected);
+}
+function blend(){
+ $("amount").textContent=$("blend").value+" %";
+ for(const el of document.querySelectorAll(".veil"))el.style.opacity=$("blend").value/100;
+}
+function show(){
+ const row=data[name],front=v==="front",mode=v==="side"||v==="mood",k=mode?"finish":variant;
+ $("condition").disabled=mode;$("condition").value=k;
+ const items=v==="mood"?[["finish.front","通常","FRONT"],["finish.blink","まばたき＋横目","BLINK"],["finish.joy","笑顔＋横目","JOY"]]:
+ [["art."+(front?"front":"turn"),front?"原画":"原画 ・ 斜め","REFERENCE"],["base."+v,"0.10.0","共通の26点"],[k+"."+v,"0.11.0",variants[k][0]]];
+ $("panels").replaceChildren(...items.map(([s,t,b],i)=>column(name,s,t,b,crop,front&&i>0)));
+ $("zoom").querySelectorAll("button").forEach(b=>b.hidden=!front&&!["face","full"].includes(b.dataset.crop));
+ $("opacity").hidden=!front;
+ $("notice").textContent=front?"":v==="mood"?"同じモデルの表情を変えています。":v==="turn"?"モデルは35°。原画の斜めは目視用です。":"横向きの原画はないため、左は斜めの絵です。";
+ $("number").textContent="0"+(names.indexOf(name)+1)+"   /   04     "+name.toUpperCase();
+ $("persona").textContent=labels[name][0]+"　"+labels[name][1];
+ $("hint").textContent=labels[name][2];$("basis").textContent=variants[k][1];
+ $("metrics").replaceChildren();
+ for(const key of Object.keys(variants)){
+  const r=row.scores[key],tr=document.createElement("tr");
+  [variants[key][0], ...r.map((x,i)=>i<2?x.toFixed(2):(100*x).toFixed(1))].forEach((x,i)=>{const cell=document.createElement(i?"td":"th");cell.textContent=x;tr.appendChild(cell)});
+  if(key===k)tr.className="current";$("metrics").appendChild(tr);
+ }
+ mark();blend();
+}
+$("subjects").onclick=e=>{if(e.target.dataset.name){name=e.target.dataset.name;show()}};
+$("views").onclick=e=>{if(e.target.dataset.view){v=e.target.dataset.view;if(v!=="front"&&crop!=="full")crop="face";show()}};
+$("zoom").onclick=e=>{if(e.target.dataset.crop){crop=e.target.dataset.crop;show()}};
+$("condition").onchange=e=>{variant=e.target.value;show()};
+$("blend").oninput=blend;
+function poster(which){
+ const root=$("print"),turn=which==="turn",part=which==="eyes"?"eyes":"face",auto=which==="default";
+ document.querySelector("main").hidden=true;root.hidden=false;
+ root.innerHTML='<header><div><small>ASTRA　 /　 ATELIER　　 PORTRAITS　　 0.11.0</small><h1></h1></div><p></p></header>';
+ root.querySelector("h1").textContent=turn?"別の角度から見る":auto?"同じ計測点から目元を合わせる":part==="eyes"?"目と眉のかたち":"原画の表情を立体にする";
+ root.querySelector("p").textContent=turn?"正面の原画で形を合わせ、モデルを35°回転。左は照合に使わなかった別角度の原画です。":"同じ初期条件、照明、カメラで新規に制作。"+(auto?"新版では原画の目の線を追加で読み取りました。":"新版の仕上げには手で補った計測点と造形の調整を含みます。");
+ const suffix=turn?".turn":".front";
+ names.forEach((key,i)=>{
+  const row=document.createElement("div");row.className="grid row";
+  for(const [version,t,s] of [["art","原画","REFERENCE"],["base","0.10.0","共通の26点"],[auto?"eyes":"finish","0.11.0",auto?"26点 ＋ 目の線":"線の読み取り ＋ 手仕上げ"]]){
+   const col=column(key,version+suffix,i?"":t,s,part,false,version==="art");
+   if(turn)col.querySelector(".frame").style.aspectRatio="1.09";
+   row.appendChild(col);
+  }
+  root.appendChild(row);
+ });
+ const footer=document.createElement("footer");footer.innerHTML="<span>SUMIRE　　 SHION　　 HINATA　　 RURI</span><span>Blender 4.5.10 LTS　　 /　　 887 × 887 px　　 /　　 Cycles</span>";root.appendChild(footer);
+}
+const mode=new URLSearchParams(location.search).get("plate");
+if(["front","turn","eyes","default"].includes(mode))poster(mode);else show();
+</script>
+</body></html>

@@ -24,7 +24,7 @@ def paint(cfg, x, y):
     edge = mix(shade, top, 0.48)
     r = np.hypot(x, y)
     a = np.arctan2(y, x)
-    p = np.hypot(x / 0.276, (y + 0.042) / 0.476) / cfg["face"]["pupil_size"]
+    p = np.hypot(x / 0.276, (y + 0.018) / (0.276 * cfg["face"]["pupil_aspect"])) / cfg["face"]["pupil_size"]
     field = mix(top, middle, ramp(y, -0.37, 0.42))
     # A scalloped upper shade under the lid, with a smaller reflected arc
     # just below. The dark shape is kept legible at normal gameplay distance.
@@ -35,8 +35,19 @@ def paint(cfg, x, y):
     field = mix(field, top, 0.45 * ramp(iris, -0.12, 0.7) * bell(r, 0.675, 0.245))
     field = mix(field, edge, ramp(r, 0.838, 0.983) * 0.90)
     field = mix(field, middle, 0.39 * bell(p, 1.15, 0.30))
+    # Sharp cut facets around a luminous lower bowl. Leave some space
+    # between the pupil, the lower rim and the white surface reflections.
+    cells = np.floor((a + np.pi) * 2.9 + 0.23 * np.sin(8 * r))
+    relief = 0.5 + 0.5 * np.cos(31.1 * cells + 2.77 * cells**2)
+    bowl = ramp(y, 0.09, 0.56) * ramp(r, 0.94, 0.82) * ramp(p, 0.88, 1.15)
+    field = mix(field, lower, bowl * (0.23 + 0.55 * relief))
+    spokes = np.abs(np.sin(10 * a + 0.43 * np.sin(7 * a)))
+    field = mix(field, top, ramp(spokes, 0.172, 0.04) * bell(r, 0.76, 0.23) * 0.68)
+    field = mix(field, edge, 0.73 * bell(p, 1.055, 0.071))
     field = mix(field, shade, ramp(p, 1.03, 0.965))
-    field = mix(field, middle, 0.27 * bell(p, 0.81, 0.30) * ramp(y, 0.03, 0.51))
+    field = mix(field, middle, 0.67 * bell(p, 0.64, 0.31) * ramp(y, -0.1, 0.37))
+    field = mix(field, middle, 0.26 * ramp(p, 0.95, 0.63))
+    field = mix(field, edge, 0.81 * bell(p, 1.0, 0.077))
     glow = mix(lower, rgb("FFF7E1"), 0.41)
     arc = y - 0.69 + 0.76 * x**2
     mark = bell(arc, 0, 0.069) * bell(x, 0.08, 0.46)
@@ -56,7 +67,17 @@ def paint(cfg, x, y):
     crest = bell(y - 0.31 * x * x, -0.62, 0.093) * bell(x, 0.12, 0.53)
     field = mix(field, mix(middle, rgb("A7C3FF"), 0.40), 0.27 * crest)
     field = mix(field, rgb("FCF8FF"), 0.10 * bell(x, -0.515, 0.24) * bell(y, -0.338, 0.33))
-    field = mix(field, edge, 0.88 * ramp(r, 0.93, 0.985))
+    mid = mix(middle, rgb("E3E3FF"), 0.15)
+    for cx, cy, w, h in (
+        (-0.54, -0.28, 0.12, 0.057),
+        (0.50, -0.33, 0.16, 0.091),
+        (0.74, -0.21, 0.085, 0.070),
+    ):
+        field = mix(field, mid, 0.44 * ramp(np.abs((x - cx) / w) + np.abs((y - cy) / h), 1.05, 0.76))
+    for cx, cy in ((0.63, 0.38), (-0.46, 0.53)):
+        sparkle = np.abs(x - cx) / 0.038 + np.abs(y - cy) / 0.081
+        field = mix(field, glow, ramp(sparkle, 1.10, 0.51))
+    field = mix(field, edge, 0.96 * ramp(r, 0.89, 0.965))
     return field
 
 
@@ -84,11 +105,8 @@ def apply(canvas, figure, objects, layer, size):
         xyz = figure.local[key]
         uv = np.column_stack(
             [
-                cx
-                + RADII[0]
-                * (xyz[:, 0] - (face.center - 0.91) * (1 if ".L." in key else -1))
-                / face.iris_radius,
-                row + RADII[1] * (xyz[:, 2] - face.iris_row) / (1.14 * face.iris_radius),
+                cx + RADII[0] * (xyz[:, 0] - face.iris_x * (1 if ".L." in key else -1)) / face.iris_radius,
+                row + RADII[1] * (xyz[:, 2] - face.iris_row) / (face.iris_height),
             ]
         )
         # In a very narrow eye the last column can be clipped just

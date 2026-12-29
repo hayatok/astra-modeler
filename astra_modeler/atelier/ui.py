@@ -28,7 +28,7 @@ from . import audit, game, guides, measure, stage
 from .face import EXPRESSIONS
 from .insignia import SITES
 from .pose import POSES, expression, set_pose
-from .settings import CHOICES, LIMITS, resolve
+from .settings import CHOICES, FEATURES, LIMITS, resolve
 
 SWATCHES = (
     "skin",
@@ -37,6 +37,9 @@ SWATCHES = (
     "lip",
     "iris",
     "iris_top",
+    "pupil",
+    "glint",
+    "mouth",
     "iris_light",
     "brow",
     "ink",
@@ -94,6 +97,9 @@ class ASTRA_PG_Atelier(PropertyGroup):
     quality: enum("Detail", ("game", "studio"))
     section: enum("Design", SECTIONS)
     region: enum("Region", SUBJECTS)
+    feature: enum("Facial region", FEATURES)
+    read_brows: BoolProperty(name="Sample brow thickness", translation_context=ATELIER, default=False)
+    fit_region: enum("Fit region", ("all", *FEATURES))
     surface_svg: blend_path(translation_context=ATELIER, name="Paint SVG", subtype="FILE_PATH")
     emblem: blend_path(translation_context=ATELIER, name="Emblem SVG", subtype="FILE_PATH")
     mounts: EnumProperty(
@@ -215,6 +221,9 @@ def action(context, op):
             "surface_svg",
             "section",
             "region",
+            "feature",
+            "fit_region",
+            "read_brows",
             "shading",
             "clip",
         ):
@@ -335,12 +344,24 @@ def action(context, op):
             comparison["before"]["mean"],
             comparison["after"]["mean"],
         )
-    elif task == "match":
+    elif task in ("match", "trace"):
         layout = measure.guide(read(Path(bpy.path.abspath(s.guide))))
-        fitted, stats = measure.solve(draft(s), layout, apply=True)
+        if task == "trace":
+            from .trace import augment
+
+            layout, trace = augment(layout, Path(bpy.path.abspath(s.drawing)), brows=s.read_brows)
+        active = measure.face_only(layout, [s.fit_region]) if s.fit_region != "all" else layout
+        fitted, stats = measure.solve(draft(s), active, apply=True)
+        if s.fit_region != "all" and not stats["portrait"]["adjusted"]:
+            raise ValueError("No usable marks for the requested portrait controls")
         if "portrait" in stats:
+            from .portrait import save_study
+
+            if task == "trace":
+                stats["portrait"]["tracing"] = trace
             output = new_folder(s, "fit")
             with fresh(output) as temp:
+                save_study(temp, layout, stats)
                 dump(temp / "guide.json", measure.registered(layout, stats))
                 dump(temp / "fit.json", stats)
                 dump(temp / "recipe.json", fitted)
@@ -441,6 +462,7 @@ class ASTRA_OT_Atelier(Operator):
             "save",
             "reset",
             "match",
+            "trace",
             "outline",
             "pose",
             "clear",
@@ -586,9 +608,13 @@ class ASTRA_PT_Atelier(Panel):
             button(box, "load", "Load recipe", "IMPORT")
             button(box, "editor", "Write guide editor", "FILE_IMAGE")
             path_field(box, s, "guide")
+            box.prop(s, "fit_region")
             button(box, "match", "Fit draft to marks", "SNAP_ON")
             path_field(box, s, "drawing")
             if s.drawing:
+                if s.guide:
+                    box.prop(s, "read_brows")
+                    button(box, "trace", "Fit with drawn eye lines", "VIEWZOOM")
                 button(box, "outline", "Fit body to outlines", "MOD_SHRINKWRAP")
             path_field(box, s, "folder")
             button(box, "save", "Save new recipe", "FILE_TICK")
@@ -597,6 +623,9 @@ class ASTRA_PT_Atelier(Panel):
             if section == "body":
                 box.prop(s, "region", expand=True)
                 keys = BLEND[s.region]
+            elif section == "face":
+                box.prop(s, "feature")
+                keys = FEATURES[s.feature]
             elif section == "palette":
                 keys = SWATCHES
             else:

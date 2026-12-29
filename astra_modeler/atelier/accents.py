@@ -26,7 +26,7 @@ ARM = (7, 16, 2.46, 167)
 LEG = (-3, 605, 1.60, 489)
 TOP = (627, 18, 2.51, 176)
 BACK = (333, 12, 1.36, 171)
-HEAD = (628, 746, 4.5, 82)
+HEAD = (628, 746, 4.0, 82)
 HIP_FRONT = (255, 564, 1.48, 363)
 HIP_BACK = (255, 799, 1.48, 369)
 HAND = (664, 729, 2, 398)
@@ -69,7 +69,7 @@ def regions(piece, style, center):
         yield LEG, (t > 502) & (t < 722) & (y < -8) & (abs(x) < 106)
         yield HAND, (t > 406) & (t < 550) & (abs(x) > 111)
     elif piece == "Face.Head":
-        yield HEAD, (y < -3) & (t > 80) & (t < 140)
+        yield HEAD, (y < -3) & (t > 80) & (t < 147)
     elif piece == "Uniform.Top":
         yield TOP, y < -12
         yield BACK, y > 10
@@ -136,6 +136,50 @@ class Canvas:
             size = radius[k] + (radius[k + 1] - radius[k]) * u
             mask = np.maximum(mask, np.clip(0.48 + size - delta, 0, 1))
         field[:] += opacity * mask[..., None] * (np.asarray(ink) - field)
+
+    def bridge(self, cfg):
+        # A tapered, editable plane beside the bridge. The direction
+        # follows the design light, like the other rest-pose accents.
+        from .geometry import ramp
+
+        face = cfg["face"]
+        tint = face["nose_bridge"]
+        direction = 1 if cfg["light"][0] < 0 else -1
+        strength = (0.08 + 0.20 * ramp(tint, 0.65, 1.55)) * cfg["finish"]["shadow"]
+        tip = 131.8 + face["nose_level"]
+        shoulder = tip - 3.8
+        r = 1.12 * tint
+        self.stroke(
+            HEAD,
+            (0.54, 0.22, 0.20),
+            strength,
+            [
+                (direction * 0.45, tip - 9.8 * tint, 0.0),
+                (direction * r, shoulder - 1.6, r * 0.73),
+                (direction * 1.68 * r, shoulder, r * 1.24),
+                (direction * 0.13, tip + 0.76, 0.0),
+            ],
+        )
+
+    def freckles(self, face):
+        strength = face["freckles"]
+        if not strength:
+            return
+        # Stable per-side variation. Keep the bridge sparse and the two
+        # clusters on the cheeks, not on the eyelid or in the hair.
+        rng = np.random.default_rng(1803)
+        for sign in (-1, 1):
+            for _ in range(28):
+                u = rng.uniform(0, 1)
+                x = sign * (2 + 24 * u**0.72)
+                y = 126 + 4.7 * u + face["eye_level"] * 0.64 + np.clip(rng.normal(0, 2.17), -3.5, 4.2)
+                radius = rng.uniform(0.16, 0.44)
+                self.stroke(
+                    HEAD,
+                    (0.65, 0.24, 0.18),
+                    strength * rng.uniform(0.26, 0.66),
+                    [(x, y, radius), (x + 0.15, y - 0.16, radius * 0.83)],
+                )
 
     def fringe(self, figure):
         """Paint a short contact shadow from the actual planned hair onto the forehead.
@@ -274,6 +318,8 @@ def make(figure, objects):
     layer.anatomy()
     layer.cloth(figure.cfg)
     layer.fringe(figure)
+    layer.bridge(figure.cfg)
+    layer.freckles(figure.cfg["face"])
     iris.apply(layer, figure, objects, LAYER, SIZE)
     fibres.apply(layer, figure, objects, LAYER, SIZE)
     strokes = figure.cfg.get("paint", [])

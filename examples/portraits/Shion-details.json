@@ -1,0 +1,7 @@
+{
+  "face":{"pupil_aspect":1.18,"iris_aspect":1.03,"lip_tint":0.96,"lip_bow":0.37,"nose_bridge":1.43,"glint_size":0.42,"blush":0.04,"face_plane":0.63},
+  "marks":{
+    "wing.R":[280,361],"wing.L":[649,358],"irisIn.R":[395,385],"irisIn.L":[534,384],
+    "glint.R":[370,381],"glint.L":[560,381],"chinSide.R":[431,633],"chinSide.L":[503,633]
+  }
+}

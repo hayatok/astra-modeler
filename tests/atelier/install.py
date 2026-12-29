@@ -3,6 +3,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,7 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 CHECK = """
-import bpy, addon_utils, sys
+import bpy, addon_utils, sys, json
 from pathlib import Path
 name="bl_ext.user_default.astra_modeler"
 assert addon_utils.check(name)==(True,True), addon_utils.check(name)
@@ -21,6 +22,26 @@ assert (path/"atelier"/"player.html").is_file()
 s=scene.astra_builder
 s.folder=str(Path.cwd()/"制作資料")
 initial=set(scene.objects)
+root=Path(s.folder)
+s.file=str(root/"Sumire.json")
+assert bpy.ops.astra.atelier(action="load")=={"FINISHED"}
+s.guide=str(root/"Sumire-guide.json")
+s.drawing=str(root/"Sumire.png")
+s.fit_region="irises"
+eye_width=s.face_eyes
+iris=s.face_iris
+assert bpy.ops.astra.atelier(action="trace")=={"FINISHED"}
+assert s.face_eyes==eye_width and abs(s.face_iris-iris)>1e-4
+out=Path(s.last)
+assert all((out/k).is_file() for k in ("recipe.json","trace.json","face-guide.html","guide.json","fit.json"))
+assert "glint.L" in json.loads((out/"trace.json").read_text(encoding="utf-8"))["added"]
+locked=json.loads((out/"guide.json").read_text(encoding="utf-8"))["portrait"]["camera"]
+s.fit_region="eyebrows"
+brow=s.face_brow_level
+assert bpy.ops.astra.atelier(action="match")=={"FINISHED"}
+assert abs(s.face_brow_level-brow)>1e-4 and s.face_eyes==eye_width
+assert json.loads(Path(s.guide).read_text(encoding="utf-8"))["portrait"]["camera"]==locked
+assert set(scene.objects)==initial
 assert bpy.ops.astra.atelier(action="guides")=={"FINISHED"}
 guide=bpy.context.scene
 assert guide!=scene and initial==set(scene.objects)
@@ -85,6 +106,9 @@ def run(path, skill):
     with isolated() as (home, call, env):
         folder = home / "制作資料"
         folder.mkdir()
+        inputs = Path(__file__).resolve().parents[2] / "examples/portraits"
+        for name in ("Sumire.json", "Sumire-guide.json", "Sumire.png"):
+            shutil.copyfile(inputs / name, folder / name)
         call("--command", "extension", "install-file", "-r", "user_default", "-e", path)
         result = call("--python-exit-code", "1", "--python-expr", CHECK)
         if "ASTRA INSTALLED AND REOPENED" not in result:
@@ -111,6 +135,25 @@ def run(path, skill):
         (folder / "原案.json").write_text(
             json.dumps({"name": "Test", "hair": {"style": "bob"}}), encoding="utf-8"
         )
+        study = run_agent(
+            "--study-face",
+            "--recipe",
+            "Sumire.json",
+            "--guide",
+            "Sumire-guide.json",
+            "--drawing",
+            "Sumire.png",
+            "--fit",
+            "--trace-face",
+            "-o",
+            "顔",
+        )
+        assert (
+            not study["generated_mesh"]
+            and study["sampled"] > 4
+            and study["proposal_px"] < study["before_px"]
+        )
+        assert (folder / "顔/face-guide.html").is_file() and not (folder / "顔/model.blend").exists()
         plan = run_agent("--recipe", "原案.json", "--plan-hair", "-o", "毛束")
         assert not plan["generated_mesh"]
         flags = ("--no-render", "--glb", "--motion", "--require-pass", "-o", "立体")

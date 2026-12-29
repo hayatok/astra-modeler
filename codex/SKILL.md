@@ -3,7 +3,7 @@ name: astra-modeler
 description: Use Astra Modeler to design, build, edit and verify original anime characters in Blender. Plan hair clumps, fit a rigged body to views, change the face, pose, compare edits and export GLB. Combine with SVG & 3D Design for reference matching, custom meshes and final visual review.
 ---
 
-# Astra Modeler 0.10.0
+# Astra Modeler 0.11.0
 
 Resolve AGENT to the absolute path of `scripts/astra_modeler/agent.py` in this installed skill. In a source checkout it is `astra_modeler/agent.py`. Use Python 3 and Blender 4.3+ on PATH or set BLENDER to the executable. Run locally with trusted inputs. Each call uses a new background Blender process with automatic script execution disabled. Work outside the installation, keep source files intact and choose a fresh directory for each call. Parse stdout as JSON. Do not overwrite a user's edits.
 
@@ -31,6 +31,23 @@ When the SVG & 3D Design skill is available, load it and use its 3D workflow for
 * For ornaments, create simple SVG geometry in a viewBox, with 1 to 8 separate closed paths and explicit six-digit hex fills. Apply transforms to coordinates. Use M, L, H, V, Q, T, C, S and Z only. Check bevel clearance on concave contours. Try an emblem on one site before reusing it. The peg should contact both the backing and the support through all poses. Replace or refine non-matching clothes on a copy of the Blender file. The fitted bolero and tailored shorts are optional starting cuts.
 * For surface detail, first inspect the unpainted model. Use `surfaces.json` for construction-space X and row bounds and `paint-map.svg` for projected front patches. Save a copy with new direct paths under the unchanged viewBox. Each needs a single closed contour, a hex fill, and either `data-pieces="Hair.Curl? Hair.HighlightL"` for named vertex tint (use the real IDs) or `data-chart="bodice"` for precise texture work. Guide paths with data-guide are ignored. The hand, arm and leg patches are shared. Keep each path inside its chart window. See the Japanese manual for back panels, mirrored seams, opacity and limits. Rebuild from the same recipe with --paint-svg. All previous paint is replaced, so retain any strokes to keep. Check paint.json for actual coverage, then inspect front, back, hand, chest and a moving pose. This stage cannot restore a missing volume, an edge or a clasp. Use real geometry for those.
 * Read any `reference_requests`. Inspect the named model views and the user's existing material first. Use a request only when the answer would resolve a specific design choice. Additional generated art is a hypothesis. Keep it separate from any original image used for measurements.
+
+## Preserve the expression
+
+For a face-led brief, write down two or three recognizable relationships before sculpting. Examples include the brow-to-lid gap, which end of the eye sits higher, where the pupil rests within the opening, the mouth corners relative to the seam, and the length below the lower lip. Protect the most distinctive relation in later passes. Check how the fringe frames both eyes.
+
+* Mark inner and outer corners on both eyes and the lid edges at their horizontal midpoint, excluding lash thickness. Mark nose and chin. Add the three brow stations, both mouth corners, center lip and lower edge of the opening. A closed mouth uses coincident lip and open. Use the ear-side iris edges at pupil height and reserve both pupil centers. Keep the original seed and guide.
+* For a near-frontal, high-contrast drawing, optionally use the local eye sampler. It has no network calls. For foreshortened, occluded or uncertain strokes, use manual marks. Inspect the added points in `trace.json` and `face-guide.html` with the same drawing. Use `--trace-brows` only when the brow edges are unambiguous. Correct suspect points first and omit resampling on the next pass.
+* Use `fit.json` → `portrait.proposal.intervals` with the rendered crop to pick one region. Read the signed deltas, including metrics using check marks. For example, a high gap indicates too much space between brow and lid. To preserve the rest, use `--face-parts contour`, `eyelids`, `irises`, `eyebrows` or `lips` on the fitted recipe with its fixed guide. Fit regions only as needed. Keep any artist locks in `portrait.adjust`.
+* Use the appearance controls for decisions absent from a single view. Check upper and lower peak placement, lash thickness versus actual eye opening, iris aspect and highlight, brow_hook for raised inner brow tips, lip_bow, lip_tint, nose_bridge, face_plane and chin_round. Review the expression at thumbnail size, then inspect both 35° views and the profile, blink, gaze and Joy. Confirm the saved GLB in another viewer. A low training error cannot establish likeness.
+
+~~~bash
+python "$AGENT" atelier --study-face --recipe design.json --guide marks.json --drawing sheet.png --fit --trace-face -o study
+python "$AGENT" atelier --study-face --recipe study/recipe.json --guide corrected.json --fit --face-parts eyebrows lips -o refine
+python "$AGENT" atelier --recipe refine/recipe.json --guide refine/guide.json --drawing sheet.png --views face quarter reverse profile --require-pass --glb --motion -o portrait
+~~~
+
+The first two commands produce editable settings and guides only. Skip the second when the sample is accurate and use study/ in the last command. If the body also needs fitting, solve it before freezing the face camera. Plan the haircut in its own pass from the selected recipe.
 
 ## Reproducible calls
 

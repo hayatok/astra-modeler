@@ -1,0 +1,9 @@
+{
+  "name":"Hinata",
+  "face":{"nose":0.84,"lash":1.10,"pupil_size":0.95,"blush":0.77,"mouth":0.91,"smile":0.91,"opening":1.17},
+  "hair":{"style":"tail","fringe":"sweep","part":0.18,"tuck":"both","clips":"none","ribbon":"bow","bangs":0.81,"shine":0.76,"volume":1.1},
+  "outfit":{"style":"shorts","neck":"tie","sleeve":"glove"},
+  "light":[-0.18,-0.93,0.55],
+  "finish":{"fringe_shadow":0.72,"shadow":0.82,"occlusion":0.71},
+  "palette":{"hair":"DD6F2E","shadow":"6A2415","sheen":"FFBC66","brow":"8C3817","skin":"F8B580","rose":"F47644","lip":"ED7345","iris":"244FAB","iris_top":"13204D","iris_light":"57CFFF","pupil":"0F1939","ink":"231418","mouth":"4B181A","jacket":"216068","ribbon":"18454A","shirt":"FFE6C5","gold":"EB9F50"}
+}

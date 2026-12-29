@@ -9,6 +9,7 @@ feature can move. No back-view or holdout points enter either solve.
 import numpy as np
 
 from ..spec import keys, number, vector
+from . import balance
 from .face import GAZE_SPAN, Face
 from .geometry import Proportions
 from .measure import minimize
@@ -20,21 +21,78 @@ DIMS = (
     "eye_level",
     "opening",
     "tilt",
+    "lid_balance",
+    "lid_curve",
+    "lower_curve",
+    "lid_peak",
+    "lower_peak",
+    "lash",
+    "wing",
+    "wing_lift",
+    "iris_inset",
+    "iris_level",
+    "glint_x",
+    "glint_y",
+    "glint_size",
     "iris",
     "brow",
     "brow_arch",
     "brow_level",
+    "brow_span",
+    "brow_offset",
+    "brow_weight",
     "width",
     "jaw",
     "cheeks",
     "nose",
+    "nose_level",
     "chin",
+    "chin_length",
+    "chin_round",
+    "mouth_shape",
     "mouth_width",
     "mouth_level",
     "smile",
     "mouth",
 )
+# Detailed points are optional. Sparse guides keep the designed style when
+# the relevant stroke (or one of its edges) cannot be seen.
+DETAIL = {
+    "upperIn": "上まぶた内側",
+    "upperOut": "上まぶた外側",
+    "lowerIn": "下まぶた内側",
+    "lowerOut": "下まぶた外側",
+    "lashTop": "上まつげの上端",
+    "wing": "目尻のはね",
+    "irisIn": "虹彩内縁",
+    "glint": "主ハイライト",
+    "glintEdge": "光の右端",
+    "browTop": "眉の上端",
+    "openSide": "下唇の途中",
+    "chinSide": "あご先の輪郭",
+}
+SUPPORT = {
+    "lid_curve": ("upperIn", "upperOut"),
+    "lid_peak": ("upperIn", "upperOut"),
+    "lower_curve": ("lowerIn", "lowerOut"),
+    "lower_peak": ("lowerIn", "lowerOut"),
+    "lash": ("lashTop",),
+    "wing": ("wing",),
+    "wing_lift": ("wing",),
+    "iris_inset": ("irisIn", "pupil"),
+    "iris_level": ("irisIn", "pupil", "rim"),
+    "glint_x": ("glint",),
+    "glint_y": ("glint",),
+    "glint_size": ("glintEdge",),
+    "brow_span": ("browIn", "browOut"),
+    "brow_offset": ("brow", "browIn", "browOut"),
+    "brow_weight": ("browTop",),
+    "chin_round": ("chinSide",),
+    "mouth_shape": ("openSide",),
+}
+OUTLINES = ("cheek.", "jaw.", "chinSide.")
 PAIRED = (
+    *DETAIL,
     "inner",
     "outer",
     "upper",
@@ -55,7 +113,7 @@ ORIGIN = [0.0, 0.0, 118.0]
 def validate(item):
     keys(
         item,
-        ("crop", "yaw", "pitch", "marks", "check", "adjust", "camera", "gaze"),
+        ("crop", "yaw", "pitch", "marks", "check", "adjust", "camera", "gaze", "sampled"),
         ("crop", "marks"),
         "portrait",
     )
@@ -90,7 +148,7 @@ def validate(item):
     dims = names("adjust", DIMS, list(DIMS))
     train = marks.keys() - set(check)
     if (
-        sum(not k.startswith(("cheek.", "jaw.")) for k in train) < 6
+        sum(not k.startswith(OUTLINES) for k in train) < 6
         or not {"chin", "nose"} <= train
         or not all(
             any(p + "." + s in train for p in ("inner", "outer", "upper", "lower", "pupil"))
@@ -108,6 +166,8 @@ def validate(item):
         yaw=number(item.get("yaw", 0), -48, 48, "portrait.yaw"),
         pitch=number(item.get("pitch", 0), -23, 23, "portrait.pitch"),
     )
+    if "sampled" in item:
+        cell["sampled"] = names("sampled", marks, [])
     if "gaze" in item:
         if item["gaze"] == "fit":
             if not any(k.startswith(("pupil.", "rim.")) for k in train):
@@ -153,7 +213,7 @@ def coordinates(space, params):
     upper, lower = face.bounds(0.0)
     cx = face.center
     half = face.half
-    eye = cx - 0.91
+    eye = face.iris_x
     radius = face.iris_radius
     x, t, _ = face.mouth_curve(0.996)
     _, lip, opening = face.mouth_curve(0.0)
@@ -162,7 +222,7 @@ def coordinates(space, params):
     b = face.bounds(1.0)[0]
     # Offsets follow thickness of the eyelid or lip line towards the viewer.
     samples = {
-        "nose": (0.0, 131.8, 0.19),
+        "nose": (0.0, face.tip, 0.19),
         "lip": (0.0, lip, 0.55),
         "open": (0.0, lip + opening, 0.44),
         "inner": (cx - half, a, 1.04),
@@ -173,26 +233,42 @@ def coordinates(space, params):
         "rim": (eye + radius, pupils, 1.34),
         "corner": (x, t, 0.55),
     }
-    for key, u in (("browIn", -0.9), ("brow", 0.0), ("browOut", 0.9)):
-        samples[key] = (cx + half * u, face.brow_row(u), 0.49)
+    for key, u in (("browIn", -0.995), ("brow", 0.0), ("browOut", 0.995)):
+        samples[key] = (face.brow_x(u), face.brow_row(u), 0.49)
+    for key, u in (("In", -0.5), ("Out", 0.5)):
+        top, bottom = face.bounds(u)
+        samples["upper" + key] = (cx + half * u, top, 1.04)
+        samples["lower" + key] = (cx + half * u, bottom, 0.90)
+    samples["irisIn"] = (eye - radius, pupils, 1.34)
+    samples["lashTop"] = (cx, upper - face.lash_height(0), 1.04)
+    samples["browTop"] = (face.brow_x(0), face.brow_row(0) - 0.85 * params["brow_weight"], 0.49)
+    x, t, height = face.mouth_curve(0.6)
+    samples["openSide"] = (x, t + height, 0.44)
     p, r, d = np.array(list(samples.values())).T
-    points = {"chin": [0.0, -37.0 - params["chin"], 165.0]}
+    points = {"chin": [0.0, -37.0 - params["chin"], face.chin]}
     for key, x, depth, row in zip(samples, p, face.surface(p, r) - d, r):
         if key in PAIRED:
             points[key + ".L"] = [x, depth, row]
             points[key + ".R"] = [-x, depth, row]
         else:
             points[key] = [x, depth, row]
+    for suffix, sign in ((".L", 1.0), (".R", -1.0)):
+        tip, height = face.wing_tip()
+        points["wing" + suffix] = [sign * tip, face.wing_depth(tip, height), height]
+        x, row = face.highlight(eye, sign)
+        points["glint" + suffix] = [sign * x, face.eye_y(x, row) - 0.66, row]
+        edge = x + sign * 1.12 * params["glint_size"] * radius / 5.75
+        points["glintEdge" + suffix] = [sign * edge, face.eye_y(edge, row) - 0.44, row]
     gaze = params.get("gaze", 0.0)
     if gaze:
         # Evaluate the same lateral morph as the rig, interpolating the
         # depth between its endpoints rather than sliding the head.
-        for name in ("rim", "pupil"):
+        for name in ("rim", "pupil", "irisIn", "glint", "glintEdge"):
             for suffix in (".L", ".R"):
                 point = points[name + suffix]
                 dx = np.copysign(GAZE_SPAN, gaze)
                 x = point[0]
-                point[1] += abs(gaze) * (face.surface(x + dx, pupils) - face.surface(x, pupils))
+                point[1] += abs(gaze) * (face.surface(x + dx, point[2]) - face.surface(x, point[2]))
                 point[0] += dx * abs(gaze)
     origin, unit = anchor(space)
     return dict(zip(points, (space.world(np.array(list(points.values())), "head") - origin) / unit))
@@ -201,7 +277,7 @@ def coordinates(space, params):
 def outline(space, params, yaw):
     """Cheek and jaw are points on curves, not fixed rows on a tilted drawing."""
     face = Face(None, params)
-    v = np.linspace(112, 164.8, 66)[:, None]
+    v = np.linspace(112, face.chin, 76)[:, None]
     widths, f, back, power = face.head(v)
     theta = np.linspace(-np.pi, np.pi, 80, endpoint=False)[None, :]
     xs = widths * np.sin(theta)
@@ -218,7 +294,8 @@ def outline(space, params, yaw):
         points = np.column_stack(((xs * q).sum(axis=1), (ys * q).sum(axis=1), v[:, 0]))
         world = (space.world(points, "head") - origin) / unit
         curves["cheek" + side] = world[:40]
-        curves["jaw" + side] = world[29:]
+        curves["jaw" + side] = world[32:]
+        curves["chinSide" + side] = world[55:]
     return curves
 
 
@@ -264,8 +341,36 @@ def project(space, params, marks, camera, targets=None):
 def calibrate(space, params, cell, train):
     if "camera" in cell:
         return cell["camera"]
-    train = [k for k in train if not k.startswith(("cheek.", "jaw."))]
-    fixed = [k for k in train if not k.startswith(("rim.", "pupil."))]
+    # A symmetric, declared front elevation should not acquire pitch to
+    # compensate for a longer nose or lower brows. Use neutral canthi and
+    # chin. Distance and roll come solely from those training marks.
+    corners = [part + "." + side for side in ("R", "L") for part in ("inner", "outer")]
+    if not cell["yaw"] and not cell["pitch"] and set(corners + ["chin"]) <= set(train):
+        pairs = np.array([cell["marks"][k] for k in corners]).reshape(2, 2, 2)
+        right, left = pairs.mean(axis=1)
+        mid = (right + left) / 2
+        run = left - right
+        width = np.linalg.norm(run)
+        axis = run / max(1e-6, width)
+        vertical = np.array([-axis[1], axis[0]])
+        chin = cell["marks"]["chin"] - mid
+        scale = float(chin @ vertical) / (47 + params["chin_length"] - params["eye_level"])
+        roll = float(np.degrees(np.arctan2(run[1], run[0])))
+        lengths = np.linalg.norm(pairs[:, 1] - pairs[:, 0], axis=1)
+        if (
+            width > 8
+            and abs(roll) <= 40
+            and 0.15 <= scale <= 120
+            and max(lengths) > 3
+            and min(lengths) > 0.84 * max(lengths)
+            and abs(chin @ axis) < 0.085 * width
+            and 25 < width / scale < 53
+            and not space.sculpt
+        ):
+            origin = mid - params["eye_level"] * vertical * scale
+            return dict(yaw=0.0, pitch=0.0, roll=roll, scale=scale, offset=origin.tolist())
+    train = [k for k in train if not k.startswith(OUTLINES)]
+    fixed = [k for k in train if not k.startswith(("rim.", "pupil.", "irisIn.", "glint.", "glintEdge."))]
     if len(fixed) >= 6:
         train = fixed
     target = np.array([cell["marks"][k] for k in train])
@@ -323,7 +428,10 @@ def solve(cfg, cell, *, apply=False):
     train = [k for k in marks if k not in cell["check"]]
     camera = calibrate(space, params, cell, train)
     target = np.array([cell["marks"][k] for k in train])
-    dims = cell["adjust"] + (["gaze"] if fit_look else [])
+    available = {k.partition(".")[0] for k in train}
+    dims = [k for k in cell["adjust"] if k not in SUPPORT or available.intersection(SUPPORT[k])]
+    if fit_look:
+        dims.append("gaze")
 
     def changed(values):
         return {**params, **dict(zip(dims, values.tolist()))}
@@ -333,10 +441,22 @@ def solve(cfg, cell, *, apply=False):
         _, low, high = np.array([(0, -1, 1) if k == "gaze" else LIMITS["face"][k] for k in dims], float).T
         span = (high - low) * 0.5
 
+        # A larger design range must not automatically make a control less
+        # stable. Depth and sparse contours remain closer to the artist's seed.
+        penalties = {
+            "nose": 1.22,
+            "chin": 1.55,
+            "cheeks": 0.87,
+            "width": 1.06,
+            "jaw": 0.84,
+            "iris_inset": 0.65,
+        }
+        regularize = np.array([penalties.get(k, 0.45) for k in dims])
+
         def objective(z):
             positions = project(space, changed(start + span * z), train, camera, target)
             error = (positions - target) / camera["scale"]
-            return np.r_[error.ravel(), z * 1.22]
+            return np.r_[error.ravel(), z * regularize]
 
         final = minimize(start, low, high, span, objective)
     else:
@@ -364,6 +484,7 @@ def solve(cfg, cell, *, apply=False):
         camera=camera,
         fit=train,
         holdout=cell["check"],
+        adjusted=dims,
         before=metric(params),
         proposal=metric(fitted),
         settings={k: fitted[k] for k in cell["adjust"]},
@@ -378,7 +499,34 @@ def solve(cfg, cell, *, apply=False):
         else [],
         meaning="Estimated head-space landmarks in a fixed orthographic projection. Held-out points did not determine the camera or the proposal. Check the rendered face and profile.",
     )
+    for state in ("before", "proposal"):
+        row = report[state]
+        row["intervals"] = balance.compare(cell, row["projected"], camera)
     return (config if apply else cfg), report
+
+
+def save_study(folder, layout, fit, rendered=None):
+    """Provide a click-to-correct guide that holds no reference image or file path."""
+    import json
+    from pathlib import Path
+
+    from ..observe import dump
+    from .measure import registered
+
+    data = fit["portrait"] if fit else {}
+    if "tracing" in data:
+        dump(folder / "trace.json", data["tracing"])
+    if rendered is not None:
+        # The final comparison also freezes the actual view-specific gaze.
+        preset = {"guide": layout, "predicted": rendered["projected"]}
+    else:
+        state = "proposal" if data["applied"] else "before"
+        preset = {"guide": registered(layout, fit), "predicted": data[state]["projected"]}
+    content = json.dumps(preset, allow_nan=False).replace("<", r"\u003c")
+    page = Path(__file__).with_name("guide.html").read_text(encoding="utf-8")
+    (folder / "face-guide.html").write_text(
+        page.replace("const preset=null;", f"const preset={content};"), encoding="utf-8"
+    )
 
 
 def closeup(scene, obj, cell, cfg, look=0.0):
@@ -427,6 +575,8 @@ def closeup(scene, obj, cell, cfg, look=0.0):
         holdout_rms_px=error(cell["check"]),
         projected=dict(zip(marks, estimated.round(4).tolist())),
         observed=marks,
+        intervals=balance.compare(cell, dict(zip(marks, estimated)), cam),
+        sampled=cell.get("sampled", []),
         per_mark=distances,
         note="The crop render is live geometry. Stations use the saved recipe. They do not include later manual changes to vertices, expressions or the rig.",
     )

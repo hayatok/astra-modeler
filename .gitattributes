@@ -10,3 +10,4 @@ dist/*.html -diff linguist-generated=true
 results/v31/evidence/** linguist-generated=true
 results/v6/*.json linguist-generated=true
 results/v7/*.json linguist-generated=true
+results/v11/*.json linguist-generated=true

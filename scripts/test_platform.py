@@ -125,6 +125,7 @@ def verify(exe, examples=False):
         "atelier/suite",
         "atelier/outline",
         "atelier/portrait",
+        "atelier/portrait_refine",
         "atelier/vectors",
         "atelier/pigment",
         "atelier/roundtrip",
@@ -158,7 +159,7 @@ def verify(exe, examples=False):
             "-P",
             "tests/atelier/portable.py",
             "--",
-            DIST / f"Astra-{VERSION}-Kohaku.zip",
+            DIST / f"Astra-{VERSION}-Portraits.zip",
         )
         with tempfile.TemporaryDirectory(prefix="examples-") as folder:
             run(

@@ -24,6 +24,7 @@ def runtime():
     prefix = "astra-modeler/scripts/astra_modeler/"
     files = dict(sources(False))
     manifest = tomllib.loads((SOURCE / MANIFEST).read_text(encoding="utf-8"))
+    assert 1 <= len(manifest["tagline"]) <= 64
     assert manifest["id"] == "astra_modeler" and set(manifest["permissions"]) == {"files"}
     assert len(files) == len(expected)
     for item in (EXT, SKILL):
@@ -97,9 +98,9 @@ def commands():
         ROOT / "README.md",
         ROOT / "codex/SKILL.md",
         SOURCE / "ATELIER-ja.md",
-        ROOT / "docs/v10/start.html",
-        ROOT / "docs/v10/recipes-ja.md",
-        ROOT / "docs/v10/codex-ja.md",
+        ROOT / "docs/v11/start.html",
+        ROOT / "docs/v11/recipes-ja.md",
+        ROOT / "docs/v11/codex-ja.md",
     ):
         doc = p.read_text(encoding="utf-8")
         assert VERSION in doc

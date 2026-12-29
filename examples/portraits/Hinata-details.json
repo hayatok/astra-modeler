@@ -1,0 +1,7 @@
+{
+  "face":{"pupil_size":1.0,"pupil_aspect":1.39,"iris_aspect":1.25,"lip_tint":0.3,"freckles":0.92,"face_plane":0.62},
+  "marks":{
+    "wing.R":[267,426],"wing.L":[683,427],"browTop.R":[364,316],"browTop.L":[585,316],
+    "chinSide.R":[437,712],"chinSide.L":[513,712],"openSide.R":[438,635],"openSide.L":[514,635]
+  }
+}

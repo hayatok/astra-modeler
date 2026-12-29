@@ -1,0 +1,4830 @@
+{
+  "blender": "4.5.10 LTS",
+  "test": "Rays from ocular vertices towards yaw 0 and ±37° with 0.01 mm tolerance. Test occlusion by head and two lids per eye. Check iris, glints, sclera and lids for self intersections.",
+  "results": [
+    {
+      "source": "model.blend",
+      "model": "Sumire",
+      "measurements": [
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1689,
+            "37": 1689
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 576,
+            "37": 577
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 79,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 23,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 79,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 15,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 235,
+            "37": 215
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1689,
+            "37": 1689
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 576,
+            "37": 577
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 79,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 23,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 79,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 15,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 235,
+            "37": 215
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1689,
+            "37": 1689
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 576,
+            "37": 577
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 79,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 23,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 79,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 15,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 235,
+            "37": 215
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1689,
+            "37": 1689
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 576,
+            "37": 577
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 79,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 23,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 79,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 15,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 235,
+            "37": 215
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 583,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1646,
+            "37": 1641
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 204,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 197,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 529,
+            "37": 516
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 66,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 27,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 64,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 189,
+            "37": 188
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 583,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1646,
+            "37": 1641
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 204,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 197,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 529,
+            "37": 516
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 66,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 27,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 64,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 189,
+            "37": 188
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 583,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1646,
+            "37": 1641
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 204,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 197,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 529,
+            "37": 516
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 66,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 27,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 64,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 189,
+            "37": 188
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 583,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1646,
+            "37": 1641
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 204,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 197,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 529,
+            "37": 516
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 66,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 27,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 64,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 189,
+            "37": 188
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 583,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 622,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1642,
+            "37": 1644
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 197,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 204,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 516,
+            "37": 529
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 64,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 66,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 19,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 208,
+            "37": 223
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 583,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 622,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1642,
+            "37": 1644
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 197,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 204,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 516,
+            "37": 529
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 64,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 66,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 19,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 208,
+            "37": 223
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 583,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 622,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1642,
+            "37": 1644
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 197,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 204,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 516,
+            "37": 529
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 64,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 66,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 19,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 208,
+            "37": 223
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 583,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 622,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1642,
+            "37": 1644
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 197,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 204,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 516,
+            "37": 529
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 64,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 66,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 19,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 208,
+            "37": 223
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "source": "model.blend",
+      "model": "Shion",
+      "measurements": [
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1652,
+            "37": 1651
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 170,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 170,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 3,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 477,
+            "37": 474
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 59,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 59,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 130,
+            "37": 130
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1652,
+            "37": 1651
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 170,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 170,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 3,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 477,
+            "37": 474
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 59,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 59,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 130,
+            "37": 130
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1652,
+            "37": 1651
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 170,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 170,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 3,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 477,
+            "37": 474
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 59,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 59,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 130,
+            "37": 130
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 626,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 625,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1652,
+            "37": 1651
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 170,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 170,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 3,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 477,
+            "37": 474
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 59,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 59,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 130,
+            "37": 130
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 614,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 548,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 29,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1563,
+            "37": 1563
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 169,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 145,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 455,
+            "37": 440
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 76,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 6,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 44,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 94,
+            "37": 89
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 614,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 548,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 29,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1563,
+            "37": 1563
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 169,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 145,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 455,
+            "37": 440
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 76,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 6,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 44,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 94,
+            "37": 89
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 614,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 548,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 29,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1563,
+            "37": 1563
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 169,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 145,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 455,
+            "37": 440
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 76,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 6,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 44,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 94,
+            "37": 89
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 614,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 548,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 29,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1563,
+            "37": 1563
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 169,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 145,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 455,
+            "37": 440
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 76,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 6,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 44,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 94,
+            "37": 89
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 549,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 613,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1562,
+            "37": 1565
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 145,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 169,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 18,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 415,
+            "37": 443
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 44,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 76,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 89,
+            "37": 88
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 549,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 613,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1562,
+            "37": 1565
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 145,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 169,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 18,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 415,
+            "37": 443
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 44,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 76,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 89,
+            "37": 88
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 549,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 613,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1562,
+            "37": 1565
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 145,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 169,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 18,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 415,
+            "37": 443
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 44,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 76,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 89,
+            "37": 88
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 84,
+            "Face.L.Eye.Iris": 549,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 84,
+            "Face.R.Eye.Iris": 613,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1562,
+            "37": 1565
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 31,
+            "Face.L.Eye.Iris": 145,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 31,
+            "Face.R.Eye.Iris": 169,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 18,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 415,
+            "37": 443
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 44,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 76,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 89,
+            "37": 88
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "source": "model.blend",
+      "model": "Hinata",
+      "measurements": [
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 667,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 666,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1773,
+            "37": 1774
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 236,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 27,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 236,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 25
+          },
+          "sides": {
+            "-37": 692,
+            "37": 692
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 74,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 74,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 281,
+            "37": 281
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 667,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 666,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1773,
+            "37": 1774
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 236,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 27,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 236,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 25
+          },
+          "sides": {
+            "-37": 692,
+            "37": 692
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 74,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 74,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 281,
+            "37": 281
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 667,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 666,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1773,
+            "37": 1774
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 236,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 27,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 236,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 25
+          },
+          "sides": {
+            "-37": 692,
+            "37": 692
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 74,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 74,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 281,
+            "37": 281
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 667,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 666,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1773,
+            "37": 1774
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 236,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 27,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 236,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 25
+          },
+          "sides": {
+            "-37": 692,
+            "37": 692
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 74,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 74,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 281,
+            "37": 281
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 600,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1664,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 23,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 216,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 617,
+            "37": 562
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 72,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 29,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 70,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 10,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 255,
+            "37": 229
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 600,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1664,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 23,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 216,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 617,
+            "37": 562
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 72,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 29,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 70,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 10,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 255,
+            "37": 229
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 600,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1664,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 23,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 216,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 617,
+            "37": 562
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 72,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 29,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 70,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 10,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 255,
+            "37": 229
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 623,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 600,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1664,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 214,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 23,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 216,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 617,
+            "37": 562
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 72,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 29,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 70,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 10,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 255,
+            "37": 229
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 600,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 623,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1663,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 216,
+            "Face.L.Eye.Light0": 6,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 5,
+            "Face.L.Eye.Light3": 10,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 28
+          },
+          "sides": {
+            "-37": 571,
+            "37": 628
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 70,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 72,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 29,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 220,
+            "37": 245
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 600,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 623,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1663,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 216,
+            "Face.L.Eye.Light0": 6,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 5,
+            "Face.L.Eye.Light3": 10,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 28
+          },
+          "sides": {
+            "-37": 571,
+            "37": 628
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 70,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 72,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 29,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 220,
+            "37": 245
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 600,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 623,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1663,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 216,
+            "Face.L.Eye.Light0": 6,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 5,
+            "Face.L.Eye.Light3": 10,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 28
+          },
+          "sides": {
+            "-37": 571,
+            "37": 628
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 70,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 72,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 29,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 220,
+            "37": 245
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 104,
+            "Face.L.Eye.Iris": 600,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 104,
+            "Face.R.Eye.Iris": 623,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1663,
+            "37": 1664
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 216,
+            "Face.L.Eye.Light0": 6,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 5,
+            "Face.L.Eye.Light3": 10,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 214,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 28
+          },
+          "sides": {
+            "-37": 571,
+            "37": 628
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 70,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 72,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 29,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 220,
+            "37": 245
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "source": "model.blend",
+      "model": "Ruri",
+      "measurements": [
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 675,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 675,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1753,
+            "37": 1752
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 179,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 179,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 533,
+            "37": 533
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 63,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 63,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 28,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 231,
+            "37": 231
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 675,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 675,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1753,
+            "37": 1752
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 179,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 179,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 533,
+            "37": 533
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 63,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 63,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 28,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 231,
+            "37": 231
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 675,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 675,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1753,
+            "37": 1752
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 179,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 179,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 533,
+            "37": 533
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 63,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 63,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 28,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 231,
+            "37": 231
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 675,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 675,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1753,
+            "37": 1752
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 179,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 179,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 533,
+            "37": 533
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 63,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 63,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 28,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 231,
+            "37": 231
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Center",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 621,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 590,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1615,
+            "37": 1617
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 177,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 172,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 526,
+            "37": 519
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 62,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 60,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 22,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 223,
+            "37": 205
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 621,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 590,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1615,
+            "37": 1617
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 177,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 172,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 526,
+            "37": 519
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 62,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 60,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 22,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 223,
+            "37": 205
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 621,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 590,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1615,
+            "37": 1617
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 177,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 172,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 526,
+            "37": 519
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 62,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 60,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 22,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 223,
+            "37": 205
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 621,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 590,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1615,
+            "37": 1617
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 177,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 172,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 526,
+            "37": 519
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 62,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 60,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 22,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 223,
+            "37": 205
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.L",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 591,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 621,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1616,
+            "37": 1616
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 172,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 177,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 519,
+            "37": 526
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 60,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 20,
+            "Face.L.Eye.Light2": 15,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 62,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 2,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 161,
+            "37": 192
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Rest",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 591,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 621,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1616,
+            "37": 1616
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 172,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 177,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 519,
+            "37": 526
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 60,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 20,
+            "Face.L.Eye.Light2": 15,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 62,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 2,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 161,
+            "37": 192
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Joy",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 591,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 621,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1616,
+            "37": 1616
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 172,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 177,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 519,
+            "37": 526
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 60,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 20,
+            "Face.L.Eye.Light2": 15,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 62,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 2,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 161,
+            "37": 192
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Concern",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 86,
+            "Face.L.Eye.Iris": 591,
+            "Face.L.Eye.Light0": 30,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 30,
+            "Face.R.Eye.Sclera": 86,
+            "Face.R.Eye.Iris": 621,
+            "Face.R.Eye.Light0": 30,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 30
+          },
+          "sides": {
+            "-37": 1616,
+            "37": 1616
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.5,
+          "visible": {
+            "Face.L.Eye.Sclera": 32,
+            "Face.L.Eye.Iris": 172,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 30,
+            "Face.L.Eye.Light2": 30,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 32,
+            "Face.R.Eye.Iris": 177,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 30,
+            "Face.R.Eye.Light2": 30,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 519,
+            "37": 526
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 0.8,
+          "visible": {
+            "Face.L.Eye.Sclera": 10,
+            "Face.L.Eye.Iris": 60,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 20,
+            "Face.L.Eye.Light2": 15,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 10,
+            "Face.R.Eye.Iris": 62,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 16,
+            "Face.R.Eye.Light2": 2,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 161,
+            "37": 192
+          },
+          "self_hits": [],
+          "passed": true
+        },
+        {
+          "gaze": "Look.R",
+          "mood": "Resolve",
+          "blink": 1.0,
+          "visible": {
+            "Face.L.Eye.Sclera": 0,
+            "Face.L.Eye.Iris": 0,
+            "Face.L.Eye.Light0": 0,
+            "Face.L.Eye.Light1": 0,
+            "Face.L.Eye.Light2": 0,
+            "Face.L.Eye.Light3": 0,
+            "Face.R.Eye.Sclera": 0,
+            "Face.R.Eye.Iris": 0,
+            "Face.R.Eye.Light0": 0,
+            "Face.R.Eye.Light1": 0,
+            "Face.R.Eye.Light2": 0,
+            "Face.R.Eye.Light3": 0
+          },
+          "sides": {
+            "-37": 0,
+            "37": 0
+          },
+          "self_hits": [],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

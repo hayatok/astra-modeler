@@ -1,0 +1,9 @@
+{
+  "name":"Shion",
+  "face":{"nose":1.18,"lash":1.06,"pupil_size":0.74,"blush":0.12,"mouth":0.0,"smile":-0.16,"opening":0.82,"brow":0.72},
+  "hair":{"style":"tail","fringe":"split","part":0.48,"tuck":"both","clips":"none","ribbon":"bow","bangs":0.88,"length":0.85,"shine":0.72},
+  "outfit":{"style":"tailored","neck":"plain","sleeve":"glove","sash":"none"},
+  "light":[0.52,-0.81,0.44],
+  "finish":{"fringe_shadow":0.79,"shadow":0.94,"occlusion":0.69},
+  "palette":{"hair":"B9BBD6","shadow":"53587F","sheen":"F6F9FF","brow":"585365","skin":"F1DBD5","rose":"D98773","lip":"AF635D","iris":"3B97B3","iris_top":"163D53","iris_light":"ACEED5","pupil":"223144","ink":"2E1823","mouth":"502023","jacket":"27304A","ribbon":"1D233C","gold":"EDBA74"}
+}

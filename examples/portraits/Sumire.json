@@ -1,0 +1,9 @@
+{
+  "name":"Sumire",
+  "face":{"nose":0.76,"lash":1.16,"pupil_size":1.07,"blush":1.12,"mouth":0.0,"smile":0.79},
+  "hair":{"style":"bob","fringe":"split","bangs":0.98,"tuck":"both","clips":"bar","length":0.8,"volume":1.04,"part":0.02,"shine":0.69},
+  "outfit":{"neck":"tie","sleeve":"puff","sash":"none","trim":"uniform"},
+  "light":[-0.16,-0.94,0.52],
+  "finish":{"fringe_shadow":0.72,"shadow":0.75,"occlusion":0.68},
+  "palette":{"hair":"522039","shadow":"220E21","sheen":"B35175","brow":"72403D","skin":"FFD5BD","rose":"FF8365","lip":"F87972","iris":"D27823","iris_top":"612F2D","iris_light":"FFE273","pupil":"431615","ink":"2C1213","mouth":"801D20","jacket":"FFF8EE","shirt":"FFF8EA","ribbon":"3C2D49"}
+}

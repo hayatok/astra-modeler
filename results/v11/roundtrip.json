@@ -1,0 +1,94 @@
+{
+  "blender": "4.5.10 LTS",
+  "method": "Open the saved native rig. Reimport GLB in an empty scene, check motion and compare every deformed vertex bidirectionally at frames 0, 105, 129 and 246 at 100 fps.",
+  "subjects": [
+    {
+      "name": "Sumire",
+      "blend_sha256": "266b384bc676e27d476ec86a3a12f34622aa1857c14a1131b7cc79ca397ec899",
+      "glb_sha256": "5f56c820bd9d9049fb9707e7041c216d8d3b4d5a45eda1055e0b41c08ec2a3e8",
+      "triangles": 153016,
+      "joints": 111,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Shion",
+      "blend_sha256": "0ea9a1fe3e978529fe743ba3f0d67074c107b7b6c5c09ea051ae72598c0916f0",
+      "glb_sha256": "dfa0b18691eb5702626b6f27ec8785cabc3bd03e1ab05db23fa2ba7a77f28b32",
+      "triangles": 145286,
+      "joints": 62,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Hinata",
+      "blend_sha256": "384113ee343bd86e7d27bf6395ded35a97d188853b271687e725828be1b1ecc5",
+      "glb_sha256": "635e137e6f98ca7f74b8e24f3aa7253e4b2f3d67dcde64bc10e1d08fae7f139f",
+      "triangles": 134114,
+      "joints": 62,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Ruri",
+      "blend_sha256": "81e1ce340e2119cc1c9ebaa7230c63fae83b3acb5012dbab2b2561f6e713cc0c",
+      "glb_sha256": "363744b0c998f025f07a74ad2f3c80bfa602a05595b2b7125779a11d1597a9b8",
+      "triangles": 114530,
+      "joints": 54,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    }
+  ]
+}

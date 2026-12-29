@@ -15,7 +15,7 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 def start():
     """Return a self-contained production guide without any reference images."""
-    root = ROOT / "docs/v10"
+    root = ROOT / "docs/v11"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
@@ -24,7 +24,7 @@ def start():
 
 def portable_results():
     """Keep every figure and citation reachable when the Markdown is downloaded alone."""
-    document = ROOT / "docs/v10/results-ja.md"
+    document = ROOT / "docs/v11/results-ja.md"
     source = document.read_text(encoding="utf-8")
     repo = "hayatok/astra-modeler"
 
@@ -93,8 +93,8 @@ def files():
         ROOT / "astra_modeler/ATELIER-ja.md",
         ROOT / "dist" / f"Astra-{VERSION}-Review-ja.html",
         ROOT / "dist" / f"Astra-{VERSION}-Recipes.zip",
-        ROOT / "dist" / f"Astra-{VERSION}-Kohaku-ja.html",
-        ROOT / "dist" / f"Astra-{VERSION}-Kohaku.zip",
+        ROOT / "dist" / f"Astra-{VERSION}-Ruri-ja.html",
+        ROOT / "dist" / f"Astra-{VERSION}-Portraits.zip",
     ]
     assets = {
         **{p.name: p.read_bytes() for p in result},

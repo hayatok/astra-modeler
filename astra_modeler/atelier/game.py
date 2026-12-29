@@ -161,7 +161,7 @@ def geometry(asset, arm, parts, num, info, shading):
         if world.to_3x3().determinant() <= 0.0:
             raise ValueError(k + ": apply reflected scales before export")
         points = local_vertices(mesh)
-        norm = unit(array(mesh.vertices, "normal", 3) @ np.linalg.inv(np.array(world)[:3, :3]))
+        norm = unit(paint.vertex_normals(mesh) @ np.linalg.inv(np.array(world)[:3, :3]))
         if (np.linalg.norm(norm, axis=1) < 0.995).any():
             raise ValueError(k + ": invalid normals, recalculate before export")
         if shading == "cel":

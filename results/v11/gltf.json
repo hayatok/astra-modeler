@@ -1,0 +1,45 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "subjects": {
+    "Sumire": {
+      "sha256": "5f56c820bd9d9049fb9707e7041c216d8d3b4d5a45eda1055e0b41c08ec2a3e8",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 77928,
+      "triangles": 153016
+    },
+    "Shion": {
+      "sha256": "dfa0b18691eb5702626b6f27ec8785cabc3bd03e1ab05db23fa2ba7a77f28b32",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 74123,
+      "triangles": 145286
+    },
+    "Hinata": {
+      "sha256": "635e137e6f98ca7f74b8e24f3aa7253e4b2f3d67dcde64bc10e1d08fae7f139f",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 68567,
+      "triangles": 134114
+    },
+    "Ruri": {
+      "sha256": "363744b0c998f025f07a74ad2f3c80bfa602a05595b2b7125779a11d1597a9b8",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 58515,
+      "triangles": 114530
+    }
+  }
+}

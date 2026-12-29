@@ -17,6 +17,33 @@ DEFAULT = ("front", "turn", "side", "back", "portrait")
 
 
 def validate(args):
+    if args.trace_brows and not args.trace_face:
+        raise ValueError("Use --trace-brows with --trace-face")
+
+    if (args.study_face or args.face_parts) and not (args.fit and args.guide):
+        raise ValueError("Use --study-face and --face-parts with --guide and --fit")
+    if args.face_parts and args.fit_outline:
+        raise ValueError("Use --face-parts separately from body outline fitting")
+    if args.study_face and (
+        args.blend
+        or args.glb
+        or args.plan_hair
+        or args.views
+        or args.no_render
+        or args.pins
+        or args.hair_svg
+        or args.expression
+        or args.pose
+        or args.against
+        or args.require_pass
+        or args.fit_outline
+        or args.paint_svg
+        or args.emblem_svg
+        or (args.drawing and not args.trace_face)
+    ):
+        raise ValueError("Use --study-face with a recipe, measurements and optional line sampling only")
+    if args.trace_face and not (args.fit and args.drawing and args.guide):
+        raise ValueError("Use --trace-face with --guide, --drawing and --fit")
     if args.plan_hair and (
         args.no_render
         or args.pins
@@ -25,7 +52,7 @@ def validate(args):
         or args.motion
         or args.expression
         or args.pose
-        or args.drawing
+        or (args.drawing and not args.trace_face)
         or args.against
         or (args.blend and args.guide)
         or args.require_pass
@@ -80,7 +107,18 @@ def inputs(args):
             previous.get("scale", 1) if args.emblem_size is None else args.emblem_size,
         )
     if layout:
-        settings, fitted = measure.solve(settings, layout, apply=args.fit)
+        if args.trace_face:
+            from .trace import augment
+
+            layout, trace = augment(layout, args.drawing, brows=args.trace_brows)
+        active = (
+            measure.face_only(layout, args.face_parts) if args.study_face or args.face_parts else layout
+        )
+        settings, fitted = measure.solve(settings, active, apply=args.fit)
+        if args.face_parts and not fitted["portrait"]["adjusted"]:
+            raise ValueError("No usable marks for the requested portrait controls")
+        if args.trace_face:
+            fitted["portrait"]["tracing"] = trace
         layout = measure.registered(layout, fitted)
     return settings, layout, fitted
 
@@ -138,6 +176,29 @@ def run(context, args, out):
     views = validate(args)
     settings, layout, fit = inputs(args)
     with fresh(out) as folder:
+        if fit and "portrait" in fit and (not args.drawing or args.plan_hair or args.study_face):
+            from .portrait import save_study
+
+            save_study(folder, layout, fit)
+            if args.study_face:
+                dump(folder / "recipe.json", settings)
+                dump(folder / "guide.json", layout)
+                dump(folder / "fit.json", fit)
+                study = fit["portrait"]
+                return dict(
+                    output=str(out),
+                    generated_mesh=False,
+                    guide="guide.json",
+                    editor="face-guide.html",
+                    recipe="recipe.json",
+                    fit="fit.json",
+                    trace="trace.json" if args.trace_face else None,
+                    before_px=study["before"]["rms_px"],
+                    proposal_px=study["proposal"]["rms_px"],
+                    holdout_px=study["proposal"]["holdout_rms_px"],
+                    adjusted=study["adjusted"],
+                    sampled=len(layout["portrait"].get("sampled", [])),
+                )
         if args.hair_svg:
             from . import groom
 
@@ -213,7 +274,11 @@ def run(context, args, out):
                 scene, args.drawing, layout, folder, info["settings"]["body"]["height"]
             )
             if "portrait" in comparison:
-                dump(folder / "guide.json", measure.frozen(layout, comparison))
+                from .portrait import save_study
+
+                frozen = measure.frozen(layout, comparison)
+                dump(folder / "guide.json", frozen)
+                save_study(folder, frozen, fit, rendered=comparison["portrait"])
             dump(folder / "comparison.json", comparison)
         glb = None
         if args.glb:

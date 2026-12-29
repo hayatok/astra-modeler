@@ -1,6 +1,6 @@
-# Astra アトリエで髪と全身を設計する
+# Astra アトリエで顔、髪、全身を設計する
 
-Astra Modeler 0.10.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+Astra Modeler 0.11.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
 
 ## 1　Blender で最初の一体を作る
 
@@ -137,7 +137,7 @@ SVG & 3D Design を利用できる Codex には、例えば次のように依頼
 
 全身の正面と、できれば左を向いた横姿、背面がある絵を使います。平行投影に近く、単色または透明の背景が向いています。記号、影、別キャラクターが混ざると輪郭に誤差が出ます。大きな遠近差がある場合は数値に頼らず見た目を比較します。
 
-**設定画の計測画面を出力** を押すか、生成結果の guide-editor.html を開きます。画像を選び、正面を囲み、中央軸、頭頂、接地線を指定します。頭頂はアホ毛や結び目を除いた頭の上です。点は絵が示す身体の位置に置きます。隠れた関節の位置は推定値です。計測点は必要なものだけ選び、横向きも同様に指定して保存します。背面は比較専用です。Blender では **計測点 JSON** を指定し **計測点に体型を合わせる** を押してから生成します。
+**設定画の計測画面を出力** を押すか、生成結果の guide-editor.html を開きます。画像を選び、正面を囲み、中央軸、頭頂、接地線を指定します。頭頂はアホ毛や結び目を除いた頭の上です。点は絵が示す身体の位置に置きます。隠れた関節の位置は推定値です。計測点は必要なものだけ選び、横向きも同様に指定して保存します。背面は比較専用です。Blender では **計測点 JSON** を指定し **計測点に合わせる** を押してから生成します。
 
 以下は手作業で書く場合の形式例です。crop は元絵の左上を原点にした x、y、幅、高さです。origin は切り抜き内の中心 x、頭頂 y、接地 y です。marks の座標も切り抜き内です。縦横の単位はピクセルです。
 
@@ -178,6 +178,39 @@ python agent.py atelier --recipe fitted/recipe.json --guide fitted/guide.json --
 python astra_modeler/agent.py atelier --recipe examples/atelier/rei.json --guide examples/atelier/rei-portrait.json --fit --plan-hair -o rei-face
 python astra_modeler/agent.py atelier --recipe rei-face/recipe.json --guide rei-face/guide.json --drawing examples/atelier/Rei.png --views face quarter profile -o rei-check
 ~~~
+
+### 目元、眉、口元を別々に合わせる
+
+顔の印象を観察し、残したい特徴を先に言葉にします。例として「眉頭は高く、目尻は下がる。口は閉じて口角が低い」と記録します。髪の設計画で目の端や眉が隠れていないかも見ます。
+
+1. 計測画面で **顔** を選びます。あごと鼻先、両目の目頭・目尻を置きます。左右は本人から見た向きで、正面の画面左が R です。正面は角度を 0° にします。片目の横幅が 32～768 px 程度あると線を読み取りやすくなります。
+2. 目頭と目尻の中間で、白目に接する上まぶた・下まぶたを置きます。外側の太いまつ毛まで含めると、目の開きが大きくなります。虹彩外縁は瞳と同じ高さの耳側です。瞳は検証用に残せます。
+3. 眉頭・中央・眉尻、両口角、唇の合わせ目、頬、あご線を追加します。閉じた口の上唇と下唇は同じ点です。開いている場合は中央で開口部の上端と下端を指定します。
+4. **読み込み・保存** で JSON と設定画を指定し、**原画の目元を読み取って合わせる** を押します。自動読み取りは正面付近の目だけを調べ、既存の点を残します。**眉の太さも推定** は眉が明瞭な場合だけ選びます。斜めの顔、前髪で隠れた眉や細い目は **細部の点** で直接指定できます。
+5. 出力の `face-guide.html` で同じ原画を開きます。前回の設計点と手動点、紫の検証点、黄土色の自動点を見比べます。右目・左目・口元を拡大し、点のボタンを選んでクリックするか矢印キーで微調整します。直した点は手動点に変わり、**自動点だけ消す** でも残ります。計測画面に画像は埋め込まれません。
+6. 直した JSON を再指定します。元のレシピに対して計測をやり直すか、気になる箇所だけ **合わせる範囲** を変更します。自動点を取り消した場合は通常の **計測点に合わせる** を使うと、同じ線を拾い直さずに済みます。以降は同じカメラのままレンダーして判断します。
+
+**細部の点**　上・下の「内」「外」は目頭から目尻へ 25% と 75% の内縁です。上まつげの一番上は目幅の中間、はねは一番長い束の先端です。光は主ハイライトの中心と画面右端、眉上は眉中央の真上、下唇側は中央から口角へ 60% の開口部下端です。あご先周辺は輪郭上に置きます。計測線が見えない箇所は空けます。
+
+**出力の読み方**　`fit.json` の `portrait.proposal.intervals` は目尻の上がり、眉と目の間隔、口角などを原画の画素単位で示します。差は設計値から原画の値を引いた符号付きです。検証点を含む項目は `uses_holdout`、自動点を含む項目は `uses_sample` で分かります。読み取った点と見送った理由は `trace.json`、各点の座標は `guide.json` にあります。これらは設計上の位置です。最終的な表情はレンダーで見ます。
+
+~~~bash
+python agent.py atelier --study-face --recipe design.json --guide marks.json --drawing sheet.png --fit --trace-face -o study
+python agent.py atelier --study-face --recipe study/recipe.json --guide corrected.json --fit --face-parts eyebrows lips -o revise
+python agent.py atelier --recipe revise/recipe.json --guide revise/guide.json --drawing sheet.png --views face quarter reverse profile --glb --motion --require-pass -o character
+~~~
+
+`--study-face` は全身生成とレンダーを省き、体型を固定して顔の提案を保存します。`--trace-face` は任意です。眉も試す場合のみ `--trace-brows` を足します。`--face-parts` はその回だけ効き、指定できる範囲は次のとおりです。ガイドの `portrait.adjust` があれば、その範囲内に絞ります。検証点と輪郭点を除いて 6 点以上が必要です。視線も合わせるなら irises を含めます。
+
+| 範囲 | 印象に効く調整 |
+|---|---|
+| eyelids | 上下まぶたの配分 lid_balance、丸み lid_curve と lower_curve、頂点の寄り lid_peak と lower_peak、まつげの長さ wing と跳ね上げ wing_lift |
+| irises | 目に対する虹彩の寄り iris_inset と高さ iris_level、縦横比 iris_aspect と pupil_aspect、光の位置 glint_x・glint_y と大きさ glint_size |
+| eyebrows | 高さ・傾きに加えて長さ brow_span、外側へのずれ brow_offset、太さ brow_weight、眉頭だけの反り brow_hook |
+| contour | あごの長さ chin_length と丸み chin_round、鼻先の上下 nose_level と鼻筋 nose_bridge、頬の立体感 face_plane と陰影の柔らかさ softness |
+| lips | 口角 smile と開き mouth、開口部の丸み mouth_shape、唇の山 lip_bow、色の強さ lip_tint、頬の blush とそばかす freckles |
+
+鼻の奥行き、眉頭の反り、瞳孔の比率や化粧などは作画意図を見て手で指定します。上下の位置と輪郭に加え、35° と真横で鼻筋・唇・あご先のつながりを見ます。顔の左右は一組の設計を共有します。極端な片眉や片目の表情は生成後のメッシュやシェイプキーで調整してください。
 
 ### 正面・横の輪郭で体型を微調整する
 
@@ -270,7 +303,7 @@ python agent.py atelier second/model.blend --pose present --pose-amount 0.85 --e
 | 別シーンで毛束を設計 | Edit hair in new scene |
 | 別シーンに生成 | Build in new scene |
 | 設定画の計測画面を出力 | Write guide editor |
-| 計測点に体型を合わせる | Fit draft to marks |
+| 計測点に合わせる | Fit draft to marks |
 | ポーズと接続を検査 | Inspect deformations |
 | 設定画（任意） | Reference sheet |
 | 前回の出力先（任意） | Compare with folder |

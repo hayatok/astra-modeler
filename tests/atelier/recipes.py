@@ -90,7 +90,9 @@ def check(archive, output):
     with isolated() as (home, call, _), zipfile.ZipFile(archive) as z:
         call("--command", "extension", "install-file", "-r", "user_default", "-e", EXT)
         index = hashes_in(z)
-        for entry in sorted(p for p in index if p.endswith(".json")):
+        recipes = sorted(p for p in index if p.endswith("/recipe.json"))
+        assert {k.split("/")[0] for k in recipes} == {"Sumire", "Shion", "Hinata", "Ruri"}
+        for entry in recipes:
             folder = home / f"例 {len(report['examples'])}"
             folder.mkdir()
             (folder / "生成条件.json").write_bytes(z.read(entry))
@@ -101,7 +103,7 @@ def check(archive, output):
             row = json.loads(line.removeprefix("RECIPE OK "))
             report["examples"][entry] = dict(recipe=index[entry], **row)
             print(entry, row["blender"], row["clumps"], row["triangles"], flush=True)
-    assert len(report["examples"]) == 8
+    assert len(report["examples"]) == len(recipes) == 4
     with output.open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
         f.write("\n")

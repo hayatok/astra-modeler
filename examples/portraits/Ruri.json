@@ -1,0 +1,9 @@
+{
+  "name":"Ruri",
+  "face":{"nose":1.04,"lash":1.08,"pupil_size":0.84,"blush":0.52,"mouth":0.0,"smile":-0.45,"opening":0.92,"brow":-0.9},
+  "hair":{"style":"crop","fringe":"sweep","part":0.32,"tuck":"both","clips":"none","bangs":0.81,"length":0.78,"shine":0.61},
+  "outfit":{"style":"tailored","neck":"plain","sleeve":"glove","sash":"none"},
+  "light":[-0.51,-0.89,0.47],
+  "finish":{"fringe_shadow":0.67,"shadow":0.79,"occlusion":0.72},
+  "palette":{"hair":"34334D","shadow":"141325","sheen":"777AA2","brow":"584350","skin":"FBD6C8","rose":"EF9188","lip":"C9616E","iris":"9469AC","iris_top":"3D293D","iris_light":"F0B6EB","pupil":"322033","ink":"2D1921","mouth":"64192C","jacket":"243F47","ribbon":"123544","gold":"BFBED3"}
+}

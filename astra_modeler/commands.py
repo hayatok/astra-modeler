@@ -51,6 +51,27 @@ def add_commands(commands):
     )
     atelier.add_argument("--fit", action="store_true", help="Apply the guide proposal to a new character")
     atelier.add_argument(
+        "--study-face",
+        action="store_true",
+        help="Fit only the portrait and save an editable study without generating a mesh. Requires --guide and --fit.",
+    )
+    atelier.add_argument(
+        "--face-parts",
+        nargs="+",
+        choices=("contour", "eyelids", "irises", "eyebrows", "lips"),
+        help="Only adjust these unlocked portrait regions during --fit. Leaves body controls alone.",
+    )
+    atelier.add_argument(
+        "--trace-face",
+        action="store_true",
+        help="Sample local eye strokes from --drawing during --fit. Keep annotated points.",
+    )
+    atelier.add_argument(
+        "--trace-brows",
+        action="store_true",
+        help="Include brow thickness with --trace-face when both brows are unobstructed.",
+    )
+    atelier.add_argument(
         "--fit-outline",
         action="store_true",
         help="Adjust body dimensions against front and side silhouettes. Requires --drawing and --guide.",

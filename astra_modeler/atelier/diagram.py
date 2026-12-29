@@ -248,6 +248,14 @@ def write(folder, cfg, *, planning=False, check=None):
             folder / "handoff.json",
             dict(
                 format="astra-hair-review-1",
+                portrait=dict(
+                    guide="guide.json",
+                    editor="face-guide.html",
+                    fit="fit.json",
+                    action="Inspect sampled marks and proposal.intervals under portrait in fit.json. Correct dots on the same source in face-guide.html before changing volumes.",
+                )
+                if (folder / "face-guide.html").is_file()
+                else None,
                 plan_id=data["plan_id"],
                 eye_clearance=forecast,
                 board="index.html",
