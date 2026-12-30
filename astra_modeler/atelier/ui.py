@@ -151,10 +151,21 @@ def controls():
         for k, (start, lo, hi) in bounds.items():
             builder = IntProperty if k in ("folds", "plaits") else FloatProperty
             props[section + "_" + k] = builder(
-                translation_context=ATELIER, name=label(k), default=start, min=lo, max=hi
+                translation_context=ATELIER,
+                name="Forehead opening" if section == "hair" and k == "opening" else label(k),
+                default=start,
+                min=lo,
+                max=hi,
             )
         for k, items in CHOICES.get(section, {}).items():
-            if section == "style" and k == "preset":
+            if section == "hair" and k == "construction":
+                props["hair_construction"] = EnumProperty(
+                    name="Construction",
+                    translation_context=ATELIER,
+                    items=[("contour", "Contour cut", ""), ("pattern", "Pattern", "")],
+                    default="contour",
+                )
+            elif section == "style" and k == "preset":
                 props["style_preset"] = EnumProperty(
                     name="Drawing style",
                     translation_context=ATELIER,
@@ -356,6 +367,28 @@ def action(context, op):
             comparison["before"]["mean"],
             comparison["after"]["mean"],
         )
+    elif task == "hair_fit":
+        from .hairfit import fit as fit_hair
+
+        if not s.drawing or not s.guide:
+            raise ValueError("Select a reference sheet and its measurement JSON")
+        cfg = draft(s)
+        layout = measure.guide(read(Path(bpy.path.abspath(s.guide))))
+        _, report = measure.solve(cfg, layout, apply=False)
+        cfg, analysis = fit_hair(cfg, measure.registered(layout, report), Path(bpy.path.abspath(s.drawing)))
+        out = new_folder(s, "hair-fit")
+        with fresh(out) as temp:
+            dump(temp / "hair-fit.json", analysis)
+            dump(temp / "recipe.json", cfg)
+        restore(s, cfg)
+        s.section = "hair"
+        s.last = str(out)
+        return tr("Draft updated") + "  " + str(len(cfg["hair_outline"]))
+    elif task == "hair_detach":
+        cfg = draft(s)
+        cfg.pop("hair_outline", None)
+        restore(s, cfg)
+        return tr("Draft updated")
     elif task == "art":
         from .style import read_reference
 
@@ -490,6 +523,8 @@ class ASTRA_OT_Atelier(Operator):
             "reset",
             "match",
             "art",
+            "hair_fit",
+            "hair_detach",
             "trace",
             "outline",
             "pose",
@@ -520,6 +555,18 @@ def button(box, k, title, icon="NONE"):
 
 def visible(s, k):
     if s.section == "hair":
+        sculpt = s.hair_style not in ("free", "braids") and s.hair_construction == "contour"
+        if k == "construction" and s.hair_style in ("free", "braids"):
+            return False
+        if k in ("opening", "hairline", "framing", "density", "drape"):
+            if (
+                not sculpt
+                or (k == "opening" and s.hair_fringe != "split")
+                or (k == "density" and s.hair_fringe == "split")
+            ):
+                return False
+        if sculpt and k == "clearance":
+            return False
         if s.hair_style == "free" and k in ("bangs", "swing", "feather", "clearance", "fringe"):
             return False
         if k == "waves" and s.hair_style != "flow":
@@ -689,6 +736,15 @@ class ASTRA_PT_Atelier(Panel):
             if '"paint":' in s.saved:
                 button(box, "paint_remove", "Remove SVG paint", "X")
         if section == "hair":
+            if s.hair_style not in ("free", "braids"):
+                box = ui.box()
+                box.label(text=tr("Portrait hair outline"))
+                path_field(box, s, "drawing")
+                path_field(box, s, "guide")
+                if s.drawing and s.guide:
+                    button(box, "hair_fit", "Fit hair to portrait", "MOD_SHRINKWRAP")
+                if '"hair_outline":' in s.saved:
+                    button(box, "hair_detach", "Remove outline from draft", "X")
             if not built:
                 path_field(ui, s, "folder")
             button(ui, "diagram", "Write hair plan", "FILE_IMAGE")

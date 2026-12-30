@@ -1,0 +1,51 @@
+{
+  "Cel": {
+    "after_fit": {
+      "part": 0.04,
+      "framing": 0.16,
+      "feather": 0.27
+    }
+  },
+  "Wash": {
+    "after_fit": {
+      "part": 0.04,
+      "framing": 0.16,
+      "feather": 0.96,
+      "length": 0.95
+    }
+  },
+  "Jewel": {
+    "after_fit": {
+      "part": 0.04,
+      "framing": 0.25,
+      "feather": 0.82,
+      "length": 1.0
+    }
+  },
+  "Sora": {
+    "after_fit": {
+      "part": 0.0,
+      "framing": 1.1,
+      "feather": 0.2,
+      "swing": 0.1
+    }
+  },
+  "Ink": {
+    "after_fit": {
+      "part": -0.91,
+      "framing": 0.3,
+      "feather": 0.97,
+      "bangs": 1.0,
+      "shine": 1.08,
+      "rhythm": 0.94
+    }
+  },
+  "Mio": {
+    "after_fit": {
+      "framing": 1.24,
+      "density": 0.18,
+      "feather": 1.0,
+      "bangs": 1.02
+    }
+  }
+}

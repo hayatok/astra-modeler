@@ -117,7 +117,7 @@ def validate():
         rejects(resolve, dict(locks={"New": path}, lock_style={"New": opt}))
     rejects(Layout, resolve(dict(locks={"Cap": path})))
     rejects(Layout, resolve(dict(locks={"Bad": [path[0], path[0], path[2]]})))
-    g = Layout(base)
+    g = Layout(resolve({"hair": {"construction": "pattern"}}))
     old = np.array(g.paths["Center"])
     changed = old.copy()
     changed[-1, 0] += 4
@@ -172,15 +172,16 @@ def operators(temp):
     run("primary")
     assert all(o.get("rank") in (None, "primary") or o.hide_get() for o in drawing.objects)
     run("accent")
-    obj = next(o for o in drawing.objects if o.get(guides.KEY) == "Center")
+    leader = "Wave0" if before["hair"]["construction"] == "contour" else "Center"
+    obj = next(o for o in drawing.objects if o.get(guides.KEY) == leader)
     points = obj.data.splines[0].bezier_points
-    old = Layout(before).paths["Center"]
+    old = Layout(before).paths[leader]
     points[2].co.x += 0.003
     points[2].radius *= 1.1
     CTX.view_layer.update()
     after = guides.read(drawing)
-    assert set(after["locks"]) == {"Center"}
-    moved = after["locks"]["Center"]
+    assert set(after["locks"]) == {leader}
+    moved = after["locks"][leader]
     assert abs(moved[2][0] - old[2][0] - 1.5) < 0.0001
     assert abs(moved[2][3] / old[2][3] - 1.1) < 0.0001
     assert abs(moved[2][4] / old[2][4] - 1.1) < 0.0001

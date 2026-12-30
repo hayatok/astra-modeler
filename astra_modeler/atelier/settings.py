@@ -150,6 +150,11 @@ LIMITS = {
         "shine": (1.0, 0.0, 1.4),
         "clearance": (0.93, 0.0, 1.0),
         "part": (0.0, -1.0, 1.0),
+        "hairline": (85.0, 72.0, 100.0),
+        "opening": (12.0, 6.0, 25.0),
+        "density": (0.72, 0.08, 1.0),
+        "framing": (0.50, 0.0, 1.35),
+        "drape": (1.0, 0.76, 1.22),
         "whorl": (0.0, -1.0, 1.0),
         "lift": (0.45, 0.0, 1.0),
         "rhythm": (0.7, 0.0, 1.0),
@@ -180,6 +185,7 @@ LIMITS = {
 CHOICES = {
     "style": {"preset": PRESETS},
     "hair": {
+        "construction": ("contour", "pattern"),
         "style": ("tail", "bob", "flow", "crop", "braids", "free"),
         "ribbon": ("bow", "band", "none"),
         "clips": ("pair", "none", "bar"),
@@ -234,6 +240,7 @@ def resolve(src):
             "palette",
             "locks",
             "lock_style",
+            "hair_outline",
             "light",
             "sculpt",
             "emblem",
@@ -274,6 +281,12 @@ def resolve(src):
             if out[k] not in options:
                 raise ValueError(group + "." + k + " must be one of " + ", ".join(options))
         result[group] = out
+    # A path set with no construction tag may target the old named locks.
+    # Avoid growing a second fringe on top of a hand-edited design.
+    if result["hair"]["style"] in ("free", "braids") or (
+        src.get("locks") and "construction" not in src.get("hair", {}) and not src.get("hair_outline")
+    ):
+        result["hair"]["construction"] = "pattern"
     if result["hair"]["style"] == "free" and "clips" not in src.get("hair", {}):
         result["hair"]["clips"] = "none"
     if result["hair"]["style"] != "tail":
@@ -295,9 +308,22 @@ def resolve(src):
         from . import pigment
 
         result["paint"] = pigment.validate(src["paint"], settings=result)
+    if "hair_outline" in src:
+        raw = src["hair_outline"]
+        if not isinstance(raw, list) or not 3 <= len(raw) <= 48:
+            raise ValueError("Use 3 to 48 outline stations")
+        outline = [vector(v, 3, "row, image-left radius, image-right radius") for v in raw]
+        last = -1
+        for t, left, right in outline:
+            if not 10 <= t <= 500 or t - last < 1 or not 10 <= min(left, right) <= max(left, right) <= 220:
+                raise ValueError(
+                    "Order outline rows at least one unit apart. Use positive radii from 10 to 220"
+                )
+            last = t
+        result["hair_outline"] = outline
     locks = src.get("locks", {})
-    if not isinstance(locks, dict) or len(locks) > 96:
-        raise ValueError("Use an object with up to 96 lock paths")
+    if not isinstance(locks, dict) or len(locks) > 160:
+        raise ValueError("Use an object with up to 160 lock paths")
     result["locks"] = {}
     for name, path in locks.items():
         if (

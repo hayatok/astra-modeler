@@ -95,7 +95,13 @@ class Layout(Patterns):
         self.part = [x1, y1, root_height(x1, y1, cfg["lift"])]
         self.tie = [1.0, 39.0, 44.0] if cfg["style"] == "tail" else None
         self.braids = {}
-        if cfg["style"] != "free":
+        self.outline = settings.get("hair_outline", [])
+        self.cut = cfg["construction"] == "contour" and cfg["style"] not in ("free", "braids")
+        if self.cut:
+            from .coiffure import Coiffure
+
+            Coiffure(self).design()
+        elif cfg["style"] != "free":
             if cfg["fringe"] == "sweep":
                 self.fringe()
             else:
@@ -551,6 +557,8 @@ class Layout(Patterns):
             counts={k: sum(r["rank"] == k for r in self.records.values()) for k in RANK},
             clumps=self.records,
         )
+        if self.cut:
+            data["hair_outline"] = self.outline
         return dict(plan_id=fingerprint(data), **data)
 
     def plait(self):

@@ -56,6 +56,11 @@ def add_commands(commands):
         "--pins", type=Path, help="Render pixel targets, optionally propose replayable sculpt layers"
     )
     atelier.add_argument("--guide", type=Path, help="View crops and construction marks in pixels")
+    atelier.add_argument(
+        "--fit-hair",
+        action="store_true",
+        help="Derive a hair outline from a front portrait. Requires --guide and --drawing.",
+    )
     atelier.add_argument("--drawing", type=Path, help="Local sheet for aligned renders. Requires --guide")
     atelier.add_argument(
         "--against",

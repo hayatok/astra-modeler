@@ -48,6 +48,9 @@ label.trace{display:inline-flex;align-items:center;gap:.38em;color:var(--teal);f
 <div class="actions"><a href="hair.svg" target="_blank" rel="noopener">設計図</a><a href="strands.svg" download="strands.svg">編集用 SVG</a><a href="hair.json" target="_blank" rel="noopener">毛束一覧</a>
 <button id="undo" disabled>元に戻す</button><button id="save" class="primary">生成条件を保存</button></div></header>
 <div class="layout"><div class="sheet">
+<details id="outlineReport" hidden style="padding:.6em 1em"><summary style="cursor:pointer">緑の破線と毛束のずれを確認</summary>
+<p>設定画から測った外形と、設計時の毛束の端を正面で比較します。耳・下地・髪飾りは含みません。大きい差から４件を表示します。編集後は再度設計図を出力してください。</p>
+<div id="outlineList"></div></details>
 <nav><button data-rank="0">1　主束</button><button data-rank="1">2　補助束まで</button><button data-rank="2" aria-pressed="true">3　毛先まで</button>
 <select id="zone" aria-label="髪の領域"><option value="">すべての領域</option></select>
 <select id="plane" aria-label="表示方向"><option value="">4方向</option><option value="front">正面</option><option value="profile">横</option><option value="back">背面</option><option value="crown">上</option></select>
@@ -104,7 +107,7 @@ $briefs
 <footer><span id="changes"></span><span>頭部のローカル座標　/　正の X は本人の左、正の Y は後ろ</span></footer>
 <script>
 "use strict";
-const {recipe,plan,axes,colours,authored,findings,strands,forecast}=$options;
+const {recipe,plan,axes,colours,authored,findings,strands,forecast,distance}=$options;
 const id=k=>document.getElementById(k), svg=document.querySelector("#chart svg");
 const ns='http://www.w3.org/2000/svg',clumps=plan.clumps, paths=Object.fromEntries(Object.entries(clumps).map(([k,v])=>[k,structuredClone(v.path)]));
 const zoneName={fringe:"前髪",temple:"顔まわり",crown:"頭頂部",back:"後ろ髪",tail:"結び髪",custom:"追加束"};
@@ -120,6 +123,16 @@ if(location.protocol==="blob:"||location.href==="about:srcdoc"){
    ["hair.json","application/json",JSON.stringify(plan,null,2)]]){
    const link=document.querySelector('a[href="'+name+'"]');
    if(link){link.href=URL.createObjectURL(new Blob([value],{type}));link.download=name;}
+ }
+}
+if(distance){
+ id("outlineReport").hidden=false;
+ for(const row of distance.largest){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=(row.side==="image_left"?"画面左":"画面右")+"　高さ "+row.row+"　"+row.lock+"　"+(row.delta>0?"外へ ":"内へ ")+Math.abs(row.delta).toFixed(1);
+  b.addEventListener("click",()=>{if(paths[row.lock]){scope(row.lock);select(row.lock);id("chart").scrollIntoView({block:"nearest"});}});
+  id("outlineList").appendChild(b);
  }
 }
 const historyStack=[];let current="",index=0,level=2,drag=null;
@@ -563,7 +576,7 @@ id("save").onclick=()=>{
      JSON.stringify(paths[suggestion.leader])===JSON.stringify(suggestion.updated[suggestion.leader]))continue;
   cfg.locks[key]=path;
  }
- if(Object.keys(cfg.locks).length>96){id("error").textContent="個別に編集できる毛束は96本までです。";return;}
+ if(Object.keys(cfg.locks).length>160){id("error").textContent="個別に編集できる毛束は160本までです。";return;}
  const a=document.createElement("a");
  const url=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)+"\n"],{type:"application/json"}));
  a.href=url;a.download="hair-recipe.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

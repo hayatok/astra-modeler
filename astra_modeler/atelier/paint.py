@@ -192,6 +192,32 @@ def portrait_normals(figure, head):
     head.normals_split_custom_set_from_vertices(broad.tolist())
 
 
+def groom_normals(figure, objects):
+    """Blend normals on outward ridges into the overall cranial surface.
+
+    Use head space, never the camera. Keep facing changes on folds and the
+    underside so the clumps read in profile as well as from the front.
+    """
+    from ..scene import array
+    from .geometry import ramp, unit
+
+    look = Look(figure.cfg["style"])
+    for name, rec in figure.locks.layout.records.items():
+        if rec["rank"] == "accent":
+            continue
+        key = "Hair." + name
+        mesh = objects[key].data
+        x, y, t = figure.local[key].T
+        nx, ny, nz = (x / 51, (y - 4) / 63, (93 - t.clip(max=110)) / 68)
+        plane = unit(np.column_stack([nx, ny, nz]))
+        raw = array(mesh.vertices, "normal", 3)
+        strength = look.blend(start=0.38, cel=0.46, wash=0.52, ink=0.46, jewel=0.32)
+        strength += ramp(t, 78, 51) * (0.81 - strength)
+        mix = strength * ramp((plane * raw).sum(1), -0.36, 0.48) * ramp(t, 186, 128)
+        blended = unit(raw * (1 - mix[:, None]) + plane * mix[:, None])
+        mesh.normals_split_custom_set_from_vertices(blended.tolist())
+
+
 def vertex_normals(mesh):
     # Export the actual custom shading from the saved mesh. The head is
     # smooth and all face corners at a vertex share its normal.
@@ -209,6 +235,8 @@ def vertex_normals(mesh):
 
 def apply(figure, objects):
     portrait_normals(figure, objects["Face.Head"].data)
+    if figure.locks.layout.cut:
+        groom_normals(figure, objects)
     frame = figure.frame
     finish = figure.cfg["finish"]
     group = cel.lighting(frame, figure.cfg["light"])
@@ -245,6 +273,13 @@ def apply(figure, objects):
         if not line or not finish["stroke"]:
             continue
         color, width = look.line(*line, role, frame.palette)
+        if role == "hair" and figure.locks.layout.cut:
+            record = figure.locks.layout.records.get(key.split(".")[1], {})
+            if record.get("rank") == "accent":
+                continue
+            if record.get("zone") == "crown":
+                width *= 0.41
+            width *= look.blend(start=0.50, cel=0.54, ink=0.45, wash=0.19, jewel=0.29)
         if color not in ink:
             ink[color] = cel.ink(color)
         obj.data.materials.append(ink[color])

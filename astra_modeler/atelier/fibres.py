@@ -91,6 +91,8 @@ def apply(canvas, figure, objects, layer, size):
         key = "Hair." + name
         if not record["detail"] or record["rank"] == "accent" or key not in figure.locks.stations:
             continue
+        if figure.locks.layout.cut and name.endswith(("Root", "Curl")):
+            continue
         labels.append(key)
         pigment = figure.frame.pieces[key].colors
         peak = np.maximum(peak, np.max(pigment, axis=0) * 1.045)
@@ -192,6 +194,11 @@ def apply(canvas, figure, objects, layer, size):
             if look.jewel:
                 center += 1.6 * np.sin(1.25 * ix) + 0.065 * abs(dx) + 1.41 * x * np.cos(ix + 3.4)
             height = np.clip(0.5 + (row - center) / 101 + ramp(depth, -31, -4) * 0.43, 0, 1)
+            if figure.locks.layout.cut and figure.locks.layout.records[name]["zone"] == "crown":
+                # Keep the hot band off the top while turning it into
+                # the crest near the sides. The glint follows the head.
+                carry = ramp(row, 42, 64) * ramp(abs(dx), 13, 38)
+                height = np.clip(0.5 + (row - center) / 101 + 0.27 * carry * ramp(depth, -35, 13), 0, 1)
             layer_mix = look.cel + look.jewel
             v = v * (1 - layer_mix) + (ROW + 6 + 172 * height) * layer_mix
         uv = np.column_stack((u / size, 1 - v / size))

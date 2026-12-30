@@ -32,7 +32,9 @@ def ask(cfg, plan, report=None, comparison=None):
             "正面の虹彩が一部隠れています。意図的な重なりかを確かめます。",
             ["face", "quarter", "profile"],
             "目の高さから、前髪を下ろした正面と左右の斜め顔を同じ倍率で並べる。目尻と頬に対する毛先の位置を見せる。",
-            ["hair.fringe", "hair.clearance", "strands.svg"],
+            ["hair.fringe", "hair.opening" if hair["fringe"] == "split" else "hair.density", "strands.svg"]
+            if hair["construction"] == "contour"
+            else ["hair.fringe", "hair.clearance", "strands.svg"],
         )
 
     woven = [k for k, v in plan["clumps"].items() if v["weave"]]

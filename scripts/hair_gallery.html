@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>髪の造形比較 ｜ Astra Modeler __VERSION__</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--fg:#192c33;--soft:#53666a;--b:#c9d3d0;--paper:#f5f6f2;--green:#006254;--mint:#dcf1ea}
+body{background:var(--paper);color:var(--fg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",system-ui,sans-serif;margin:0}
+main{max-width:1660px;margin:auto;padding:22px clamp(14px,3.7vw,66px) 48px}
+header,.bar,.tabs,.controls,nav,.bottom,.compare,.run{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.controls,.bottom{justify-content:space-between}
+header{border-bottom:1px solid var(--b);padding-bottom:16px}
+.brand{font-weight:750;line-height:1;letter-spacing:.12em;font-size:15px}
+.brand span{color:var(--green);font-weight:500}
+.kicker,small{letter-spacing:.06em;font-size:12px;color:var(--soft)}
+h1{font-size:clamp(26px,3.1vw,42px);line-height:1.2;letter-spacing:.03em;margin:20px 0 8px}
+p{margin:0;color:var(--soft)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{border-radius:8px;border:1px solid var(--b);background:#fff;padding:7px 12px;transition:background-color .14s ease}
+button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:white}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c57728;outline-offset:2px}
+.tabs{margin-top:18px;gap:6px}
+.tabs button{font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+#subject{color:var(--green);font-size:16px;font-weight:600;margin-bottom:4px}
+.controls{padding:17px 0 12px}
+#angles{gap:4px}
+#angles button{font-size:14px;border:0;padding:6px 10px;background:transparent}
+#angles button[aria-pressed=true]{background:var(--mint);color:#005345;font-weight:700}
+#mode,#switch{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;justify-content:center;margin:0 auto}
+.grid[data-size="2"]{max-width:1200px}.grid[data-size="1"]{max-width:680px}
+.grid figure{margin:0;min-width:0}
+figure .zoom{cursor:zoom-in;display:block;border:1px solid #e4e6e3;padding:0;width:100%;overflow:hidden;border-radius:11px;position:relative;line-height:0;aspect-ratio:1/1}
+img{object-fit:contain;display:block;width:100%;height:auto;user-select:none}
+figcaption{font-size:14px;font-weight:670;display:flex;align-items:baseline;justify-content:space-between;padding:7px 2px;gap:3px;flex-wrap:wrap}
+figcaption small{font-variant-numeric:tabular-nums;letter-spacing:0}
+figcaption.final{color:var(--green)}
+#split{max-width:min(85vh,840px);margin:0 auto}
+#slider{position:relative;aspect-ratio:1;overflow:hidden;border-radius:9px;--x:50%;background:#fff;touch-action:pan-y}
+#slider img{position:absolute;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#slider::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);border-left:2px solid white;box-shadow:0 0 3px #223838;pointer-events:none}
+#slider input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize}
+#slider:focus-within{outline:3px solid #007466;outline-offset:3px}
+#knob{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);border-radius:22px;color:white;background:var(--green);padding:4px 9px;z-index:1;pointer-events:none;font-size:18px}
+#split .bar{padding-bottom:8px;font-weight:650}
+.bottom{margin-top:15px;border-top:1px solid var(--b);padding-top:15px}
+#readout{font-size:14px}.note{max-width:53em}
+details{margin-top:18px;font-size:14px;color:var(--soft)}summary{cursor:pointer;font-weight:600;color:var(--fg)}details p{max-width:80em;margin-top:7px}
+[hidden]{display:none!important}
+dialog{padding:12px;max-width:96vw;max-height:96dvh;border:0;border-radius:12px;background:var(--paper);color:var(--fg)}
+dialog::backdrop{background:#0e1d23c9}
+dialog img{max-width:90vw;max-height:80dvh;object-fit:contain}
+dialog .bar{margin-bottom:10px}
+@media(max-width:820px){
+main{padding-top:17px}header{padding-bottom:12px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:13px;padding:7px 4px}
+.controls{gap:12px}.controls>div{width:100%;justify-content:space-between}
+#angles{gap:3px}#angles button{padding:6px 8px;font-size:13px}
+.grid{gap:8px}.grid[data-size="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid[data-size="3"] figure:first-child{grid-column:span 2;width:calc((100% - 8px)/2);justify-self:center}
+figcaption{font-size:13px;padding-top:4px}.bottom{margin-top:8px}.kicker{letter-spacing:0}
+}
+@media(max-width:490px){.brand{font-size:12px}.kicker{font-size:10px}.tabs button{font-size:12px}#subject{font-size:14px}.note{font-size:13px}.grid figure .zoom{border-radius:7px}#mode,#switch{font-size:13px;padding:6px 7px}#angles{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#split{max-width:100%}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">ASTRA <span>/ MODEL STUDY</span></div><span class="kicker">BLENDER　 __VERSION__　 ·　 6 SHEETS</span></header>
+<div class="bar"><div><h1>髪で変わる、顔の印象</h1><p class="note">顔とカメラを固定し、髪の形と仕上げを変えました。画像を押すと拡大できます。</p></div></div>
+<nav class="tabs" id="people" aria-label="設定画"></nav>
+<div class="controls">
+<nav id="angles" aria-label="視点"></nav>
+<div class="run">
+<select id="switch" aria-label="比較する条件"><option value="baseline">0.12.0 と比較</option><option value="initial">自動調整直後と比較</option></select>
+<select id="mode" aria-label="画像の並べ方"><option value="rows">並べる</option><option value="wipe">左右に重ねる</option><option value="target">原画と重ねる</option></select>
+</div></div>
+<div class="bar"><h2 id="subject"></h2><small id="caption"></small></div>
+<div id="wall" class="grid"></div>
+<div id="split" hidden>
+<div class="bar"><span id="labelA"></span><span>0.13.0</span></div>
+<div id="slider"><img id="right" alt="0.13.0 の画像"><img id="left" alt="比較する画像"><input type="range" aria-label="左側の表示割合" min="0" max="100" value="50"><div id="knob">↔</div></div>
+</div>
+<div class="bottom"><p id="readout" aria-live="polite"></p>
+<div class="compare"><button id="prev" aria-label="前の設定画">← 前へ</button><button id="next" aria-label="次の設定画">次へ →</button></div></div>
+<details><summary>比較条件と読み方</summary>
+<p>4人を描いた6枚の設定画を使用しました。ナオの3枚は同じ人物を別の画風で描いたものです。比較する3Dモデルの顔、身体、衣装、照明、画風設定、カメラは各設定画内で同一です。正面と斜めの原画は、1枚の左半分と右半分をそれぞれ表示します。斜めの原画は3Dと角度が完全には一致しません。</p>
+<p>0.12.0 の配布レシピに含まれる個別編集済みの毛束を外し、新しい毛束の配置と正面輪郭の計測を適用した段階が「自動調整直後」です。ここには以前に決めた髪型や色が含まれます。最終案では設定画ごとに分け目や毛先なども調整しました。どの段階も画像を髪に貼っていません。</p>
+<p>正面の輪郭のずれは、887 px 四方の画像で上から8〜67%の範囲を使い、左右の可視境界が原画から離れた距離を平均したものです。耳も含まれます。小さいほど幅が近くなります。髪の奥行きや見た目の好みは含みません。比較ページには軽量化した JPEG を使い、計測には元の PNG を使いました。</p>
+</details>
+</main>
+<dialog id="zoom"><div class="bar"><strong id="zlabel"></strong><button id="dismiss">閉じる</button></div><img alt="" id="large"></dialog>
+<script>
+"use strict";
+const data=__STUDY__;
+const captions=__SHOTS__;
+const $=k=>document.getElementById(k),order=Object.keys(data);
+const versions={baseline:"0.12.0",initial:"自動調整直後",v13:"0.13.0",art:"設定画"};
+let person=order[0], angle="front";
+const pick=(id,entries,fn)=>{
+ for(const [key,txt] of entries){
+  const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=txt;b.onclick=()=>{fn(key);draw()};$(id).append(b);
+ }
+};
+pick("people",order.map(k=>[k,data[k].name]),k=>person=k);
+pick("angles",Object.entries(captions),k=>angle=k);
+const say=(id,key)=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.dataset.key===key)};
+function draw(){
+ const row=data[person], frames=row.frames[angle], hasArt=!!frames.art, hasPair=!!frames.baseline;
+ say("people",person);say("angles",angle);
+ $("subject").textContent=row.name+"　｜　"+row.focus;
+ $("caption").textContent=hasArt?(angle==="front"?"正面のカメラを固定":"斜めは原画と角度差あり"):hasPair?"同じ画角の3D同士を比較":"0.13.0 の形状を確認";
+ if(!hasArt&&$("mode").value==="target")$("mode").value="wipe";
+ $("switch").hidden=!hasArt||$("mode").value==="target";
+ $("mode").hidden=!hasPair;
+ $("mode").options[2].disabled=!hasArt;
+ const other=hasArt?$("switch").value:"baseline";
+ const wipe=hasPair&&$("mode").value!=="rows";
+ $("wall").hidden=wipe;$("split").hidden=!wipe;
+ if(wipe){
+  const from=hasArt&&$("mode").value==="target"?"art":other;
+  $("labelA").textContent=versions[from];$("left").src=frames[from];$("right").src=frames.v13;
+  $("left").alt=versions[from]+" "+captions[angle];
+ }else{
+  const keys=hasArt?["art",other,"v13"]:hasPair?["baseline","v13"]:["v13"];
+  $("wall").style.setProperty("--cols",keys.length);$("wall").dataset.size=String(keys.length);$("wall").replaceChildren();
+  for(const key of keys){
+   const card=document.createElement("figure"),zoom=document.createElement("button"),im=new Image(),cap=document.createElement("figcaption");
+   im.alt=row.name+" "+captions[angle]+" "+versions[key];im.src=frames[key];zoom.className="zoom";zoom.append(im);
+   zoom.onclick=()=>{$("large").src=im.src;$("large").alt=im.alt;$("zlabel").textContent=im.alt;$("zoom").showModal()};
+   cap.textContent=versions[key];if(key==="v13")cap.className="final";
+   if(angle==="front"&&key!=="art"){
+    const stat=document.createElement("small");stat.textContent="輪郭差 "+row.outline[key].mean_px.toFixed(1)+" px";cap.append(stat);
+   }
+   card.append(zoom,cap);$("wall").append(card);
+  }
+ }
+ $("readout").textContent=(order.indexOf(person)+1)+" / "+order.length+"　"+captions[angle]+"　"+(wipe?"境界線をドラッグできます。":hasPair?"同じ倍率で表示しています。":"この方向の設定画はありません。");
+}
+$("dismiss").onclick=()=>$("zoom").close();
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close()};
+$("mode").onchange=()=>{if($("mode").value==="target"&&!data[person].frames[angle].art)$("mode").value="wipe";draw()};
+$("switch").onchange=draw;
+$("slider").querySelector("input").oninput=e=>$("slider").style.setProperty("--x",e.target.value+"%");
+for(const [name,step] of [["prev",-1],["next",1]]){
+ $(name).onclick=()=>{person=order[(order.indexOf(person)+step+order.length)%order.length];draw()};
+}
+draw();
+</script>
+</body></html>

@@ -143,6 +143,12 @@ def graphic(layout, name):
         layers = [blade(k, row, axis, cr["volume"]) for k, row in layout.records.items()]
         layers.append((-105 if view == "crown" else 0, face(view, lines)))
         sheet.extend(g for _, g in sorted(layers, key=lambda x: x[0]))
+        if view == "front" and layout.cut and layout.outline:
+            for radius, sign in ((1, -1), (2, 1)):
+                edge = np.array([(sign * row[radius], row[0]) for row in layout.outline])
+                sheet.append(
+                    f'<path data-fit="outer" d="{path(edge)}" fill="none" stroke="#008c80" stroke-width="0.94" stroke-dasharray="2.7 1.4"/>'
+                )
         if view in ("crown", "profile"):
             sheet.append(
                 f'<path d="{path(np.asarray([layout.whorl, layout.part]) @ axis[:2].T)}" fill="none" stroke="#203d42" stroke-width="1" stroke-dasharray="2.5 1.6"/>'
@@ -199,6 +205,12 @@ def write(folder, cfg, *, planning=False, check=None):
     from . import groom
 
     forecast = None
+    distance = None
+    if layout.cut and layout.outline:
+        from .hairfit import residuals
+
+        distance = residuals(layout)
+        dump(folder / "hair-distance.json", {"plan_id": data["plan_id"], **distance})
     if planning:
         from . import sight
 
@@ -231,6 +243,7 @@ def write(folder, cfg, *, planning=False, check=None):
             strands=extent,
             findings=flags(check),
             forecast=forecast,
+            distance=distance,
         ),
         ensure_ascii=True,
         allow_nan=False,
@@ -258,6 +271,7 @@ def write(folder, cfg, *, planning=False, check=None):
                 else None,
                 plan_id=data["plan_id"],
                 eye_clearance=forecast,
+                outline_report="hair-distance.json" if distance else None,
                 board="index.html",
                 sheet="hair.svg",
                 emblem=artwork,

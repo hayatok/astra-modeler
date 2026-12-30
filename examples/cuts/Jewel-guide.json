@@ -1,0 +1,306 @@
+{
+  "format": "astra-measure-1",
+  "views": {},
+  "adjust": [
+    "head",
+    "shoulders",
+    "torso",
+    "chest",
+    "thighs",
+    "knees",
+    "waist",
+    "hips",
+    "depth",
+    "legs",
+    "calves",
+    "arms",
+    "reach",
+    "elbow",
+    "stance",
+    "spread",
+    "bust",
+    "slope_offset",
+    "upper_offset",
+    "hip_offset",
+    "knee_offset"
+  ],
+  "threshold": 28.0,
+  "portrait": {
+    "crop": [
+      0,
+      0,
+      887,
+      887
+    ],
+    "marks": {
+      "chin": [
+        451.0,
+        696.0
+      ],
+      "nose": [
+        445.0,
+        527.0
+      ],
+      "inner.R": [
+        395.0,
+        403.0
+      ],
+      "outer.R": [
+        254.0,
+        385.0
+      ],
+      "upper.R": [
+        327.0,
+        365.0
+      ],
+      "lower.R": [
+        327.0,
+        422.0
+      ],
+      "pupil.R": [
+        329.0,
+        390.0
+      ],
+      "rim.R": [
+        289.0,
+        390.0
+      ],
+      "browIn.R": [
+        413.0,
+        371.0
+      ],
+      "brow.R": [
+        335.0,
+        334.0
+      ],
+      "browOut.R": [
+        242.0,
+        321.0
+      ],
+      "corner.R": [
+        394.0,
+        563.0
+      ],
+      "cheek.R": [
+        261.0,
+        515.0
+      ],
+      "jaw.R": [
+        319.0,
+        618.0
+      ],
+      "wing.R": [
+        216.0,
+        357.0
+      ],
+      "chinSide.R": [
+        406.0,
+        679.0
+      ],
+      "browTop.R": [
+        335.0,
+        327.0
+      ],
+      "glint.R": [
+        319.0,
+        376.0
+      ],
+      "glintEdge.R": [
+        327.0,
+        376.0
+      ],
+      "lashTop.R": [
+        327.0,
+        353.0
+      ],
+      "inner.L": [
+        501.0,
+        403.0
+      ],
+      "outer.L": [
+        641.0,
+        384.0
+      ],
+      "upper.L": [
+        568.0,
+        365.0
+      ],
+      "lower.L": [
+        568.0,
+        421.0
+      ],
+      "pupil.L": [
+        569.0,
+        390.0
+      ],
+      "rim.L": [
+        606.0,
+        390.0
+      ],
+      "browIn.L": [
+        478.0,
+        371.0
+      ],
+      "brow.L": [
+        555.0,
+        332.0
+      ],
+      "browOut.L": [
+        643.0,
+        316.0
+      ],
+      "corner.L": [
+        509.0,
+        562.0
+      ],
+      "cheek.L": [
+        641.0,
+        515.0
+      ],
+      "jaw.L": [
+        583.0,
+        618.0
+      ],
+      "wing.L": [
+        677.0,
+        357.0
+      ],
+      "chinSide.L": [
+        496.0,
+        679.0
+      ],
+      "browTop.L": [
+        555.0,
+        325.0
+      ],
+      "glint.L": [
+        561.0,
+        376.0
+      ],
+      "glintEdge.L": [
+        569.0,
+        376.0
+      ],
+      "lashTop.L": [
+        568.0,
+        353.0
+      ],
+      "lip": [
+        452.0,
+        574.0
+      ],
+      "open": [
+        452.0,
+        574.0
+      ],
+      "lowerIn.R": [
+        359.75,
+        420.5
+      ],
+      "upperIn.R": [
+        359.75,
+        373.64
+      ],
+      "lowerOut.R": [
+        289.25,
+        422.5
+      ],
+      "upperOut.R": [
+        289.25,
+        367.5
+      ],
+      "irisIn.R": [
+        364.0,
+        390.0
+      ],
+      "lowerIn.L": [
+        536.0,
+        419.5
+      ],
+      "upperIn.L": [
+        536.0,
+        371.64
+      ],
+      "lowerOut.L": [
+        606.0,
+        419.5
+      ],
+      "upperOut.L": [
+        606.0,
+        367.5
+      ],
+      "irisIn.L": [
+        532.0,
+        390.0
+      ]
+    },
+    "check": [
+      "pupil.R",
+      "pupil.L"
+    ],
+    "adjust": [
+      "eyes",
+      "spacing",
+      "eye_level",
+      "opening",
+      "tilt",
+      "lid_balance",
+      "lid_curve",
+      "lower_curve",
+      "lid_peak",
+      "lower_peak",
+      "lash",
+      "wing",
+      "wing_lift",
+      "iris_inset",
+      "iris_level",
+      "glint_x",
+      "glint_y",
+      "glint_size",
+      "iris",
+      "brow",
+      "brow_arch",
+      "brow_level",
+      "brow_span",
+      "brow_offset",
+      "brow_weight",
+      "width",
+      "jaw",
+      "cheeks",
+      "nose",
+      "nose_level",
+      "chin",
+      "chin_length",
+      "chin_round",
+      "mouth_shape",
+      "mouth_width",
+      "mouth_level",
+      "smile",
+      "mouth"
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "sampled": [
+      "lowerIn.R",
+      "upperIn.R",
+      "lowerOut.R",
+      "upperOut.R",
+      "irisIn.R",
+      "lowerIn.L",
+      "upperIn.L",
+      "lowerOut.L",
+      "upperOut.L",
+      "irisIn.L"
+    ],
+    "camera": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0,
+      "scale": 6.430851063829787,
+      "offset": [
+        447.75,
+        393.75
+      ]
+    }
+  }
+}

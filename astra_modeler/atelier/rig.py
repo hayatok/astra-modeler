@@ -199,6 +199,16 @@ class Plan(Skeleton):
                 ],
                 "head",
             )
+            if f.locks.layout.cut:
+                # Gather at the actual knot. The old pony bones extended
+                # past these shorter tips and turned too late in profile.
+                sample = np.linspace(0, 1, 5)
+                curves = []
+                for i in range(11):
+                    path = f.locks.clumps["Tail" + str(i)]
+                    axis = np.linspace(0, 1, len(path))
+                    curves.append(np.asarray([np.interp(sample, axis, v) for v in path.T]).T)
+                line = w(np.mean(curves, axis=0), "head")
             tail = self.chain("Ponytail", line, "Head", "Hair")
         ropes = {}
         if hair["style"] == "braids":
@@ -241,7 +251,10 @@ class Plan(Skeleton):
                     interp = np.interp(t, np.maximum.accumulate(knots[:, 2]), np.arange(len(rope)))
                     self.follow(name, rope, interp)
                 elif k.startswith("Tail") and hair["style"] == "tail":
-                    self.follow(name, tail, (t - 41) / (hair["length"] * 60))
+                    if f.locks.layout.cut and name in f.locks.stations:
+                        self.follow(name, tail, f.locks.stations[name] * (len(tail) - 1))
+                    else:
+                        self.follow(name, tail, (t - 41) / (hair["length"] * 60))
                 elif k in strands:
                     # Assign the entire section to its master station. A
                     # nearest-point test can jump across an adjacent loop or

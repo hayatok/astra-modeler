@@ -64,9 +64,10 @@ def sections(cfg, path, facing, turn, weave, steps, n):
             if np.linalg.norm(prev) > 0.05:
                 prev = unit(prev)
                 dot = np.clip(np.dot(prev, u[k]), 0.0, 1.0)
-                if dot < 0.95:
+                limit = 0.988 if cfg.get("construction") == "contour" else 0.95
+                if dot < limit:
                     roll = unit(u[k] - dot * prev)
-                    u[k] = 0.95 * prev + np.sqrt(1 - 0.95**2) * roll
+                    u[k] = limit * prev + np.sqrt(1 - limit**2) * roll
     v = unit(np.cross(u, tangent))
     phase = np.linspace(0, 1, len(w))[:, None]
     twist = np.radians(turn) * (phase - 0.4)
@@ -95,6 +96,10 @@ def sections(cfg, path, facing, turn, weave, steps, n):
     groove = 1 - (0.041 + 0.05 * rhythm) * bell(xx, 0.36 + skew, 0.16)
     groove += rhythm * (0.078 * bell(xx, skew - 0.16, 0.35) - 0.020 * bell(xx, skew - 0.65, 0.14))
     profile = yy * np.where(yy >= 0, groove, 1 - 0.27 * rhythm)
+    if cfg.get("construction") == "contour":
+        # A lenticular folded sheet with a narrow trailing edge and a
+        # slightly cupped underside. Keep both walls and the single tip.
+        profile = yy * np.abs(yy) ** 0.48 * np.where(yy >= 0, 0.91 * groove, 0.76) - 0.17 * xx**2
     p = center[:, None, :] + u[:, None] * xx[..., None] + v[:, None] * profile[..., None]
     return p, center, u, phase, xx, yy, skew
 
@@ -204,6 +209,51 @@ class Locks:
                     (highlight * 0.45 + edge * 0.79) * look.hair_gloss * self.cfg["shine"],
                 )
             color = mix(color, target, look.amount)
+        if self.layout.cut:
+            # A continuous highlight shared in head space. Keep the roots in
+            # shadow and let the fine strokes lighten toward the open air.
+            rec = self.layout.records[key]
+            t = p[..., 2]
+            gain = ramp(phase, 0.06, 0.33)
+            if look.cel or look.ink:
+                soft = mix(g.color("shadow"), g.color("hair"), (0.88 + 0.13 * yy) * palette * gain)
+                art = mix(color, soft, 0.78)
+                if key.endswith("Root"):
+                    art = mix(art, g.color("shadow"), 0.69)
+                band = t - 72.6 - 0.062 * p[..., 0] - 2.15 * np.cos(p[..., 0] * 0.21)
+                cut = ramp(5.2 + 3.6 * np.cos(8.0 * xx + turn * 0.13) - abs(band), -0.35, 0.2)
+                strength = cut * ramp(yy, 0.13, 0.37) * ramp(p[..., 1], 4, -35)
+                if key.endswith(("Root", "Curl")):
+                    strength *= 0.08
+                art = mix(
+                    art, g.color("sheen"), strength * 0.31 * look.cel * look.hair_gloss * self.cfg["shine"]
+                )
+                color = mix(color, art, look.amount)
+            if zone == "crown":
+                dx = abs(p[..., 0] - self.layout.part[0])
+                soft = mix(g.color("shadow"), g.color("hair"), 0.67 + 0.22 * ramp(dx, 1, 9))
+                color = mix(color, soft, 0.79 * ramp(t, 75, 54))
+            if self.cfg["fringe"] == "split" and zone == "fringe":
+                # A single dark part connects both banks. Retain the long
+                # highlights on the outside of the arch.
+                dx = abs(p[..., 0] - self.layout.part[0])
+                shade = ramp(t, self.cfg["hairline"] - 30, self.cfg["hairline"] - 11)
+                shade *= ramp(dx, 14, 3) * ramp(t, self.cfg["hairline"] + 2, self.cfg["hairline"] - 4)
+                color = mix(color, g.color("shadow"), 0.8 * shade)
+            if self.cfg["fringe"] == "split" and zone in ("crown", "temple", "fringe"):
+                # Share the root shadow across the layers that meet
+                # above the forehead so no bright patch splits the part.
+                dx = abs(p[..., 0] - self.layout.part[0])
+                shade = ramp(dx, 9, 0) * ramp(p[..., 1], -25, -41) * ramp(t, 42, 54)
+                color = mix(color, g.color("shadow"), shade * 0.82)
+            if look.wash and zone == "fringe":
+                # The airy ends pick up reflected skin colour. Their actual
+                # gaps stay open from other views, including game exports.
+                strength = look.wash * (1 - self.cfg["density"]) * ramp(t, 77, 104)
+                color = mix(color, g.color("skin"), strength * 0.48)
+            if rec["rank"] == "accent":
+                brightness = look.blend(start=0.26, wash=0.31, cel=0.10, ink=0.014, jewel=0.43)
+                color = mix(color, g.color("sheen"), brightness * gain * self.cfg["shine"])
         if self.cfg["ombre"]:
             h = center[:, 2, None]
             length = self.cfg["length"]
@@ -327,6 +377,10 @@ class Locks:
             self.track(piece, h)
 
     def cap(self):
+        if self.layout.cut:
+            from .coiffure import scalp
+
+            return scalp(self.g, self.layout)
         g = self.g
         a = angles(g.q(48, 76))[None, :]
         k = np.linspace(0, 1, g.q(15, 25))[:, None]
@@ -361,6 +415,10 @@ class Locks:
         if self.cfg["ribbon"] == "none":
             return
         f = self.g.child("Tie", at=self.layout.tie, rotate=(-9, 0, 0))
+        if self.layout.cut and self.cfg["ribbon"] == "band":
+            f.oval("Band", "hair", [0, 2, 2], [15.6, 13.5, 13.0], n=20)
+            f.oval("Ring", "ribbon", [0, 4, 0], [16.3, 7.6, 13.2], n=20)
+            return
         f.oval("Band", "jacket", [0, 1, 0], [20.0, 17.0, 17.0], n=16)
         if self.cfg["ribbon"] == "band":
             f.oval("Ring", "gold", [0, 2, 0], [20.6, 17.5, 14.0], n=16)
@@ -420,16 +478,23 @@ class Locks:
         # A curved, bevelled enamel bar with a narrow metal edge.
         s = -1 if self.cfg["tuck"] == "right" else 1
         angle = 46.5 * s
-        ornament = self.g.child("Slide", at=mount(angle, 80), rotate=[-5, 28 * s, angle])
+        if self.layout.cut:
+            angle = 39 * s
+            point = mount(angle, 92) + [1.14 * s, -1.41, 0]
+            ornament = self.g.child(
+                "Slide", at=point, rotate=[-1, 35 * s, angle - 12 * s], scale=[0.72, 1, 0.78]
+            )
+        else:
+            ornament = self.g.child("Slide", at=mount(angle, 80), rotate=[-5, 28 * s, angle])
         a = angles(self.g.q(24, 40))
-        contour = np.sign(np.cos(a)) * abs(np.cos(a)) ** 0.32
-        height = np.sign(np.sin(a)) * abs(np.sin(a)) ** 0.45
+        contour = np.sign(np.cos(a)) * abs(np.cos(a)) ** (0.21 if self.layout.cut else 0.32)
+        height = np.sign(np.sin(a)) * abs(np.sin(a)) ** (0.24 if self.layout.cut else 0.45)
 
         def plate(name, material, w, h, back, front):
             x = w * contour
             z = h * height
             shell = stack(x, 0, z)
-            bend = 1.43 * contour**2
+            bend = (0.74 if self.layout.cut else 1.43) * contour**2
             rows = [
                 shell * r + stack(0, bend * r * r + d, 0)
                 for r, d in (
@@ -444,8 +509,12 @@ class Locks:
 
         plate("Rim", "lining", 14.4, 4.36, 2.2, -1.21)
         plate("Pin", "gold", 14.1, 4.1, -0.87, -2.20)
-        plate("Enamel", "enamel", 12.85, 3.22, -1.99, -2.93)
-        ornament.oval("Light", "glint", [-5.0, -3.0, -1.91], [4.1, 0.28, 0.29], n=8)
+        if self.layout.cut:
+            plate("Enamel", "enamel", 10.0, 2.19, -1.78, -2.82)
+            ornament.oval("Light", "glint", [-6.3, -2.17, -3.12], [3.34, 0.26, 0.27], n=8)
+        else:
+            plate("Enamel", "enamel", 12.85, 3.22, -1.99, -2.93)
+            ornament.oval("Light", "glint", [-5.0, -3.0, -1.91], [4.1, 0.28, 0.29], n=8)
 
     def style(self):
         from .tailor import badge

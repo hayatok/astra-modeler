@@ -1,0 +1,3871 @@
+{
+  "blender": "4.5.10 LTS",
+  "archive": "c04d6ccf51782c1f27f6cfa246ff33dda145d977aea54af7284ed0ea99ded8c9",
+  "method": "Hold all final settings fixed. Build without and with hair_outline. Measure swept guides at the same head-space rows, equally by side, then average per drawing. No line art, scalp, ears or clips.",
+  "subjects": {
+    "Cel": {
+      "free": {
+        "plan": "1012f965da8c3c6cc4a4659c63d7eefc9deb334e305367f9fce347bedd2dda85",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 28.5,
+            "radius": 40.278,
+            "delta": 11.778
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 28.5,
+            "radius": 40.304,
+            "delta": 11.804
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 34.25,
+            "radius": 41.443,
+            "delta": 7.193
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 33.75,
+            "radius": 41.466,
+            "delta": 7.716
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 39.375,
+            "radius": 42.479,
+            "delta": 3.104
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 38.25,
+            "radius": 42.629,
+            "delta": 4.379
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 43.875,
+            "radius": 45.311,
+            "delta": 1.436
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 41.75,
+            "radius": 45.394,
+            "delta": 3.644
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 47.875,
+            "radius": 47.509,
+            "delta": -0.366
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.375,
+            "radius": 47.539,
+            "delta": 3.164
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 51.25,
+            "radius": 49.132,
+            "delta": -2.118
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.5,
+            "radius": 49.124,
+            "delta": 2.624
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 54.0,
+            "radius": 50.401,
+            "delta": -3.599
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.375,
+            "radius": 50.355,
+            "delta": 1.98
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.125,
+            "radius": 51.321,
+            "delta": -4.804
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.0,
+            "radius": 51.24,
+            "delta": 1.24
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 57.75,
+            "radius": 51.939,
+            "delta": -5.811
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 51.625,
+            "radius": 51.828,
+            "delta": 0.203
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 59.25,
+            "radius": 52.685,
+            "delta": -6.565
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWing",
+            "target": 53.625,
+            "radius": 52.744,
+            "delta": -0.881
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RBridge1",
+            "target": 60.25,
+            "radius": 53.555,
+            "delta": -6.695
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 55.875,
+            "radius": 53.503,
+            "delta": -2.372
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RBridge1",
+            "target": 59.625,
+            "radius": 55.4,
+            "delta": -4.225
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 57.875,
+            "radius": 55.351,
+            "delta": -2.524
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RRoll0",
+            "target": 58.375,
+            "radius": 55.781,
+            "delta": -2.594
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 59.5,
+            "radius": 57.555,
+            "delta": -1.945
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 59.0,
+            "radius": 57.362,
+            "delta": -1.638
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.75,
+            "radius": 59.404,
+            "delta": -1.346
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 60.75,
+            "radius": 59.161,
+            "delta": -1.589
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 61.375,
+            "radius": 60.711,
+            "delta": -0.664
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 61.875,
+            "radius": 59.943,
+            "delta": -1.932
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 61.25,
+            "radius": 61.436,
+            "delta": 0.186
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.375,
+            "radius": 60.231,
+            "delta": -2.144
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.375,
+            "radius": 61.253,
+            "delta": 0.878
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.125,
+            "radius": 58.945,
+            "delta": -3.18
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 57.75,
+            "radius": 59.55,
+            "delta": 1.8
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 59.75,
+            "radius": 54.607,
+            "delta": -5.143
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 53.375,
+            "radius": 56.675,
+            "delta": 3.3
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RRoll0",
+            "target": 54.5,
+            "radius": 47.77,
+            "delta": -6.73
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 49.5,
+            "radius": 54.103,
+            "delta": 4.603
+          }
+        ],
+        "mae": 3.4974
+      },
+      "guided": {
+        "plan": "a7684346d903d2484c1e5a070f0489da6d60f6218c511a129934ca274b151288",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 28.5,
+            "radius": 37.226,
+            "delta": 8.726
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 28.5,
+            "radius": 37.175,
+            "delta": 8.675
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 34.25,
+            "radius": 39.357,
+            "delta": 5.107
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 33.75,
+            "radius": 39.089,
+            "delta": 5.339
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 39.375,
+            "radius": 42.188,
+            "delta": 2.813
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 38.25,
+            "radius": 40.864,
+            "delta": 2.614
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 43.875,
+            "radius": 46.087,
+            "delta": 2.212
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 41.75,
+            "radius": 42.353,
+            "delta": 0.603
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 47.875,
+            "radius": 49.78,
+            "delta": 1.905
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.375,
+            "radius": 44.565,
+            "delta": 0.19
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 51.25,
+            "radius": 52.568,
+            "delta": 1.318
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.5,
+            "radius": 46.823,
+            "delta": 0.323
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 54.0,
+            "radius": 54.939,
+            "delta": 0.939
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.375,
+            "radius": 48.865,
+            "delta": 0.49
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.125,
+            "radius": 56.672,
+            "delta": 0.547
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.0,
+            "radius": 50.614,
+            "delta": 0.614
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 57.75,
+            "radius": 57.921,
+            "delta": 0.171
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 51.625,
+            "radius": 52.15,
+            "delta": 0.525
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 59.25,
+            "radius": 58.56,
+            "delta": -0.69
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 53.625,
+            "radius": 53.541,
+            "delta": -0.084
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 60.25,
+            "radius": 58.567,
+            "delta": -1.683
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 55.875,
+            "radius": 56.797,
+            "delta": 0.922
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 59.625,
+            "radius": 58.092,
+            "delta": -1.533
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 57.875,
+            "radius": 58.922,
+            "delta": 1.047
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 58.375,
+            "radius": 59.849,
+            "delta": 1.474
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 59.5,
+            "radius": 60.942,
+            "delta": 1.442
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 59.0,
+            "radius": 61.165,
+            "delta": 2.165
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.75,
+            "radius": 62.845,
+            "delta": 2.095
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 60.75,
+            "radius": 62.406,
+            "delta": 1.656
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 61.375,
+            "radius": 63.903,
+            "delta": 2.528
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 61.875,
+            "radius": 63.246,
+            "delta": 1.371
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 61.25,
+            "radius": 64.052,
+            "delta": 2.802
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.375,
+            "radius": 63.626,
+            "delta": 1.251
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.375,
+            "radius": 63.327,
+            "delta": 2.952
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.125,
+            "radius": 62.34,
+            "delta": 0.215
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 57.75,
+            "radius": 61.269,
+            "delta": 3.519
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 59.75,
+            "radius": 58.002,
+            "delta": -1.748
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 53.375,
+            "radius": 58.895,
+            "delta": 5.52
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RRoll0",
+            "target": 54.5,
+            "radius": 51.425,
+            "delta": -3.075
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 49.5,
+            "radius": 56.323,
+            "delta": 6.823
+          }
+        ],
+        "mae": 2.2427
+      }
+    },
+    "Wash": {
+      "free": {
+        "plan": "240ab731ae8b9e3c2d4821ad555ff4925e3352c4347754ee6e9ab884b823c939",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 35.5,
+            "radius": 41.001,
+            "delta": 5.501
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 33.5,
+            "radius": 41.027,
+            "delta": 7.527
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 39.875,
+            "radius": 42.186,
+            "delta": 2.311
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 38.25,
+            "radius": 42.21,
+            "delta": 3.96
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 44.125,
+            "radius": 43.075,
+            "delta": -1.05
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 42.375,
+            "radius": 43.085,
+            "delta": 0.71
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.875,
+            "radius": 45.311,
+            "delta": -3.564
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.0,
+            "radius": 45.394,
+            "delta": -0.606
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 53.625,
+            "radius": 47.509,
+            "delta": -6.116
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 49.5,
+            "radius": 47.539,
+            "delta": -1.961
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.125,
+            "radius": 49.132,
+            "delta": -6.993
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 52.125,
+            "radius": 49.124,
+            "delta": -3.001
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.75,
+            "radius": 50.401,
+            "delta": -6.349
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 53.5,
+            "radius": 50.355,
+            "delta": -3.145
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 58.25,
+            "radius": 52.578,
+            "delta": -5.672
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 55.0,
+            "radius": 52.22,
+            "delta": -2.78
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 60.875,
+            "radius": 54.003,
+            "delta": -6.872
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.0,
+            "radius": 53.632,
+            "delta": -3.368
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 63.25,
+            "radius": 54.806,
+            "delta": -8.444
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.0,
+            "radius": 54.322,
+            "delta": -4.678
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RAir1",
+            "target": 64.75,
+            "radius": 55.864,
+            "delta": -8.886
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 60.875,
+            "radius": 54.386,
+            "delta": -6.489
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RBridge1",
+            "target": 64.375,
+            "radius": 55.4,
+            "delta": -8.975
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 62.0,
+            "radius": 55.351,
+            "delta": -6.649
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RRoll0",
+            "target": 62.75,
+            "radius": 55.778,
+            "delta": -6.972
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.375,
+            "radius": 57.543,
+            "delta": -4.832
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.5,
+            "radius": 58.742,
+            "delta": -3.758
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.0,
+            "radius": 59.391,
+            "delta": -3.609
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.75,
+            "radius": 60.808,
+            "delta": -2.942
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 63.5,
+            "radius": 60.807,
+            "delta": -2.693
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 64.25,
+            "radius": 61.553,
+            "delta": -2.697
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 63.25,
+            "radius": 61.553,
+            "delta": -1.697
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.375,
+            "radius": 61.783,
+            "delta": -1.592
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 62.75,
+            "radius": 61.782,
+            "delta": -0.968
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.75,
+            "radius": 60.498,
+            "delta": -2.252
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 60.75,
+            "radius": 60.583,
+            "delta": -0.167
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.0,
+            "radius": 59.667,
+            "delta": -1.333
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.0,
+            "radius": 58.762,
+            "delta": 1.762
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 56.0,
+            "radius": 59.002,
+            "delta": 3.002
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 54.0,
+            "radius": 57.988,
+            "delta": 3.988
+          }
+        ],
+        "mae": 3.9968
+      },
+      "guided": {
+        "plan": "b2be6b226455d7a2654cd4508f37d513fe0c623d78df72eb8ea7f5f6f07db0e4",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 35.5,
+            "radius": 37.915,
+            "delta": 2.415
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 33.5,
+            "radius": 37.95,
+            "delta": 4.45
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 39.875,
+            "radius": 40.739,
+            "delta": 0.864
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 38.25,
+            "radius": 40.115,
+            "delta": 1.865
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 44.125,
+            "radius": 47.014,
+            "delta": 2.889
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 42.375,
+            "radius": 43.817,
+            "delta": 1.442
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.875,
+            "radius": 51.572,
+            "delta": 2.697
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.0,
+            "radius": 47.683,
+            "delta": 1.683
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 53.625,
+            "radius": 54.435,
+            "delta": 0.81
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 49.5,
+            "radius": 50.408,
+            "delta": 0.908
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.125,
+            "radius": 55.906,
+            "delta": -0.219
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 52.125,
+            "radius": 52.239,
+            "delta": 0.114
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 56.75,
+            "radius": 58.319,
+            "delta": 1.569
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 53.5,
+            "radius": 53.894,
+            "delta": 0.394
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 58.25,
+            "radius": 60.676,
+            "delta": 2.426
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 55.0,
+            "radius": 56.326,
+            "delta": 1.326
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 60.875,
+            "radius": 62.296,
+            "delta": 1.421
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.0,
+            "radius": 58.174,
+            "delta": 1.174
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 63.25,
+            "radius": 63.968,
+            "delta": 0.718
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.0,
+            "radius": 59.687,
+            "delta": 0.687
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 64.75,
+            "radius": 65.169,
+            "delta": 0.419
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 60.875,
+            "radius": 60.668,
+            "delta": -0.207
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 64.375,
+            "radius": 65.728,
+            "delta": 1.353
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 62.0,
+            "radius": 61.357,
+            "delta": -0.643
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 62.75,
+            "radius": 65.364,
+            "delta": 2.614
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.375,
+            "radius": 62.691,
+            "delta": 0.316
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.5,
+            "radius": 64.789,
+            "delta": 2.289
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.0,
+            "radius": 64.858,
+            "delta": 1.858
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.75,
+            "radius": 65.715,
+            "delta": 1.965
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.5,
+            "radius": 66.18,
+            "delta": 2.68
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 64.25,
+            "radius": 66.583,
+            "delta": 2.333
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.25,
+            "radius": 66.456,
+            "delta": 3.206
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.375,
+            "radius": 67.003,
+            "delta": 3.628
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 62.75,
+            "radius": 66.152,
+            "delta": 3.402
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.75,
+            "radius": 65.718,
+            "delta": 2.968
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 60.75,
+            "radius": 64.953,
+            "delta": 4.203
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.0,
+            "radius": 64.9,
+            "delta": 3.9
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.0,
+            "radius": 63.384,
+            "delta": 6.384
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 56.0,
+            "radius": 64.176,
+            "delta": 8.176
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 54.0,
+            "radius": 62.353,
+            "delta": 8.353
+          }
+        ],
+        "mae": 2.2742
+      }
+    },
+    "Jewel": {
+      "free": {
+        "plan": "74cc31224b3cab6e4e9bed74de00efe5ed9f3e7c60edc34632e904e4f9ed3e64",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 36.5,
+            "radius": 41.132,
+            "delta": 4.632
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 35.5,
+            "radius": 41.158,
+            "delta": 5.658
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 39.875,
+            "radius": 42.321,
+            "delta": 2.446
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 40.875,
+            "radius": 42.344,
+            "delta": 1.469
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 42.75,
+            "radius": 43.213,
+            "delta": 0.463
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 45.0,
+            "radius": 43.223,
+            "delta": -1.777
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 47.5,
+            "radius": 45.311,
+            "delta": -2.189
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.25,
+            "radius": 45.394,
+            "delta": -2.856
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 52.5,
+            "radius": 47.509,
+            "delta": -4.991
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.625,
+            "radius": 47.539,
+            "delta": -3.086
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.25,
+            "radius": 49.132,
+            "delta": -7.118
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 52.375,
+            "radius": 49.124,
+            "delta": -3.251
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 59.375,
+            "radius": 50.401,
+            "delta": -8.974
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 54.5,
+            "radius": 50.355,
+            "delta": -4.145
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.0,
+            "radius": 52.578,
+            "delta": -8.422
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 56.625,
+            "radius": 52.22,
+            "delta": -4.405
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.875,
+            "radius": 54.003,
+            "delta": -7.872
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.75,
+            "radius": 53.632,
+            "delta": -4.118
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 63.875,
+            "radius": 54.809,
+            "delta": -9.066
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 58.625,
+            "radius": 54.324,
+            "delta": -4.301
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RAir1",
+            "target": 66.125,
+            "radius": 55.867,
+            "delta": -10.258
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.75,
+            "radius": 54.386,
+            "delta": -5.364
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RBridge1",
+            "target": 65.75,
+            "radius": 55.4,
+            "delta": -10.35
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 60.25,
+            "radius": 55.351,
+            "delta": -4.899
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RRoll0",
+            "target": 63.0,
+            "radius": 55.745,
+            "delta": -7.255
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.875,
+            "radius": 57.412,
+            "delta": -3.463
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.0,
+            "radius": 58.461,
+            "delta": -3.539
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.0,
+            "radius": 59.249,
+            "delta": -2.751
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.125,
+            "radius": 60.474,
+            "delta": -2.651
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.625,
+            "radius": 60.529,
+            "delta": -2.096
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 64.375,
+            "radius": 61.226,
+            "delta": -3.149
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.0,
+            "radius": 61.349,
+            "delta": -1.651
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 65.625,
+            "radius": 61.468,
+            "delta": -4.157
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.125,
+            "radius": 61.511,
+            "delta": -1.614
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 66.25,
+            "radius": 60.183,
+            "delta": -6.067
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.125,
+            "radius": 60.691,
+            "delta": -1.434
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 64.75,
+            "radius": 59.618,
+            "delta": -5.132
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.125,
+            "radius": 58.73,
+            "delta": -0.395
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 60.5,
+            "radius": 59.321,
+            "delta": -1.179
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 54.0,
+            "radius": 58.334,
+            "delta": 4.334
+          }
+        ],
+        "mae": 4.3244
+      },
+      "guided": {
+        "plan": "ff0536ea8903f7e6cca7aafe32dfbd8a5e79fb5c2ddf547522a7a7ca3cc00066",
+        "rows": [
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 36.5,
+            "radius": 38.042,
+            "delta": 1.542
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 35.5,
+            "radius": 38.077,
+            "delta": 2.577
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 39.875,
+            "radius": 40.211,
+            "delta": 0.336
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 40.875,
+            "radius": 40.247,
+            "delta": -0.628
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 42.75,
+            "radius": 45.875,
+            "delta": 3.125
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 45.0,
+            "radius": 44.684,
+            "delta": -0.316
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 47.5,
+            "radius": 50.806,
+            "delta": 3.306
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.25,
+            "radius": 48.835,
+            "delta": 0.585
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 52.5,
+            "radius": 54.829,
+            "delta": 2.329
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.625,
+            "radius": 51.802,
+            "delta": 1.177
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 56.25,
+            "radius": 57.535,
+            "delta": 1.285
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 52.375,
+            "radius": 53.829,
+            "delta": 1.454
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 59.375,
+            "radius": 59.943,
+            "delta": 0.568
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 54.5,
+            "radius": 55.375,
+            "delta": 0.875
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 61.0,
+            "radius": 61.955,
+            "delta": 0.955
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 56.625,
+            "radius": 57.272,
+            "delta": 0.647
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.875,
+            "radius": 63.651,
+            "delta": 1.776
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 57.75,
+            "radius": 59.096,
+            "delta": 1.346
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 63.875,
+            "radius": 65.498,
+            "delta": 1.623
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 58.625,
+            "radius": 60.004,
+            "delta": 1.379
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 66.125,
+            "radius": 66.715,
+            "delta": 0.59
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.75,
+            "radius": 60.099,
+            "delta": 0.349
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 65.75,
+            "radius": 67.131,
+            "delta": 1.381
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 60.25,
+            "radius": 60.176,
+            "delta": -0.074
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 63.0,
+            "radius": 66.401,
+            "delta": 3.401
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 60.875,
+            "radius": 61.646,
+            "delta": 0.771
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 62.0,
+            "radius": 65.586,
+            "delta": 3.586
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.0,
+            "radius": 63.832,
+            "delta": 1.832
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 63.125,
+            "radius": 66.333,
+            "delta": 3.208
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.625,
+            "radius": 65.33,
+            "delta": 2.705
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 64.375,
+            "radius": 67.218,
+            "delta": 2.843
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.0,
+            "radius": 66.217,
+            "delta": 3.217
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 65.625,
+            "radius": 67.663,
+            "delta": 2.038
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 63.125,
+            "radius": 66.369,
+            "delta": 3.244
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 66.25,
+            "radius": 66.378,
+            "delta": 0.128
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 62.125,
+            "radius": 65.543,
+            "delta": 3.418
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 64.75,
+            "radius": 65.969,
+            "delta": 1.219
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 59.125,
+            "radius": 63.335,
+            "delta": 4.21
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 60.5,
+            "radius": 65.944,
+            "delta": 5.444
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 54.0,
+            "radius": 62.88,
+            "delta": 8.88
+          }
+        ],
+        "mae": 2.0092
+      }
+    },
+    "Ink": {
+      "free": {
+        "plan": "282b94c3bd181c35da66bcb277a457634fd060991905f15f128f4ef87be06157",
+        "rows": [
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 38.5,
+            "radius": 42.371,
+            "delta": 3.871
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 37.0,
+            "radius": 42.382,
+            "delta": 5.382
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 42.0,
+            "radius": 43.104,
+            "delta": 1.104
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 39.75,
+            "radius": 43.099,
+            "delta": 3.349
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 44.5,
+            "radius": 43.869,
+            "delta": -0.631
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 42.125,
+            "radius": 44.007,
+            "delta": 1.882
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 46.625,
+            "radius": 45.396,
+            "delta": -1.229
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.375,
+            "radius": 45.423,
+            "delta": 1.048
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.625,
+            "radius": 46.484,
+            "delta": -2.141
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.125,
+            "radius": 46.388,
+            "delta": 0.263
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 47.787,
+            "delta": -1.838
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 47.0,
+            "radius": 47.43,
+            "delta": 0.43
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 48.521,
+            "delta": -1.104
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 47.125,
+            "radius": 48.15,
+            "delta": 1.025
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 48.523,
+            "delta": -1.102
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 46.875,
+            "radius": 48.027,
+            "delta": 1.152
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.375,
+            "radius": 47.964,
+            "delta": -1.411
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 46.75,
+            "radius": 47.261,
+            "delta": 0.511
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 48.125,
+            "radius": 46.976,
+            "delta": -1.149
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 45.875,
+            "radius": 46.393,
+            "delta": 0.518
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 46.25,
+            "radius": 45.692,
+            "delta": -0.558
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 43.875,
+            "radius": 45.81,
+            "delta": 1.935
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "RBridge2",
+            "target": 43.875,
+            "radius": 44.779,
+            "delta": 0.904
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 41.5,
+            "radius": 44.631,
+            "delta": 3.131
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "RBridge2",
+            "target": 41.125,
+            "radius": 43.502,
+            "delta": 2.377
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 38.75,
+            "radius": 42.671,
+            "delta": 3.921
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "RBridge2",
+            "target": 37.875,
+            "radius": 41.448,
+            "delta": 3.573
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LNape0",
+            "target": 35.375,
+            "radius": 36.845,
+            "delta": 1.47
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "RWisp0",
+            "target": 33.75,
+            "radius": 34.629,
+            "delta": 0.879
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "LWisp0",
+            "target": 31.375,
+            "radius": 34.869,
+            "delta": 3.494
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "Fall2",
+            "target": 29.5,
+            "radius": 30.61,
+            "delta": 1.11
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "LWisp0",
+            "target": 27.5,
+            "radius": 31.945,
+            "delta": 4.445
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RNape1",
+            "target": 25.5,
+            "radius": 25.86,
+            "delta": 0.36
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Fall11",
+            "target": 24.25,
+            "radius": 24.377,
+            "delta": 0.127
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RNape3",
+            "target": 21.5,
+            "radius": 20.119,
+            "delta": -1.381
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Echo9",
+            "target": 21.5,
+            "radius": 20.75,
+            "delta": -0.75
+          }
+        ],
+        "mae": 1.7099
+      },
+      "guided": {
+        "plan": "bb4fc2481a5457fdc85229260388ef5e364ee52a2375c1ce44d9a0d09c2641d9",
+        "rows": [
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 38.5,
+            "radius": 41.563,
+            "delta": 3.063
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 37.0,
+            "radius": 40.846,
+            "delta": 3.846
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 42.0,
+            "radius": 42.479,
+            "delta": 0.479
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 39.75,
+            "radius": 42.08,
+            "delta": 2.33
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 44.5,
+            "radius": 44.622,
+            "delta": 0.122
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 42.125,
+            "radius": 42.997,
+            "delta": 0.872
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 46.625,
+            "radius": 47.014,
+            "delta": 0.389
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.375,
+            "radius": 44.471,
+            "delta": 0.096
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.625,
+            "radius": 48.801,
+            "delta": 0.176
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.125,
+            "radius": 46.1,
+            "delta": -0.025
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 50.293,
+            "delta": 0.668
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 47.0,
+            "radius": 47.409,
+            "delta": 0.409
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 51.497,
+            "delta": 1.872
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 47.125,
+            "radius": 48.6,
+            "delta": 1.475
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.625,
+            "radius": 51.749,
+            "delta": 2.124
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 46.875,
+            "radius": 48.704,
+            "delta": 1.829
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 49.375,
+            "radius": 51.329,
+            "delta": 1.954
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 46.75,
+            "radius": 48.07,
+            "delta": 1.32
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 48.125,
+            "radius": 50.441,
+            "delta": 2.316
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 45.875,
+            "radius": 46.998,
+            "delta": 1.123
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 46.25,
+            "radius": 48.693,
+            "delta": 2.443
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 43.875,
+            "radius": 45.796,
+            "delta": 1.921
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 43.875,
+            "radius": 45.134,
+            "delta": 1.259
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 41.5,
+            "radius": 44.627,
+            "delta": 3.127
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "RBridge2",
+            "target": 41.125,
+            "radius": 43.501,
+            "delta": 2.376
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 38.75,
+            "radius": 42.671,
+            "delta": 3.921
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "RBridge2",
+            "target": 37.875,
+            "radius": 41.448,
+            "delta": 3.573
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LNape0",
+            "target": 35.375,
+            "radius": 36.845,
+            "delta": 1.47
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "RWisp0",
+            "target": 33.75,
+            "radius": 34.68,
+            "delta": 0.93
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "LWisp0",
+            "target": 31.375,
+            "radius": 35.047,
+            "delta": 3.672
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "Fall2",
+            "target": 29.5,
+            "radius": 30.61,
+            "delta": 1.11
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "LWisp0",
+            "target": 27.5,
+            "radius": 32.007,
+            "delta": 4.507
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RNape1",
+            "target": 25.5,
+            "radius": 25.86,
+            "delta": 0.36
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Fall11",
+            "target": 24.25,
+            "radius": 24.377,
+            "delta": 0.127
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RNape3",
+            "target": 21.5,
+            "radius": 20.119,
+            "delta": -1.381
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Echo9",
+            "target": 21.5,
+            "radius": 20.75,
+            "delta": -0.75
+          }
+        ],
+        "mae": 1.6504
+      }
+    },
+    "Sora": {
+      "free": {
+        "plan": "344fc3e4f6130534e27c2f02fc802085653c84523dbb4b088c8d1fdbb6e30b09",
+        "rows": [
+          {
+            "row": 55.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 30.0,
+            "radius": 38.333,
+            "delta": 8.333
+          },
+          {
+            "row": 55.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 29.0,
+            "radius": 38.289,
+            "delta": 9.289
+          },
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 33.875,
+            "radius": 40.115,
+            "delta": 6.24
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 31.75,
+            "radius": 40.141,
+            "delta": 8.391
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 37.375,
+            "radius": 41.278,
+            "delta": 3.903
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 34.0,
+            "radius": 41.301,
+            "delta": 7.301
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 40.375,
+            "radius": 42.149,
+            "delta": 1.774
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 36.25,
+            "radius": 42.159,
+            "delta": 5.909
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 42.875,
+            "radius": 42.878,
+            "delta": 0.003
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 39.125,
+            "radius": 42.874,
+            "delta": 3.749
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 45.625,
+            "radius": 43.803,
+            "delta": -1.822
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 42.75,
+            "radius": 43.785,
+            "delta": 1.035
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 49.25,
+            "radius": 45.233,
+            "delta": -4.017
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.75,
+            "radius": 45.17,
+            "delta": -1.58
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 52.875,
+            "radius": 46.089,
+            "delta": -6.786
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.25,
+            "radius": 45.983,
+            "delta": -4.267
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 55.625,
+            "radius": 46.134,
+            "delta": -9.491
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 52.625,
+            "radius": 47.443,
+            "delta": -5.182
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RBridge0",
+            "target": 57.125,
+            "radius": 46.605,
+            "delta": -10.52
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 53.75,
+            "radius": 48.667,
+            "delta": -5.083
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RBridge0",
+            "target": 57.25,
+            "radius": 46.246,
+            "delta": -11.004
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 53.75,
+            "radius": 49.519,
+            "delta": -4.231
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 54.875,
+            "radius": 46.452,
+            "delta": -8.423
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 51.75,
+            "radius": 49.929,
+            "delta": -1.821
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 50.25,
+            "radius": 46.727,
+            "delta": -3.523
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 47.875,
+            "radius": 50.215,
+            "delta": 2.34
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 47.375,
+            "radius": 47.118,
+            "delta": -0.257
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 45.0,
+            "radius": 50.452,
+            "delta": 5.452
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 47.875,
+            "radius": 47.454,
+            "delta": -0.421
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 44.875,
+            "radius": 50.785,
+            "delta": 5.91
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 50.5,
+            "radius": 48.299,
+            "delta": -2.201
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 47.0,
+            "radius": 51.406,
+            "delta": 4.406
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 52.0,
+            "radius": 50.842,
+            "delta": -1.158
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 48.125,
+            "radius": 52.165,
+            "delta": 4.04
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.75,
+            "radius": 43.804,
+            "delta": -6.946
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 46.875,
+            "radius": 52.687,
+            "delta": 5.812
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.125,
+            "radius": 42.184,
+            "delta": -7.941
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 46.125,
+            "radius": 52.571,
+            "delta": 6.446
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.0,
+            "radius": 39.278,
+            "delta": -10.722
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 45.5,
+            "radius": 51.606,
+            "delta": 6.106
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RFrame",
+            "target": 48.5,
+            "radius": 34.734,
+            "delta": -13.766
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 43.5,
+            "radius": 49.672,
+            "delta": 6.172
+          }
+        ],
+        "mae": 5.3279
+      },
+      "guided": {
+        "plan": "33aca1594b0fa83dd56210ffe54653d759f259447938add03920cade1a61226c",
+        "rows": [
+          {
+            "row": 55.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 30.0,
+            "radius": 35.467,
+            "delta": 5.467
+          },
+          {
+            "row": 55.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 29.0,
+            "radius": 35.214,
+            "delta": 6.214
+          },
+          {
+            "row": 60.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 33.875,
+            "radius": 37.033,
+            "delta": 3.158
+          },
+          {
+            "row": 60.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 31.75,
+            "radius": 36.934,
+            "delta": 5.184
+          },
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 37.375,
+            "radius": 39.094,
+            "delta": 1.719
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 34.0,
+            "radius": 38.725,
+            "delta": 4.725
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 40.375,
+            "radius": 41.049,
+            "delta": 0.674
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 36.25,
+            "radius": 40.406,
+            "delta": 4.156
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 42.875,
+            "radius": 43.616,
+            "delta": 0.741
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 39.125,
+            "radius": 41.849,
+            "delta": 2.724
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 45.625,
+            "radius": 48.266,
+            "delta": 2.641
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 42.75,
+            "radius": 44.651,
+            "delta": 1.901
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 49.25,
+            "radius": 51.692,
+            "delta": 2.442
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.75,
+            "radius": 48.445,
+            "delta": 1.695
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 52.875,
+            "radius": 54.119,
+            "delta": 1.244
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 50.25,
+            "radius": 50.971,
+            "delta": 0.721
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 55.625,
+            "radius": 55.161,
+            "delta": -0.464
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 52.625,
+            "radius": 52.008,
+            "delta": -0.617
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 57.125,
+            "radius": 55.974,
+            "delta": -1.151
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWing",
+            "target": 53.75,
+            "radius": 52.468,
+            "delta": -1.282
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 57.25,
+            "radius": 57.185,
+            "delta": -0.065
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LWing",
+            "target": 53.75,
+            "radius": 53.775,
+            "delta": 0.025
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 54.875,
+            "radius": 57.231,
+            "delta": 2.356
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LWing",
+            "target": 51.75,
+            "radius": 54.007,
+            "delta": 2.257
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 50.25,
+            "radius": 56.714,
+            "delta": 6.464
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LWing",
+            "target": 47.875,
+            "radius": 51.388,
+            "delta": 3.513
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RWing",
+            "target": 47.375,
+            "radius": 55.647,
+            "delta": 8.272
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "LFlip",
+            "target": 45.0,
+            "radius": 47.118,
+            "delta": 2.118
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 47.875,
+            "radius": 47.454,
+            "delta": -0.421
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "LFlip",
+            "target": 44.875,
+            "radius": 47.454,
+            "delta": 2.579
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 50.5,
+            "radius": 48.299,
+            "delta": -2.201
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LFlip",
+            "target": 47.0,
+            "radius": 48.299,
+            "delta": 1.299
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "RFlip",
+            "target": 52.0,
+            "radius": 50.842,
+            "delta": -1.158
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LFlip",
+            "target": 48.125,
+            "radius": 50.842,
+            "delta": 2.717
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.75,
+            "radius": 43.804,
+            "delta": -6.946
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 46.875,
+            "radius": 46.163,
+            "delta": -0.712
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.125,
+            "radius": 42.184,
+            "delta": -7.941
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 46.125,
+            "radius": 45.838,
+            "delta": -0.287
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "Tail0",
+            "target": 50.0,
+            "radius": 39.278,
+            "delta": -10.722
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 45.5,
+            "radius": 45.22,
+            "delta": -0.28
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RFrame",
+            "target": 48.5,
+            "radius": 34.734,
+            "delta": -13.766
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Tail10",
+            "target": 43.5,
+            "radius": 44.226,
+            "delta": 0.726
+          }
+        ],
+        "mae": 2.9939
+      }
+    },
+    "Mio": {
+      "free": {
+        "plan": "7e34ee00ac763503dbfea27d6607d7124dcc8213246eb32a1d30ffbf749b9712",
+        "rows": [
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 40.0,
+            "radius": 41.61,
+            "delta": 1.61
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 37.0,
+            "radius": 41.633,
+            "delta": 4.633
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 43.25,
+            "radius": 42.487,
+            "delta": -0.763
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 40.125,
+            "radius": 42.557,
+            "delta": 2.432
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 46.0,
+            "radius": 45.241,
+            "delta": -0.759
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 42.5,
+            "radius": 45.323,
+            "delta": 2.823
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.25,
+            "radius": 47.442,
+            "delta": -0.808
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.5,
+            "radius": 47.472,
+            "delta": 2.972
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 49.875,
+            "radius": 49.066,
+            "delta": -0.809
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.5,
+            "radius": 49.058,
+            "delta": 2.558
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 50.875,
+            "radius": 50.349,
+            "delta": -0.526
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.25,
+            "radius": 50.289,
+            "delta": 2.039
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 52.0,
+            "radius": 52.567,
+            "delta": 0.567
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 49.75,
+            "radius": 52.214,
+            "delta": 2.464
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 53.625,
+            "radius": 53.997,
+            "delta": 0.372
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 50.875,
+            "radius": 53.626,
+            "delta": 2.751
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 55.0,
+            "radius": 54.82,
+            "delta": -0.18
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LAir1",
+            "target": 51.25,
+            "radius": 55.579,
+            "delta": 4.329
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RAir1",
+            "target": 56.125,
+            "radius": 55.862,
+            "delta": -0.263
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LAir1",
+            "target": 51.5,
+            "radius": 55.328,
+            "delta": 3.828
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 57.0,
+            "radius": 55.302,
+            "delta": -1.698
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LBridge1",
+            "target": 52.0,
+            "radius": 55.242,
+            "delta": 3.242
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.25,
+            "radius": 55.732,
+            "delta": -1.518
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 52.75,
+            "radius": 56.814,
+            "delta": 4.064
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.625,
+            "radius": 58.749,
+            "delta": 1.124
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 53.75,
+            "radius": 58.747,
+            "delta": 4.997
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.75,
+            "radius": 60.838,
+            "delta": 3.088
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 54.125,
+            "radius": 60.837,
+            "delta": 6.712
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.125,
+            "radius": 61.588,
+            "delta": 4.463
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 53.5,
+            "radius": 61.588,
+            "delta": 8.088
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.25,
+            "radius": 61.821,
+            "delta": 4.571
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 53.5,
+            "radius": 62.094,
+            "delta": 8.594
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 58.625,
+            "radius": 60.547,
+            "delta": 1.922
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 54.125,
+            "radius": 62.475,
+            "delta": 8.35
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RLace3",
+            "target": 60.125,
+            "radius": 59.677,
+            "delta": -0.448
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 53.5,
+            "radius": 62.532,
+            "delta": 9.032
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RLace3",
+            "target": 61.0,
+            "radius": 59.923,
+            "delta": -1.077
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 52.5,
+            "radius": 62.203,
+            "delta": 9.703
+          }
+        ],
+        "mae": 3.1626
+      },
+      "guided": {
+        "plan": "c6e7ab9ea217d06b635062118f6935260bf313a3d00642d0166174c7227be039",
+        "rows": [
+          {
+            "row": 65.0,
+            "side": "image_left",
+            "lock": "RArc0",
+            "target": 40.0,
+            "radius": 41.61,
+            "delta": 1.61
+          },
+          {
+            "row": 65.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 37.0,
+            "radius": 39.739,
+            "delta": 2.739
+          },
+          {
+            "row": 70.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 43.25,
+            "radius": 43.156,
+            "delta": -0.094
+          },
+          {
+            "row": 70.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 40.125,
+            "radius": 41.336,
+            "delta": 1.211
+          },
+          {
+            "row": 75.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 46.0,
+            "radius": 46.286,
+            "delta": 0.286
+          },
+          {
+            "row": 75.0,
+            "side": "image_right",
+            "lock": "LArc0",
+            "target": 42.5,
+            "radius": 42.678,
+            "delta": 0.178
+          },
+          {
+            "row": 80.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 48.25,
+            "radius": 48.45,
+            "delta": 0.2
+          },
+          {
+            "row": 80.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 44.5,
+            "radius": 44.723,
+            "delta": 0.223
+          },
+          {
+            "row": 85.0,
+            "side": "image_left",
+            "lock": "RBridge3",
+            "target": 49.875,
+            "radius": 49.789,
+            "delta": -0.086
+          },
+          {
+            "row": 85.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 46.5,
+            "radius": 46.915,
+            "delta": 0.415
+          },
+          {
+            "row": 90.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 50.875,
+            "radius": 51.608,
+            "delta": 0.733
+          },
+          {
+            "row": 90.0,
+            "side": "image_right",
+            "lock": "LBridge3",
+            "target": 48.25,
+            "radius": 48.556,
+            "delta": 0.306
+          },
+          {
+            "row": 95.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 52.0,
+            "radius": 53.778,
+            "delta": 1.778
+          },
+          {
+            "row": 95.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 49.75,
+            "radius": 50.585,
+            "delta": 0.835
+          },
+          {
+            "row": 100.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 53.625,
+            "radius": 55.238,
+            "delta": 1.613
+          },
+          {
+            "row": 100.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 50.875,
+            "radius": 52.21,
+            "delta": 1.335
+          },
+          {
+            "row": 105.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 55.0,
+            "radius": 56.365,
+            "delta": 1.365
+          },
+          {
+            "row": 105.0,
+            "side": "image_right",
+            "lock": "LAir1",
+            "target": 51.25,
+            "radius": 54.015,
+            "delta": 2.765
+          },
+          {
+            "row": 110.0,
+            "side": "image_left",
+            "lock": "RAir1",
+            "target": 56.125,
+            "radius": 57.448,
+            "delta": 1.323
+          },
+          {
+            "row": 110.0,
+            "side": "image_right",
+            "lock": "LAir1",
+            "target": 51.5,
+            "radius": 53.765,
+            "delta": 2.265
+          },
+          {
+            "row": 115.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 57.0,
+            "radius": 57.373,
+            "delta": 0.373
+          },
+          {
+            "row": 115.0,
+            "side": "image_right",
+            "lock": "LWisp1",
+            "target": 52.0,
+            "radius": 51.958,
+            "delta": -0.042
+          },
+          {
+            "row": 120.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 57.25,
+            "radius": 57.587,
+            "delta": 0.337
+          },
+          {
+            "row": 120.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 52.75,
+            "radius": 52.954,
+            "delta": 0.204
+          },
+          {
+            "row": 125.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.625,
+            "radius": 57.704,
+            "delta": 0.079
+          },
+          {
+            "row": 125.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 53.75,
+            "radius": 54.118,
+            "delta": 0.368
+          },
+          {
+            "row": 130.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.75,
+            "radius": 59.118,
+            "delta": 1.368
+          },
+          {
+            "row": 130.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 54.125,
+            "radius": 55.503,
+            "delta": 1.378
+          },
+          {
+            "row": 135.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.125,
+            "radius": 59.95,
+            "delta": 2.825
+          },
+          {
+            "row": 135.0,
+            "side": "image_right",
+            "lock": "LOutcurl",
+            "target": 53.5,
+            "radius": 56.312,
+            "delta": 2.812
+          },
+          {
+            "row": 140.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 57.25,
+            "radius": 60.316,
+            "delta": 3.066
+          },
+          {
+            "row": 140.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 53.5,
+            "radius": 56.808,
+            "delta": 3.308
+          },
+          {
+            "row": 145.0,
+            "side": "image_left",
+            "lock": "ROutcurl",
+            "target": 58.625,
+            "radius": 59.042,
+            "delta": 0.417
+          },
+          {
+            "row": 145.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 54.125,
+            "radius": 57.422,
+            "delta": 3.297
+          },
+          {
+            "row": 150.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 60.125,
+            "radius": 58.618,
+            "delta": -1.507
+          },
+          {
+            "row": 150.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 53.5,
+            "radius": 57.801,
+            "delta": 4.301
+          },
+          {
+            "row": 155.0,
+            "side": "image_left",
+            "lock": "RWisp1",
+            "target": 61.0,
+            "radius": 58.652,
+            "delta": -2.348
+          },
+          {
+            "row": 155.0,
+            "side": "image_right",
+            "lock": "Fall14",
+            "target": 52.5,
+            "radius": 57.788,
+            "delta": 5.288
+          }
+        ],
+        "mae": 1.4389
+      }
+    }
+  },
+  "means": {
+    "free": 3.6698,
+    "guided": 2.1016
+  }
+}

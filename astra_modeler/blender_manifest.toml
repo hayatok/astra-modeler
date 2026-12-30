@@ -1,8 +1,8 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.12.0"
+version = "0.13.0"
 name = "Astra Modeler"
-tagline = "Match illustration styles and compare rigged anime faces"
+tagline = "Fit editable 3D hair to anime portraits and compare whole heads"
 maintainer = "Astra Modeler contributors"
 type = "add-on"
 tags = ["Mesh", "3D View"]
@@ -29,6 +29,7 @@ paths = [
     "atelier/body.py",
     "atelier/bolero.py",
     "atelier/brush.py",
+    "atelier/coiffure.py",
     "atelier/contact.py",
     "atelier/coverage.py",
     "atelier/diagram.py",
@@ -42,6 +43,7 @@ paths = [
     "atelier/guides.py",
     "atelier/hair.html",
     "atelier/hair.py",
+    "atelier/hairfit.py",
     "atelier/impression.html",
     "atelier/impression.py",
     "atelier/insignia.py",

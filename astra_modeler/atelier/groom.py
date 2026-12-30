@@ -113,7 +113,7 @@ def curves(source, layout):
         if view in entry:
             raise ValueError("Duplicate SVG path " + label)
         entry[view] = el
-    if not data or len(data) > 220:
+    if not data or len(data) > 320:
         raise ValueError("Provide one or more named hair curves")
     if token and groups != set(AXES):
         raise ValueError("Missing the original front or profile group")

@@ -1,0 +1,2224 @@
+{
+  "version": "0.13.0",
+  "baseline_sha256": "f16717d35462328090b3d5d44a97eca56067f78d52c70f939fb5764a7e1706d5",
+  "recipe_pack_sha256": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+  "features": {
+    "checkpoint": "Xenova/dinov2-small@c2bb04a51fab207c420665f1946016107bffc701/onnx/model.onnx",
+    "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+    "onnxruntime": "1.22.1",
+    "samples": {
+      "Cel": {
+        "front": {
+          "baseline": {
+            "head": 0.903335,
+            "inner": 0.929765
+          },
+          "initial": {
+            "head": 0.91618,
+            "inner": 0.943852
+          },
+          "v13": {
+            "head": 0.913452,
+            "inner": 0.938505
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.854652,
+            "inner": 0.876955
+          },
+          "initial": {
+            "head": 0.883746,
+            "inner": 0.916057
+          },
+          "v13": {
+            "head": 0.891266,
+            "inner": 0.921442
+          }
+        }
+      },
+      "Ink": {
+        "front": {
+          "baseline": {
+            "head": 0.737298,
+            "inner": 0.796512
+          },
+          "initial": {
+            "head": 0.774431,
+            "inner": 0.816851
+          },
+          "v13": {
+            "head": 0.826007,
+            "inner": 0.810726
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.768411,
+            "inner": 0.786745
+          },
+          "initial": {
+            "head": 0.801945,
+            "inner": 0.796891
+          },
+          "v13": {
+            "head": 0.812834,
+            "inner": 0.801679
+          }
+        }
+      },
+      "Wash": {
+        "front": {
+          "baseline": {
+            "head": 0.806461,
+            "inner": 0.835562
+          },
+          "initial": {
+            "head": 0.820026,
+            "inner": 0.852142
+          },
+          "v13": {
+            "head": 0.831748,
+            "inner": 0.849512
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.756315,
+            "inner": 0.762791
+          },
+          "initial": {
+            "head": 0.796622,
+            "inner": 0.801179
+          },
+          "v13": {
+            "head": 0.78425,
+            "inner": 0.811693
+          }
+        }
+      },
+      "Jewel": {
+        "front": {
+          "baseline": {
+            "head": 0.87349,
+            "inner": 0.870628
+          },
+          "initial": {
+            "head": 0.885971,
+            "inner": 0.890298
+          },
+          "v13": {
+            "head": 0.886397,
+            "inner": 0.902815
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.864233,
+            "inner": 0.869938
+          },
+          "initial": {
+            "head": 0.878499,
+            "inner": 0.892178
+          },
+          "v13": {
+            "head": 0.891603,
+            "inner": 0.917433
+          }
+        }
+      },
+      "Sora": {
+        "front": {
+          "baseline": {
+            "head": 0.867799,
+            "inner": 0.897041
+          },
+          "initial": {
+            "head": 0.901064,
+            "inner": 0.924211
+          },
+          "v13": {
+            "head": 0.913805,
+            "inner": 0.938427
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.838944,
+            "inner": 0.898042
+          },
+          "initial": {
+            "head": 0.858639,
+            "inner": 0.925467
+          },
+          "v13": {
+            "head": 0.872105,
+            "inner": 0.926903
+          }
+        }
+      },
+      "Mio": {
+        "front": {
+          "baseline": {
+            "head": 0.786326,
+            "inner": 0.726509
+          },
+          "initial": {
+            "head": 0.843356,
+            "inner": 0.78928
+          },
+          "v13": {
+            "head": 0.851889,
+            "inner": 0.806863
+          }
+        },
+        "turn": {
+          "baseline": {
+            "head": 0.78682,
+            "inner": 0.69839
+          },
+          "initial": {
+            "head": 0.849856,
+            "inner": 0.847302
+          },
+          "v13": {
+            "head": 0.845712,
+            "inner": 0.860516
+          }
+        }
+      }
+    },
+    "scope": "Cosine similarity of DINOv2 ViT-S/14 class tokens, fixed 224px windows, reference vs render. Higher indicates more similar features. Neither a human preference nor a beauty score."
+  },
+  "subjects": {
+    "Cel": {
+      "image": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+      "outline": {
+        "baseline": {
+          "mean_px": 63.874,
+          "left_px": 55.73,
+          "right_px": 72.017,
+          "p90_px": 134.0,
+          "clipped": 259,
+          "upper_width": 869.466,
+          "target_width": 618.341
+        },
+        "initial": {
+          "mean_px": 9.972,
+          "left_px": 10.7,
+          "right_px": 9.245,
+          "p90_px": 19.0,
+          "clipped": 0,
+          "upper_width": 636.205,
+          "target_width": 618.341
+        },
+        "v13": {
+          "mean_px": 9.663,
+          "left_px": 10.226,
+          "right_px": 9.099,
+          "p90_px": 18.0,
+          "clipped": 0,
+          "upper_width": 636.182,
+          "target_width": 618.341
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "998c23790a79682b1b14a1aa010669b8f0a050a7284d25da90c0fbbc0a6196b4",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.718085106382978,
+              "offset": [
+                444.25,
+                390.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    444.25,
+                    390.25
+                  ]
+                },
+                "sha256": "2d2abecacb4aeb741d82126b0e746dff73f769c634b18e814939b3cedd4a81ad"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    490.52659574468083,
+                    390.25
+                  ]
+                },
+                "sha256": "8f703ed2fcd272b442c21b6ba9cd7bf530c5c48b8ea873c805367d679ea45056"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "590195a51056cc4bcf0941d9307104b840e8ce4a811666a3e20d5e2f0e5ea560"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "27858508f096ebc98c9b129e684e9f6b23de7d5ba337fc780136ef084aa39032"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "f9c4a14a70d0eb65d5973d7d70e467e2db568c20daf70af7a1db306c713d20e4"
+              }
+            }
+          },
+          "recipe": "447b136958e3ee759d01a107cee9e31370d02ccbbd546d58f813dfd1c8b97d1a"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "47545437dedb668ba928bc33236b40adfe8916ac8bd35ea0223bd3d2ceb9269c",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.718085106382978,
+              "offset": [
+                444.25,
+                390.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    444.25,
+                    390.25
+                  ]
+                },
+                "sha256": "0f0439b5a8e5cf937c95ccf407db349bd85a2143549c81def98c3ab2b2d38d42"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    490.52659574468083,
+                    390.25
+                  ]
+                },
+                "sha256": "8d63c9dfe97cb6e912be138c069fec95ac1c975e4ca5568d85d7eb92810c703d"
+              }
+            }
+          },
+          "recipe": "6c44cf4556d6f0036c6876a821224b3046fceca669d5bda24b9c3ad36da81c2a"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "a7684346d903d2484c1e5a070f0489da6d60f6218c511a129934ca274b151288",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.718085106382978,
+              "offset": [
+                444.25,
+                390.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    444.25,
+                    390.25
+                  ]
+                },
+                "sha256": "c86f47196882a19599c7d7019570783f3a1789c88fe0a0d73cf7473bbb9aab89"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    490.52659574468083,
+                    390.25
+                  ]
+                },
+                "sha256": "19a38bab01a16f51f512a4c0d20cc3bed4bec3a7e4f13dace8f67e8600a69d34"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "bfb09a8516fd9feac0c1e55246e089b7dfeb3f729745737603b14b30ba5196a4"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "4b74a0b733fd4ca46df4888aec95e6f9f4d156f684bac4f9463e0cde2256e779"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "4228b796a57a3fc8d22e70c5d500e769e944bda5ceb142480e764b56f254759d"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "2e5f882b0f92d5828fe1e28a5b141dfc2ea5129152684a2ea6e69df8104a6913"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "cd267acebff98a4265823b92a4b9d6137bb6ae6de38912a27f1b5805c1d4b261"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.718085106382978,
+                  "offset": [
+                    443.5,
+                    390.25
+                  ]
+                },
+                "sha256": "df796dfe244669269e2c1865d27ed1654cdbe97d1a7f40dd564344da0b7c1936"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 7850252,
+              "vertices": 84852,
+              "triangles": 167120,
+              "joints": 119,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "6f22684d28aee86f37a229b18c19dc68a9e64e39c274fc6f6c1efa1eb9a4eeb9",
+          "model.blend": "e33ae883febe06ac971c0e6f16381670f7d0c7714785b4a940d966b41d2a6efa",
+          "hair.blend": "23ae7e3372d4a66d96322601fcd5e9ca53a84783b6cd15ef73a713ea36718e36",
+          "model.glb": "df3fdbda74f77e204923038efb2e945d10afd032925083e723e2d618e1ee9a3d",
+          "hair.json": "469dd94bc9196596e5538a9d61d4de50e4962bae068beecba6ec6449442c2600",
+          "audit.json": "26480b0874121c8bb7b48a480043df1be3f906d7b30356fafc69d360cb7644ec",
+          "distance.json": "6ef69a3f56b4776b93ec7a36230738b68e9cf4d43b8f6387f485b3d44ad9db56"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "part": 0.04,
+          "framing": 0.16,
+          "feather": 0.27
+        }
+      }
+    },
+    "Wash": {
+      "image": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+      "outline": {
+        "baseline": {
+          "mean_px": 38.137,
+          "left_px": 32.283,
+          "right_px": 43.99,
+          "p90_px": 95.0,
+          "clipped": 0,
+          "upper_width": 824.795,
+          "target_width": 647.0
+        },
+        "initial": {
+          "mean_px": 8.696,
+          "left_px": 9.83,
+          "right_px": 7.562,
+          "p90_px": 18.0,
+          "clipped": 0,
+          "upper_width": 654.705,
+          "target_width": 647.0
+        },
+        "v13": {
+          "mean_px": 7.902,
+          "left_px": 8.285,
+          "right_px": 7.52,
+          "p90_px": 16.0,
+          "clipped": 0,
+          "upper_width": 654.67,
+          "target_width": 647.0
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "998c23790a79682b1b14a1aa010669b8f0a050a7284d25da90c0fbbc0a6196b4",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.452127659574468,
+              "offset": [
+                443.25,
+                395.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    443.25,
+                    395.75
+                  ]
+                },
+                "sha256": "493d5ec525d1b88dffa1a944f877041aeea250ae83cc94e28d0f8d5150006047"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    488.6648936170213,
+                    395.75
+                  ]
+                },
+                "sha256": "63debeab66f7c2e7c797cb46f8e0f3566405a2177c79ca552354815cd620db5a"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "62b5ff4acd2bd1979ebcfd073bd2c9e3be9e996121858ec301ec6a4603d3bb4f"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "13dc966345774b200045c234081a22cc7a5f63a63fea6dc324e7bb2dc72629a8"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "d69f44b50942036686e6c6947f6923be524e04808ef94cea307b075ca92dc842"
+              }
+            }
+          },
+          "recipe": "dd5e515080417af9c830376488c102eca3430da95712aabfac97169bf17b03e7"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "05bac61428f9fa8cbacaf4637c48fdc793f517ad6d3108f203975d1b61377787",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.452127659574468,
+              "offset": [
+                443.25,
+                395.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    443.25,
+                    395.75
+                  ]
+                },
+                "sha256": "3225e297035d23bf6be7ef8600c1e73e5e9e0f7b236bada89726e08624e0d883"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    488.6648936170213,
+                    395.75
+                  ]
+                },
+                "sha256": "e3917fad3d139135c00221988586cc2a9814a62118d63a9019d88a8eaa8c5aab"
+              }
+            }
+          },
+          "recipe": "9d741fdf4a2de38afb37b6e8952d55b97865a9b6cb14e34224221fb63cd0e363"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "b2be6b226455d7a2654cd4508f37d513fe0c623d78df72eb8ea7f5f6f07db0e4",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.452127659574468,
+              "offset": [
+                443.25,
+                395.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    443.25,
+                    395.75
+                  ]
+                },
+                "sha256": "3bbec7e4d84d0e15fd69d56940ecaceea266f7241fdfee1d1cfebb190c981193"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    488.6648936170213,
+                    395.75
+                  ]
+                },
+                "sha256": "8f871b51b3766078086eacd63bfc5ec8c96ad4dd26726ab58639f6d744c9670d"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "0901c9d2327545005d9f0a4fd7a43202e5990df7e0e93379568b2c2207aa96b3"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "860aaf34fe6f1debb87165cb8359df31ed7cfb2deafeb67222a4fccc23813cd4"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "97c7afc02f83928d3a7e19d77c254dd7178ae931f86a4f5b26ae1812e595cdac"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "94af9008814d0caf5459346a05bf436900107307bc989638d8151252e4d63d59"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "3ed4f98198881917244b914d7d018cb8b24c783e5c7710bb0883a46fbb4f3ad9"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.452127659574468,
+                  "offset": [
+                    443.5,
+                    395.75
+                  ]
+                },
+                "sha256": "04d16967c120d21347cd0d74f5b4e85f504c11a939c2b3df128c1a4ae063e38d"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 8534552,
+              "vertices": 89322,
+              "triangles": 175908,
+              "joints": 119,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "39402ece9d98e69d8308a0f74af1f3d0b79db071c5b9515113c80bb4353d9cab",
+          "model.blend": "6186b5e5bbd8388b1b0aa58328e3dc471ccedc96686233e3421c21795542f491",
+          "hair.blend": "413406a5ebb7ba67a89308c240ed1cf6d1d2c58180182229acb67f242670a5a4",
+          "model.glb": "db466a1af6d55197fc0d46d65fa651e452e1e57bde1bf6aee8a5dcc73246c083",
+          "hair.json": "28813c2e8daea8585fbf85a330ac1a50e7dd45d2b9b622106a4d98774ad3b9c5",
+          "audit.json": "1566e25016ef3cb02fdd196043af809828da77c3801a10d9db433c7dab642774",
+          "distance.json": "cb2d73e30b79c2616d5c84c46cfc4b51f9efba241dbe4ae5bb2f5cf6fc42de0d"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "part": 0.04,
+          "framing": 0.16,
+          "feather": 0.96,
+          "length": 0.95
+        }
+      }
+    },
+    "Jewel": {
+      "image": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+      "outline": {
+        "baseline": {
+          "mean_px": 35.887,
+          "left_px": 30.036,
+          "right_px": 41.738,
+          "p90_px": 89.0,
+          "clipped": 55,
+          "upper_width": 823.489,
+          "target_width": 662.375
+        },
+        "initial": {
+          "mean_px": 7.736,
+          "left_px": 8.455,
+          "right_px": 7.017,
+          "p90_px": 18.0,
+          "clipped": 0,
+          "upper_width": 662.057,
+          "target_width": 662.375
+        },
+        "v13": {
+          "mean_px": 5.918,
+          "left_px": 5.103,
+          "right_px": 6.732,
+          "p90_px": 15.0,
+          "clipped": 0,
+          "upper_width": 662.125,
+          "target_width": 662.375
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "2af393b22fb5638704e35ac1ef948fc0b2f73203cc33c5a9077d142c6ee28276",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.430851063829787,
+              "offset": [
+                447.75,
+                393.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    447.75,
+                    393.75
+                  ]
+                },
+                "sha256": "3fe5458a377e586dc1b5d3e0f59c5e210941260c75c78d6a3e1545a40fad26e7"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    488.5159574468085,
+                    393.75
+                  ]
+                },
+                "sha256": "c0578d202f62da1d4abff1ff256cb0be2736f7808f67194c6befd58608878eca"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "608e3f48cbbff2bb0abcb39340fe36c4a445eca9766b6cb971b9c8fe92ee9aa4"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "01893535a6060d8b7a5da674419721712cb9ed54936db3f58575f6c25e12d262"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "5a7fcf43d9f7d3d5ade196645bc915c0539747958c54d8ee784b59677e4bd842"
+              }
+            }
+          },
+          "recipe": "32d4957c01fa6cbbe207e76658482395c81a58059dfb3235425034b862e75601"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "73bd00ea7f9bd6d3c98356fe87b197a956a0811cf3cec7ce87035d6839344b07",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.430851063829787,
+              "offset": [
+                447.75,
+                393.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    447.75,
+                    393.75
+                  ]
+                },
+                "sha256": "ee650e46678ff7fc4eba6f5c3c054e6a9e210e6b66a4a24a6b840ff0e352eb15"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    488.5159574468085,
+                    393.75
+                  ]
+                },
+                "sha256": "81789ba697cad524b0e5c14e1868467e7cfabfa37d9567fbc927fd6ce38069bd"
+              }
+            }
+          },
+          "recipe": "231f1c406de8133a6718d0734a11f7ba8c497eacb63f9a4df55b12e4a4534a65"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "ff0536ea8903f7e6cca7aafe32dfbd8a5e79fb5c2ddf547522a7a7ca3cc00066",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.430851063829787,
+              "offset": [
+                447.75,
+                393.75
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    447.75,
+                    393.75
+                  ]
+                },
+                "sha256": "56475a6d3a8fd38f335edf2bfb206f362d71e0674bd12d717c831473691c6d76"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    488.5159574468085,
+                    393.75
+                  ]
+                },
+                "sha256": "46b60c6ae1966a9a38d1d99ffc645a06f842538062af963a74694b53f764c47c"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "aee175c35ccb0552ec957fbe9c43a6ffbcc225300ab4f2ce848c840536a21d89"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "2948c312d863fc56b4bfd279671c22ed3f37b49165771fdd31a8a1697e377a40"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "edf45cfeeaba57da772f04aade14aa1bcfd1a789bdbe265a55f424d9e9f25d5b"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "91257ec422093268210e5af0428d037b2cef9e610621cc08510a9de65d63139a"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "92d99668f065c348715c4eaab9666f07f3bb4358fed0bb5471e8a817e649360e"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.430851063829787,
+                  "offset": [
+                    443.5,
+                    393.75
+                  ]
+                },
+                "sha256": "c6b92286cb2e0e025a90adb0bc65ebb310b166bea1306bb2ef2654fca4a6f3cf"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 8465616,
+              "vertices": 89209,
+              "triangles": 175686,
+              "joints": 119,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "24da32b52cbcb753a360fb0b1970002cbf3a9b73b115dcf5872d2516098bb1d4",
+          "model.blend": "a1fdef3bdca7762813ea7966c16f6a07ea117de322607902dd43291cb98fad5b",
+          "hair.blend": "45e47e4b69c578b03ac53d5be45f7a1c3e5546a9e0870be41e92289f5065ddb5",
+          "model.glb": "6d637bd292dbf330c48a56b501aa0d556e5b2303c154011708d41e9a32c2b987",
+          "hair.json": "ac8598614c963e7fd39bf6b635f81c4876acede50405ee98f6f11bbb83f761a1",
+          "audit.json": "b8741b717a2c19f41d3b34fd3e4304ce2bc99fc4952603737274a7e938dcd84a",
+          "distance.json": "8288cbf416eb8c67d03da749da24b22f9f5d5d3c894a542239f4987536630ca3"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "part": 0.04,
+          "framing": 0.25,
+          "feather": 0.82,
+          "length": 1.0
+        }
+      }
+    },
+    "Ink": {
+      "image": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+      "outline": {
+        "baseline": {
+          "mean_px": 69.774,
+          "left_px": 64.163,
+          "right_px": 75.386,
+          "p90_px": 90.5,
+          "clipped": 268,
+          "upper_width": 848.352,
+          "target_width": 680.648
+        },
+        "initial": {
+          "mean_px": 9.266,
+          "left_px": 9.363,
+          "right_px": 9.168,
+          "p90_px": 20.0,
+          "clipped": 0,
+          "upper_width": 678.898,
+          "target_width": 680.648
+        },
+        "v13": {
+          "mean_px": 5.652,
+          "left_px": 4.499,
+          "right_px": 6.805,
+          "p90_px": 15.0,
+          "clipped": 0,
+          "upper_width": 679.773,
+          "target_width": 680.648
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "e23d5809645546e9fa37ae55ba1e0400ff368f37ec0eb7d44ec6f97c2d96d688",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.50531914893617,
+              "offset": [
+                464.5,
+                393.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    464.5,
+                    393.25
+                  ]
+                },
+                "sha256": "0f2f62c343432e01442cd46bcf150c5a766f90f3118736d8c1f9d7c184634f89"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    496.0372340425532,
+                    393.25
+                  ]
+                },
+                "sha256": "a1d9042ceab882711c6bc212c1537f38de8d78702ad88ee91437fbe35f0ea0b8"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "94c24dd9b4ef1843c8c54b46af9054ffd7ac8e2435d06bc06651c85559d18edf"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "527826bcca4fad3c990ca540102f637ecd0982b426c755e0d7919ebb6f2ef9cf"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "a6feda3fa69ead803e2b9105899c59080df22d7caef75c43e80b7a07cb314360"
+              }
+            }
+          },
+          "recipe": "dbca6f8fd897a4f54f56a4e239f9654a4d47b9cdcf6f6fe13ca0c1dea3e73a01"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "c37a1c7a2245ac0cbc89362df1604beb5daef343b0f41d9f7f93959eae45d420",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.50531914893617,
+              "offset": [
+                464.5,
+                393.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    464.5,
+                    393.25
+                  ]
+                },
+                "sha256": "a503c32355f2283d330a516a8133a04447d1571f1c0f712fef09aae07d7c6d92"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    496.0372340425532,
+                    393.25
+                  ]
+                },
+                "sha256": "71bee398a3b8ad372f5393af447b5e463a8538fd54dfb49226baddfe4b435d3f"
+              }
+            }
+          },
+          "recipe": "587b3436dfebd522365724ad98a02d5adf44cb20fdf082d876b2a7f1025641be"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "bb4fc2481a5457fdc85229260388ef5e364ee52a2375c1ce44d9a0d09c2641d9",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.50531914893617,
+              "offset": [
+                464.5,
+                393.25
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    464.5,
+                    393.25
+                  ]
+                },
+                "sha256": "e08e5d3248bfffe48ee9492d329979877baa6a194085b52fcb6c9201dabf9198"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    496.0372340425532,
+                    393.25
+                  ]
+                },
+                "sha256": "99cefe494ee5ca86afa36fa6ba69766293d963c6328f486abbe0e724f115b5fc"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "c1f990be21471ca099bf3e5ef1ff1552f68b4e5bd73b897c9be0b745c4a01a09"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "c38e90c7da03f9557bb7eb70c4a4a6b96bcf432b02386e427b8f81cf9b5c8e76"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "2f165f67280097be9012359b298563cab5be5ee13a6e769e0831c3b99b12479d"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "d58d9e0e94143365c77c149932afb4301f8e1830bf21867b690026f06b856667"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "b71bafe1dfb7733f6a347e1c11fe4ece3c671e26aa3077a33c0a2eadf09fc3c9"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.50531914893617,
+                  "offset": [
+                    443.5,
+                    393.25
+                  ]
+                },
+                "sha256": "5d47d16b8f386d619a8c097819f8ec356ab8237d5a8533c3941f719f209ae0a8"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 7347776,
+              "vertices": 78404,
+              "triangles": 154088,
+              "joints": 54,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "d17db2f8685903b6f6add03fe677cff94314980df9c85c0273fec0929de2b31a",
+          "model.blend": "6441f2e57af82728b30442c1e1083193d36444cf64d5b271d9d8818f8a1d312f",
+          "hair.blend": "d07c4baf9ef0d6d2fead3b3d5147a1d38f43e5f80adff25f586dd26bc51edf58",
+          "model.glb": "f02a4d3c2f040dcf4ae57ae05c5c851e493635ea93c1ff4cda9b25613adb78fb",
+          "hair.json": "33cc5bcfc1e948a8848f2bb59c224cc77dc1d77c1d3018972eaae2ed42efca4f",
+          "audit.json": "5935ed99bbbbf67f5204771fb674d666445ed614b1f1c52802b5709ddb80c116",
+          "distance.json": "4457a9a1a1a2b9e12d08c9307b8a776d6a667f5d8dfd409267ab3af75a181244"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "part": -0.91,
+          "framing": 0.3,
+          "feather": 0.97,
+          "bangs": 1.0,
+          "shine": 1.08,
+          "rhythm": 0.94
+        }
+      }
+    },
+    "Sora": {
+      "image": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+      "outline": {
+        "baseline": {
+          "mean_px": 102.196,
+          "left_px": 100.13,
+          "right_px": 104.262,
+          "p90_px": 165.0,
+          "clipped": 523,
+          "upper_width": 875.0,
+          "target_width": 555.739
+        },
+        "initial": {
+          "mean_px": 23.966,
+          "left_px": 22.036,
+          "right_px": 25.895,
+          "p90_px": 57.0,
+          "clipped": 0,
+          "upper_width": 589.08,
+          "target_width": 555.739
+        },
+        "v13": {
+          "mean_px": 14.374,
+          "left_px": 15.145,
+          "right_px": 13.602,
+          "p90_px": 33.0,
+          "clipped": 0,
+          "upper_width": 589.102,
+          "target_width": 555.739
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "a28e05fc6c1ccff1167c53b3ed4a6bb9e2ac63ed27e61b5a091494dfd9be06c6",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.829787234042553,
+              "offset": [
+                443.5,
+                432.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    443.5,
+                    432.0
+                  ]
+                },
+                "sha256": "3883090296a66f3f1170b7092e12a3fa17e72d1a34786a49ea39e8b137e1ce76"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    491.3085106382979,
+                    432.0
+                  ]
+                },
+                "sha256": "04b76d2d50d08d7a1505cf111c7a602fd5c757ca2c0c90ee7c3eb78f909676a6"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "82a336d1db5a91a6cf12d509ff2687a676f670fae705609f319ab1d4269d1a56"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "3a2ed6aea4d032d05a038847f3f9b2ec9cb52f31fe10b6cc2b95745a6a2bffcf"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "1f89616d519a7b513d2b7e9d7aaf50f7c6c4a1fac672731d229009bb69c98e1f"
+              }
+            }
+          },
+          "recipe": "e4834209fcb1101cec52c7d4d531b04c1f6fe2f2ca9c2efb9970ad8f40b21294"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "179969fa4353f0a0c774e369187e9ca1ca017997982f2215480be232e09a8ac1",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.829787234042553,
+              "offset": [
+                443.5,
+                432.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    443.5,
+                    432.0
+                  ]
+                },
+                "sha256": "d5d4bceef97237ef9a60a06e17e1831a8db7d726192aaea782af8d1c6d881abb"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    491.3085106382979,
+                    432.0
+                  ]
+                },
+                "sha256": "0de9d33b36182b93734150278855975510f239b791beafcf55b8925a2a0c0157"
+              }
+            }
+          },
+          "recipe": "d385eae4e1e7e651e0c501b69090afc3711c5f8444d98674d773f47f099d4f73"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "33aca1594b0fa83dd56210ffe54653d759f259447938add03920cade1a61226c",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 6.829787234042553,
+              "offset": [
+                443.5,
+                432.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    443.5,
+                    432.0
+                  ]
+                },
+                "sha256": "2f8f861f79f3b26ccdb93209da0abf07d890b89cd9ab4dc908b3be71858f9e8f"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    491.3085106382979,
+                    432.0
+                  ]
+                },
+                "sha256": "cf63b2bf968fe3895f23ba67946182d71622458118979e7ffb32d947a3ceb6c8"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "e6717d2510ca4f688f5649632d6303026a848119eb06a50b06d5c0ebd9ba45d3"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "4918e54e8f9a45936b9e53729d5dc9ddf914f799149a538dc6b2157f095c4aba"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "a21b448f40cfb4e26f3a5aa6322d64d40cd6249ca0a4d3169f2b6a5a804a75d0"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "07e924fb0182447dfa289070787cd3a927ad8d84ebf2d69d18c098a995daf627"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "6d4a2910a7a475831121b57f3408985a4695f6ccfecac643989434f29b269bd7"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 6.829787234042553,
+                  "offset": [
+                    443.5,
+                    432.0
+                  ]
+                },
+                "sha256": "cdd3a5fb2484f5ef3defbe53a09bb5fdeba3ee9441bbf06de149974cc73d682b"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 6644452,
+              "vertices": 71259,
+              "triangles": 139790,
+              "joints": 62,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "79d962fc1edd7375712872c17cbb4ebc9915ab9501ec16125f9d051f90a413fd",
+          "model.blend": "f2edda873cdbe88e160554439cac162d361b75430de78c2358a00ee75eb2d514",
+          "hair.blend": "c938accbe3225089302cc52162275796858a716d5c7a7dacaa1c8396066e1dd1",
+          "model.glb": "f3a12cd0379d8e18d6c79ee1c2587b22f31c4cea38ad66a031bd70072d5f7f8e",
+          "hair.json": "58e411df3aee10fe23a48194446371570483f9c0d125e55182dce4f798524bdc",
+          "audit.json": "013620ada606da521b0b14f761d4c8b0b690a77a7619b731a3e2e7b81bc5fedc",
+          "distance.json": "4d657b11fe1d543e3eac549a22d21ef952c01aa5cb2735b0bea0bff04c8350de"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "part": 0.0,
+          "framing": 1.1,
+          "feather": 0.2,
+          "swing": 0.1
+        }
+      }
+    },
+    "Mio": {
+      "image": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+      "outline": {
+        "baseline": {
+          "mean_px": 50.825,
+          "left_px": 54.461,
+          "right_px": 47.189,
+          "p90_px": 99.0,
+          "clipped": 418,
+          "upper_width": 868.818,
+          "target_width": 672.114
+        },
+        "initial": {
+          "mean_px": 10.094,
+          "left_px": 11.931,
+          "right_px": 8.256,
+          "p90_px": 20.0,
+          "clipped": 0,
+          "upper_width": 666.08,
+          "target_width": 672.114
+        },
+        "v13": {
+          "mean_px": 9.79,
+          "left_px": 11.287,
+          "right_px": 8.293,
+          "p90_px": 20.0,
+          "clipped": 0,
+          "upper_width": 666.068,
+          "target_width": 672.114
+        }
+      },
+      "runs": {
+        "baseline": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "aefec7098afbbaa7176d4d855b659c271810088a766fa76945f8cb0bd4494da9",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.148936170212766,
+              "offset": [
+                458.75,
+                404.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    458.75,
+                    404.0
+                  ]
+                },
+                "sha256": "291862a66f0371819727f334794398d9debf44c2a9e41ac2c817b10f7a181ae8"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    493.54255319148933,
+                    404.0
+                  ]
+                },
+                "sha256": "268fb8393a8c75f925cf84849a723c22b3d4236f3137766435c7db4391c373cc"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "febdf62eb458a0b753c21a2c0d79d40a292e2a83129f0bd38fc63b02c072c56b"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "507230e0df9db591847ac2eda3070984856c3ada588df23e6ef9e386f6a04a94"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "0674efb3ce87ea918a7849ff480d606fa3ea53ad7f9296e5660ea4e8567226f2"
+              }
+            }
+          },
+          "recipe": "3fef865c20ced762e3b5380a0ea9cbc79d6e5852be3d6aba2a14e9a0555afd80"
+        },
+        "initial": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "01fc984d279b8578169aa7ec8573b95e514413e36ede1cce6039d4c3a6be912f",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.148936170212766,
+              "offset": [
+                458.75,
+                404.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    458.75,
+                    404.0
+                  ]
+                },
+                "sha256": "6185e79eb972f822556bb9f3906b481be41a963eec828a83ea135c007a342d3a"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    493.54255319148933,
+                    404.0
+                  ]
+                },
+                "sha256": "b0cd724e4391746e15e4c591e3ac1485542688cc9c962283cbf9ee5ea6bb068a"
+              }
+            }
+          },
+          "recipe": "56f77e479b5c1bcc0f19c35eb7dc5ca12984099653980211a027bf7673537d46"
+        },
+        "v13": {
+          "capture": {
+            "blender": "4.5.10 LTS",
+            "source": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+            "baseline": "560974bda3d657f76fd1f1e6f10b2ff4199c8ffbb88ef2c853ff2df615be83cb",
+            "plan": "c6e7ab9ea217d06b635062118f6935260bf313a3d00642d0166174c7227be039",
+            "render_samples": 6,
+            "percent": 100,
+            "camera": {
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "roll": 0.0,
+              "scale": 7.148936170212766,
+              "offset": [
+                458.75,
+                404.0
+              ]
+            },
+            "frames": {
+              "front": {
+                "camera": {
+                  "yaw": 0.0,
+                  "pitch": 0.0,
+                  "roll": 0.0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    458.75,
+                    404.0
+                  ]
+                },
+                "sha256": "7a8c4254e730f66b0107b39e72f441e1accf3ae8f6249cf28a9c9cd0c19365a6"
+              },
+              "turn": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    493.54255319148933,
+                    404.0
+                  ]
+                },
+                "sha256": "99433e0e6d76e6b1b95263164a0206ed3b315c73c077f30314cd52f32e8fcff7"
+              },
+              "wide": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "eaa040c94c2aad555fa2d94512cadd42561637aca2100c5c2cfd8c008f74548a"
+              },
+              "far": {
+                "camera": {
+                  "yaw": 35,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "044455de83ea873c85b7864370970edc4cc7be03cad87077d58b932bdf1f42be"
+              },
+              "back": {
+                "camera": {
+                  "yaw": 180,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "277c3d9760be8c4a0b2b1d9ebf9eaacaecd0d738a118d7f49f02391757dbea49"
+              },
+              "high": {
+                "camera": {
+                  "yaw": -38,
+                  "pitch": 27,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "8dff4022a2971c819291ed8b4e1f6c8b01ddb338e6eeae2d4830e6787aee6b4a"
+              },
+              "crown": {
+                "camera": {
+                  "yaw": 0,
+                  "pitch": 78,
+                  "roll": 0,
+                  "scale": 4.3,
+                  "offset": [
+                    443.5,
+                    460.0
+                  ]
+                },
+                "sha256": "8882cd5e430552fb1a85f5dd0046429bcb485e0838479c5bbeb2443b238030ec"
+              },
+              "side": {
+                "camera": {
+                  "yaw": 90,
+                  "pitch": 0,
+                  "roll": 0,
+                  "scale": 7.148936170212766,
+                  "offset": [
+                    443.5,
+                    404.0
+                  ]
+                },
+                "sha256": "5dde3a76a8b90f77c9e0f0931230bceb88c8054fc7f0040bb11f16bb54ada83a"
+              }
+            },
+            "game": {
+              "file": "model.glb",
+              "bytes": 8659532,
+              "vertices": 90681,
+              "triangles": 178458,
+              "joints": 127,
+              "targets": [
+                "Joy",
+                "Concern",
+                "Resolve",
+                "Blink",
+                "Look.L",
+                "Look.R",
+                "Rest"
+              ],
+              "animated": true,
+              "preserve_volume_unsupported": [],
+              "shading": "cel",
+              "skipped": [],
+              "textures": 1,
+              "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+            }
+          },
+          "recipe": "a3f294bed2da8e895e1f987ed2d1a52e06a5aae66de4535171b32f461662a926",
+          "model.blend": "d0fecda7ffe1a1f658f0db15b169b5d99cfa7c0f215b562b73a9c93b40b9f884",
+          "hair.blend": "b52487aeaebbed6548e13721c40e8f2698a628c9b32e6eaa14c6dc098f12df98",
+          "model.glb": "c2d6a56b46c8ded3e56892b0bc5744cbe1d14004c1236e2916ebc5c41196c50f",
+          "hair.json": "1f586983acd1c778374e57fce6fc33d21fd27a49268fd0b49942156884734756",
+          "audit.json": "20263042b25db8b99e219551dc4d01ee13ae3b5326c6aac8df2fc8b2370384df",
+          "distance.json": "ca77b7eed9e4459edf71fea314f9e9dc180f303b0e1911c81e7e8ac183d10e1e"
+        }
+      },
+      "adjustments": {
+        "after_fit": {
+          "framing": 1.24,
+          "density": 0.18,
+          "feather": 1.0,
+          "bangs": 1.02
+        }
+      }
+    }
+  },
+  "interpretation": "Matched rendering of six drawings and four identities. All six informed development. Only the haircut including its material treatment changes. Initial uses the new fit before per-sheet scalar edits. Metrics are descriptive, not preference scores.",
+  "means": {
+    "baseline": {
+      "front_head": 0.829118,
+      "front_inner": 0.842669,
+      "turn_head": 0.811562,
+      "turn_inner": 0.815477,
+      "outline_px": 60.115
+    },
+    "initial": {
+      "front_head": 0.856838,
+      "front_inner": 0.869439,
+      "turn_head": 0.844885,
+      "turn_inner": 0.863179,
+      "outline_px": 11.622
+    },
+    "v13": {
+      "front_head": 0.87055,
+      "front_inner": 0.874475,
+      "turn_head": 0.849628,
+      "turn_inner": 0.873278,
+      "outline_px": 8.883
+    }
+  }
+}

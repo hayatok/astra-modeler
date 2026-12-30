@@ -72,6 +72,15 @@ def head(group, layout):
                 r=2.8,
             )
     line("Parting", [layout.whorl, layout.part], False, "303846", 1.5)
+    if layout.cut and layout.outline:
+        for sign, index, label in ((-1, 1, "Right"), (1, 2, "Left")):
+            line(
+                "Reference • " + label,
+                [(sign * row[index], 1.0, row[0]) for row in layout.outline],
+                False,
+                "009280",
+                1.0,
+            )
 
 
 def make(context, settings):

@@ -3,9 +3,22 @@ name: astra-modeler
 description: Use Astra Modeler to design, build, edit and verify original anime characters in Blender. Plan hair clumps, fit a rigged body to views, change the face, pose, compare edits and export GLB. Combine with SVG & 3D Design for reference matching, custom meshes and final visual review.
 ---
 
-# Astra Modeler 0.12.0
+# Astra Modeler 0.13.0
 
 Resolve AGENT to the absolute path of `scripts/astra_modeler/agent.py` in this installed skill. In a source checkout it is `astra_modeler/agent.py`. Use Python 3 and Blender 4.3+ on PATH or set BLENDER to the executable. Run locally with trusted inputs. Each Atelier call uses a new background Blender process with automatic script execution disabled. Work outside the installation, keep source files intact and choose a fresh directory for each call. Parse stdout as JSON. Do not overwrite a user's edits.
+
+## Fit the haircut to the head
+
+1. Identify the hair's outer silhouette, part, exposed forehead, temple locks, ear coverage, nape, tie and direction of flow. Compare both sides separately. A face crop can end inside the crown. Ask for an extra view only when a decision depends on it. Reuse any available reference first.
+2. Choose `hair.style` (`bob`, `crop`, `flow` or `tail`), `fringe` (`split`, `sweep` or `straight`), `tuck`, `part`, clip, colour and length. Set `construction` to `contour` in the recipe. With a quiet background and a marked near-frontal portrait, run the following after face registration. The agent uses local files.
+
+~~~bash
+python "$AGENT" atelier --recipe fitted/recipe.json --guide fitted/guide.json --drawing sheet.png --fit-hair --plan-hair -o hair
+python "$AGENT" atelier --recipe hair/recipe.json --guide hair/guide.json --drawing sheet.png --views face quarter reverse profile high crown nape back --glb --motion --require-pass -o check
+~~~
+
+3. Review `hair-fit.json` for measured rows, then `hair-distance.json` and the green dashed outline in the plan. Positive deviations are wider. The named locks are the most extreme swept guides at those rows. Skin, ears, hats, linework and the scalp lining can change the visible boundary. Check actual renders before editing. Skip remeasurement when replaying an approved draft. For a busy background omit `--fit-hair` and supply `hair_outline` in head units or design by eye. Braids and free designs use `pattern`. Avoid importing earlier named locks across construction modes.
+4. Review the shape of negative space around brows first. Adjust `opening` and `hairline` for a split, `density` for the veil or sweep, `framing` for the length over the cheek, `drape` for depth, `feather` for smaller accents. Recheck the upper silhouette with the entire head visible. Inspect the far temple, the side of the clip, the crown, the free ends near clothing and any crossing in the bend pose. Inspect both the exported GLB and the editable model. Report remaining mismatches and human tuning separately from automatic fitting.
 
 ## Match an illustrated face
 

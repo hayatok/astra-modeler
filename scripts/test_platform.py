@@ -123,6 +123,7 @@ def verify(exe, examples=False):
     run(python, "tests/atelier/install.py", EXT, SKILL)
     for name in (
         "atelier/suite",
+        "atelier/hairfit",
         "atelier/outline",
         "atelier/portrait",
         "atelier/portrait_refine",

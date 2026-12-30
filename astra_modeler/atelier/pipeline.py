@@ -17,6 +17,8 @@ DEFAULT = ("front", "turn", "side", "back", "portrait")
 
 
 def validate(args):
+    if args.fit_hair and (not args.guide or not args.drawing or args.blend or args.study_face):
+        raise ValueError("Use --fit-hair with a new design, --guide and --drawing")
     if args.blend and (args.style or args.style_strength is not None):
         raise ValueError("Use style controls on a new draft, not a saved scene")
     if args.style == "auto" and not (args.guide and args.drawing):
@@ -43,7 +45,7 @@ def validate(args):
         or args.fit_outline
         or args.paint_svg
         or args.emblem_svg
-        or (args.drawing and not args.trace_face and args.style != "auto")
+        or (args.drawing and not args.trace_face and not args.fit_hair and args.style != "auto")
     ):
         raise ValueError("Use --study-face with a recipe, measurements and optional line sampling only")
     if args.trace_face and not (args.fit and args.drawing and args.guide):
@@ -56,7 +58,7 @@ def validate(args):
         or args.motion
         or args.expression
         or args.pose
-        or (args.drawing and not args.trace_face and args.style != "auto")
+        or (args.drawing and not args.trace_face and not args.fit_hair and args.style != "auto")
         or args.against
         or (args.blend and args.guide)
         or args.require_pass
@@ -134,6 +136,11 @@ def inputs(args):
         settings["style"]["preset"] = args.style
     if args.style_strength is not None:
         settings["style"]["strength"] = args.style_strength
+    if args.fit_hair:
+        from .hairfit import fit as fit_hair
+
+        settings, report = fit_hair(settings, layout, args.drawing)
+        fitted["portrait"]["hair"] = report
     return resolve(settings), layout, fitted
 
 
@@ -190,6 +197,8 @@ def run(context, args, out):
     views = validate(args)
     settings, layout, fit = inputs(args)
     with fresh(out) as folder:
+        if args.fit_hair:
+            dump(folder / "hair-fit.json", fit["portrait"]["hair"])
         if args.style == "auto":
             dump(folder / "style.json", {**fit["portrait"]["style"], "applied": settings["style"]})
         if fit and "portrait" in fit and (not args.drawing or args.plan_hair or args.study_face):
@@ -250,6 +259,8 @@ def run(context, args, out):
                 guide_blend=None if args.blend else "hair.blend",
                 fringe_option="fringe-option.json" if (folder / "fringe-option.json").exists() else None,
                 generated_mesh=False,
+                hair_fit="hair-fit.json" if args.fit_hair else None,
+                outline_report="hair-distance.json" if (folder / "hair-distance.json").is_file() else None,
             )
         contour = None
         if args.fit_outline:

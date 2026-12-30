@@ -47,6 +47,12 @@ style=json.loads((Path(s.last)/"style.json").read_text(encoding="utf-8"))
 assert s.section=="style" and s.style_preset==style["suggested"]["preset"]!="standard"
 assert abs(s.style_bridge_ink-style["suggested"]["bridge_ink"])<1e-5 and s.face_eyes==eye_width
 assert set(scene.objects)==initial
+assert bpy.ops.astra.atelier(action="hair_fit")=={"FINISHED"}
+draft=json.loads(s.saved)
+assert draft["hair"]["construction"]=="contour" and draft["hair_outline"]
+assert (Path(s.last)/"hair-fit.json").exists()
+assert bpy.ops.astra.atelier(action="hair_detach")=={"FINISHED"}
+assert not json.loads(s.saved).get("hair_outline")
 assert bpy.ops.astra.atelier(action="guides")=={"FINISHED"}
 guide=bpy.context.scene
 assert guide!=scene and initial==set(scene.objects)
