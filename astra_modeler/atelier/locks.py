@@ -8,6 +8,7 @@ from ..forms import _dense
 from .geometry import bell, ramp, unit
 from .hair import Layout
 from .patterns import FRONT
+from .style import Look
 
 
 def swept_section(center, u, v):
@@ -102,6 +103,7 @@ class Locks:
     def __init__(self, g, cfg):
         self.g = g
         self.cfg = cfg["hair"]
+        self.look = Look(cfg.get("style"))
         self.layout = Layout(cfg)
         self.replaced = any(k.startswith("hair.") for k in cfg.get("emblem", {}).get("sites", []))
         self.paths = {}
@@ -165,6 +167,43 @@ class Locks:
             color = mix(
                 color, g.color("sheen"), self.cfg["shine"] * (0.315 * facet + 0.14 * streak) * (1 - rim)
             )
+        look = self.look
+        if look.amount:
+            # Carry the graphic shadow and colour bands on the swept surface
+            # itself. Position the reflection across locks in head space.
+            if look.cel or look.ink:
+                front = ramp(yy, 0.18, 0.46) * ramp(phase, 0.12, 0.21)
+                target = mix(g.color("shadow"), g.color("hair"), front * (0.82 + 0.18 * palette))
+                t = p[..., 2]
+                slash = t - (66 + 3.5 * np.sin(p[..., 0] * 0.087) + p[..., 0] * 0.102)
+                bevel = 4.2 + 3.0 * np.cos(9 * xx + turn * 0.01) + 1.84 * xx
+                glint = ramp(bevel - abs(slash), -0.45, 0.33) * ramp(yy, 0.28, 0.65)
+                glint *= ramp(p[..., 1], 6, -19)
+                target = mix(
+                    target,
+                    g.color("sheen"),
+                    glint * (0.29 if look.cel else 0.08) * self.cfg["shine"] * look.hair_gloss,
+                )
+            elif look.wash:
+                shadow = mix(g.color("shadow"), g.color("hair"), 0.44 + 0.5 * yy)
+                target = mix(
+                    shadow,
+                    g.color("sheen"),
+                    0.32 * bell(phase, 0.47, 0.22) * look.hair_gloss * self.cfg["shine"],
+                )
+                target = mix(target, g.color("sheen"), 0.43 * ramp(phase, 0.64, 1.0))
+                target = mix(target, g.color("skin"), 0.056)
+                pool = 0.19 + 0.15 * np.sin(5 * xx - 3 * phase - 0.03 * turn)
+                target = mix(target, g.color("shadow"), pool * bell(phase, 0.71, 0.24) * look.texture)
+            else:
+                edge = bell(xx, 0.64, 0.096) * bell(phase, 0.76, 0.39)
+                highlight = bell(p[..., 2] - 3 * np.sin(p[..., 0] * 0.074), 75, 5.0) * ramp(yy, 0.08, 0.9)
+                target = mix(
+                    color,
+                    g.color("sheen"),
+                    (highlight * 0.45 + edge * 0.79) * look.hair_gloss * self.cfg["shine"],
+                )
+            color = mix(color, target, look.amount)
         if self.cfg["ombre"]:
             h = center[:, 2, None]
             length = self.cfg["length"]
@@ -209,7 +248,10 @@ class Locks:
         k = grid.shape[1]
         near = key in FRONT or key.startswith(("Bang", "Parting", "Temple"))
         phase = np.arange(len(grid)) / (len(grid) - 1)
-        for i, (angle, start, end) in enumerate([(0.12, 0.06, 0.91), (-0.085, 0.31, 0.82)]):
+        strokes = [(0.12, 0.06, 0.91), (-0.085, 0.31, 0.82)]
+        if self.look.ink and self.look.texture:
+            strokes.extend([(0.044, 0.09, 0.58), (-0.17, 0.14, 0.75)])
+        for i, (angle, start, end) in enumerate(strokes):
             if i and detail < 2:
                 continue
             j = round(k * angle)
@@ -223,7 +265,11 @@ class Locks:
             taper = np.sin(u) ** 0.68
             taper[[0, -1]] = 0
             width = (0.205 if near else 0.28) * taper
+            if self.look.ink:
+                width *= 0.46 if i > 1 else 0.69
             tint = mix(g.color("shadow"), g.color("hair"), 0.07 if not i else 0.43)
+            tint = mix(tint, np.ones(3), self.look.ink * 0.43 * self.look.texture)
+            tint = mix(tint, g.color("hair"), self.look.wash * 0.64 + self.look.cel * 0.61)
             piece = g.cord(key + ".Thread" + str(i), "ink", segment, width, n=4, steps=1, colors=tint)
             self.track(piece, phase[select])
 

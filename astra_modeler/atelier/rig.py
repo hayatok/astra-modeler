@@ -316,7 +316,9 @@ def expressions(arm, figure, objects):
     counts = {}
     for label in EXPRESSIONS:
         frame = Frame(figure.frame.palette, figure.frame.quality)
-        Face(frame.child("Face"), figure.cfg["face"], label).draw(moving_only=True)
+        Face(frame.child("Face"), figure.cfg["face"], label, style=figure.cfg["style"]).draw(
+            moving_only=True
+        )
         arm[label] = 0.0
         arm.id_properties_ui(label).update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=0.0)
         count = 0

@@ -5,6 +5,7 @@ from ..character.construct import collection_name
 from ..character.materials import palette
 from ..spec import integer, keys, number, vector
 from .brush import layers
+from .style import CONTROLS, PRESETS
 
 FORMAT = "astra-atelier-1"
 FEATURES = {
@@ -167,6 +168,7 @@ LIMITS = {
         "folds": (16, 8, 28),
         "boot": (1.0, 0.76, 2.88),
     },
+    "style": CONTROLS,
     "finish": {
         "stroke": (1.0, 0.0, 1.7),
         "accents": (1.0, 0.0, 1.0),
@@ -176,6 +178,7 @@ LIMITS = {
     },
 }
 CHOICES = {
+    "style": {"preset": PRESETS},
     "hair": {
         "style": ("tail", "bob", "flow", "crop", "braids", "free"),
         "ribbon": ("bow", "band", "none"),

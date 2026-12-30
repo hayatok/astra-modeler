@@ -17,6 +17,10 @@ DEFAULT = ("front", "turn", "side", "back", "portrait")
 
 
 def validate(args):
+    if args.blend and (args.style or args.style_strength is not None):
+        raise ValueError("Use style controls on a new draft, not a saved scene")
+    if args.style == "auto" and not (args.guide and args.drawing):
+        raise ValueError("--style auto needs --guide and --drawing")
     if args.trace_brows and not args.trace_face:
         raise ValueError("Use --trace-brows with --trace-face")
 
@@ -39,7 +43,7 @@ def validate(args):
         or args.fit_outline
         or args.paint_svg
         or args.emblem_svg
-        or (args.drawing and not args.trace_face)
+        or (args.drawing and not args.trace_face and args.style != "auto")
     ):
         raise ValueError("Use --study-face with a recipe, measurements and optional line sampling only")
     if args.trace_face and not (args.fit and args.drawing and args.guide):
@@ -52,7 +56,7 @@ def validate(args):
         or args.motion
         or args.expression
         or args.pose
-        or (args.drawing and not args.trace_face)
+        or (args.drawing and not args.trace_face and args.style != "auto")
         or args.against
         or (args.blend and args.guide)
         or args.require_pass
@@ -120,7 +124,17 @@ def inputs(args):
         if args.trace_face:
             fitted["portrait"]["tracing"] = trace
         layout = measure.registered(layout, fitted)
-    return settings, layout, fitted
+    if args.style == "auto":
+        from .style import read_reference
+
+        result = read_reference(args.drawing, layout)
+        settings["style"].update(result["suggested"])
+        fitted["portrait"]["style"] = result
+    elif args.style:
+        settings["style"]["preset"] = args.style
+    if args.style_strength is not None:
+        settings["style"]["strength"] = args.style_strength
+    return resolve(settings), layout, fitted
 
 
 def select(context, args, settings):
@@ -176,6 +190,8 @@ def run(context, args, out):
     views = validate(args)
     settings, layout, fit = inputs(args)
     with fresh(out) as folder:
+        if args.style == "auto":
+            dump(folder / "style.json", {**fit["portrait"]["style"], "applied": settings["style"]})
         if fit and "portrait" in fit and (not args.drawing or args.plan_hair or args.study_face):
             from .portrait import save_study
 
@@ -308,6 +324,10 @@ def run(context, args, out):
             bones=report["rig"]["bones"],
             handoff="handoff.json",
         )
+        if comparison and "portrait" in comparison:
+            result["impression"] = "impression.html"
+        if args.style == "auto":
+            result["style"] = "style.json"
         if args.against:
             result["revision"] = "revision.json"
         if fit and "before" in fit:

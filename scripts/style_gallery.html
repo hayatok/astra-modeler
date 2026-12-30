@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>六つの顔、四つの画風 ｜ Astra Modeler 0.12.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f1ea;--paper:#fffefa;--line:#d7dbd3;--ink:#192e2a;--muted:#4d615a;--accent:#10644e;--accent2:#a64139;--chip:#e4ede5}
+body{margin:0;background:var(--bg);font:15px/1.65 system-ui,"Yu Gothic",sans-serif;color:var(--ink)}
+main{width:min(1480px,95%);margin:0 auto 50px}
+header,nav,.tools,.switch,.bar,.view,.tags,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar,.view,.legend{justify-content:space-between}
+header,.legend{padding:16px 0;border-bottom:1px solid var(--line);font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.11em}
+.brand{padding-left:12px;border-left:11px solid var(--accent)}
+.bar{padding:22px 0 17px;gap:15px}
+h1,h2,h3,figure,p{margin:0}
+h1{font-size:clamp(24px,2.3vw,38px);letter-spacing:.04em;line-height:1.48}
+h2{font-size:19px}h3{font-size:15px}
+p,.desc,small{color:var(--muted)}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select{font-weight:650;font-size:14px;min-height:40px;cursor:pointer;padding:6px 14px;border:1px solid #c7cdc4;background:var(--paper);border-radius:7px}
+button[aria-pressed=true],button.major{border-color:var(--accent);background:var(--accent);color:white}
+button:disabled{opacity:.44;cursor:default}button:hover:enabled{box-shadow:0 0 0 3px #15554626}
+:focus-visible{outline:3px solid #ba5331;outline-offset:3px}
+[hidden]{display:none!important}
+nav{padding:12px 0}
+nav button{display:flex;align-items:center;gap:9px;flex:auto;text-align:left;padding:6px 10px}
+nav img{width:41px;height:41px;object-fit:cover;border:1px solid #ffffff55;border-radius:50%}
+.view{gap:10px;padding:8px 0 14px}
+.tools{gap:6px}
+.subtle{background:transparent}.small{font-size:13px}
+#panels,.frames{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{min-width:0;background:white;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--paper);padding:9px 14px;border-bottom:1px solid var(--line);font-weight:700}
+figcaption span{font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--muted);font-family:ui-monospace,monospace}
+figure:first-child figcaption{color:var(--accent2)}
+.frame{position:relative;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;margin:auto}
+.frame .veil{opacity:0}
+#panels.thumb .frame{max-height:180px;width:100%}
+#panels.thumb img{max-width:136px;max-height:136px}
+#panels.face .frame img{transform:scale(1.49);transform-origin:50% 58%}
+#panels.eyes .frame img{transform:scale(1.7);transform-origin:50% 43%}
+#panels.eyes .frame{aspect-ratio:1.95}
+#panels.mouth .frame img{transform:scale(2.55);transform-origin:50% 79%}
+#panels.mouth .frame{aspect-ratio:1.55}
+.under{padding:12px 0 18px}
+.under label{display:flex;align-items:center;gap:8px}
+input[type=range]{width:min(36vw,210px)}
+#blendLabel{font:13px ui-monospace,monospace;min-width:36px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:19px 23px;margin-bottom:14px}
+.question{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:10px}
+#votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 33px}
+.question .tools{flex-wrap:nowrap}.question button{min-height:34px;padding:4px 14px}
+#report{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}
+.note{margin:9px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+th:first-child{text-align:left}tr:last-child{color:var(--accent)}
+#looks{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+#looks figure:first-child figcaption{color:inherit}
+details summary{font-weight:bold;font-size:17px;cursor:pointer}
+#stage{color:var(--accent);font-weight:650}
+footer{font-size:13px;color:var(--muted);margin-top:25px}
+#print{width:1350px;background:var(--bg);padding:24px 30px}
+#print .legend{padding:4px 0 16px}
+#print h2{font-size:26px;margin:14px 0}
+#print .frames{gap:9px}
+#print .title{font-size:19px;font-weight:750;color:var(--accent);margin-bottom:2px}
+#print .title:first-child{color:var(--accent2)}
+#print .frame{border-radius:6px;background:#fff}
+#print .tag{font-size:15px;font-weight:700;position:absolute;left:10px;bottom:10px;background:#fffffff2;color:var(--ink);border-radius:5px;padding:4px 10px}
+#print .watch{margin-top:15px;font-size:17px}
+@media(max-width:890px){#report,#votes{grid-template-columns:1fr;gap:8px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding:4px 6px;gap:6px;font-size:13px}nav img{width:30px;height:30px}figcaption span{display:none}figcaption{padding:6px 10px}button,select{padding:6px 10px}.paper{padding:15px}#looks{grid-template-columns:repeat(2,minmax(0,1fr))}#panels{gap:5px}}
+@media(max-width:600px){body{font-size:14px}header{font-size:10px}.bar{padding:14px 0 0}.view{gap:7px}nav{grid-template-columns:1fr 1fr;gap:5px}nav img{width:26px;height:26px}nav button{font-size:13px}button,select{font-size:13px;padding:6px 9px;min-height:36px}figcaption{font-size:13px;padding:5px 8px}
+#panels:not(.thumb){grid-template-columns:1fr 1fr}
+#panels:not(.thumb) figure:first-child{grid-column:1/-1;width:65%;margin:auto}
+#panels.thumb .frame{max-height:125px}#panels.thumb img{max-height:110px;max-width:110px}
+#panels.thumb figcaption{font-size:11px;padding:4px}
+.question{gap:4px}.question button{padding:4px 10px}h3{font-size:13px}th,td{font-size:12px;padding:6px 3px}
+.paper{padding:12px}.under{gap:5px}}
+</style>
+</head><body>
+<main id="app">
+<header><span class="brand">ASTRA &nbsp; / &nbsp; ATELIER</span><span>PORTRAIT STUDY &nbsp; 0.12.0</span></header>
+<div class="bar">
+<div><h1>六つの顔、四つの画風</h1><p>最初に顔全体を、次に視線と口元を見比べてください。</p></div>
+<div class="tools"><button id="hide" class="subtle" aria-pressed="false">版名を隠す</button><button id="show" class="major">測定結果を見る</button></div></div>
+<nav id="subjects" aria-label="原画の選択"></nav>
+<div class="view"><div id="angles" class="tools" aria-label="方向と表情"></div><div class="tools">
+<label>大きさ <select id="scale"><option value="thumb">縮小</option><option value="all" selected>全体</option><option value="face">顔</option><option value="eyes">目元</option><option value="mouth">口元</option></select></label>
+<label id="variantLabel">比較 <select id="variant"><option value="v12">0.12.0</option><option value="style-only">画風のみ</option></select></label>
+</div></div>
+<section id="panels" aria-label="原画と二つのモデル"></section>
+<div class="view under"><p id="hint" aria-live="polite"></p><label>原画を重ねる <input type="range" id="blend" min="0" max="100" value="0"><output id="blendLabel">0%</output></label></div>
+<section class="paper" hidden id="review"><h2>原画に近い、またはより魅力的なのは？</h2><p>項目ごとに選べます。回答はこの画面だけに残り、外部に送られません。</p><div id="votes"></div><div class="view" style="margin-top:14px"><button id="save">選択を JSON に保存</button><button id="reveal" class="major">版名と測定結果を表示</button></div></section>
+<section id="report" class="paper" hidden>
+<div><p id="stage"></p><h2 id="heading"></h2><p class="note" id="comment"></p><p class="small" id="cue"></p></div>
+<div><table><thead><tr><th>条件</th><th>正面 ↑</th><th>斜め ↑</th><th>縮小差 ↓</th><th>瞳のずれ ↓</th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="small note">正面と斜めは DINOv2 による頭部の特徴類似度、縮小差は顔を 12 × 12 にまとめたときの色差、瞳は検証用の中心点の誤差（px）です。魅力の点数には換算していません。</p></div></section>
+<details class="paper" id="more"><summary>顔の寸法・髪型・配色を固定して画風だけを変える</summary><div id="looks" class="frames"></div><p>同じナオのレシピから手動で選んだ4種類です。正面のカメラと光源は共通です。線の太さ、目の反射、頬や髪の色の乗り方を見比べてください。</p></details>
+<details class="paper" id="final"><summary>評価を受けて調整した2点を見る</summary>
+<h3 class="note">ソラ ｜ 笑顔の口元</h3><div class="frames" id="sora-pair"></div>
+<p class="note">上の歯と舌の間を暗くしました。この修正はセル画に採用しました。</p>
+<h3 class="note">ミオ ｜ 眉頭と鼻筋</h3><div class="frames" id="mio-pair"></div>
+<p class="note">眉頭を少し上げ、鼻筋の影を抑えた手動案です。縮小時の顔の色差は大きくなり、自動版を標準に残しました。手動案はレシピ集の Mio/artist.json にあります。</p>
+</details>
+<footer>原画は ImageGen の新規設定画です。左半分を制作に使い、右半分を斜めの見本に残しました。モデルは Blender 4.5.10 LTS で初稿から制作しました。斜めの角度と表情には原画とのずれがあります。画像は表示用の JPEG です。数値は元の PNG に基づきます。</footer>
+</main>
+<div id="print" hidden></div>
+<script id="data" type="application/json">__PORTRAITS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), source=JSON.parse($("data").textContent), people=source.people, sections=Object.keys(people);
+const views={front:"正面",turn:"斜め 35°",side:"横顔",blink:"まばたき",joy:"笑顔"};
+const names={v11:"0.11.0",v12:"0.12.0","style-only":"画風のみ"}, lookNames={cel:"セル画",wash:"水彩",jewel:"ゲーム調",ink:"白黒漫画"};
+const axes={identity:"人物の印象",expression:"表情と視線",style:"画風",appeal:"仕上がりの魅力"};
+let current=sections[0], angle="front", hidden=false, report=false, choices={};
+function add(parent,tag,label,cls){
+  const item=document.createElement(tag);if(label)item.textContent=label;if(cls)item.className=cls;parent.append(item);return item;
+}
+function photo(parent,src,alt,cls){
+  const el=add(parent,"img","",cls);el.alt=alt;el.src=src;return el;
+}
+function panel(root,src,label,index,mask){
+  const fig=add(root,"figure"),cap=add(fig,"figcaption",label);
+  if(index)add(cap,"span",index);
+  const frame=add(fig,"div","","frame");photo(frame,src,label,"base");
+  if(mask)photo(frame,mask,"","veil").setAttribute("aria-hidden","true");
+}
+function pick(parent,label,fn){
+  const btn=add(parent,"button",label);btn.type="button";btn.onclick=fn;return btn;
+}
+function press(btn,on){btn.setAttribute("aria-pressed",String(on))}
+function blend(){
+  const n=$("blend").disabled?0:Number($("blend").value);$("blendLabel").textContent=n+"%";
+  document.querySelectorAll(".veil").forEach(i=>i.style.opacity=String(n/100));
+}
+function vote(){
+  const root=$("votes");root.replaceChildren();
+  for(const [k,title] of Object.entries(axes)){
+    const group=add(root,"div","","question");add(group,"h3",title);const slots=add(group,"div","","tools");
+    for(const c of ["A","同じ","B"]){
+      const b=pick(slots,c,()=>{const v=choices[current]??={};if(v[k]===c)delete v[k];else v[k]=c;vote()});
+      b.setAttribute("aria-label",title+" "+c);press(b,choices[current]?.[k]===c);
+    }
+  }
+  $("save").disabled=!Object.values(choices).some(x=>Object.keys(x).length);
+}
+function paint(){
+  const person=people[current],map=person.roles;
+  for(const b of $("subjects").children)press(b,current===b.dataset.name);
+  for(const b of $("angles").children)press(b,angle===b.dataset.view);
+  $("review").hidden=!hidden;$("variantLabel").hidden=hidden;$("more").hidden=$("final").hidden=hidden;
+  $("report").hidden=hidden||!report;$("show").hidden=hidden;
+  $("hide").textContent=hidden?"版名を表示":"版名を隠す";press($("hide"),hidden);
+  $("show").textContent=report?"測定結果を閉じる":"測定結果を見る";
+  $("variant").disabled=angle!=="front";$("blend").disabled=angle!=="front";
+  if(angle!=="front")$("variant").value="v12";
+  const variant=$("variant").value, secondary=angle!=="front"&&angle!=="turn";
+  const art=person.images[angle==="turn"?"art.turn":"art.front"], root=$("panels");
+  root.replaceChildren();root.className=$("scale").value;
+  panel(root,art,secondary?"原画・正面":"原画","IMAGEGEN");
+  for(const [k,v] of Object.entries(hidden?map:{A:"v11",B:variant})){
+    panel(root,person.images[v+"."+angle],hidden?k:names[v],hidden?"":"BLENDER",art);
+  }
+  blend();
+  $("hint").textContent=secondary?"原画は正面のままです。表情や立体が崩れていないか確認します。":
+     angle==="turn"?"右側の原画は顔の計測に使っていません。角度は概算です。":
+     variant==="style-only"?"旧版の顔の寸法を維持し、画風を適用した案です。":"両案とも同じ正面の計測点、色指定、カメラ、照明を使っています。";
+  if(hidden){vote();return}
+  $("heading").textContent=person.title;
+  $("stage").textContent=person.preset+"　／　"+person.status;
+  $("comment").textContent=person.note;
+  $("cue").textContent="次に確認する箇所　"+person.cues.join("、");
+  const body=$("metrics");body.replaceChildren();
+  for(const id of ["v11","style-only","v12"]){
+    const row=add(body,"tr");add(row,"th",names[id]);
+    person.scores[id].forEach((x,i)=>add(row,"td",x===null?"—":x.toFixed(i<2?3:2)));
+  }
+}
+function toggle(){
+  hidden=!hidden;report=false;$("variant").value="v12";$("blend").value=0;paint();
+}
+function init(){
+  for(const id of sections){
+    const p=people[id],b=pick($("subjects"),"",()=>{current=id;paint()});b.dataset.name=id;
+    photo(b,p.images["art.front"],"");add(b,"span",p.title);
+  }
+  for(const [k,v] of Object.entries(views)){
+    const b=pick($("angles"),v,()=>{angle=k;paint()});b.dataset.view=k;
+  }
+  for(const [k,v] of Object.entries(source.looks))panel($("looks"),v,lookNames[k]);
+  for(const key of ["Sora","Mio"]){
+    const root=$(key.toLowerCase()+"-pair"), art=people[key].images;
+    panel(root,art["art.front"],"原画");
+    panel(root,key==="Sora"?source.extra.Sora:art["v12.front"],key==="Sora"?"修正前":"自動案");
+    panel(root,key==="Sora"?art["v12.front"]:source.extra.Mio,key==="Sora"?"0.12.0":"手動案");
+  }
+  $("scale").onchange=$("variant").onchange=paint;$("blend").oninput=blend;
+  $("hide").onclick=toggle;$("show").onclick=()=>{report=!report;paint();if(report)$("report").scrollIntoView({block:"nearest"})};
+  $("reveal").onclick=()=>{toggle();report=true;paint();$("report").scrollIntoView({block:"nearest"})};
+  $("save").onclick=()=>{
+    const rows={};
+    for(const [id,votes] of Object.entries(choices)){
+      if(!Object.keys(votes).length)continue;
+      rows[id]={choices:votes,versions:Object.fromEntries(Object.entries(votes).map(([k,v])=>[k,people[id].roles[v]||"tie"]))};
+    }
+    const a=document.createElement("a");a.download="Astra-0.12.0-preferences.json";
+    const url=URL.createObjectURL(new Blob([JSON.stringify({format:"astra-gallery-1",rows},null,2)],{type:"application/json"}));
+    a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+  paint();
+}
+function plate(k){
+  const root=$("print");$("app").hidden=true;root.hidden=false;
+  const top=add(root,"div","","legend");add(top,"span","ASTRA   /   ATELIER　　0.12.0","brand");add(top,"span","IMAGEGEN    ×    BLENDER");
+  const solo=k==="looks", turn=k==="turn", demo=k==="expressions", retouch=k==="finish";
+  add(root,"h2",solo?"同じ顔を四つの画風で":demo?"表情と横顔":retouch?"印象を見てから、もう一度調整":turn?"斜めから見た印象":"正面から見た印象");
+  const grid=add(root,"div","","frames");
+  function cell(src,title,mode){
+    const parent=add(grid,"div","","frame");photo(parent,src,title);
+    if(title)add(parent,"div",title,"tag");
+  }
+  if(solo){
+    grid.style.gridTemplateColumns="repeat(4,1fr)";
+    for(const k in source.looks)add(grid,"div",lookNames[k],"title");
+    for(const src of Object.values(source.looks))cell(src,"");
+  }else{
+    const captions=demo?["まばたき","笑顔","横顔"]:retouch?["原画","調整前","調整後"]:["原画","0.11.0","0.12.0"];
+    for(const title of captions)add(grid,"div",title,"title");
+    for(const id of retouch?["Sora","Mio"]:sections){
+      const p=people[id],im=p.images,v=turn?"turn":"front";
+      const frames=demo?["v12.blink","v12.joy","v12.side"].map(k=>im[k]):retouch?[im["art.front"],id==="Sora"?source.extra.Sora:im["v12.front"],id==="Sora"?im["v12.front"]:source.extra.Mio]:
+       ["art","v11","v12"].map(k=>im[k+"."+v]);
+      frames.forEach((src,i)=>cell(src,i?"":p.title));
+    }
+  }
+  add(root,"p",solo?"顔の寸法、髪型、配色、カメラ、光源を固定し、画風だけを変更。":
+    demo?"全例に同じまばたきと視線、笑顔と視線の組み合わせを適用。":
+    retouch?"ソラはセル画の口内の陰影を修正。ミオは眉頭と鼻筋などを手動で調整した追加案。":
+    turn?"原画は設定画の右側。正面だけで作ったモデルを、同じカメラで 35° 回転して確認。":
+    "各行で同じ原画・計測点・初期レシピから新規制作。原画は設定画の左側。","watch");
+}
+const capture=new URLSearchParams(location.search).get("plate");
+if(["front","turn","looks","expressions","finish"].includes(capture))plate(capture);else init();
+</script></body></html>

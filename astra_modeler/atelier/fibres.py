@@ -5,6 +5,7 @@ import numpy as np
 
 from ..scene import array
 from .geometry import bell, ramp
+from .style import Look
 
 TILE_WIDTH = 119
 TILE_HEIGHT = 184
@@ -77,6 +78,8 @@ def tile(index, shine, amount, base):
 def apply(canvas, figure, objects, layer, size):
     settings = figure.cfg
     power = settings["finish"]["accents"] * settings["hair"]["rhythm"]
+    look = Look(settings.get("style"))
+    power *= look.blend(cel=0.055, ink=0.54, wash=0.72, jewel=1.24, control=look.texture)
     if not power:
         return
     # Reserve headroom for reflections without clipping pale hair when
@@ -94,15 +97,82 @@ def apply(canvas, figure, objects, layer, size):
     if not labels:
         return
     peak = np.minimum(peak, 1)
+    if look.cel or look.jewel:
+        from ..character.geometry import rgb
+
+        # Reserve enough headroom in all three channels for yellow rim
+        # streaks on deep red hair. Keep the vertex multiplier in [0,1]
+        # in both Cycles and glTF, even on sharply lit ridges.
+        base = rgb(settings["palette"]["hair"])
+        minimum = 0.089 if look.cel else 0.046
+        limit = np.clip(base * 1.43 + minimum, 0.048, 1)
+        peak = peak * (1 - look.amount) + look.amount * np.minimum(peak, limit)
+    if look.ink:
+        peak = peak * (1 - look.ink) + look.ink * np.full(3, 0.031)
     for i in range(N):
         cx = COLUMN + i * TILE_WIDTH
         canvas.paper[ROW : ROW + TILE_HEIGHT, cx : cx + TILE_WIDTH] = tile(
             i, settings["hair"]["shine"], power, peak
         )
+        if look.amount:
+            art = canvas.paper[ROW : ROW + TILE_HEIGHT, cx : cx + TILE_WIDTH]
+            y, x = np.mgrid[0:TILE_HEIGHT, 0:TILE_WIDTH]
+            t = (y - 6) / 172
+            u = (x - TILE_WIDTH / 2) / 52
+            if look.cel:
+                cut = np.abs(t - 0.50 - 0.025 * u - 0.011 * np.sin(i + 11 * u))
+                wedge = 0.072 + 0.042 * np.sin(8 * u + i * 3.5) + 0.029 * np.sin(16 * u + 0.3 * i)
+                slash = ramp(cut - wedge, 0.004, -0.004) * ramp(abs(u), 0.86, 0.7)
+                color = np.array([0.61, 0.237, 0.104])
+                art[:] += (slash * look.cel * settings["hair"]["shine"] * look.hair_gloss)[
+                    ..., None
+                ] * color
+            elif look.ink:
+                # Fine white pen cuts travel along the bending locks.
+                band = 0.0
+                for j in range(14):
+                    q = np.sin(7.8 * j + 3.46 * i)
+                    axis = 0.113 * (j - 6.5) + 0.13 * np.sin(t * 5.2 + q) + q * 0.19 * t
+                    band += bell(u, axis, 0.007 + 0.005 * (q + 0.9)) * bell(
+                        t, 0.46 + q * 0.23, 0.20 + 0.08 * q
+                    )
+                band += (
+                    0.74
+                    * bell(t + u * 0.089, 0.34 + 0.1 * np.sin(i), 0.026)
+                    * ramp(np.cos(93 * u + 17 * t), -0.1, 0.34)
+                    * ramp(abs(u), 0.91, 0.48)
+                )
+                art[:] += (band * 1.55 * look.ink * power * look.hair_gloss * settings["hair"]["shine"])[
+                    ..., None
+                ]
+            elif look.wash:
+                rng = np.random.default_rng(103 + i)
+                noise = 0.038 * rng.standard_normal(x.shape) + 0.052 * np.sin(
+                    12 * u + np.cos(13 * t)
+                ) * np.sin(16 * t + u)
+                art[:] *= 1 + noise[..., None] * look.wash * power
+            else:
+                strand = t - 0.019 * u - 0.009 * np.sin(11 * u + 3.3 * i)
+                d = abs(strand - 0.49)
+                crest = bell(d, 0, 0.011 + 0.034 * abs(np.sin(12 * u + 1.5 * i))) * ramp(abs(u), 0.94, 0.52)
+                # Warm off-axis streaks with broken, narrower white cores.
+                facet = np.abs(np.cos(21 * u + t * 4.51)) ** 6
+                glare = bell(d, 0, 0.020) * (0.36 + 0.64 * facet) * bell(u, 0, 0.61)
+                scale = look.jewel * power * look.hair_gloss * settings["hair"]["shine"]
+                taper = ramp(abs(u), 0.93, 0.31)
+                rel = bell(t, 0.705 + 0.12 * u + 0.022 * np.sin(i * 4), 0.015)
+                art[:] += (rel * taper * scale * facet)[..., None] * np.array([0.51, 0.22, 0.15])
+                art[:] += (crest * scale)[..., None] * np.array([0.71, 0.32, 0.16])
+                art[:] += (glare * scale)[..., None] * np.array([0.55, 0.71, 0.89])
     for label in labels:
         name = label[5:]
         ix = sum((j + 3) * ord(c) for j, c in enumerate(name))
         mesh = objects[label].data
+        if look.cel or look.jewel:
+            attr = mesh.color_attributes["Astra.tint"]
+            color = array(attr.data, "color", 4)
+            color[:, :3] = np.minimum(color[:, :3], peak)
+            attr.data.foreach_set("color", np.ascontiguousarray(color, dtype=np.float32).ravel())
         t = figure.locks.stations[label]
         section = int(np.sum(t == t[0]))
         phi = np.arange(len(t)) * 2 * np.pi / section
@@ -113,6 +183,17 @@ def apply(canvas, figure, objects, layer, size):
         x = np.sin(phi) * sign
         u = COLUMN + (ix % N + 0.5) * TILE_WIDTH + 52 * x
         v = ROW + 6 + 172 * t + 8 * np.sin(ix * 2.07) * np.sin(t * np.pi)
+        if look.cel or look.jewel:
+            # Resolve the bright ribbon with UVs across the rest-space
+            # clumps. It follows their motion and retains pointed breaks at
+            # strand boundaries instead of relying on coarse vertex colours.
+            dx, depth, row = figure.local[label].T
+            center = 72 - 0.11 * dx + 3.8 * np.sin(0.08 * dx) + 1.5 * np.sin(ix)
+            if look.jewel:
+                center += 1.6 * np.sin(1.25 * ix) + 0.065 * abs(dx) + 1.41 * x * np.cos(ix + 3.4)
+            height = np.clip(0.5 + (row - center) / 101 + ramp(depth, -31, -4) * 0.43, 0, 1)
+            layer_mix = look.cel + look.jewel
+            v = v * (1 - layer_mix) + (ROW + 6 + 172 * height) * layer_mix
         uv = np.column_stack((u / size, 1 - v / size))
         loop = array(mesh.loops, "vertex_index", 1, np.int32).ravel()
         attr = mesh.uv_layers.new(name=layer)

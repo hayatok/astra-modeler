@@ -1,0 +1,61 @@
+{
+  "name": "Mio",
+  "face": {
+    "nose": 0.86,
+    "lash": 1.12,
+    "pupil_size": 0.91,
+    "pupil_aspect": 1.04,
+    "iris_aspect": 1.08,
+    "blush": 1.07,
+    "mouth": 0,
+    "smile": -0.25,
+    "nose_bridge": 0.86,
+    "opening": 0.59,
+    "lip_tint": 0.8
+  },
+  "hair": {
+    "style": "bob",
+    "fringe": "straight",
+    "bangs": 0.95,
+    "tuck": "both",
+    "clips": "none",
+    "length": 1.29,
+    "volume": 0.93,
+    "part": 0.04,
+    "shine": 1.03
+  },
+  "outfit": {
+    "style": "tailored",
+    "neck": "plain",
+    "sleeve": "glove",
+    "sash": "none"
+  },
+  "light": [-0.32, -0.92, 0.46],
+  "finish": {
+    "fringe_shadow": 0.62,
+    "shadow": 0.7,
+    "occlusion": 0.69
+  },
+  "palette": {
+    "hair": "C6B3D6",
+    "shadow": "886E99",
+    "sheen": "F7F5FE",
+    "brow": "98809D",
+    "skin": "F0E1EC",
+    "rose": "F2AECD",
+    "lip": "CF87A2",
+    "iris": "8EB4E8",
+    "iris_top": "4B4E84",
+    "iris_light": "DCDAEF",
+    "pupil": "404F89",
+    "ink": "4B3455",
+    "mouth": "82465A",
+    "jacket": "293272",
+    "shirt": "2E3974",
+    "ribbon": "C3B4EF",
+    "gold": "9B99BF",
+    "sclera": "F9F4FE",
+    "glint": "F7F6FF",
+    "dark": "815865"
+  }
+}

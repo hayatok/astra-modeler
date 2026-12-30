@@ -28,13 +28,17 @@ def arguments(argv):
 
 def run(args):
     # Also works after extracting the extension ZIP under a differently named folder.
-    import bpy
-
     root = Path(__file__).resolve().parent
     spec = importlib.util.spec_from_file_location("_astra_local", root / "__init__.py")
     pkg = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = pkg
     spec.loader.exec_module(pkg)
+    if args.command == "opinion":
+        from _astra_local.atelier.ballot import check
+
+        return check(args.folder, args.ballot)
+
+    import bpy
     from _astra_local.commands import execute_command
 
     return execute_command(bpy.context, args)
@@ -42,6 +46,12 @@ def run(args):
 
 def main(argv):
     args = arguments(argv)
+    if args.command == "opinion":
+        try:
+            print(json.dumps(run(args), ensure_ascii=False, indent=2, allow_nan=False))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise SystemExit(str(exc)) from exc
+        return 0
     cmd = [os.environ.get("BLENDER", "blender"), "--background", "--factory-startup", "--disable-autoexec"]
     if getattr(args, "blend", None) is not None:
         if not args.blend.is_file():

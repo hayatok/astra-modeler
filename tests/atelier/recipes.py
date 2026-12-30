@@ -91,7 +91,7 @@ def check(archive, output):
         call("--command", "extension", "install-file", "-r", "user_default", "-e", EXT)
         index = hashes_in(z)
         recipes = sorted(p for p in index if p.endswith("/recipe.json"))
-        assert {k.split("/")[0] for k in recipes} == {"Sumire", "Shion", "Hinata", "Ruri"}
+        assert {k.split("/")[0] for k in recipes} == {"Cel", "Ink", "Wash", "Jewel", "Sora", "Mio"}
         for entry in recipes:
             folder = home / f"例 {len(report['examples'])}"
             folder.mkdir()
@@ -103,7 +103,7 @@ def check(archive, output):
             row = json.loads(line.removeprefix("RECIPE OK "))
             report["examples"][entry] = dict(recipe=index[entry], **row)
             print(entry, row["blender"], row["clumps"], row["triangles"], flush=True)
-    assert len(report["examples"]) == len(recipes) == 4
+    assert len(report["examples"]) == len(recipes) == 6
     with output.open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
         f.write("\n")

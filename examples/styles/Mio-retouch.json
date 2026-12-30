@@ -1,0 +1,16 @@
+{
+  "face": {
+    "brow_hook": 1.05,
+    "brow_arch": 0.49,
+    "brow_weight": 0.62,
+    "lash": 0.69,
+    "wing": 0.55,
+    "blush": 0.88
+  },
+  "style": {
+    "bridge_ink": 0.26,
+    "lip_colour": 0.74,
+    "outline_weight": 0.86,
+    "texture": 0.61
+  }
+}

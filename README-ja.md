@@ -1,22 +1,20 @@
-# Astra Modeler 0.11.0　最初の一体を作る
+# 最初の一体を作る ｜ Astra Modeler 0.12.0
 
-[一括ダウンロード](https://github.com/hayatok/astra-modeler/releases/download/v0.11.0/Astra-0.11.0-Complete-ja.zip) を展開し、Astra-0.11.0-Start-ja.html を開きます。
+[一括版](https://github.com/hayatok/astra-modeler/releases/download/v0.12.0/Astra-0.12.0-Complete-ja.zip)を展開し、Astra-0.12.0-Start-ja.html を開きます。画像だけを見たい場合は[比較画面](https://github.com/hayatok/astra-modeler/releases/download/v0.12.0/Astra-0.12.0-Review-ja.html)だけで試せます。
 
-## まず顔を見たい
+## 作例から試す
 
-比較室の HTML を開き、人物を選びます。「共通点」は手で置いた点だけ、「目の線」は追加の自動測定、「手仕上げ」は造形や塗りの個別調整を含みます。正面のスライダーで原画を重ね、斜めでは遠い側の目がどう見えるかを確認してください。
+1. Blender 4.3 以降で「プリファレンス → エクステンションを入手 → ディスクからインストール」から `astra_modeler-0.12.0.zip` を入れます。拡張本体の ZIP は展開しません。
+2. Recipes.zip を別フォルダーに展開し、N パネルの Astra → Astra アトリエ → 読み込み・保存で Jewel/recipe.json を指定します。保存先には書き込みできるフォルダーを選びます。
+3. 「スタイル」を開き、画風を変えて別シーンに生成します。標準仕上げに戻すには強さを 0 にします。目の光はマテリアルプレビューや F12 のレンダーで確認してください。
+4. 角度を変え、眉が髪の奥に隠れていないか、まつ毛が瞳を隠していないか確かめます。横顔では鼻先と下唇の位置を見ます。
 
-[仕上げ例](docs/v11/front.jpg) ・ [目と眉](docs/v11/eyes.jpg) ・ [検証結果](docs/v11/results-ja.md)
+## 自分の原画を使う
 
-## Blender で編集したい
+[ローカル計測画面](https://github.com/hayatok/astra-modeler/releases/download/v0.12.0/Astra-0.12.0-Guide-ja.html)を保存してブラウザーで開きます。正面に近い顔を囲み、あご、鼻、左右の目頭・目尻と上下まぶたを指定します。左右は本人から見た方向です。眉と口の点も入れると表情を合わせやすくなります。
 
-配布の Portraits.zip を展開して、各人の model.blend を Blender 4.5 LTS で開きます。F12 でレンダーします。ルリの眉頭、シオンの目尻、スミレの光、ヒナタの口の開きが見どころです。アドオンを入れずにシーンを開き、骨や表情を編集できます。
+計測点の JSON と原画のファイルを設定します。「顔の原画から画風を提案」で下書きを更新し、肌、瞳、髪の基調色はパレットで合わせます。前髪は毛束ごとに設計します。自動提案は顔の描き方の出発点です。髪型や衣装の再現には別の作業が必要です。
 
-## 原画から新しく作りたい
+比較では同じ原画とカメラを使い、初稿と次の案を別のフォルダーに残します。impression.html で版名と数値を見る前に、遠目で視線と口元に注目してください。数値と目で見た印象が食い違ったときは理由を記録し、一箇所ずつ再調整します。
 
-1. Blender 4.3 以降に [アドオン本体](dist/astra_modeler-0.11.0.zip) を「ディスクからインストール」で追加します。N → Astra → Astra アトリエ → 読み込み・保存から出力フォルダーを選びます。
-2. 設定画の計測画面を出力し、画像を開きます。顔タブで範囲を囲み、あごと鼻、左右の目頭と目尻、上下のまぶたを指定します。右は本人の右です。瞳の中心を検証に残すと、調整後のずれを確認できます。
-3. 計測点 JSON と原画を指定し、「原画の目元を読み取って合わせる」を押します。出力先の face-guide.html で同じ原画と設計点を比較します。誤った自動点を修正して保存し、今度は範囲を指定して「計測点に合わせる」で反映します。
-4. 顔の輪郭、目元、眉、口の印象を決めてから、髪の設計図で前髪と顔が重なる部分を確認します。別シーンに生成し、正面と左右35°、横顔を見ます。最後にまばたきや視線を試します。
-
-[詳しい操作](astra_modeler/ATELIER-ja.md) ・ [Codex との連携](docs/v11/codex-ja.md) ・ [4人のレシピ](docs/v11/recipes-ja.md) ・ [変更点](docs/v11/release-ja.md) ・ [トップへ](README.md)
+[レシピの使い方](docs/v12/recipes-ja.md) ・ [Codex の使い方](docs/v12/codex-ja.md) ・ [ゲームモデルの注意点](docs/v12/portraits-ja.md) ・ [比較結果](docs/v12/results-ja.md) ・ [制作マニュアル](astra_modeler/ATELIER-ja.md)

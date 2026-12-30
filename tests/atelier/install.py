@@ -19,6 +19,7 @@ assert addon_utils.check(name)==(True,True), addon_utils.check(name)
 scene=bpy.context.scene
 path=Path(sys.modules[name].__file__).parent
 assert (path/"atelier"/"player.html").is_file()
+assert (path/"atelier"/"impression.html").is_file()
 s=scene.astra_builder
 s.folder=str(Path.cwd()/"制作資料")
 initial=set(scene.objects)
@@ -41,6 +42,10 @@ brow=s.face_brow_level
 assert bpy.ops.astra.atelier(action="match")=={"FINISHED"}
 assert abs(s.face_brow_level-brow)>1e-4 and s.face_eyes==eye_width
 assert json.loads(Path(s.guide).read_text(encoding="utf-8"))["portrait"]["camera"]==locked
+assert bpy.ops.astra.atelier(action="art")=={"FINISHED"}
+style=json.loads((Path(s.last)/"style.json").read_text(encoding="utf-8"))
+assert s.section=="style" and s.style_preset==style["suggested"]["preset"]!="standard"
+assert abs(s.style_bridge_ink-style["suggested"]["bridge_ink"])<1e-5 and s.face_eyes==eye_width
 assert set(scene.objects)==initial
 assert bpy.ops.astra.atelier(action="guides")=={"FINISHED"}
 guide=bpy.context.scene

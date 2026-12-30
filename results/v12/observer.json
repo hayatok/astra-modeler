@@ -1,0 +1,120 @@
+{
+  "reviewer": "Codex (implementation author)",
+  "method": "Self-review of front and turn side by side at 410 px, using A and B with release labels and measured scores hidden. The author had seen development renders. Neither independent nor a human panel. Ties permitted. Each axis rated from 1 to 5.",
+  "answers": {
+    "Cel": {
+      "format": "astra-opinion-1",
+      "review_id": "ca3b745956aa94cc342b4ff32e8564a3f5d20d48e736673dd4f961451342d660",
+      "ratings": {
+        "A": {
+          "identity": 4,
+          "expression": 4,
+          "style": 4,
+          "appeal": 4
+        },
+        "B": {
+          "identity": 3,
+          "expression": 3,
+          "style": 2,
+          "appeal": 4
+        }
+      },
+      "reason": "Aは瞳の明暗が二段に分かれ、鼻筋の黒い楔と唇の色で、自信のある表情に近い。Bの目の艶も魅力的。どちらも前髪に量があり、原画ほど耳とこめかみが見えない。"
+    },
+    "Wash": {
+      "format": "astra-opinion-1",
+      "review_id": "6ec517bb7c0a4634ce1dc44f87f9c1d0457db5fa1ed2a1054f634e5d8418a7f0",
+      "ratings": {
+        "A": {
+          "identity": 3,
+          "expression": 4,
+          "style": 2,
+          "appeal": 4
+        },
+        "B": {
+          "identity": 4,
+          "expression": 4,
+          "style": 4,
+          "appeal": 4
+        }
+      },
+      "reason": "Bは頬からあごにかけて線が薄く、虹彩の小さな色の粒と唇に水彩の柔らかさがある。笑い方は両案とも近い。斜めのBでは輪郭がやや背景に溶け、髪は原画ほど軽く広がらない。"
+    },
+    "Jewel": {
+      "format": "astra-opinion-1",
+      "review_id": "113098b4d90dc49f9f46109f3c42b11a5daab79d031acf1a8c404b3151111d83",
+      "ratings": {
+        "A": {
+          "identity": 3,
+          "expression": 3,
+          "style": 3,
+          "appeal": 3
+        },
+        "B": {
+          "identity": 4,
+          "expression": 4,
+          "style": 4,
+          "appeal": 5
+        }
+      },
+      "reason": "Bは瞳の反射と明るい輪郭、赤い口元の強さが揃い、Aより意志のある笑みに感じる。斜めでもこの関係は残る。原画の額の開きと毛先の透け感にはまだ差がある。"
+    },
+    "Ink": {
+      "format": "astra-opinion-1",
+      "review_id": "87c397927251e9da4f21329d54e652f97ef1573020554df0ffa6ba0eefb05d65",
+      "ratings": {
+        "A": {
+          "identity": 4,
+          "expression": 4,
+          "style": 4,
+          "appeal": 4
+        },
+        "B": {
+          "identity": 3,
+          "expression": 4,
+          "style": 2,
+          "appeal": 3
+        }
+      },
+      "reason": "Aの鼻と唇の斜線が静かな緊張感を支え、髪の白い筋も原画に近い。視線は両案ともほぼ同じ。Aでも顎から首の線が整いすぎていて、こめかみの細い後れ毛が足りない。"
+    },
+    "Sora": {
+      "format": "astra-opinion-1",
+      "review_id": "21627ecbe5bfdee5de663fd429f44ed765d3075f5bda088bcab091a27cf8089c",
+      "ratings": {
+        "A": {
+          "identity": 3,
+          "expression": 4,
+          "style": 2,
+          "appeal": 4
+        },
+        "B": {
+          "identity": 4,
+          "expression": 4,
+          "style": 4,
+          "appeal": 4
+        }
+      },
+      "reason": "Bの大きい虹彩の単純な色分けと強い輪郭が快活さに合う。Aの明るい目も生き生きしている。笑顔は両方とも口の奥まで明るく、上の歯と舌の間の暗さが欲しい。"
+    },
+    "Mio": {
+      "format": "astra-opinion-1",
+      "review_id": "51c46d7511e15411512d16f21b732921e0a5117dd0f647b148d080468ff96b7d",
+      "ratings": {
+        "A": {
+          "identity": 3,
+          "expression": 3,
+          "style": 2,
+          "appeal": 3
+        },
+        "B": {
+          "identity": 3,
+          "expression": 3,
+          "style": 4,
+          "appeal": 4
+        }
+      },
+      "reason": "Bはまぶたの影と淡い肌色、細いまつ毛に儚さがある。一方で鼻の三角形が目立つ。両案とも眉の内側が直線的で、原画の頼りない表情や透ける前髪には届いていない。"
+    }
+  }
+}

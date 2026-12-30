@@ -5,6 +5,7 @@ import numpy as np
 
 from ..surface import cel
 from . import accents
+from .style import Look
 
 
 def mapped(g, name, x, y, src, start, end):
@@ -57,6 +58,23 @@ def tones(role, portrait, palette):
     return hair, metal, shadow, width, terminator
 
 
+def lighting(role, portrait, palette, amount, look):
+    """Use one cel threshold and colour ramp in Blender and glTF's static bake."""
+    hair, metal, shadow, width, terminator = tones(role, portrait, palette)
+    width *= look.blend(cel=0.11, ink=0.18, wash=2.8, jewel=1.56, control=look.edge_softness)
+    hard = look.blend(start=0.61, cel=0.99, ink=0.97, wash=0.16, jewel=0.47)
+    if look.cel:
+        sharp = np.array([0.28, 0.18, 0.21] if hair else [0.56, 0.29, 0.27])
+        shadow = np.asarray(shadow) * (1 - look.cel) + sharp * look.cel
+        terminator += look.cel * (0.14 if hair else -0.26 if portrait else -0.01)
+    level = look.blend(ink=0.09 if portrait or role == "skin" else 0.82, cel=1.23, wash=0.61, jewel=1.18)
+    low = np.maximum(0.075, 1.0 + (np.asarray(shadow) - 1.0) * amount * level)
+    if not look.amount:
+        low = np.maximum(0.12, low)
+    upper = 1 + np.array([0.04, 0.03, 0.035]) * look.blend(cel=0, ink=0, wash=0.74, jewel=1.32)
+    return (hair, metal, width, terminator, hard, look.mono(low), look.mono(upper))
+
+
 def flatten(role, portrait, base, normals, cfg):
     """The static component of the shader, in linear RGB, without the rim."""
     if role in cel.FLAT:
@@ -66,20 +84,22 @@ def flatten(role, portrait, base, normals, cfg):
         t = np.clip((value - a) / (b - a), 0.0, 1.0)
         return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
 
-    hair, metal, shadow, width, terminator = tones(role, portrait, cfg["palette"])
+    look = Look(cfg.get("style"))
+    hair, metal, width, terminator, hard, low, upper = lighting(
+        role, portrait, cfg["palette"], cfg["finish"]["shadow"], look
+    )
     light = np.asarray(cfg["light"])
     key = normals @ (light / np.linalg.norm(light))
     cut = smooth(key, terminator - width, terminator + width)
     roll = smooth(key, -0.45, 1.0)
-    mix = (0.61 * cut + 0.39 * roll)[:, None]
-    low = np.maximum(0.12, 1.0 + (np.asarray(shadow) - 1.0) * cfg["finish"]["shadow"])
-    paint = base * (low + mix * ([1.04, 1.03, 1.035] - low))
+    mix = (hard * cut + (1 - hard) * roll)[:, None]
+    paint = base * (low + mix * (upper - low))
     if metal:
-        paint += smooth(key, 0.76, 0.96)[:, None] * [0.29, 0.21, 0.075]
+        paint += smooth(key, 0.76, 0.96)[:, None] * look.mono([0.29, 0.21, 0.075])
     return paint
 
 
-def material(role, frame, light, portrait, amount, overlay, key):
+def material(role, frame, light, portrait, amount, overlay, key, look):
     mat, g = cel._make(role + (" • portrait" if portrait else ""), frame.color(role))
     attr = g.node("VertexColor", "Astra • Pigment", -1030, 420)
     attr.layer_name = "Astra.tint"
@@ -92,25 +112,34 @@ def material(role, frame, light, portrait, amount, overlay, key):
     source = g.node("Group", "Astra • Key", -1050, 40)
     source.node_tree = light
     key = source.outputs["Key"]
-    hair, metal, shadow, width, terminator = tones(role, portrait, frame.palette)
+    hair, metal, width, terminator, hard, lower, upper = lighting(
+        role, portrait, frame.palette, amount, look
+    )
     t = mapped(g, "Cel break", -803, 65, key, terminator - width, terminator + width)
     soft = mapped(g, "Soft roll", -801, -242, key, -0.45, 1.0)
-    cut = g.math("MULTIPLY", "Painted shadow", -575, 90, t, 0.61)
-    roll = g.math("MULTIPLY", "Roundness", -575, -145, soft, 0.39)
+    cut = g.math("MULTIPLY", "Painted shadow", -575, 90, t, hard)
+    roll = g.math("MULTIPLY", "Roundness", -575, -145, soft, 1 - hard)
     mix = g.math("ADD", "Form", -353, 80, cut, roll)
-    lower = np.maximum(0.12, 1.0 + (np.asarray(shadow) - 1.0) * amount)
-    upper = (1.04, 1.03, 1.035)
     factor = g.mix("Shadow colours", -135, 160, mix, (*lower, 1.0), (*upper, 1.0))
     painted = g.vec("MULTIPLY", "Pigment", 97, 415, color, factor)
-    if not portrait:
+    if not portrait or look.jewel:
         edge = mapped(g, "Thin rim", -320, -315, source.outputs["Grazing"], 0.69, 0.87)
         rim = (0.071, 0.048, 0.041) if role == "skin" else (0.037, 0.032, 0.050)
+        if portrait:
+            rim = np.array([0.64, 0.41, 0.16]) * look.jewel
+        else:
+            rim = np.asarray(rim) * look.blend(cel=0.01, ink=0, wash=0.79, jewel=1.9)
+            if hair:
+                rim += np.array([0.27, 0.060, 0.008]) * look.jewel * look.hair_gloss
         fresnel = g.vec("MULTIPLY", "Rim colour", -23, -174, edge, rim)
         painted = g.vec("ADD", "Grazing light", 320, 410, painted, fresnel)
     if metal or hair or role == "boot":
         power = 0.79 if metal else 0.955 if hair else 0.975
         spot = mapped(g, "Specular", -512, -576, source.outputs["Gloss"], power, power + 0.049)
         tint = (0.55, 0.49, 0.235) if metal else (0.061, 0.031, 0.038) if hair else (0.053, 0.035, 0.064)
+        tint = np.asarray(tint) * look.blend(
+            cel=0, ink=0, wash=0.54, jewel=1.63, control=look.hair_gloss if hair else 1.0
+        )
         spec = g.vec("MULTIPLY", "Lustre", 223, -213, spot, tint)
         painted = g.vec("ADD", "Shine", 560, 360, painted, spec)
     g.output(806, 363, painted)
@@ -190,18 +219,32 @@ def apply(figure, objects):
         from . import pigment
 
         figure.pigment = pigment.apply(objects, figure.cfg["paint"], None)
+    look = Look(figure.cfg.get("style"))
     for key, obj in objects.items():
+        if look.ink:
+            from ..scene import array
+
+            # Desaturate both the preview and export colors once, including
+            # painted SVG tints, after recording the unmodified design.
+            for label in ("Astra.tint", "Astra.preview"):
+                attr = obj.data.color_attributes.get(label)
+                if attr:
+                    rgba = array(attr.data, "color", 4).copy()
+                    rgba[:, :3] = look.mono(rgba[:, :3])
+                    attr.data.foreach_set("color", np.ascontiguousarray(rgba, dtype=np.float32).ravel())
         role = frame.pieces[key].role
         chart = key if overlay and key in overlay[1] else None
         portrait = key == "Face.Head" or ".Eye.Lid" in key
         token = (role, portrait, "Hair" if chart and role == "hair" else chart)
         if token not in materials:
-            materials[token] = material(role, frame, group, portrait, finish["shadow"], overlay, chart)
+            materials[token] = material(
+                role, frame, group, portrait, finish["shadow"], overlay, chart, look
+            )
         obj.data.materials.append(materials[token])
         line = contour(key, role)
         if not line or not finish["stroke"]:
             continue
-        color, width = line
+        color, width = look.line(*line, role, frame.palette)
         if color not in ink:
             ink[color] = cel.ink(color)
         obj.data.materials.append(ink[color])

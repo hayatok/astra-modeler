@@ -1,0 +1,62 @@
+{
+  "name": "Sora",
+  "face": {
+    "nose": 0.72,
+    "lash": 1.12,
+    "pupil_size": 1.02,
+    "pupil_aspect": 1.16,
+    "iris_aspect": 1.24,
+    "blush": 0,
+    "mouth": 0.72,
+    "smile": 0.46,
+    "nose_bridge": 0.68,
+    "lip_tint": 0.13,
+    "glint_size": 1.18,
+    "lip_bow": 0
+  },
+  "hair": {
+    "style": "tail",
+    "fringe": "split",
+    "bangs": 0.89,
+    "tuck": "both",
+    "clips": "none",
+    "length": 0.8,
+    "volume": 0.91,
+    "part": -0.13,
+    "shine": 0.69,
+    "ribbon": "band"
+  },
+  "outfit": {
+    "style": "training",
+    "neck": "plain",
+    "sleeve": "glove",
+    "sash": "none"
+  },
+  "light": [-0.32, -0.92, 0.46],
+  "finish": {
+    "fringe_shadow": 0.62,
+    "shadow": 0.7,
+    "occlusion": 0.69
+  },
+  "palette": {
+    "hair": "212D4B",
+    "shadow": "0C1021",
+    "sheen": "5877A9",
+    "brow": "171D2F",
+    "skin": "C47E58",
+    "rose": "AD5A3E",
+    "lip": "B05B42",
+    "iris": "E99830",
+    "iris_top": "422119",
+    "iris_light": "F8BC30",
+    "pupil": "411F11",
+    "ink": "110F1D",
+    "mouth": "191328",
+    "jacket": "549DCB",
+    "shirt": "F6EFEA",
+    "ribbon": "1D3046",
+    "sclera": "F4EAE3",
+    "glint": "FFF4EA",
+    "dark": "633526"
+  }
+}

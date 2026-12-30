@@ -1,0 +1,376 @@
+{
+  "version": "0.12.0",
+  "observed": {
+    "Cel": {
+      "images": {
+        "reference.png": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+        "A-front.png": "2db949aa3f3ecd8bba50bc24d472d2f348b698d092f2d3e4605c8428e83366ff",
+        "A-turn.png": "c41363194a3692748709254a8cdb1d60019c58052cba4f80e2f7c6a1355a50ca",
+        "B-front.png": "945387c578b4a0a6295c2ab28080732365c2c02099e550230a930481b321aa81",
+        "B-turn.png": "9bb92d28af37dc2f8d0f03228ee1fdb8a589fe97f88c55ac30a5df3f0e822b9d"
+      },
+      "roles": {
+        "A": "v12",
+        "B": "v11"
+      },
+      "features": {
+        "front": {
+          "head": 0.904405,
+          "inner": 0.929754
+        },
+        "turn": {
+          "head": 0.856328,
+          "inner": 0.877544
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 4.2332,
+          "head": 5.7343
+        },
+        "30": {
+          "face": 5.5781,
+          "head": 9.1124
+        }
+      }
+    },
+    "Wash": {
+      "images": {
+        "reference.png": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+        "A-front.png": "06a19c85ecf556101bd5dcf6de8a906724b7d593f8f03c924da189b2650badcf",
+        "A-turn.png": "eadb22338b9966e942e31794c4e87f1668dc9222ea33b226aafe1726056515c3",
+        "B-front.png": "f13734bf04d7ded65a0a3ded476c6661b628757ef5b7d8ccead13ec85fcc57bd",
+        "B-turn.png": "d296ecc5e4335fed7b84283597b66c8f8fa821b2b69d57b9d5a3afcdaf2d345c"
+      },
+      "roles": {
+        "A": "v11",
+        "B": "v12"
+      },
+      "features": {
+        "front": {
+          "head": 0.806461,
+          "inner": 0.835562
+        },
+        "turn": {
+          "head": 0.756315,
+          "inner": 0.762791
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 2.4555,
+          "head": 4.1925
+        },
+        "30": {
+          "face": 3.1256,
+          "head": 5.4963
+        }
+      }
+    },
+    "Jewel": {
+      "images": {
+        "reference.png": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+        "A-front.png": "064c3dba1dbdea04dd95359b388dfe39ff86613f4b768f411613dfef0aa3344e",
+        "A-turn.png": "3c9acb71763c6b0ae1751461fef7cf5ed529fbbaacaee31737b1658582c97dea",
+        "B-front.png": "a112ba6f04355adbd47a1364d6927070465d8467a43a832e4cdee377ba396b94",
+        "B-turn.png": "d4fb9167ebba133c7827e2dd731e182b50e23f013e6523fbc209500b3ee1f95e"
+      },
+      "roles": {
+        "A": "v11",
+        "B": "v12"
+      },
+      "features": {
+        "front": {
+          "head": 0.87349,
+          "inner": 0.870628
+        },
+        "turn": {
+          "head": 0.864233,
+          "inner": 0.869938
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 3.9008,
+          "head": 6.0358
+        },
+        "30": {
+          "face": 5.2809,
+          "head": 8.9234
+        }
+      }
+    },
+    "Ink": {
+      "images": {
+        "reference.png": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+        "A-front.png": "3da9eb5740e61a5e83f91014fa13e6694d37f673cb6501d89604ee32b08c3208",
+        "A-turn.png": "e7b0a4630792be249e7bce46438b51796160d2db47c130b94ed2f93490bab4a0",
+        "B-front.png": "f2f24af6b6dc2b2547134882151a5af34f4665fb2e0ac162b5b4a53d3c8fc827",
+        "B-turn.png": "3f065c788bcec215bcaeb1d8f926b3186b01c8e143904e56ee7c22f994779eb9"
+      },
+      "roles": {
+        "A": "v12",
+        "B": "v11"
+      },
+      "features": {
+        "front": {
+          "head": 0.738381,
+          "inner": 0.796492
+        },
+        "turn": {
+          "head": 0.768886,
+          "inner": 0.786685
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 5.9681,
+          "head": 8.7168
+        },
+        "30": {
+          "face": 7.4431,
+          "head": 12.0696
+        }
+      }
+    },
+    "Sora": {
+      "images": {
+        "reference.png": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+        "A-front.png": "0b692d3cc7c11f6c6b922261136f5b2e4e6107a060ae6d9e17ae3ac61f1166d9",
+        "A-turn.png": "3198646d23873d6e474db4491e489512ba471bd22a19e45adf26e7a4a03dd226",
+        "B-front.png": "6df654908e2aefa8bebbd42a5eb9e14d1956005f3afdfbe02c63be7e9484edf6",
+        "B-turn.png": "7c5de8c272d570c153c8cebc5e93fca0a620f4652a8fbed80d603a12c45c0b0e"
+      },
+      "roles": {
+        "A": "v11",
+        "B": "v12"
+      },
+      "features": {
+        "front": {
+          "head": 0.868979,
+          "inner": 0.892466
+        },
+        "turn": {
+          "head": 0.841497,
+          "inner": 0.895759
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 5.1367,
+          "head": 11.8672
+        },
+        "30": {
+          "face": 6.0591,
+          "head": 13.9449
+        }
+      }
+    },
+    "Mio": {
+      "images": {
+        "reference.png": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+        "A-front.png": "20608605791025c7da01dad26f8042e76dce087b922dd5dd6d18296c67229460",
+        "A-turn.png": "2c1faaaaa4a99308483342eb72c97c9ba0e305c2751a4b197a16d48ddf17c8dc",
+        "B-front.png": "722206c2603e26b72ffad935a3316866ba590f68ceb3a7b7a71f0adacc8be996",
+        "B-turn.png": "c421fb8c31b173b6891db4c04d439a967f121d8a3b4ebc2c117779746a5e243e"
+      },
+      "roles": {
+        "A": "v11",
+        "B": "v12"
+      },
+      "features": {
+        "front": {
+          "head": 0.785961,
+          "inner": 0.72638
+        },
+        "turn": {
+          "head": 0.78387,
+          "inner": 0.698243
+        }
+      },
+      "thumbnail_error": {
+        "12": {
+          "face": 3.6998,
+          "head": 5.9053
+        },
+        "30": {
+          "face": 4.2611,
+          "head": 6.9056
+        }
+      }
+    }
+  },
+  "pre_revision_means": {
+    "v11": {
+      "holdout_px": 3.902942,
+      "common_px": 3.737736,
+      "face12": 5.529533,
+      "head12": 8.0623,
+      "face30": 6.686833,
+      "head30": 10.3864,
+      "front_head": 0.789657,
+      "front_inner": 0.812392,
+      "turn_head": 0.792991,
+      "turn_inner": 0.791125
+    },
+    "style-only": {
+      "holdout_px": 3.902942,
+      "common_px": 3.737736,
+      "face12": 4.198933,
+      "head12": 7.06105,
+      "face30": 5.317017,
+      "head30": 9.418467,
+      "front_head": 0.830329,
+      "front_inner": 0.843263
+    },
+    "v12": {
+      "holdout_px": 2.704071,
+      "common_px": 3.542953,
+      "face12": 4.23235,
+      "head12": 7.075317,
+      "face30": 5.291317,
+      "head30": 9.4087,
+      "front_head": 0.829613,
+      "front_inner": 0.84188,
+      "turn_head": 0.811855,
+      "turn_inner": 0.81516
+    }
+  },
+  "pre_revision_unseen": {
+    "v11": {
+      "holdout_px": 2.432689,
+      "common_px": 4.039546,
+      "face12": 6.28665,
+      "head12": 9.91415,
+      "face30": 7.0652,
+      "head30": 11.52185,
+      "front_head": 0.772082,
+      "front_inner": 0.777783,
+      "turn_head": 0.785049,
+      "turn_inner": 0.779254
+    },
+    "style-only": {
+      "holdout_px": 2.432689,
+      "common_px": 4.039546,
+      "face12": 4.39465,
+      "head12": 8.87605,
+      "face30": 5.13905,
+      "head30": 10.41615,
+      "front_head": 0.82747,
+      "front_inner": 0.809642
+    },
+    "v12": {
+      "holdout_px": 2.495566,
+      "common_px": 4.041327,
+      "face12": 4.41825,
+      "head12": 8.88625,
+      "face30": 5.1601,
+      "head30": 10.42525,
+      "front_head": 0.82747,
+      "front_inner": 0.809423,
+      "turn_head": 0.812684,
+      "turn_inner": 0.797001
+    }
+  },
+  "manual": {
+    "inputs": {
+      "face": {
+        "brow_hook": 1.05,
+        "brow_arch": 0.49,
+        "brow_weight": 0.62,
+        "lash": 0.69,
+        "wing": 0.55,
+        "blush": 0.88
+      },
+      "style": {
+        "bridge_ink": 0.26,
+        "lip_colour": 0.74,
+        "outline_weight": 0.86,
+        "texture": 0.61
+      }
+    },
+    "features": {
+      "front": {
+        "head": 0.785123,
+        "inner": 0.706196
+      },
+      "turn": {
+        "head": 0.783913,
+        "inner": 0.69761
+      }
+    },
+    "thumbnail_error": {
+      "12": {
+        "face": 3.9458,
+        "head": 5.7049
+      },
+      "30": {
+        "face": 4.4466,
+        "head": 6.6763
+      }
+    },
+    "frames": {
+      "manual/Mio/front.png": "c4bb4b739611843ad661f15f744b4f03cee6596048d4edb6136874027d0d8ee9",
+      "manual/Mio/turn.png": "2ed7c94c7b0a65f99a8d430e955d311b636730ec956f54cfa7c761df3f879143"
+    }
+  },
+  "fixed_looks": {
+    "cel": {
+      "settings": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 1.0,
+        "lip_colour": 1.0,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "cel"
+      },
+      "front": "f60a24a96c9c6a72cb160e2eee55c9bc2171f5c17374713befbb33ed96a0d12e"
+    },
+    "wash": {
+      "settings": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 1.0,
+        "lip_colour": 1.0,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "wash"
+      },
+      "front": "6270efe5eab80a6fc202881b018ad0e8e9bc243530cbd3972defb836798a636e"
+    },
+    "jewel": {
+      "settings": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 1.0,
+        "lip_colour": 1.0,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "jewel"
+      },
+      "front": "a7b2b93292d4b1703fe80e201862255333a9f637c50f8afe75620513211d015e"
+    },
+    "ink": {
+      "settings": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 1.0,
+        "lip_colour": 1.0,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "ink"
+      },
+      "front": "8948ae97c9cfce13e8d0f1a9b2cc9a83888d7256384e0b3cf9bb9914c345770a"
+    }
+  },
+  "archive": "11c6554b918785a08380524f6d20fe1d4f349c6ea8a5970c1eebfdaae5e38472"
+}

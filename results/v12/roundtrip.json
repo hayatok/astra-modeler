@@ -1,0 +1,138 @@
+{
+  "blender": "4.5.10 LTS",
+  "method": "Open the saved native rig. Reimport GLB in an empty scene, check motion and compare every deformed vertex bidirectionally at frames 0, 105, 129 and 246 at 100 fps.",
+  "subjects": [
+    {
+      "name": "Cel",
+      "blend_sha256": "a68b65f8feaa9eb13e98103ff4372686963951ebe92372d7e5707f67bd3e4f7d",
+      "glb_sha256": "65a42f0658bc3602c86ff313400dfe896b1ee8520522e389b1b591fd25e23529",
+      "triangles": 156254,
+      "joints": 111,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Wash",
+      "blend_sha256": "36eee24b0d67ce9374cdb3160955970c4defced042e62c0fb1bb36c23c5fd36d",
+      "glb_sha256": "834b9ad04d4efa3c4865cadc4d413677c16e984fe39368c45dfef07ebeb264da",
+      "triangles": 158166,
+      "joints": 111,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Jewel",
+      "blend_sha256": "a21db7ea4eb4a5b21acdea2d4d3d986a2edc7276082f14a511cc76d7304ef46e",
+      "glb_sha256": "c6814d48eed0c8d641788dcded444f0809f66c75d131c8b3b8acf4121f9f79a0",
+      "triangles": 158230,
+      "joints": 111,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Ink",
+      "blend_sha256": "f7b378f8597415c3201d51cec4bd3a7965f062d15438a2969c5245153e2cbf13",
+      "glb_sha256": "dbaaa36b95c965869b762d98c13a2406e8b7411cdcf9ac986ea27387e5b54fee",
+      "triangles": 114342,
+      "joints": 54,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Sora",
+      "blend_sha256": "b988ae1a216fcc5c18aac76d9a7d095a719e396aef197db265bd9fb9ed1fca6e",
+      "glb_sha256": "4c99cccfa8c3d464ed1fa31fd9a19c8fd3e7aad9e521878fa8ec77ad45f8e7d4",
+      "triangles": 123822,
+      "joints": 62,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    },
+    {
+      "name": "Mio",
+      "blend_sha256": "188fa4265dc1528ecb050c63f0b5f42ee955c7aec2a780d287be4dac4f4b445e",
+      "glb_sha256": "af6910681595271a0ce1d6cb91408d26a2a08a7582119d3b641dac1b227fd132",
+      "triangles": 138788,
+      "joints": 103,
+      "targets": [
+        "Joy",
+        "Concern",
+        "Resolve",
+        "Blink",
+        "Look.L",
+        "Look.R",
+        "Rest"
+      ],
+      "max_distance_metres": {
+        "0": 1.131022941081028e-06,
+        "105": 7.657949936401565e-06,
+        "129": 7.657949936401565e-06,
+        "246": 6.993678653088864e-06
+      }
+    }
+  ]
+}

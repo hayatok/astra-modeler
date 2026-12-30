@@ -17,7 +17,7 @@ class Character:
         self.cage = body.Cage(self.cfg).finish(self.frame)
         self.cage.fingertips(self.frame)
         tailor.make(self.frame, self.cfg, self.cage)
-        Face(self.frame.child("Face"), self.cfg["face"]).draw()
+        Face(self.frame.child("Face"), self.cfg["face"], style=self.cfg["style"]).draw()
         self.locks = Locks(self.frame.child("Hair"), self.cfg)
         self.locks.style()
         if "emblem" in self.cfg:

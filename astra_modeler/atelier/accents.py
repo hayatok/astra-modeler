@@ -13,12 +13,14 @@ import numpy as np
 from ..character.geometry import rgb
 from ..scene import array
 from . import fibres, iris
+from .style import Look
 
 SIZE = 1024
 LAYER = "Astra.accents"
 NAME = "Astra • Brush"
 CHARTS = ("Body.Skin", "Uniform.Top", "Face.Head")
-TARGETS = (*CHARTS, *iris.CHARTS)
+LIPS = ("Face.Lip.Cupid", "Face.Lip.Vermilion")
+TARGETS = (*CHARTS, *iris.CHARTS, *LIPS)
 # Atlas origin in pixels, magnification and first design row.
 # Patches have margin for bilinear filtering. The default neutral sample for
 # limbs is separate from the ink. Hand charts are only needed for painted hands.
@@ -30,6 +32,7 @@ HEAD = (628, 746, 4.0, 82)
 HIP_FRONT = (255, 564, 1.48, 363)
 HIP_BACK = (255, 799, 1.48, 369)
 HAND = (664, 729, 2, 398)
+NECK = (406, 32, 1.18, 130)
 BOXES = {
     ARM: (3, 24, 224, 553),
     LEG: (2, 565, 136, 1019),
@@ -38,6 +41,7 @@ BOXES = {
     TOP: (438, 4, 815, 525),
     BACK: (230, 4, 435, 525),
     HEAD: (382, 721, 873, 1019),
+    NECK: (380, 5, 434, 116),
     HAND: (883, 722, 1019, 975),
 }
 WHITE = (0.965, 0.972)
@@ -88,7 +92,11 @@ def uv_layer(obj, local, style, *, extra=()):
     ids, size, center = polygons(mesh, local)
     key = obj["astra_piece"]
     uv = np.tile(SKIN if key == "Body.Skin" else WHITE, (len(ids), 1))
-    for chart, selection in regions(key, style, center):
+    areas = list(regions(key, style, center))
+    if NECK in extra and key == "Body.Skin":
+        x, y, t = center.T
+        areas.append((NECK, (abs(x) < 18) & (y < 5) & (t < 182)))
+    for chart, selection in areas:
         if chart in (HAND, BACK) and chart not in extra:
             continue
         selected = np.repeat(selection, size)
@@ -149,6 +157,8 @@ class Canvas:
         tip = 131.8 + face["nose_level"]
         shoulder = tip - 3.8
         r = 1.12 * tint
+        look = Look(cfg.get("style"))
+        strength *= look.blend(cel=0, ink=0, wash=1.4, jewel=1.45, control=look.bridge_ink)
         self.stroke(
             HEAD,
             (0.54, 0.22, 0.20),
@@ -160,6 +170,186 @@ class Canvas:
                 (direction * 0.13, tip + 0.76, 0.0),
             ],
         )
+
+    def lip_charts(self, objects, cfg, look):
+        """Use the two free strips under the neck patch. UVs follow shape keys."""
+        from .geometry import bell, ramp
+
+        strength = cfg["finish"]["accents"] * cfg["face"]["lip_tint"] * look.amount
+        strength *= min(1.0, look.lip_colour) * look.texture
+        if not strength or look.cel:
+            return
+        for i, key in enumerate(LIPS):
+            # The stable six stations across each closed lip ribbon map
+            # to 41 texels. Start and end both leave a two-texel margin.
+            mesh = objects[key].data
+            count = len(mesh.vertices) // 12
+            if len(mesh.vertices) != 12 * count:
+                raise ValueError("Unexpected lip ribbon topology")
+            x0 = 386
+            y0 = 128 + 196 * i
+            q, u = np.mgrid[0:47, 0:190]
+            q = (q - 3) / 40.0
+            x = (u - 3) / 91.5 - 1
+            fringe = ramp(abs(x), 0.96, 0.59) * ramp(q, 1, 0.55)
+            if look.ink:
+                # Several alternating groups, without painting the open
+                # mouth cavity, teeth or tongue.
+                grain = 2.3 * np.sin(x * 9 + q)
+                lead = x * (55 if i else 74) + (11 if i else -8) * q + grain
+                strokes = ramp(np.cos(lead), -0.08, 0.85)
+                shading = (0.53 if i else 0.97) * strokes * fringe
+                shading *= 0.82 + 0.18 * np.cos(17 * x + q)
+            else:
+                glint = bell(q, 0.41, 0.13) * bell(x, -0.12, 0.49)
+                shading = (0.36 if i else 0.79) * fringe
+                shading *= 0.69 + 0.27 * np.cos(x * 6 + 2 * q) - 0.37 * glint
+            self.paper[y0 : y0 + 190, x0 : x0 + 47] *= 1 - np.minimum(0.90, shading.T * strength)[
+                ..., None
+            ] * (np.ones(3) if look.ink else np.array([0.04, 0.21, 0.32]))
+            self.gain[key] = np.ones(3)
+            uv = np.column_stack(
+                [
+                    x0 + 3.5 + 40.0 * np.tile(np.linspace(0, 1, 6), count),
+                    y0 + 3.5 + 183 * np.repeat(np.linspace(0, 1, count), 6),
+                ]
+            )
+            uv = np.tile(uv, (2, 1)) / SIZE
+            uv[:, 1] = 1 - uv[:, 1]
+            ids = array(mesh.loops, "vertex_index", 1, np.int32).ravel()
+            attr = mesh.uv_layers.new(name=LAYER)
+            attr.data.foreach_set("uv", np.ascontiguousarray(uv[ids], dtype=np.float32).ravel())
+
+    def collar(self, cfg, look):
+        # A small reserved strip between the existing torso and back charts.
+        # Keep the shadow in neck space, softening it before the lateral seam.
+        from .geometry import ramp
+
+        left, top, right, bottom = BOXES[NECK]
+        y, x = np.mgrid[top:bottom, left:right] + 0.5
+        y = (y - NECK[1]) / NECK[2] + NECK[3]
+        x = (x - NECK[0]) / NECK[2]
+        shift = np.clip(-cfg["light"][0] * 13, -9, 9)
+        border = 175 + cfg["face"]["chin_length"] - 0.83 * abs(x - shift)
+        transition = 0.5 if look.cel else 7 if look.wash else 3.7
+        shadow = ramp(y - border, transition, -transition) * ramp(abs(x), 17.0, 13.7) * ramp(y, 182, 177)
+        if look.ink:
+            pattern = np.cos(2.68 * y + 1.63 * abs(x))
+            shadow *= (0.54 + 0.51 * pattern) * look.texture
+            shadow = np.clip(shadow, 0, 1)
+        depth = look.blend(start=0, cel=1.0, wash=0.51, jewel=1.14, ink=1.0)
+        amt = min(1.24, depth * cfg["finish"]["shadow"] * 1.3) * cfg["finish"]["accents"]
+        tint = np.array([0.78, 0.78, 0.78] if look.ink else [0.55, 0.78, 0.77])
+        self.paper[top:bottom, left:right] = self.neutral * (1 - amt * tint * shadow[..., None])
+
+    def details(self, cfg, look):
+        from .geometry import bell, ramp
+
+        face = cfg["face"]
+        tip = 131.8 + face["nose_level"]
+        pigment = cfg["finish"]["accents"]
+        power = min(1.0, look.amount * look.bridge_ink * pigment)
+
+        def line(color, strength, *knots):
+            self.stroke(HEAD, color, strength * power, [(x, tip + z, r) for x, z, r in knots])
+
+        if look.ink:
+            # Leave the highlight as paper. Small, separately curved pen
+            # strokes define the opposite plane and both nostrils.
+            for i in range(12):
+                z = -0.77 * i - 1.5
+                h = 3.0 - i * 0.203
+                line(
+                    (0.01, 0.01, 0.01),
+                    0.93,
+                    (0.16, z, 0.04),
+                    (0.16 + h * 0.53, z - 0.49, 0.150),
+                    (0.16 + h, z - 1.25, 0.035),
+                )
+            for sign in (-1, 1):
+                line(
+                    (0.01, 0.01, 0.01),
+                    1.0,
+                    (0.97 * sign, 0.14, 0),
+                    (1.65 * sign, -0.45, 0.19),
+                    (2.29 * sign, -0.65, 0.22),
+                    (3.0 * sign, -0.52, 0),
+                )
+            line((0.04, 0.04, 0.04), 0.8, (0.48, 0.46, 0), (0.76, -0.77, 0.138), (1.93, -2.43, 0))
+        if look.cel or look.jewel or look.wash:
+            # Flat triangular or soft grainy plane. Rasterized in the existing
+            # head chart, so it wraps the modeled nose when the head turns.
+            left, top, right, bottom = BOXES[HEAD]
+            plane = self.paper[top:bottom, left:right]
+            y, x = np.mgrid[top:bottom, left:right] + 0.5
+            x = (x - HEAD[0]) / HEAD[2]
+            y = (y - HEAD[1]) / HEAD[2] + HEAD[3]
+            row = y - tip
+            if look.cel:
+                h = min(1, look.bridge_ink)
+                v = row / max(0.31, h**0.61)
+                border = np.interp(v, [-13, -2.1, 1.92], [-1.21, -5.5, -0.24]) * h
+                end = np.interp(v, [-13, -5, -2.0, 1.92], [-1.16, -0.87, -1.32, -0.24]) * h
+                mask = (
+                    ramp(x - border, -0.14, 0.14)
+                    * ramp(x - end, 0.14, -0.14)
+                    * ramp(v, -13.1, -12.8)
+                    * ramp(v, 2.04, 1.82)
+                )
+                plane[:] *= 1 - mask[..., None] * power * np.array([0.59, 0.78, 0.77])
+            if look.jewel or look.wash:
+                # Soft root shadow at the upper lid. Do not draw another
+                # static eyelid on the head. A cheek-coloured falloff
+                # stays behind the moving feature while the eye closes.
+                eye = 19.5 * face["spacing"]
+                span = 10.95 * face["eyes"]
+                lateral = (abs(x) - eye) / span
+                lid = 118 + face["eye_level"] - 11.68 * face["opening"] * face["lid_balance"]
+                wing = bell(lateral, 0.68, 0.56) * bell(y, lid - 0.5, 4.82)
+                under = bell(lateral, 0.21, 1.21) * bell(y, lid + 3.52, 5.38)
+                eye_shadow = (0.39 * wing + 0.41 * under) * pigment * look.amount
+                plane[:] *= 1 - eye_shadow[..., None] * np.array([0.29, 0.72, 0.66])
+            if look.wash:
+                # Low-frequency pools with short fibres. Limit grain to the
+                # front of the head; no new UV island and no screen noise.
+                rng = np.random.default_rng(1723)
+                fibre = rng.standard_normal(x.shape)
+                flow = np.sin(x * 0.7 + np.cos(y * 0.94)) * np.cos(y * 0.48 + np.sin(x * 0.23))
+                bleed = np.cos(1.6 * x + 0.48 * y + np.sin(0.73 * y)) * np.sin(0.61 * y + np.sin(0.45 * x))
+                weight = ramp(abs(x), 38, 26) * ramp(y, 86, 108) * ramp(y, 146, 141)
+                grain = np.clip(0.031 + 0.041 * fibre + 0.036 * flow + 0.031 * bleed, 0, 0.147)
+                plane[:] *= 1 - (weight * grain * look.texture * pigment * look.wash)[..., None] * np.array(
+                    [0.35, 0.91, 1.0]
+                )
+                border = np.interp(row, [-11.2, -2.0, 1.8], [-0.82, -4.77, -0.46])
+                end = np.interp(row, [-11.2, -2.0, 1.8], [-0.8, -0.68, -0.34])
+                tint = ramp(x - border, -0.27, 0.23) * ramp(x - end, 0.32, -0.23) * ramp(row, 1.71, 1.46)
+                tint *= ramp(row, -11.2, -10.7)
+                plane[:] *= 1 - tint[..., None] * power * np.array([0.029, 0.31, 0.35])
+                line(
+                    (0.57, 0.24, 0.22), 0.36, (-0.18, 1.23, 0.03), (-0.92, -1.85, 0.24), (-0.87, -9.9, 0.0)
+                )
+            if look.jewel:
+                depth = bell(x, -1.36, 2.94) * bell(row, -2.3, 3.24)
+                plane[:] *= 1 - depth[..., None] * power * np.array([0.21, 0.55, 0.55])
+                line(
+                    (0.24, 0.03, 0.03), 0.74, (0.26, 1.92, 0.0), (-0.15, -1.82, 0.24), (-0.40, -4.32, 0.03)
+                )
+                line(
+                    (0.42, 0.11, 0.06),
+                    0.65,
+                    (-0.24, -2.47, 0.10),
+                    (-0.63, -5.31, 0.197),
+                    (-0.91, -12.35, 0.0),
+                )
+                for sign in (-1, 1):
+                    line(
+                        (0.42, 0.18, 0.17),
+                        0.43,
+                        (1.59 * sign, -0.13, 0),
+                        (2.05 * sign, -0.52, 0.12),
+                        (2.5 * sign, -0.39, 0),
+                    )
 
     def freckles(self, face):
         strength = face["freckles"]
@@ -319,6 +509,9 @@ def make(figure, objects):
     layer.cloth(figure.cfg)
     layer.fringe(figure)
     layer.bridge(figure.cfg)
+    look = Look(figure.cfg.get("style"))
+    if look.amount:
+        layer.details(figure.cfg, look)
     layer.freckles(figure.cfg["face"])
     iris.apply(layer, figure, objects, LAYER, SIZE)
     fibres.apply(layer, figure, objects, LAYER, SIZE)
@@ -326,6 +519,10 @@ def make(figure, objects):
     extra = {
         c for n, c in (("hand", HAND), ("back", BACK)) if any(a.get("data-chart") == n for a in strokes)
     }
+    if look.amount:
+        layer.collar(figure.cfg, look)
+        layer.lip_charts(objects, figure.cfg, look)
+        extra.add(NECK)
     if HAND in extra:
         layer.paper[719:979, 879:1021] = layer.neutral
     for key in CHARTS:
@@ -334,6 +531,9 @@ def make(figure, objects):
         from . import pigment
 
         figure.pigment = pigment.apply(objects, strokes, layer.paper)
+    if look.ink:
+        layer.paper[:] = look.mono(layer.paper)
+        layer.gain = {k: look.mono(g) for k, g in layer.gain.items()}
     img = bpy.data.images.new(NAME, width=SIZE, height=SIZE, alpha=False)
     pixels = np.ones((SIZE, SIZE, 4), dtype=np.float32)
     colour = np.clip(layer.paper[::-1], 0.0, 1.0)

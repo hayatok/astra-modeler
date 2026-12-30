@@ -58,7 +58,7 @@ SWATCHES = (
     "boot",
     "sole",
 )
-SECTIONS = ("body", "face", "hair", "outfit", "palette", "finish", "files")
+SECTIONS = ("body", "face", "style", "hair", "outfit", "palette", "finish", "files")
 SUBJECTS = ("full", "upper", "lower")
 BLEND = {
     "upper": ("shoulders", "slope_offset", "chest", "bust", "arms", "reach", "elbow", "spread", "grip"),
@@ -154,7 +154,19 @@ def controls():
                 translation_context=ATELIER, name=label(k), default=start, min=lo, max=hi
             )
         for k, items in CHOICES.get(section, {}).items():
-            props[section + "_" + k] = enum(label(k), items)
+            if section == "style" and k == "preset":
+                props["style_preset"] = EnumProperty(
+                    name="Drawing style",
+                    translation_context=ATELIER,
+                    items=[
+                        (k, n, "")
+                        for k, n in zip(
+                            items, ("Standard", "Cel drawing", "Watercolour", "Pen and ink", "Jewel light")
+                        )
+                    ],
+                )
+            else:
+                props[section + "_" + k] = enum(label(k), items)
     colors = resolve({})["palette"]
     for k in SWATCHES:
         props["palette_" + k] = FloatVectorProperty(
@@ -344,6 +356,21 @@ def action(context, op):
             comparison["before"]["mean"],
             comparison["after"]["mean"],
         )
+    elif task == "art":
+        from .style import read_reference
+
+        layout = measure.guide(read(Path(bpy.path.abspath(s.guide))))
+        analysis = read_reference(Path(bpy.path.abspath(s.drawing)), layout)
+        cfg = draft(s)
+        cfg["style"].update(analysis["suggested"])
+        out = new_folder(s, "style")
+        with fresh(out) as temp:
+            dump(temp / "style.json", {**analysis, "applied": cfg["style"]})
+            dump(temp / "recipe.json", cfg)
+        restore(s, cfg)
+        s.section = "style"
+        s.last = str(out)
+        return tr("Draft updated") + "  " + cfg["style"]["preset"]
     elif task in ("match", "trace"):
         layout = measure.guide(read(Path(bpy.path.abspath(s.guide))))
         if task == "trace":
@@ -462,6 +489,7 @@ class ASTRA_OT_Atelier(Operator):
             "save",
             "reset",
             "match",
+            "art",
             "trace",
             "outline",
             "pose",
@@ -613,6 +641,7 @@ class ASTRA_PT_Atelier(Panel):
             path_field(box, s, "drawing")
             if s.drawing:
                 if s.guide:
+                    button(box, "art", "Suggest style from portrait", "COLOR")
                     box.prop(s, "read_brows")
                     button(box, "trace", "Fit with drawn eye lines", "VIEWZOOM")
                 button(box, "outline", "Fit body to outlines", "MOD_SHRINKWRAP")
@@ -633,6 +662,14 @@ class ASTRA_PT_Atelier(Panel):
             for key in keys:
                 if visible(s, key):
                     box.prop(s, section + "_" + key)
+        if section == "style":
+            box = ui.box()
+            path_field(box, s, "drawing")
+            path_field(box, s, "guide")
+            if s.drawing and s.guide:
+                button(box, "art", "Suggest style from portrait", "COLOR")
+            if s.style_preset == "standard":
+                box.label(text=tr("Standard keeps the original finish"))
         if section == "outfit":
             box = ui.box()
             path_field(box, s, "emblem")

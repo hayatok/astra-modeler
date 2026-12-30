@@ -82,6 +82,32 @@ def reflection(patch, x0, y0, cx, cy, radius):
     return max(candidates)[1:] if candidates else None
 
 
+def iris_boundary(light, outer):
+    """Find the pupil-side edge of the inner white in canthus-to-ear rows."""
+    n, w = light.shape
+    if n < 3:
+        return None
+    step = max(2, round(w * 0.032))
+    # A full-height stripe of ink from hair or the lash must not replace
+    # the iris. Do not accept pigment that immediately returns to white.
+    start = max(step, round(w * 0.058))
+    stop = round(w * 0.41)
+    candidates = []
+    for k in range(start, stop):
+        if not w * 0.35 < outer - k < w * 0.79:
+            continue
+        bright = np.median(light[:, k - step : k], axis=1)
+        dark = np.median(light[:, k : k + step], axis=1)
+        continuation = np.median(light[:, k + step : k + step * 3], axis=1)
+        gain = bright - dark
+        support = (bright > 128) & (dark < 164) & (gain > 34) & (continuation < bright - 15)
+        if support.sum() < max(3, 0.41 * n):
+            continue
+        score = np.median(gain) + 31 * support.mean() - 0.32 * k
+        candidates.append((score, k))
+    return max(candidates)[1] if candidates else None
+
+
 def detect(rgb, cell, *, brows=False):
     """Return suggestions only. Neither existing annotations nor check points can be replaced."""
     w, h = cell["crop"][2:]
@@ -181,21 +207,16 @@ def detect(rgb, cell, *, brows=False):
             continue
         across = np.arange(round(width))
         ix = np.floor(a[0] + sign * across).astype(int).clip(0, w - 1)
-        iy = np.rint(y + height * np.array([-0.016, 0, 0.027, 0.049, 0.067])).astype(int).clip(0, h - 1)
-        light = np.median(rgb[iy[:, None], ix[None, :]].min(axis=2), axis=0)
-        step = max(2, int(width * 0.032))
-        choices = []
-        for k in range(step, round(width * 0.41)):
-            span = sign * (rim - a[0]) - k
-            if not width * 0.35 < span < width * 0.79:
-                continue
-            bright = np.median(light[k - step : k])
-            dark = np.median(light[k : k + step])
-            gain = bright - dark
-            if bright > 130 and dark < 137 and gain > 52:
-                choices.append((gain - 0.65 * k, k))
-        if choices and height > width * 0.32:
-            add("irisIn" + side, a[0] + sign * max(choices)[1], y)
+        if height > width * 0.32 and "irisIn" + side not in existing:
+            # A single horizontal scan can stop on the tapered lash where
+            # it crosses the inner white. Require a sustained white-to-dark
+            # transition in several rows. Let the edge curve near the lid.
+            iy = np.rint(y + height * np.array([-0.088, -0.041, 0, 0.044, 0.089, 0.138, 0.19]))
+            iy = np.unique(iy[(iy >= top) & (iy < bottom) & (iy >= 0) & (iy < h)]).astype(int)
+            light = rgb[iy[:, None], ix[None, :]].min(axis=2).astype(float)
+            edge = iris_boundary(light, sign * (rim - a[0]))
+            if edge is not None:
+                add("irisIn" + side, a[0] + sign * edge, y)
         inside = marks.get("irisIn" + side, found.get("irisIn" + side))
         if not inside:
             continue

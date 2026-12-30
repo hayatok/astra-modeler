@@ -1,0 +1,91 @@
+{
+  "subject": "Jewel",
+  "archive": "d94d9d0ce472ab3e87098609a9c4b27df0e6ac9a18dd0473b5ef9b3b60eede04",
+  "steps": {
+    "v11": {
+      "sha256": "064c3dba1dbdea04dd95359b388dfe39ff86613f4b768f411613dfef0aa3344e",
+      "features": {
+        "head": 0.844792,
+        "inner": 0.863402
+      },
+      "iris": 1.314124,
+      "style": {}
+    },
+    "round2": {
+      "sha256": "e91cdd14f1c174c8102c4ca99c2e74c41d0fda11f419815244990bf07ef289dc",
+      "features": {
+        "head": 0.861446,
+        "inner": 0.859264
+      },
+      "iris": 1.314124,
+      "style": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 0.917,
+        "lip_colour": 1.03,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "jewel"
+      }
+    },
+    "round3": {
+      "sha256": "12482fefa58363cdeeb5105bf6713d0bb3281c370f9c7ad71233dffad0ff7cdb",
+      "features": {
+        "head": 0.870595,
+        "inner": 0.861454
+      },
+      "iris": 1.314124,
+      "style": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 0.917,
+        "lip_colour": 1.03,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "jewel"
+      }
+    },
+    "round4": {
+      "sha256": "e66cf1e70c071f1221681f624175e8a52febf22721a6248657bb0de997575f08",
+      "features": {
+        "head": 0.860838,
+        "inner": 0.854944
+      },
+      "iris": 1.006937,
+      "style": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 0.917,
+        "lip_colour": 1.03,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "jewel"
+      }
+    },
+    "v12": {
+      "sha256": "a112ba6f04355adbd47a1364d6927070465d8467a43a832e4cdee377ba396b94",
+      "features": {
+        "head": 0.87349,
+        "inner": 0.870628
+      },
+      "iris": 1.006937,
+      "style": {
+        "strength": 1.0,
+        "outline_weight": 1.0,
+        "edge_softness": 1.0,
+        "eye_lustre": 1.0,
+        "bridge_ink": 0.917,
+        "lip_colour": 1.03,
+        "hair_gloss": 1.0,
+        "texture": 1.0,
+        "preset": "jewel"
+      }
+    }
+  }
+}

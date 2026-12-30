@@ -158,10 +158,17 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             )
         )
     paired = ""
+    matched = {}
+    impression = None
     if against:
         from . import revision
 
-        paired = revision.panel(revision.inspect(folder, against, records, comparison))
+        matched = revision.inspect(folder, against, records, comparison)
+        paired = revision.panel(matched)
+    if comparison and "portrait" in comparison:
+        from . import ballot
+
+        impression = ballot.publish(folder, comparison, records, matched)
     dump(
         folder / "handoff.json",
         dict(
@@ -198,6 +205,7 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
                 audit="audit.json#poses.current.hair",
                 source="Recipe in head coordinates before manual mesh edits",
             ),
+            impression=impression,
             alignment="comparison.json" if comparison else None,
             revision="revision.json" if against else None,
             output={
@@ -244,6 +252,8 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
         links.append(("selection.json", "指定した部品"))
     if (folder / "proposal.json").exists():
         links.append(("proposal.json", "局所修正案"))
+    if impression:
+        links.insert(0, ("impression.html", "顔の印象を見比べる"))
     nav = "".join(f'<a href="{url}">{label}</a>' for url, label in links)
     shots = "".join(f'<a href="{k}.png"><img alt="{k}" src="{k}.png"><span>{k}</span></a>' for k in views)
     cells = ""

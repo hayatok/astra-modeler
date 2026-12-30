@@ -1,0 +1,57 @@
+{
+  "format": "astra-measure-1",
+  "portrait": {
+    "crop": [
+      0,
+      0,
+      887,
+      887
+    ],
+    "marks": {
+      "chin": [463, 740],
+      "nose": [465, 552],
+      "inner.R": [404, 408],
+      "outer.R": [263, 400],
+      "upper.R": [340, 384],
+      "lower.R": [341, 422],
+      "pupil.R": [338, 400],
+      "rim.R": [308, 400],
+      "browIn.R": [415, 324],
+      "brow.R": [331, 331],
+      "browOut.R": [259, 336],
+      "corner.R": [411, 617],
+      "cheek.R": [264, 551],
+      "jaw.R": [327, 646],
+      "wing.R": [237, 397],
+      "chinSide.R": [418, 721],
+      "browTop.R": [331, 327],
+      "glint.R": [349, 391],
+      "glintEdge.R": [354, 391],
+      "lashTop.R": [340, 375],
+      "inner.L": [519, 408],
+      "outer.L": [649, 400],
+      "upper.L": [582, 383],
+      "lower.L": [582, 421],
+      "pupil.L": [580, 399],
+      "rim.L": [613, 399],
+      "browIn.L": [502, 324],
+      "brow.L": [585, 331],
+      "browOut.L": [665, 336],
+      "corner.L": [521, 617],
+      "cheek.L": [654, 551],
+      "jaw.L": [605, 646],
+      "wing.L": [678, 396],
+      "chinSide.L": [508, 721],
+      "browTop.L": [585, 327],
+      "glint.L": [580, 390],
+      "glintEdge.L": [586, 390],
+      "lashTop.L": [582, 375],
+      "lip": [465, 614],
+      "open": [465, 614]
+    },
+    "check": [
+      "pupil.R",
+      "pupil.L"
+    ]
+  }
+}

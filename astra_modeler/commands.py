@@ -16,6 +16,11 @@ def _source(p, optional=False):
 
 
 def add_commands(commands):
+    opinion = commands.add_parser(
+        "opinion", help="Check a completed offline visual ballot and reveal versions"
+    )
+    opinion.add_argument("folder", type=Path, help="Atelier review directory")
+    opinion.add_argument("ballot", type=Path, help="Rated copy of blind/ballot.json")
     atelier = commands.add_parser(
         "atelier", help="Build or inspect a rigged anime character, with optional drawing alignment"
     )
@@ -38,6 +43,14 @@ def add_commands(commands):
         help="Emblem sites. Default: chest",
     )
     atelier.add_argument("--emblem-size", type=float, help="Relative emblem width, 0.45 to 1.24")
+    atelier.add_argument(
+        "--style",
+        choices=("auto", "standard", "cel", "wash", "ink", "jewel"),
+        help="Drawing treatment in the new model. Auto uses only the marked front portrait.",
+    )
+    atelier.add_argument(
+        "--style-strength", type=float, help="Blend treatment into original materials and strokes (0 to 1)."
+    )
     atelier.add_argument("--recipe", type=Path, help="Atelier JSON. Omit to generate the default design")
     atelier.add_argument(
         "--pins", type=Path, help="Render pixel targets, optionally propose replayable sculpt layers"

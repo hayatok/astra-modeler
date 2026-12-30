@@ -1,6 +1,47 @@
 # Astra アトリエで顔、髪、全身を設計する
 
-Astra Modeler 0.11.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+Astra Modeler 0.12.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+
+## 0.12.0 で画風と顔の印象を合わせる
+
+「スタイル」で標準、セル画、水彩、ペン画・モノクロ、宝石光・ゲーム調から選びます。顔の原画と計測点の JSON を指定すれば「顔の原画から画風を提案」で下書きを更新できます。今のモデルに上書きはしません。別のシーンに作成し、照明と顔の向きを合わせて確かめてください。
+
+原画の配色はレシピの palette に指定します。自動提案は顔の範囲にある線、色の幅、頬の均一さ、髪の明暗から候補を選び、鼻筋と唇の濃さを調整します。正面に近い顔が対象です。両目の目頭・目尻または上下まぶた、鼻、あごを記入してください。両目からあごが 30 px 未満のとき、斜め顔や一部だけの切り抜きでは手動指定を使います。目の縁や前髪の位置は顔の計測画面で確認します。チェック用に残した点は提案に使いません。
+
+~~~json
+{"style":{"preset":"wash","strength":0.9,"outline_weight":0.7,"edge_softness":1.2,"eye_lustre":1.1,"bridge_ink":0.6,"lip_colour":0.9,"hair_gloss":1,"texture":1}}
+~~~
+
+| 指定 | 変わるところ |
+| --- | --- |
+| preset | standard で従来の仕上げ、cel で平らな影と一つの光、wash で淡い輪郭と絵の具の濃淡、ink で無彩色とハッチング、jewel で瞳の星形の光と色の付いた縁光 |
+| strength | 0 で標準、1 で選んだ画風。0～1 の間で調整できます |
+| outline_weight / edge_softness | 輪郭の太さ 0.25～1.75 と法線シェーダーの明暗境界 0.25～2 |
+| eye_lustre / hair_gloss | 瞳の副反射や明るい層 0～1.6 と髪の光沢 0～1.5。主反射の大きさは face.glint_size |
+| bridge_ink / lip_colour | 鼻筋の描き込み 0～1.5 と唇の濃さ 0～1.6 |
+| texture | 筆触や斜線の強さ 0～1.5。finish.accents が 0 の場合、UV の描き込みは省かれます |
+
+画風の引数を省略するとレシピを優先します。自動提案だけを先に試すときは次のように実行します。出力先は毎回新しい名前にします。
+
+~~~sh
+python agent.py atelier --recipe seed.json --guide marks.json --drawing art.png --fit --trace-face --style auto --study-face -o study
+python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --style standard -o first
+python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --against first --glb --motion -o next
+~~~
+
+最初のコマンドが保存した style.json に採用理由と適用値があります。2 回目と 3 回目は同じ計測点で画風を比べます。スタイルの一部を調整する場合は生成条件のコピーを編集し、改めて自動提案をかけずに作成します。保存済みの .blend に対しては画風を指定できません。
+
+### 印象を記録する
+
+顔の計測点と原画を付けてレンダリングすると impression.html ができます。遠目、全体、顔の中心の順に確認します。同じ原画・切り抜き・カメラの前案を --against で渡せば版を隠した A/B 比較になります。別角度は指定したビューから選ばれます。視線とポーズやサンプル数は自分でも合わせてください。比較が成立しなければ revision.json の skipped を確認します。
+
+各項目を 1～5 で採点して根拠を記入すると、回答を JSON に保存できます。エージェントで採点するときは blind フォルダーだけを見せ、request.json の指示に沿って ballot.json のコピーを埋めます。評価できない項目がある場合は提出を見送ります。次のコマンドで画像の対応を確かめ、版ごとの結果を読みます。
+
+~~~sh
+python agent.py opinion next opinion.json
+~~~
+
+impression.json は原画に固定した範囲での縮小色差と線や明暗の偏りを記録します。値の差は生成結果から原画を引いた値です。例えば口元の存在感が強すぎたら唇の濃さを下げます。眉の範囲には前髪も入ります。印象や魅力の判断は目視に残し、数値だけで採用を決めないでください。回答や原画を外部サービスへ送る機能はありません。
 
 ## 1　Blender で最初の一体を作る
 

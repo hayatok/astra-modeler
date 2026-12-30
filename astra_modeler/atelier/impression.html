@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>顔の印象を見比べる ｜ Astra Modeler</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f4ed;--paper:#fffefa;--line:#d9d8ce;--ink:#1b302e;--quiet:#506360;--green:#136458;--pink:#b73949}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Yu Gothic",sans-serif}
+header,main,footer{margin:auto;width:min(1370px,94%)}
+header, .bar,.bar div,.row,.tools,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.row,.foot{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font:700 12px ui-monospace,monospace;letter-spacing:.12em}
+.brand{border-left:12px solid var(--green);padding-left:12px}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1{font-size:clamp(23px,2.5vw,36px);letter-spacing:.04em;line-height:1.36}
+h2{font-size:19px}h3{font-size:16px}
+p,small,footer{color:var(--quiet)}
+small{font-size:13px}
+.bar{padding:23px 0 16px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:41px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 16px;font-size:14px;font-weight:700}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){box-shadow:0 0 0 2px #428d7f48}
+:focus-visible,label:has(:focus-visible){outline:3px solid #c75645;outline-offset:3px}
+[hidden]{display:none!important}
+.gallery{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:12px;align-items:start}
+figure{background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:8px}
+figcaption{font-weight:700;font-size:14px;background:var(--paper);padding:7px 13px;border-bottom:1px solid var(--line)}
+figure:first-child figcaption{color:var(--pink)}
+.frame{display:flex;justify-content:center;align-items:center;overflow:hidden;background:white}
+.frame img{width:100%;height:auto;display:block;object-fit:contain}
+.gallery.small .frame{height:172px}.gallery.small img{max-width:128px;max-height:152px}
+.gallery.detail .frame{aspect-ratio:1.1}.gallery.detail img{transform:scale(1.48);transform-origin:50% 56%}
+.guide{font-size:14px;margin:12px 0 18px}
+.sheet{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:18px 22px;margin-bottom:14px}
+.scales{display:grid;grid-template-columns:1fr;gap:4px}
+.row{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+fieldset{padding:0;border:0;display:flex;gap:3px;align-items:center}
+fieldset strong{padding:0 8px}
+label.option{position:relative;min-width:36px;text-align:center;color:var(--quiet);background:#f0efe9;border-radius:6px;padding:6px 8px;cursor:pointer}
+.option input{position:absolute;inset:0;margin:auto;opacity:0;width:100%;height:100%;cursor:pointer}
+.option:has(:checked){color:white;background:var(--green);font-weight:800}
+textarea{display:block;padding:10px;width:100%;margin-top:5px;resize:vertical;min-height:76px;border-radius:6px;border:1px solid #b6bfb9;background:white}
+.foot{margin-top:13px}.notes{margin-top:18px}
+.responses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(355px,100%),1fr));gap:24px}
+#reveal h2{margin-bottom:12px}
+table{border-collapse:collapse;font-size:14px;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 2px;word-break:break-word}
+td:last-child{font:12px ui-monospace,monospace;color:var(--quiet)}
+footer{margin:24px auto 48px;font-size:13px}
+@media(max-width:780px){.gallery{gap:4px}figcaption{padding:6px 4px;text-align:center;font-size:12px}.sheet{padding:14px}.scales{margin-left:-6px}label.option{min-width:37px}.gallery.small .frame{height:130px}.gallery.small img{max-width:80px}.bar{padding:15px 0}.bar div{gap:4px}button{padding:6px 11px}.row>div{width:100%}.row{gap:7px}.tools{gap:5px}header{font-size:10px}}
+</style>
+</head>
+<body>
+<header><span class="brand">ASTRA &nbsp; / &nbsp; PORTRAIT</span><span id="mode"></span></header>
+<main>
+<div class="bar">
+<h1>顔の印象を見比べる</h1>
+<div id="tabs"><button data-size="small">遠目</button><button data-size="normal">全体</button><button data-size="detail">顔の中心</button><button id="angle">別角度</button></div>
+</div>
+<div class="gallery" id="images"></div>
+<p class="guide" id="instruction"></p>
+<section class="sheet">
+<div class="foot" style="margin-top:0"><h2>原画を見たときの印象に近い？</h2>
+<small>1　遠い　／　3　部分的に近い　／　5　とても近い　　同点も可</small></div>
+<div id="questions"></div>
+<div class="notes"><label for="reason">判断の決め手と、もう少し直したい箇所</label>
+<textarea id="reason" maxlength="1600" placeholder="例　目尻とまぶたの重さに落ち着きを感じる。口元の光はもう少し弱めたい。"></textarea></div>
+<div class="foot"><small role="status" aria-live="polite" id="status"></small>
+<div class="tools"><button id="download" disabled>回答を保存</button><button class="primary" id="show" disabled>回答を確定して結果を見る</button></div></div>
+</section>
+<section id="reveal" class="sheet" hidden><h2>版と計測結果</h2><div class="responses" id="results"></div>
+<p class="guide">計測値は修正箇所を探す手がかりです。顔の明暗には前髪や照明も影響します。最終判断には斜めの顔や表情の変化も使ってください。</p></section>
+</main>
+<footer>このページはオフラインで動作します。回答は保存ボタンで手元に書き出せます。画像や回答が送信されることはありません。</footer>
+<script>
+"use strict";
+const data=__PAYLOAD__;
+const el=id=>document.getElementById(id),roles=Object.keys(data.roles),answer=data.ballot;
+const make=(p,tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;p.appendChild(e);return e};
+const roleName=r=>({before:"前の案",after:"今回の案"})[data.roles[r]]||data.roles[r];
+const hasAngle=!!Object.keys(data.alternate).length;
+el('angle').hidden=!hasAngle;
+el("mode").textContent=roles.length===2?"BLIND REVIEW   /   A + B":"PORTRAIT REVIEW";
+el("images").style.setProperty("--count",roles.length+1);
+let revealed=false,other=false,size="normal";
+const cards={};
+for (let key of ["reference",...roles]) {
+  const f=make(el("images"),"figure"),caption=make(f,"figcaption"),img=make(make(f,"div",null,"frame"),"img");
+  cards[key]={caption,img};
+}
+let failed=false;
+function updateImages(){
+  el("images").className="gallery "+size;
+  el("angle").setAttribute("aria-pressed",String(other));
+  for(const b of document.querySelectorAll("[data-size]"))b.setAttribute("aria-pressed",String(size===b.dataset.size));
+  for (const [k,c] of Object.entries(cards)) {
+    const ref=k==="reference";
+    const label=ref?"原画":k+(revealed?"　"+roleName(k):"");
+    c.caption.textContent=label;c.img.alt=label;
+    c.img.onerror=()=>{failed=true;progress()};
+    const src=(other&&data.alternate[k])||data.images[k];
+    if(c.img.getAttribute("src")!==src)c.img.src=src;
+  }
+  el("instruction").textContent=other? (data.alternate.reference?"別角度で輪郭と奥行きを確認します。":"原画は正面のままです。立体の目や口が別角度でも自然につながるか確かめます。"):size==="small"?"一目で受ける印象と、視線が集まる場所を比べてください。":"まず全体を見てから、目と眉の距離や鼻筋、口元の影を比べてください。";
+}
+for(const b of document.querySelectorAll("[data-size]"))b.onclick=()=>{size=b.dataset.size;updateImages()};
+el("angle").onclick=()=>{other=!other;updateImages()};
+for(const [key,title,body] of data.rubric) {
+  let row=make(el("questions"),"div",null,"row"),intro=make(row,"div"),scales=make(row,"div",null,"scales");
+  make(intro,"h3",title);make(intro,"small",body);
+  for(const code of roles) {
+    let group=make(scales,"fieldset");group.setAttribute("aria-label",code+" "+title);make(group,"strong",code);
+    for(let n=1;n<=5;n++) {
+      let l=make(group,"label",String(n),"option"),box=make(l,"input");
+      box.type="radio";box.name=code+"-"+key;box.value=n;
+      box.onchange=()=>{answer.ratings[code][key]=n;progress()};
+    }
+  }
+}
+function progress(){
+  answer.reason=el('reason').value.trim();
+  let counts=Object.values(answer.ratings).flatMap(row=>Object.values(row)).filter(Boolean).length;
+  let max=data.rubric.length*roles.length;
+  el("status").textContent=failed?"画像が不足しています。出力フォルダーを確認してください。":revealed?"回答を確定しました":counts+" / "+max+" 項目　"+(answer.reason?"":"理由を記入してください");
+  const ready=counts===max&&answer.reason&&!failed;
+  el("download").disabled=!ready;el("show").disabled=!ready||revealed;
+}
+el("reason").oninput=progress;
+el("download").onclick=()=>{
+  const a=document.createElement("a");a.download="opinion-"+answer.review_id.slice(0,10)+".json";
+  const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:"application/json"}));
+  a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+el("show").onclick=()=>{
+  if(el("show").disabled)return;
+  revealed=true;
+  for(const item of document.querySelectorAll("input,textarea"))item.disabled=true;
+  updateImages();progress();
+  el("reveal").hidden=false;
+  for(let k of roles){
+    let panel=make(el("results"),"div"),m=data.metrics[k];
+    make(panel,"h3",k+"　"+roleName(k));
+    make(panel,"p",data.rubric.map(([key,title])=>title+" "+answer.ratings[k][key]).join(" ／ "));
+    if(m.skip){make(panel,"small",m.skip);continue}
+    let text="縮小時の色の差　顔 "+m.thumbnail_error["12"].face.toFixed(2)+"　頭部 "+m.thumbnail_error["12"].head.toFixed(2)+"（小さいほど近い）";
+    make(panel,"p",text);
+    const table=make(panel,"table"),r=make(table,"tr");
+    for(let h of ["観察箇所","原画との差","調整候補"])make(r,"th",h);
+    for(let c of m.cues.slice(0,5)){
+      let row=make(table,"tr");make(row,"td",c.label);make(row,"td",(c.delta>0?"+":"")+c.delta.toFixed(3));make(row,"td",c.control);
+    }
+  }
+  el("reveal").scrollIntoView({block:"start"});
+};
+updateImages();progress();
+</script>
+</body>
+</html>
