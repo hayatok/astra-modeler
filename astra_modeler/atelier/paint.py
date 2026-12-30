@@ -214,8 +214,19 @@ def groom_normals(figure, objects):
         strength = look.blend(start=0.38, cel=0.46, wash=0.52, ink=0.46, jewel=0.32)
         strength += ramp(t, 78, 51) * (0.81 - strength)
         mix = strength * ramp((plane * raw).sum(1), -0.36, 0.48) * ramp(t, 186, 128)
+        if look.wash and figure.cfg["hair"]["fringe"] == "straight" and rec["zone"] in ("fringe", "temple"):
+            mix += (1 - mix) * look.wash * 0.97 * ramp(t, 65, 97) * ramp((plane * raw).sum(1), -0.76, 0.13)
         blended = unit(raw * (1 - mix[:, None]) + plane * mix[:, None])
         mesh.normals_split_custom_set_from_vertices(blended.tolist())
+        # An extremely fine closed fan can have zero-length custom
+        # corner normals in Blender. Keep that last fan faceted, using
+        # its actual triangle normals. Leave every other station smooth.
+        if mesh.vertices[-1].normal.length_squared < 1.0e-12:
+            pole = len(mesh.vertices) - 1
+            for tri in mesh.polygons:
+                if pole in tri.vertices and len(tri.vertices) == 3:
+                    tri.use_smooth = False
+            mesh.update()
 
 
 def vertex_normals(mesh):
@@ -277,6 +288,8 @@ def apply(figure, objects):
             record = figure.locks.layout.records.get(key.split(".")[1], {})
             if record.get("rank") == "accent":
                 continue
+            if look.wash and record.get("zone") == "fringe" and figure.cfg["hair"]["fringe"] == "straight":
+                width *= 0.37
             if record.get("zone") == "crown":
                 width *= 0.41
             width *= look.blend(start=0.50, cel=0.54, ink=0.45, wash=0.19, jewel=0.29)

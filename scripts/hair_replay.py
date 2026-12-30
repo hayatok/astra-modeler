@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Recompute the 0.13.0 outlines, and optionally the head features, from the published PNGs."""
+"""Recompute the 0.13.1 outlines, and optionally the head features, from the published PNGs."""
 
 import argparse
 import hashlib

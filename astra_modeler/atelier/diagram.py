@@ -206,9 +206,10 @@ def write(folder, cfg, *, planning=False, check=None):
 
     forecast = None
     distance = None
-    if layout.cut and layout.outline:
-        from .hairfit import residuals
+    from .hairfit import fringe_taper, residuals
 
+    taper = fringe_taper(layout)
+    if layout.cut and layout.outline:
         distance = residuals(layout)
         dump(folder / "hair-distance.json", {"plan_id": data["plan_id"], **distance})
     if planning:
@@ -244,6 +245,7 @@ def write(folder, cfg, *, planning=False, check=None):
             findings=flags(check),
             forecast=forecast,
             distance=distance,
+            taper=taper,
         ),
         ensure_ascii=True,
         allow_nan=False,
@@ -271,6 +273,7 @@ def write(folder, cfg, *, planning=False, check=None):
                 else None,
                 plan_id=data["plan_id"],
                 eye_clearance=forecast,
+                fringe_taper=taper,
                 outline_report="hair-distance.json" if distance else None,
                 board="index.html",
                 sheet="hair.svg",
@@ -283,6 +286,7 @@ def write(folder, cfg, *, planning=False, check=None):
                 input="recipe.json",
                 steps=[
                     "Establish the cut, whorl, parting and tie. Inspect the silhouette of primaries in all four views.",
+                    "Check fringe_taper for abrupt mid-lock narrowing. Review the contact at the hairline, the weight over the brow and the route behind the ear.",
                     "Group secondaries. Parent tips follow their master unless explicitly overridden.",
                     "Check eye_clearance and the silhouette near both brows. Use a fringe option only when both eyes should be shown. Validate it with face, reverse and quarter renders.",
                     "Use SVG & 3D Design to edit front-ID and profile-ID paths on strands.svg. Import with --hair-svg, keeping the same recipe and data-plan.",

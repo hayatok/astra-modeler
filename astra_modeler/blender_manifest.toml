@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.13.0"
+version = "0.13.1"
 name = "Astra Modeler"
 tagline = "Fit editable 3D hair to anime portraits and compare whole heads"
 maintainer = "Astra Modeler contributors"

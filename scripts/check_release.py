@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Offline release checks for Astra 0.13.0. Requires only the Python standard library."""
+"""Offline release checks for Astra 0.13.1. Requires only the Python standard library."""
 
 import base64
 import hashlib
@@ -10,13 +10,26 @@ import struct
 import zipfile
 from pathlib import Path
 
-from hair_kit import ADDITIONAL, BASE, CUTS, EVIDENCE, EXT_OLD, FRAMES, GAME, VARIANTS, WIDE, means
+from hair_kit import (
+    ADDITIONAL,
+    BASE,
+    CUTS,
+    EVIDENCE,
+    EXT_OLD,
+    FRAMES,
+    GAME,
+    PREVIOUS,
+    VARIANTS,
+    VIEWER,
+    WIDE,
+    means,
+)
 from package import EXT, GODOT, ROOT, SKILL, SOURCE, VERSION, package
 from release import COLLECTION, files, sums, verify_bundle
-from style_kit import PORTRAITS, RECIPES, REVIEW, VIEWER, viewer
+from style_kit import PORTRAITS, RECIPES, REVIEW, viewer
 from style_report import ART, SUBJECTS, digest, read
 
-DOC = ROOT / "docs/v13"
+DOC = ROOT / "docs/v131"
 BLENDER = "4.5.10 LTS"
 TARGETS = {"Joy", "Blink", "Look.L", "Look.R", "Concern", "Rest", "Resolve"}
 
@@ -46,6 +59,7 @@ def check_hashes():
         Path(__file__).resolve(),
         ROOT / "scripts/release.py",
         EXT_OLD,
+        PREVIOUS,
         BASE,
         EXT,
         SKILL,
@@ -74,7 +88,7 @@ def documentation(study):
         assert (
             f"](https://github.com/hayatok/astra-modeler/releases/download/v{VERSION}/{name})" in notes
         ), name
-    prefix = f"https://raw.githubusercontent.com/hayatok/astra-modeler/v{VERSION}/docs/v13/"
+    prefix = f"https://raw.githubusercontent.com/hayatok/astra-modeler/v{VERSION}/docs/v131/"
     for plate in ("front", "turn", "wide", "back", "angles", "highlights", "refinement"):
         assert prefix + plate + ".jpg" in notes
         assert (DOC / (plate + ".jpg")).read_bytes().startswith(b"\xff\xd8")
@@ -137,6 +151,8 @@ def evidence():
     bounds = read(EVIDENCE / "boundaries.json")
     assert study["version"] == VERSION and study["baseline_sha256"] == digest(EXT_OLD)
     assert study["recipe_pack_sha256"] == digest(BASE)
+    assert study["baseline_study_sha256"] == digest(PREVIOUS)
+    prior = read(PREVIOUS)
     assert study["means"] == means(study)
     assert tuple(study["subjects"]) == SUBJECTS
     assert set(study["features"]["samples"]) == set(SUBJECTS) == set(bounds)
@@ -152,7 +168,15 @@ def evidence():
         old = runs["baseline"]["capture"]
         for version, row in runs.items():
             cap = row["capture"]
-            assert cap["source"] == item["image"] and cap["baseline"] == digest(BASE)
+            assert cap["source"] == item["image"]
+            if version == "baseline":
+                archived = prior["subjects"][name]["runs"]["v13"]
+                assert row["recipe"] == archived["recipe"]
+                assert cap["frames"] == archived["capture"]["frames"]
+                assert cap["plan"] == archived["capture"]["plan"]
+                assert cap["baseline"] in (prior["recipe_pack_sha256"], digest(BASE))
+            else:
+                assert cap["baseline"] == digest(BASE)
             assert cap["blender"] == BLENDER and cap["render_samples"] == 6 and cap["percent"] == 100
             assert (
                 cap["camera"] == old["camera"] == read(CUTS / (name + "-guide.json"))["portrait"]["camera"]
@@ -160,7 +184,6 @@ def evidence():
             views = set(FRAMES)
             if version != "initial":
                 views.update(WIDE)
-            if version == "v13":
                 views.update(ADDITIONAL)
             assert set(cap["frames"]) == views
             for view, frame in cap["frames"].items():
@@ -227,6 +250,27 @@ def widths(recipes):
     print("Verified width-only comparison", report["means"])
 
 
+def taper(study):
+    report = read(EVIDENCE / "taper.json")
+    assert report["blender"] == BLENDER
+    mio = study["subjects"]["Mio"]["runs"]
+    for name, version in (("baseline", "baseline"), ("current", "v131")):
+        row = report[name]
+        assert row["plan"] == mio[version]["capture"]["plan"]
+        locks = row["locks"]
+        assert len(locks) == 11 and {r["lock"] for r in locks} == {f"Veil{i}" for i in range(11)}
+        values = [r["drop"] for r in locks]
+        assert values == sorted(values, reverse=True)
+        assert row["median"] == statistics.median(values) and row["worst"] == max(values)
+        assert row["review"] == [r["lock"] for r in locks if r["drop"] >= 0.65]
+        for item in locks:
+            assert 71 <= item["row"] <= 95 and (item["row"] * 4).is_integer()
+            assert item["before"] > 0 and item["after"] > 0
+            ratio = 1 - item["after"] / item["before"]
+            assert abs(item["drop"] - max(0.0, ratio)) < 0.00002
+    print("Verified both sets of 11 section widths, drop ratios and diagnostic flags")
+
+
 def models(study):
     validator = read(EVIDENCE / "gltf.json")["subjects"]
     checks = read(EVIDENCE / "roundtrip.json")
@@ -236,6 +280,7 @@ def models(study):
     with zipfile.ZipFile(RECIPES) as z:
         recipes = archive_manifest(z)
     widths(recipes)
+    taper(study)
     with zipfile.ZipFile(PORTRAITS) as z:
         scenes = archive_manifest(z)
     assert scenes["README-ja.md"] == (DOC / "portraits-ja.md").read_bytes()
@@ -248,12 +293,17 @@ def models(study):
     )
     sections = read(EVIDENCE / "sections.json")
     assert sections["blender"] == BLENDER and set(sections["subjects"]) == set(SUBJECTS)
+    turns = read(EVIDENCE / "temples.json")
+    assert turns["blender"] == BLENDER and turns["sections_per_quality"] == 8
+    cases = turns["cases"]
+    assert len(cases) == 100 and all(not (r["game"] or r["studio"]) for r in cases)
+    assert len({(r["width"], r["volume"], r["style"], r["part"], r["whorl"]) for r in cases}) == 100
     test = read(EVIDENCE / "recipes.json")
     assert test["addon"] == digest(EXT) and test["archive"] == digest(RECIPES)
     assert recipes["adjustments.json"] == (CUTS / "adjustments.json").read_bytes()
     with zipfile.ZipFile(BASE) as baseline:
         for name in SUBJECTS:
-            row = study["subjects"][name]["runs"]["v13"]
+            row = study["subjects"][name]["runs"]["v131"]
             prefix = name + "/"
             previous = json.loads(baseline.read(prefix + "recipe.json"))
             cfg = json.loads(recipes[prefix + "recipe.json"])
@@ -264,7 +314,8 @@ def models(study):
             assert json.loads(recipes[prefix + "guide.json"]) == read(CUTS / (name + "-guide.json"))
             assert recipes[prefix + "seed.json"] == (CUTS / (name + ".json")).read_bytes()
             assert recipes[prefix + name + ".png"] == (ART / (name + ".png")).read_bytes()
-            assert all(cfg[k] == v for k, v in previous.items() if k not in {"hair", "locks", "lock_style"})
+            assert cfg == previous
+            assert auto == json.loads(baseline.read(prefix + "initial.json"))
             assert len(cfg["face"]) == 49 and not cfg["locks"] and not cfg["lock_style"]
             assert cfg["hair"]["construction"] == "contour"
             assert (
@@ -320,7 +371,7 @@ def models(study):
             data = playable[prefix + "model.glb"]
             assert sha(data) == row["model.glb"] == report["sha256"] == geo["glb_sha256"]
             glb(data, game)
-    assert viewer(playable["Jewel/model.glb"]) == VIEWER.read_bytes()
+    assert viewer(playable["Mio/model.glb"], "ミオ・水彩") == VIEWER.read_bytes()
     print("Verified hair guides, models, source art, recipes, GLBs, validator and reimport evidence")
 
 
@@ -336,8 +387,8 @@ def gallery(study):
         expected = set(FRAMES + WIDE + ADDITIONAL)
         assert set(item["frames"]) == expected
         for view, shots in item["frames"].items():
-            expected = {"v13"}
-            if view in WIDE:
+            expected = {"v131"}
+            if view in WIDE + ADDITIONAL:
                 expected.add("baseline")
             if view in FRAMES:
                 expected.update(("art", "initial", "baseline"))

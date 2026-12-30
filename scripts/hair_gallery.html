@@ -68,25 +68,25 @@ figcaption{font-size:13px;padding-top:4px}.bottom{margin-top:8px}.kicker{letter-
 </head>
 <body><main>
 <header><div class="brand">ASTRA <span>/ MODEL STUDY</span></div><span class="kicker">BLENDER　 __VERSION__　 ·　 6 SHEETS</span></header>
-<div class="bar"><div><h1>髪で変わる、顔の印象</h1><p class="note">顔とカメラを固定し、髪の形と仕上げを変えました。画像を押すと拡大できます。</p></div></div>
+<div class="bar"><div><h1>前髪と顔まわりを見比べる</h1><p class="note">顔とカメラを固定し、髪の形と仕上げを変えました。画像を押すと拡大できます。</p></div></div>
 <nav class="tabs" id="people" aria-label="設定画"></nav>
 <div class="controls">
 <nav id="angles" aria-label="視点"></nav>
 <div class="run">
-<select id="switch" aria-label="比較する条件"><option value="baseline">0.12.0 と比較</option><option value="initial">自動調整直後と比較</option></select>
+<select id="switch" aria-label="比較する条件"><option value="baseline">0.13.0 と比較</option><option value="initial">自動調整直後と比較</option></select>
 <select id="mode" aria-label="画像の並べ方"><option value="rows">並べる</option><option value="wipe">左右に重ねる</option><option value="target">原画と重ねる</option></select>
 </div></div>
 <div class="bar"><h2 id="subject"></h2><small id="caption"></small></div>
 <div id="wall" class="grid"></div>
 <div id="split" hidden>
-<div class="bar"><span id="labelA"></span><span>0.13.0</span></div>
-<div id="slider"><img id="right" alt="0.13.0 の画像"><img id="left" alt="比較する画像"><input type="range" aria-label="左側の表示割合" min="0" max="100" value="50"><div id="knob">↔</div></div>
+<div class="bar"><span id="labelA"></span><span>0.13.1</span></div>
+<div id="slider"><img id="right" alt="0.13.1 の画像"><img id="left" alt="比較する画像"><input type="range" aria-label="左側の表示割合" min="0" max="100" value="50"><div id="knob">↔</div></div>
 </div>
 <div class="bottom"><p id="readout" aria-live="polite"></p>
 <div class="compare"><button id="prev" aria-label="前の設定画">← 前へ</button><button id="next" aria-label="次の設定画">次へ →</button></div></div>
 <details><summary>比較条件と読み方</summary>
 <p>4人を描いた6枚の設定画を使用しました。ナオの3枚は同じ人物を別の画風で描いたものです。比較する3Dモデルの顔、身体、衣装、照明、画風設定、カメラは各設定画内で同一です。正面と斜めの原画は、1枚の左半分と右半分をそれぞれ表示します。斜めの原画は3Dと角度が完全には一致しません。</p>
-<p>0.12.0 の配布レシピに含まれる個別編集済みの毛束を外し、新しい毛束の配置と正面輪郭の計測を適用した段階が「自動調整直後」です。ここには以前に決めた髪型や色が含まれます。最終案では設定画ごとに分け目や毛先なども調整しました。どの段階も画像を髪に貼っていません。</p>
+<p>0.13.0 と 0.13.1 には髪の設定も含めて同じレシピを使いました。「自動調整直後」は 0.13.1 で毛量などの個別調整を戻した参考例です。元の設定画は比較に使い、3D モデルのテクスチャには使用していません。ミオでは額の束がほどける位置、耳の上から襟へ向かう流れ、横から見た厚みを比べてください。</p>
 <p>正面の輪郭のずれは、887 px 四方の画像で上から8〜67%の範囲を使い、左右の可視境界が原画から離れた距離を平均したものです。耳も含まれます。小さいほど幅が近くなります。髪の奥行きや見た目の好みは含みません。比較ページには軽量化した JPEG を使い、計測には元の PNG を使いました。</p>
 </details>
 </main>
@@ -96,8 +96,8 @@ figcaption{font-size:13px;padding-top:4px}.bottom{margin-top:8px}.kicker{letter-
 const data=__STUDY__;
 const captions=__SHOTS__;
 const $=k=>document.getElementById(k),order=Object.keys(data);
-const versions={baseline:"0.12.0",initial:"自動調整直後",v13:"0.13.0",art:"設定画"};
-let person=order[0], angle="front";
+const versions={baseline:"0.13.0",initial:"自動調整直後",v131:"0.13.1",art:"設定画"};
+let person="Mio", angle="front";
 const pick=(id,entries,fn)=>{
  for(const [key,txt] of entries){
   const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=txt;b.onclick=()=>{fn(key);draw()};$(id).append(b);
@@ -110,7 +110,7 @@ function draw(){
  const row=data[person], frames=row.frames[angle], hasArt=!!frames.art, hasPair=!!frames.baseline;
  say("people",person);say("angles",angle);
  $("subject").textContent=row.name+"　｜　"+row.focus;
- $("caption").textContent=hasArt?(angle==="front"?"正面のカメラを固定":"斜めは原画と角度差あり"):hasPair?"同じ画角の3D同士を比較":"0.13.0 の形状を確認";
+ $("caption").textContent=hasArt?(angle==="front"?"正面のカメラを固定":"斜めは原画と角度差あり"):hasPair?"同じ画角の3D同士を比較":"0.13.1 の形状を確認";
  if(!hasArt&&$("mode").value==="target")$("mode").value="wipe";
  $("switch").hidden=!hasArt||$("mode").value==="target";
  $("mode").hidden=!hasPair;
@@ -120,16 +120,16 @@ function draw(){
  $("wall").hidden=wipe;$("split").hidden=!wipe;
  if(wipe){
   const from=hasArt&&$("mode").value==="target"?"art":other;
-  $("labelA").textContent=versions[from];$("left").src=frames[from];$("right").src=frames.v13;
+  $("labelA").textContent=versions[from];$("left").src=frames[from];$("right").src=frames.v131;
   $("left").alt=versions[from]+" "+captions[angle];
  }else{
-  const keys=hasArt?["art",other,"v13"]:hasPair?["baseline","v13"]:["v13"];
+  const keys=hasArt?["art",other,"v131"]:hasPair?["baseline","v131"]:["v131"];
   $("wall").style.setProperty("--cols",keys.length);$("wall").dataset.size=String(keys.length);$("wall").replaceChildren();
   for(const key of keys){
    const card=document.createElement("figure"),zoom=document.createElement("button"),im=new Image(),cap=document.createElement("figcaption");
    im.alt=row.name+" "+captions[angle]+" "+versions[key];im.src=frames[key];zoom.className="zoom";zoom.append(im);
    zoom.onclick=()=>{$("large").src=im.src;$("large").alt=im.alt;$("zlabel").textContent=im.alt;$("zoom").showModal()};
-   cap.textContent=versions[key];if(key==="v13")cap.className="final";
+   cap.textContent=versions[key];if(key==="v131")cap.className="final";
    if(angle==="front"&&key!=="art"){
     const stat=document.createElement("small");stat.textContent="輪郭差 "+row.outline[key].mean_px.toFixed(1)+" px";cap.append(stat);
    }

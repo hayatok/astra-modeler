@@ -246,12 +246,48 @@ class Locks:
                 dx = abs(p[..., 0] - self.layout.part[0])
                 shade = ramp(dx, 9, 0) * ramp(p[..., 1], -25, -41) * ramp(t, 42, 54)
                 color = mix(color, g.color("shadow"), shade * 0.82)
+            if look.wash:
+                spread = abs(p[..., 0] - self.layout.part[0])
+                centre = 71.3 - 0.05 * p[..., 0] + 5.1 * np.sin(0.08 * spread)
+                streak = 0.25 + 0.55 * bell(xx, 0.17, 0.26) + 0.27 * bell(xx, -0.52, 0.21)
+                curved = bell(t, centre, 3.7) * streak * ramp(yy, 0.02, 0.68)
+                curved *= ramp(spread, 8, 21) * ramp(p[..., 1], -6, -31)
+                color = mix(
+                    color, g.color("sheen"), 1.04 * look.wash * curved * look.hair_gloss * self.cfg["shine"]
+                )
+                if self.cfg["fringe"] == "straight" and key.endswith(("Frame", "Swathe", "SweepOut")):
+                    color = mix(
+                        color,
+                        g.color("sheen"),
+                        look.wash
+                        * (0.064 + 0.44 * ramp(t, 90, 131) + 0.12 * bell(xx, -0.31, 0.22))
+                        * (0.78 - 0.45 * xx),
+                    )
+                if self.cfg["fringe"] == "straight":
+                    hair = g.color("hair")
+                    cool = look.wash * np.clip((hair[2] - hair[1]) * 7, 0, 1)
+                    tip = ramp(t, 119, 177)
+                    color *= 1 + cool * (
+                        np.array([-0.047, -0.013, 0.131]) + tip[..., None] * [0.31, 0.29, 0.27]
+                    )
+                    shade = ramp(spread, 17, 3) * ramp(t, 84, 63)
+                    color = mix(color, g.color("shadow"), 0.49 * look.wash * shade)
+                if rec["rank"] == "accent":
+                    color = mix(color, g.color("sheen"), 0.29 * look.wash)
             if look.wash and zone == "fringe":
                 # The airy ends pick up reflected skin colour. Their actual
                 # gaps stay open from other views, including game exports.
                 strength = look.wash * (1 - self.cfg["density"]) * ramp(t, 77, 104)
                 color = mix(color, g.color("skin"), strength * 0.48)
-            if rec["rank"] == "accent":
+                if self.cfg["fringe"] == "straight":
+                    airy = 1 - ramp(self.cfg["density"], 0.08, 0.85)
+                    light = look.wash * airy * ramp(t, 64, 87)
+                    paper = mix(g.color("skin"), g.color("hair"), 0.39 + 0.27 * ramp(xx, 0.71, -0.79))
+                    tint = mix(paper, g.color("sheen"), 0.41 * bell(xx, 0.26, 0.31))
+                    color = mix(color, tint, 0.91 * light)
+            if key[1:].startswith("Hairline"):
+                color = mix(color, g.color("shadow"), 0.62)
+            elif rec["rank"] == "accent":
                 brightness = look.blend(start=0.26, wash=0.31, cel=0.10, ink=0.014, jewel=0.43)
                 color = mix(color, g.color("sheen"), brightness * gain * self.cfg["shine"])
         if self.cfg["ombre"]:

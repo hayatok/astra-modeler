@@ -1,0 +1,90 @@
+{
+  "blender": "4.5.10 LTS",
+  "method": "Individual swept clumps in head space. Intersect Blender triangles with no shared vertex. Overlap between separate locks is intentional.",
+  "subjects": {
+    "Cel": {
+      "game": {
+        "locks": 71,
+        "triangles": 52562,
+        "plan": "45b6c3aeb2361e4e79580cf7408c0d4fa7a89fae98aacb71edd286e94a3e8bc2",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 71,
+        "triangles": 118970,
+        "plan": "45b6c3aeb2361e4e79580cf7408c0d4fa7a89fae98aacb71edd286e94a3e8bc2",
+        "overlap": {}
+      }
+    },
+    "Wash": {
+      "game": {
+        "locks": 89,
+        "triangles": 59438,
+        "plan": "6f69409127ce00d7deb7a5926991bb5765ae1ee4b81faa3e077f9a6aae117b1e",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 89,
+        "triangles": 136214,
+        "plan": "6f69409127ce00d7deb7a5926991bb5765ae1ee4b81faa3e077f9a6aae117b1e",
+        "overlap": {}
+      }
+    },
+    "Jewel": {
+      "game": {
+        "locks": 88,
+        "triangles": 59152,
+        "plan": "7dc7c6a4a6c2e00e6ebe2a0735e9ec29ed6754e690e5485e0dc051f38b6be0b7",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 88,
+        "triangles": 135496,
+        "plan": "7dc7c6a4a6c2e00e6ebe2a0735e9ec29ed6754e690e5485e0dc051f38b6be0b7",
+        "overlap": {}
+      }
+    },
+    "Ink": {
+      "game": {
+        "locks": 87,
+        "triangles": 53202,
+        "plan": "4247439a650f0dbee85cf5ed855744c46cc4ee96d326767816d7d6c65d28bf95",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 87,
+        "triangles": 122202,
+        "plan": "4247439a650f0dbee85cf5ed855744c46cc4ee96d326767816d7d6c65d28bf95",
+        "overlap": {}
+      }
+    },
+    "Sora": {
+      "game": {
+        "locks": 70,
+        "triangles": 54484,
+        "plan": "2ccac6ff2a78a54d190dde88b04e892a0f7cd4c92697e4fa367f9c4f497ec54f",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 70,
+        "triangles": 122956,
+        "plan": "2ccac6ff2a78a54d190dde88b04e892a0f7cd4c92697e4fa367f9c4f497ec54f",
+        "overlap": {}
+      }
+    },
+    "Mio": {
+      "game": {
+        "locks": 139,
+        "triangles": 94570,
+        "plan": "be65bd0e9b68926a69557a42bc81cd6ec488f77f0899730235dee078cf992f5c",
+        "overlap": {}
+      },
+      "studio": {
+        "locks": 139,
+        "triangles": 218698,
+        "plan": "be65bd0e9b68926a69557a42bc81cd6ec488f77f0899730235dee078cf992f5c",
+        "overlap": {}
+      }
+    }
+  }
+}

@@ -172,3 +172,54 @@ def residuals(layout):
         units="Head space. Viewer's left and right. Positive delta extends beyond the drawing.",
         scope="Swept guides only. Excludes scalp, ears, line art and accessories. Check the render before editing individual locks.",
     )
+
+
+def taper(grid):
+    """Largest local diameter drop on the falling section above the brow.
+
+    A maximum chord is invariant under rigid roll of the cross-section.
+    Sample a fixed descent in head space. Exclude the intended pointed tip,
+    the crown, folds and paths too short for the comparison.
+    """
+    h = grid[:, :, 2].mean(axis=1)
+    if np.any(np.diff(h) <= 0):
+        return None
+    start = np.arange(71, 95.01, 0.25)
+    start = start[(start >= h[0]) & (start + 8 <= h[-1] - 10)]
+    if not len(start):
+        return None
+    delta = grid[:, :, None, :] - grid[:, None, :, :]
+    diameter = np.linalg.norm(delta, axis=-1).max(axis=(1, 2))
+    a = np.interp(start, h, diameter)
+    b = np.interp(start + 8, h, diameter)
+    loss = 1 - b / np.maximum(a, 1e-8)
+    i = np.argmax(loss)
+    return dict(
+        row=float(start[i]),
+        before=round(float(a[i]), 5),
+        after=round(float(b[i]), 5),
+        drop=round(max(0.0, float(loss[i])), 5),
+    )
+
+
+def fringe_taper(layout):
+    """A review aid only. Never smooth away an artist's deliberate edit."""
+    from .sight import rings
+
+    if not layout.cut:
+        return None
+    rows = []
+    for key, rec in layout.records.items():
+        if rec["zone"] != "fringe" or rec["rank"] == "accent" or rec["weave"]:
+            continue
+        row = taper(next(rings(layout, key, rec)))
+        if row:
+            rows.append(dict(lock=key, **row))
+    if not rows:
+        return None
+    rows.sort(key=lambda row: -row["drop"])
+    return dict(
+        locks=rows,
+        review=[row["lock"] for row in rows if row["drop"] >= 0.65],
+        scope="Downward fringe locks only. Maximum 3D ring diameter loss over 8 head units, starting at rows 71–95 in 0.25 steps, excluding the last 10 units. Review drops of 65% or more by eye.",
+    )

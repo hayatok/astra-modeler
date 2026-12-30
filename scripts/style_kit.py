@@ -29,7 +29,7 @@ def write_zip(target, files):
     print(target.name, target.stat().st_size, digest(target))
 
 
-def viewer(glb):
+def viewer(glb, name="ナオ・ゲーム調"):
     template = (SOURCE / "atelier/player.html").read_text(encoding="utf-8")
     page = (
         template.replace("__ATELIER_GLB__", base64.b64encode(glb).decode("ascii"))
@@ -37,7 +37,7 @@ def viewer(glb):
         .replace("__ATELIER_KEYS__", "{}")
         .replace(
             "<title>Astra ・ GLB の確認</title>",
-            f"<title>ナオ・ゲーム調 ｜ Astra Modeler {VERSION}</title>",
+            f"<title>{name} ｜ Astra Modeler {VERSION}</title>",
         )
     )
     return page.encode("utf-8")

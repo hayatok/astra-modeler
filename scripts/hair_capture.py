@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Rebuild the six portraits with fixed 0.12 face, framing, treatment and key light."""
+"""Rebuild the six portraits with fixed 0.13.0 recipes, face, framing, treatment and key light."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ import bpy
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "examples/styles"
 SUBJECTS = ("Cel", "Wash", "Jewel", "Ink", "Sora", "Mio")
-BASE = ROOT / "dist/Astra-0.12.0-Recipes.zip"
+BASE = ROOT / "dist/Astra-0.13.0-Recipes.zip"
 
 
 def main():
@@ -63,14 +63,25 @@ def main():
                 if args.mode == "design":
                     changes = read(args.changes or ROOT / "examples/cuts/adjustments.json")[name]
                 updates = changes.get("before_fit", {})
-                draft = resolve({**old, "hair": {**old["hair"], **updates}, "locks": {}, "lock_style": {}})
+                # Start both new conditions with the actual pre-adjustment
+                # settings. The distributed seed includes styling choices.
+                seed = json.loads(base.read(name + "/initial.json"))
+                seed.pop("hair_outline")
+                draft = resolve({**seed, "hair": {**seed["hair"], **updates}})
                 cfg, report = hairfit.fit(draft, guide, ART / (name + ".png"))
                 write("measurement", report)
                 cfg["hair"].update(changes.get("after_fit", {}))
                 for opt in ("lock_style", "locks"):
                     cfg[opt] = changes.get(opt, {})
                 cfg = resolve(cfg)
-            assert all(cfg[k] == v for k, v in old.items() if k not in {"hair", "locks", "lock_style"})
+                if args.changes is None:
+                    expected = "initial" if args.mode == "initial" else "recipe"
+                    assert cfg == json.loads(base.read(f"{name}/{expected}.json")), name
+            assert all(
+                cfg[k] == v
+                for k, v in old.items()
+                if k not in {"hair", "hair_outline", "locks", "lock_style"}
+            )
             write("recipe", cfg)
             write("guide", guide)
             layout = Layout(cfg)

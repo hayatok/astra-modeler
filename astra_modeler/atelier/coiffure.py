@@ -23,6 +23,15 @@ def scalp(g, layout):
     edge = cfg["hairline"] - 3.9 + 4.9 * np.exp(-0.25 * d) + 21 * ramp(abs(s), 0.31, 0.97)
     edge = edge * ramp(c, 0.0, 0.61) + (111 + 33 * ramp(c, 0.04, -0.83)) * ramp(c, 0.61, 0.0)
     edge += 5 * bell(c, 0.44, 0.17) - 6.5 * ear * bell(c, 0.06, 0.29)
+    if cfg["fringe"] == "split":
+        # Recess the straight transverse edge under the two root fans.
+        edge -= ramp(c, 0.59, 0.93) * (1.73 + 1.18 * np.exp(-0.24 * d))
+    if cfg["fringe"] == "straight":
+        airy = 1 - ramp(cfg["density"], 0.08, 0.9)
+        # Recess the lining under the combed section. The exposed
+        # forehead between the fine strands must be real skin.
+        lower = 62 + 0.24 * (cfg["hairline"] - 85) + 19 * ramp(d, 6, 27)
+        edge -= np.maximum(edge - lower, 0) * airy * ramp(c, 0.47, 0.88)
     u = np.linspace(0, 1, g.q(25, 37))[:, None]
     h = 42.0 + u**1.39 * (edge - 42)
     r, f, b, power = Face(None, layout.face).head(h)
@@ -34,6 +43,7 @@ def scalp(g, layout):
         * (1 - 0.45 * ramp(u, 0.87, 1))
     )
     stand *= 1 - 0.58 * ramp(h, 82, 52)
+    stand *= 1 - 0.48 * ramp(h, 45, 62) * ramp(h, 98, 78)
     x = (r + stand) * s
     y = (b + f) / 2 - np.sign(c) * abs(c) ** np.where(c > 0, power, 1.0) * ((b - f) / 2 + stand)
     z = h - (1.1 + 1.24 * cfg["lift"]) * ramp(h, 77, 42)
@@ -42,6 +52,30 @@ def scalp(g, layout):
     grid = np.concatenate([grid, inner, np.broadcast_to([0, 1, 87], grid[:1].shape)])
     colour = mix(g.color("shadow"), g.color("hair"), 0.86 - 0.39 * u**3 + 0.42 * comb)
     g.rings("Cap", "hair", grid, colors=np.concatenate([colour, 0.61 * colour[-1:], 0.55 * colour[-1:]]))
+
+
+def supported_outline(stations):
+    """Reject isolated width excursions independently on the two sides.
+
+    Keep the measured rows for reporting. Only the envelope to which we
+    steer the outer locks changes. At the usual spacing of five head units
+    a single row can extend 1.5 units beyond both neighbours. Preserve a
+    sustained bulge or an intentional asymmetric cut.
+    """
+    result = np.array(stations, float)
+    if len(result) < 3:
+        return result
+    radius = result[:, 1:]
+    step = np.diff(result[:, 0])
+    margin = 0.30 * np.maximum(4.0, np.minimum(step[1:], step[:-1]))[:, None]
+    before, after = radius[:-2], radius[2:]
+    low = np.minimum(before, after) - margin
+    high = np.maximum(before, after) + margin
+    # A pin can make a good neighbouring sample look like a local
+    # trough. Require the two supporting samples to agree on the trend.
+    supported = abs(after - before) <= 1.25 * (step[1:] + step[:-1])[:, None]
+    radius[1:-1] = np.where(supported, np.clip(radius[1:-1], low, high), radius[1:-1])
+    return result
 
 
 class Coiffure:
@@ -59,7 +93,7 @@ class Coiffure:
         self.crop = cfg["style"] == "crop"
         self.tie = cfg["style"] == "tail"
         self.long = cfg["style"] == "flow"
-        self.outline = np.array(layout.outline)
+        self.outline = supported_outline(layout.outline)
         self.fringe = cfg["fringe"]
         self.swing = cfg["swing"]
         self.arc = cfg["opening"]
@@ -118,6 +152,33 @@ class Coiffure:
             weight = ramp(abs(x), 12, 31) * ramp(t, 74, 58)
         x -= np.sign(x) * weight * shrink
 
+    def fit_ridge(self, p):
+        """Keep the upper temple visible, with space for its own thickness.
+
+        Invert the actual head cross-section at the depth of the panel.
+        Only the outside of a ridge has to clear the scalp. Keeping its
+        centre outside at every height would inflate the crown.
+        """
+        x, y, t, _, d = p.T
+        r, f, b, power = self.face.head(np.clip(t, 46, 90))
+        v = (2 * y - b - f) / (b - f)
+        skull = r * np.sqrt(np.maximum(0.0, 1 - abs(v) ** np.where(v > 0, 2.0, 2 / power)))
+        margin = d * (0.55 + 0.45 * self.cfg["volume"])
+        blend = ramp(t, 46, 56) * ramp(t, 92, 78) * ramp(y, -35, -14)
+        support = skull + 1.53 + margin * 0.52
+        outer = np.maximum(support, abs(x) + margin)
+        if len(self.outline):
+            h, left, right = self.outline.T
+            target = np.where(x < 0, np.interp(t, h, left), np.interp(t, h, right))
+            strength = ramp(t, h[0] - 12, h[0]) * ramp(t, h[-1] + 12, h[-1])
+            outer -= strength * np.clip(outer - np.maximum(support, target), 0, 4.0)
+        # An open part already has a ridge from the lifted root. Let it
+        # carry the section while the finer, forward fringe needs support.
+        if self.fringe != "straight":
+            blend *= 0.16
+        blend[0] = 0  # The section at the root belongs under the surface.
+        x += np.sign(x) * blend * (outer - margin - abs(x))
+
     def add(
         self,
         k,
@@ -135,6 +196,13 @@ class Coiffure:
         p[:, 1] *= 1 + (self.cfg["drape"] - 1) * ramp(p[:, 1], -9, 27)
         if zone in ("crown", "back", "temple", "tail"):
             self.fit_upper(k, p)
+        if k[1:].startswith(("Bridge", "Arc")) or (self.fringe == "straight" and "Roll" in k):
+            self.fit_ridge(p)
+        if k[1:].startswith("Bridge"):
+            # A wide section wrapped around a narrow crown can crease
+            # inside the turn. Ease the bend without pinching its width.
+            ease = 0.20 * ramp(self.cfg["volume"] / self.width, 1.07, 1.27)
+            p[2:4, :3] += ease * (0.5 * (p[1:3, :3] + p[3:5, :3]) - p[2:4, :3])
         if zone == "back" and p[-1, 2] > 167:
             # Route the free ends around the shoulder and uniform, without
             # moving a short bob away from the jaw.
@@ -146,6 +214,10 @@ class Coiffure:
             # through a head turn. The back fan passes behind the shoulder.
             u = ramp(p[:, 2], 150, 189)
             limit = 53 if self.layout.jacket else 36
+            if k[1:].startswith(("Drape", "Drift")):
+                # The outer fall has room beside the collar. Only the
+                # inner edge needs the full clearance in front of it.
+                limit = limit - 14 * ramp(abs(p[:, 0]), 31, 46)
             p[:, 1] -= np.maximum(0, p[:, 1] + limit) * u
         if zone in ("fringe", "temple") and ("Frame" in k or "Silk" in k or "Point" in k):
             self.stand_off(p)
@@ -308,11 +380,14 @@ class Coiffure:
                     "Echo" + str(j + 7), arc, "back", "accent", (s * sa, ca, 0), 0, 0, 1.15, parent=key
                 )
 
+    def tucked(self, s):
+        return self.cfg["tuck"] in ("both", "left" if s > 0 else "right")
+
     def side(self, s, side):
         """Lift the part, break over the temple and turn the tips behind the ear."""
         cfg = self.cfg
         crop = self.crop
-        tuck = cfg["tuck"] in ("both", "left" if s > 0 else "right")
+        tuck = self.tucked(s)
         p = self.part
         root = p if self.fringe != "sweep" else p * 0.86
         peak = 67 - 6 * self.lift
@@ -340,6 +415,16 @@ class Coiffure:
                 (x, y, t + (q**1.6) * h, w, d)
                 for (x, y, t, w, d), h in zip(row, (1.7, 4.9, 5.8, 5.2, 1.9, 0, 0))
             ]
+            if self.fringe == "straight" and i == 0:
+                row = [
+                    (p - s, -32, 54.5, 1.6, 1.12),
+                    (p + s * 5.7, -43, 56, 5.12, 1.81),
+                    (p * 0.82 + s * 15.7, -47.3, 62, 7.18, 2.28),
+                    (s * 23.5, -46.9, 72, 7.85, 3.18),
+                    (s * 30.3, -40.7, 84, 8.15, 3.44),
+                    (s * 36.5, -32, 97, 7.73, 3.05),
+                    (s * 40.6, -19, 104, 6.46, 2.95),
+                ]
             if i == 0 and self.fringe == "split":
                 row[:4] = [
                     (p - s * 1.5, -38, 66, 1.8, 1.3),
@@ -369,16 +454,31 @@ class Coiffure:
                         ]
                     )
                 else:
+                    # Continue the turn beyond the ear and bury the
+                    # ends in the fall. A short blunt reversal makes a
+                    # stair step between the parietal ridge and the bob.
                     r = self.radius(s, 126)
-                    inner = r - 5.6 - 4.0 * q
-                    row.extend(
-                        [
-                            (s * inner, 2 + q * 16, 117, 9.0, 5.5),
-                            (s * (inner - 1), 9 + q * 18, 128, 6.3, 3.7),
-                            (s * (inner - 3), 18 + q * 18, 135 + 2 * k, 3.1, 2.4),
-                            (s * (inner - 6), 24 + q * 16, 141 + 3 * k, 0, 0),
-                        ]
-                    )
+                    if self.fringe == "straight":
+                        inner = r - 6.2 - 3.6 * q
+                        row.extend(
+                            [
+                                (s * (inner + 0.73), 4 + q * 12, 116, 9, 4.6),
+                                (s * inner, 11 + q * 13, 127, 7, 3.4),
+                                (s * (inner + 1.4 * k), 14 + q * 15, 138, 4.43, 2.33),
+                                (s * (inner - 1.6 + 1.93 * k), 15 + q * 15, 149, 2, 1.42),
+                                (s * (inner - 5.2 + 2 * k), 18 + q * 15, 156 + 3 * k, 0, 0),
+                            ]
+                        )
+                    else:
+                        inner = r - 5.6 - 4 * q
+                        row.extend(
+                            [
+                                (s * inner, 2 + q * 16, 117, 9.0, 5.5),
+                                (s * (inner - 1), 9 + q * 18, 128, 6.3, 3.7),
+                                (s * (inner - 3), 18 + q * 18, 135 + 2 * k, 3.1, 2.4),
+                                (s * (inner - 6), 24 + q * 16, 141 + 3 * k, 0, 0),
+                            ]
+                        )
             else:
                 end = 138 if crop else 153 + 9 * self.length if not self.long else 174 + 23 * self.length
                 row.extend(
@@ -403,9 +503,37 @@ class Coiffure:
             # is carried inside the ridge, not suspended above the skull.
             r = self.radius(s, 102) + 1.3 * self.fine
             q = 0.91 if s > 0 else 1.0
-            self.add(
-                side + "Wing",
-                [
+            if self.fringe == "straight" and tuck:
+                # Trace the entire turn to the back of the ear in depth.
+                wing = [
+                    (p, -27, 52, 1.5, 1.1),
+                    (p * 0.56 + 16 * s, -39.6, 58, 4.9, 1.95),
+                    (s * 25, -42, 69, 6.8, 2.8),
+                    (s * 32, -38, 81, 7.3, 3.35),
+                    (s * 37.4, -32, 91, 6.7, 3.26),
+                    (s * 40.8, -24, 99, 5.8, 2.84),
+                    (s * 42, -15, 106, 4.59, 2.1),
+                    (s * 41.75, -6, 110, 3.06, 1.19),
+                    (s * 40.15, 3, 115, 1.71, 0.73),
+                    (s * 39, 12, 120, 0, 0),
+                ]
+            elif self.tie and tuck:
+                # Some of the outer sweep escapes the tie. Bend outward
+                # over the helix and back towards the ear, losing weight
+                # beyond the crest instead of ending in a projecting spike.
+                wing = [
+                    (p, -28, 52, 1.58, 1.1),
+                    (p * 0.52 + s * 15, -35, 56, 5.4, 2.77),
+                    (s * 29, -36, 71, 6.45, 3.41),
+                    (s * (self.radius(s, 87) - 6), -32, 87, 6.83, 3.94),
+                    (s * (r - 5.5), -26, 95, 5.28, 3.1),
+                    (s * (r - 2.87), -21, 102, 3.83, 2.37),
+                    (s * (r - 1.79), -18, 108, 1.72, 1.03),
+                    (s * (r - 2.49), -15, 112 + 0.47 * s, 0.76, 0.47),
+                    (s * (r - 4.94), -12, 116 + 1.16 * s, 0, 0),
+                ]
+            else:
+                wing = [
                     (p, -28, 52, 2, 1.6),
                     (p * 0.45 + s * 17, -36, 57, 6.2, 3.2),
                     (s * 31, -35, 75, 7.8, 4.2),
@@ -413,7 +541,10 @@ class Coiffure:
                     (s * (r - 4), -23, 102, 4.6, 3.4),
                     (s * (r - 2), -17, 112, 2.4, 1.9),
                     (s * (q * r - 2), -11, 121 if s < 0 else 117, 0, 0),
-                ],
+                ]
+            self.add(
+                side + "Wing",
+                wing,
                 "temple",
                 "secondary",
                 (s * 0.75, -0.8, -0.13),
@@ -436,6 +567,16 @@ class Coiffure:
                     (s * (self.radius(s, 103) - 9 - extra * 0.5), yy + 5, 104, 8.9, 5.7),
                     (s * (self.radius(s, 119) - 6.8 - extra * 0.5), yy + 4, 118, 10.7, 6.7),
                 ]
+                if self.fringe == "straight":
+                    row[:2] = [
+                        (self.crest * 0.54 + self.part * 0.46, -10 + i * 9, 50, 1.42, 1.2),
+                        (s * 13.5, -11 + 12 * i, 43.6 + 1.2 * i, 4.7, 1.75),
+                        (s * 27, -11.5 + 14 * i, 49.1 + 3.4 * i, 6.76, 2.46),
+                        (s * (36.56 - 1.47 * i), -9 + 14 * i, 63.1 + 2.7 * i, 8.44, 3.34),
+                        (s * (self.radius(s, 84) - 4.55 - 1.35 * i), -2 + 12 * i, 83, 9.83, 4.15),
+                        (s * (self.radius(s, 98) - 4.35 - 1.12 * i), 1 + 12 * i, 96.6, 10.24, 4.52),
+                    ]
+                    row[6] = (s * (self.radius(s, 106) - 5.44 - 1.98 * i), 5 + 11.6 * i, 106, 10.37, 5.2)
                 if self.long:
                     row.extend(
                         [
@@ -486,20 +627,106 @@ class Coiffure:
                     1,
                 )
 
+    def framing_panel(self, s, side):
+        """An upper layer from a deeper parting breaks toward the ear."""
+        loose = 1 - ramp(self.weight, 0.08, 0.9)
+        for i in range(3):
+            # Inside: longer over the cheek. Outside: behind the ear.
+            q = i * 0.5
+            x = self.part
+            k = sin(i * 2.91 + s)
+            p = np.array(
+                [
+                    [x + 2 * s, -25, 51, 1.4, 0.8],
+                    [x * 0.88 + 7 * s, -41, 55.9 - 1.6 * q, 3.75, 1.44],
+                    [x * 0.72 + s * (13 + 4 * q), -49, 63 - 3.6 * q, 5.48, 1.61],
+                    [x * 0.53 + s * (18.6 + 5.5 * q), -51.9 + 2.7 * q, 75 - 5 * q, 6.37, 1.73],
+                    [s * (23.6 + 7.6 * q), -49.7 + 6.5 * q, 89 - 6 * q, 5.5, 1.58],
+                    [s * (27.5 + 8.9 * q), -46.9 + 12 * q, 101 - 5 * q, 4.1, 1.21],
+                    [s * (30.2 + 10.0 * q), -42 + 16.8 * q, 113 - 7 * q, 2.91, 0.94],
+                    [s * (31.8 + 11.7 * q), -37.5 + 22.1 * q, 125 - 11 * q, 1.21, 0.53],
+                    [s * (31.2 + 11.6 * q), -34 + 26.8 * q, 135 - 15 * q, 0.53, 0.25],
+                    [s * (27 + 14 * q), -33 + 37 * q, 145 - 21 * q + 3.5 * k, 0, 0],
+                ]
+            )
+            if i == 2 and self.tucked(s):
+                # Break away above the ear instead of passing through it.
+                p[6:, :3] = [
+                    (40.45 * s, -20.8, 103),
+                    (42.1 * s, -11.5, 108.5),
+                    (42.6 * s, -0.5, 111.6),
+                    (41.9 * s, 10, 117),
+                ]
+            elif i == 1:
+                # A single soft sideburn, fanning away from the cheek.
+                p[6:, :3] = [
+                    (34.4 * s, -33.4, 109.5),
+                    (35.5 * s, -28.7, 120),
+                    (35.3 * s, -24.6, 130),
+                    ((32.4 + k) * s, -22.6, 139 + 2.5 * k),
+                ]
+                p[5:, 3:] *= 0.73
+            if i != 2:
+                # Short face framing still has the same root. Slide the
+                # tips up the cheek in place, never the panel over the ear.
+                shorten = ramp(self.cfg["framing"], 0.87, 0)
+                p[6:, 2] -= shorten * np.array([0.6, 3.5, 8.6, 14.1])
+            p[:, 3:] *= (1 - 0.28 * loose) * (1 + 0.09 * k)
+            self.add(
+                side + "Layer" + str(i),
+                p,
+                "temple",
+                "secondary",
+                (s * (0.38 + 0.4 * q), -1, -0.18),
+                1,
+                s * (10 - 6 * q),
+                1 + 0.07 * k,
+            )
+            if self.fine > 0.56:
+                t = np.linspace(0, 1, len(p))
+                p[:, 0] += s * (0.4 - k + 3.1 * np.sin(3.4 * t + q * 1.62)) * t
+                p[:, 1] -= 2.16 * np.sin(2.65 * t)
+                p[:, 2] += (k - 1.5) * t**2
+                p[:, 3:] *= 0.057
+                self.add(
+                    side + "Airflow" + str(i),
+                    p,
+                    "temple",
+                    "accent",
+                    (s * 0.52, -1, 0),
+                    0,
+                    s * 5,
+                    1.15,
+                    parent=side + "Layer" + str(i),
+                )
+
     def tendril(self, s, side):
         """A narrow sideburn and an independent longer curl in front of it."""
         a = self.cfg["framing"]
         w = self.width
         x = s * 36 * w
-        self.add(
-            side + "Point",
-            [
+        if self.fringe == "straight":
+            self.framing_panel(s, side)
+            point = [
+                (s * 20, -23, 67, 2.9, 1.49),
+                (s * 26, -39, 79, 5.6, 1.75),
+                (s * 31, -37, 93, 4.72, 1.54),
+                (s * 34.5, -31.9, 104, 2.51, 0.92),
+                (s * 37.2, -21, 112, 0.84, 0.36),
+                (s * 38.4, -16, 117, 0.34, 0.21),
+                (s * 38.2, -13, 123 + 2 * a, 0, 0),
+            ]
+        else:
+            point = [
                 (s * 26, -26, 74, 3.5, 1.5),
                 (s * 32, -35, 91, 6.1, 3.4),
                 (s * 36, -26, 105, 4.3, 3.1),
                 (x + s * 1.2, -18, 115, 1.84, 1.6),
                 (x - s * 0.38, -17, 125 + 3 * a, 0, 0),
-            ],
+            ]
+        self.add(
+            side + "Point",
+            point,
             "temple",
             "secondary",
             (s * 0.53, -1, 0),
@@ -509,59 +736,40 @@ class Coiffure:
         )
         if a < 0.28 or (self.crop and a <= 0.36):
             return
-        end = 113 + (53 if self.tie else 49) * a
-        tip = 4.4 * a
-        n = 1.1 if self.fringe != "straight" else 0.50
-        reach = 1.0 if self.fringe == "straight" else -0.36
-        row = [
-            (s * 17, -31, 58, 1.5, 1.2),
-            (s * 23, -43, 75, 3.8 * n, 2.6 * n),
-            (s * 29, -45, 94, 3.8 * n, 2.9 * n),
-            (x - s * 2, -36, 108, 2.4 * n, 2.0 * n),
-            (x - s * (2.3 + reach), -36, 108 + (end - 108) * 0.31, 1.96 * n, 1.68 * n),
-            (x - s * 4, -36, 108 + (end - 108) * 0.53, 1.62 * n, 1.38 * n),
-            (x - s * (2.1 + reach * tip), -32, 108 + (end - 108) * 0.76, 1.35 * n, 0.95 * n),
-            (x - s * (0.5 + reach * tip * 1.75), -32, 108 + (end - 108) * 0.91, 0.86 * n, 0.64 * n),
-            (x - s * (3.0 + reach * tip * 1.55), -32 + 4 * reach, end + 1.2 * s, 0, 0),
-        ]
         if self.fringe == "straight":
-            self.add(
-                side + "Swathe",
-                [
-                    (s * 11, -34, 57, 2.1, 1.5),
-                    (s * 18, -49, 64, 5.3, 3.7),
-                    (s * 23, -52, 75, 5.1, 3.3),
-                    (s * 27, -51, 89, 4.1, 2.6),
-                    (s * 29, -45, 105, 2.65, 1.9),
-                    (s * 28, -40, 121, 1.4, 1.2),
-                    (s * 27, -40, 136, 0.65, 0.53),
-                    (s * 23, -42, 144, 0, 0),
-                ],
-                "temple",
-                "secondary",
-                (s * 0.43, -0.9, -0.1),
-                1,
-                s * 12,
-                1.13,
-            )
-            self.add(
-                side + "SweepOut",
-                [
-                    (s * 18, -36, 63, 1.1, 1.0),
-                    (s * 29, -45, 86, 1.9, 1.46),
-                    (s * 34, -36, 110, 1.65, 1.32),
-                    (s * 36, -23, 128, 1.35, 1.01),
-                    (s * 44, -22, 143, 0.64, 0.51),
-                    (s * 48, -19, 155, 0.37, 0.33),
-                    (s * 43, -19, 169, 0, 0),
-                ],
-                "temple",
-                "secondary",
-                (s * 0.28, -1, 0),
-                1,
-                -s * 4,
-                1.1,
-            )
+            row = self.cheek_layers(s, side, a)
+        elif self.tie:
+            # The temple is pulled up by the tie. A loose lock peels
+            # away before the ear and takes a single, light turn at the jaw.
+            span = 5 + 49 * a
+            sway = 1.3 * self.swing + 0.66 * s
+            row = [
+                (s * 17, -31, 58, 1.5, 1.2),
+                (s * 24, -42, 74, 3.9, 2.67),
+                (s * 29.2, -43.5, 92, 3.65, 2.33),
+                (x - s * 2, -37, 108, 2.37, 1.74),
+                (x - s * 2 + 0.6 * sway, -35, 108 + span * 0.24, 1.68, 1.23),
+                (x - s * 3.7 + sway, -35.4, 108 + span * 0.47, 1.19, 0.98),
+                (x - s * 2.1 + 1.43 * sway, -34.2, 108 + span * 0.71, 0.95, 0.7),
+                (x + s * 0.87 + 1.22 * sway, -32, 108 + span * 0.89, 0.55, 0.41),
+                (x - s * 2.9 + 2.1 * sway, -33.6, 108 + span + 1.7 * s, 0, 0),
+            ]
+        else:
+            end = 113 + 49 * a
+            tip = 4.4 * a
+            n = 1.1
+            reach = -0.36
+            row = [
+                (s * 17, -31, 58, 1.5, 1.2),
+                (s * 23, -43, 75, 3.8 * n, 2.6 * n),
+                (s * 29, -45, 94, 3.8 * n, 2.9 * n),
+                (x - s * 2, -36, 108, 2.4 * n, 2.0 * n),
+                (x - s * (2.3 + reach), -36, 108 + (end - 108) * 0.31, 1.96 * n, 1.68 * n),
+                (x - s * 4, -36, 108 + (end - 108) * 0.53, 1.62 * n, 1.38 * n),
+                (x - s * (2.1 + reach * tip), -32, 108 + (end - 108) * 0.76, 1.35 * n, 0.95 * n),
+                (x - s * (0.5 + reach * tip * 1.75), -32, 108 + (end - 108) * 0.91, 0.86 * n, 0.64 * n),
+                (x - s * (3.0 + reach * tip * 1.55), -32 + 4 * reach, end + 1.2 * s, 0, 0),
+            ]
         self.add(
             side + "Frame",
             row,
@@ -592,6 +800,62 @@ class Coiffure:
                     1.1,
                     parent=side + "Frame",
                 )
+
+    def cheek_layers(self, s, side, a):
+        # Side bangs start in the same forward section. One ends at
+        # the cheek, the other drifts past the ear before turning in.
+        reach = 113 + 49 * a
+        row = [
+            (self.part + s * 6, -26, 54, 1.7, 0.75),
+            (s * 14, -44, 63, 3.1, 1.2),
+            (s * 24, -50, 75, 3.44, 1.02),
+            (s * 29, -46, 93, 2.79, 0.96),
+            (s * 31, -41, 108, 1.81, 0.71),
+            (s * 32.8, -37, 108 + 0.26 * (reach - 108), 1.32, 0.49),
+            (s * 33.25, -34, 108 + 0.50 * (reach - 108), 0.97, 0.40),
+            (s * 31.7, -33, 108 + 0.74 * (reach - 108), 0.61, 0.27),
+            (s * 27.8, -32, 108 + 0.91 * (reach - 108), 0.27, 0.13),
+            (s * (21.7 + 1.6 * s), -33, reach + 1.3 * s, 0, 0),
+        ]
+        self.add(
+            side + "Swathe",
+            [
+                (self.part + s * 5, -30, 55, 1.53, 0.91),
+                (s * 14, -48, 63, 4.5, 1.91),
+                (s * 22, -51.6, 75, 4.83, 1.8),
+                (s * 26.2, -49, 89, 4.16, 1.24),
+                (s * 27.3, -45, 104, 2.05, 0.59),
+                (s * 26.7, -42.5, 119, 0.74, 0.28),
+                (s * 23.6, -42.8, 130, 0.265, 0.13),
+                (s * (18.5 + s), -43, 139 + 1.3 * s, 0, 0),
+            ],
+            "temple",
+            "secondary",
+            (s * 0.45, -1, -0.08),
+            1,
+            s * 6,
+            1.09,
+        )
+        self.add(
+            side + "SweepOut",
+            [
+                (s * 14, -29, 58, 1.1, 0.62),
+                (s * 22, -43, 70, 2.4, 0.83),
+                (s * 28, -44, 88, 2.29, 0.71),
+                (s * 31, -42, 107, 1.74, 0.51),
+                (s * 33.5, -38.5, 122, 0.77, 0.27),
+                (s * 39.1, -32.5, 135, 0.34, 0.14),
+                (s * 45.7, -26, 145, 0.165, 0.08),
+                (s * 53, -17, 151 + s * 3, 0, 0),
+            ],
+            "temple",
+            "secondary",
+            (s * 0.24, -1, 0),
+            1,
+            -s * 5,
+            1.10,
+        )
+        return row
 
     def curtain(self, s, side):
         # Work from the shape of the forehead opening outwards, with a
@@ -638,9 +902,9 @@ class Coiffure:
                     (p * 0.8 + s * 7.2, -55.2, h - 15, 5.9, 4.2),
                     (p * 0.6 + s * 12, -55.6, h - 16, 5.1, 3.65),
                     (p * 0.3 + s * (c + 3.6), -56, h - 8, 4.2, 3.2),
-                    (s * (c + 2.4), -55, 89 + 0.51 * (h - 85), 2.1, 1.51),
-                    (s * (c + 0.25), -54, 97, 1.24, 0.82),
-                    (s * (c - 3.2), -54, tip, 0, 0),
+                    (s * (c + 2.55), -55.5, 89 + 0.51 * (h - 85), 2.31, 1.41),
+                    (s * (c + 1.15), -54.8, 97, 1.34, 0.78),
+                    (s * (c - 2.48), -52.92, tip, 0, 0),
                 ],
                 "fringe",
                 "secondary",
@@ -665,92 +929,155 @@ class Coiffure:
                 s * 4,
                 0.89,
             )
+        # The undertone starts at the part and grows outwards into
+        # each arch. Avoid a pair of locks pointing back at the scalp.
+        start = h - 1.26
+        root = self.face.surface(p, start)
+        anchor = p + 0.45 * s
         self.add(
             side + "Root",
             [
-                (p, -36, h - 23, 3.3, 2.8),
-                (p + s * 14, -46, h - 17, 10.5, 5.1),
-                (p + s * 13, -49, h - 11, 8.1, 3.5),
-                (p + s * 6, -49.8, h - 6.7, 5.1, 1.9),
-                (p, -50.8, h - 1.7, 0, 0),
+                (p - 0.78 * s, root + 2.83, start - 1.75, 1.51, 1.08),
+                (anchor, root - 1.17, start - 0.86, 1.24, 1.09),
+                (p + 3.47 * s, root - 1.57, h - 5.46, 2.36, 1.24),
+                (p * 0.82 + 8.6 * s, root - 1.37, h - 9.1, 3.93, 1.69),
+                (p * 0.7 + 14.8 * s, root - 0.68, h - 9.56, 5.52, 2.31),
+                (p * 0.53 + 19 * s, root + 0.63, h - 8.2, 6.31, 2.41),
+                (p * 0.34 + 24 * s, root + 6.4, h - 12.38, 4.2, 1.91),
+                (27 * s, root + 12, h - 15, 0, 0),
             ],
             "fringe",
             "secondary",
-            (0, -1, 0),
+            (s * 0.17, -1, -0.09),
             1,
-            s * 8,
-            0.51,
+            s * 7,
+            0.72,
         )
 
-    def veil(self):
-        """Open a translucent-looking fringe with real negative space.
+        # Two small groups of shorter hairs emerge at the hairline.
+        # Their exits follow the main fan rather than a mirrored zigzag.
+        for j in range(2):
+            u = 2.15 + j * 3.93
+            x = p + s * u
+            h0 = h - 1.26 - 1.96 * j + 0.38 * sin(s + j)
+            t = h0 - np.array([6.2, 5.1, 3.2, 1.53, 0])
+            track = x + s * np.array([6.1, 4.8, 3.25, 1.6, -0.83])
+            y = self.face.surface(track, t) + np.array([2.8, -1.45, -2.38, -1.26, -0.75])
+            w = np.array([0.61, 1.17, 0.69, 0.36, 0])
+            row = np.stack((track, y, t, w, w * 0.52), axis=1)
+            self.add(
+                side + "Hairline" + str(j),
+                row,
+                "fringe",
+                "accent",
+                (0, -1, 0),
+                0,
+                s * 7,
+                0.57,
+                parent=side + "Root",
+            )
 
-        The stems follow a common comb direction. At light densities the
-        remaining tapered pairs can be much narrower than an eyelash.
-        """
-        p = self.part
-        density = self.weight
-        for j in range(-5, 6):
-            s = -1 if j < 0 else 1
-            r = abs(j) / 5
-            u = j / 5
-            wave = sin(j * 4.84 + 1.3)
-            end = 111.0 + 3.1 * wave - 6.0 * r + (self.cfg["bangs"] - 1.0) * 31
-            taper = (0.05 + density * 0.92) * (1 - 0.26 * abs(wave))
-            xx = u * 27
-            bend = sin(0.95 * j + 0.37)
-            tip = xx + 1.47 * wave - 3.0 * bend + 1.1 * s
-            keys = [
-                [p + u * 1.5, -32, 57, 1.3, 1.4],
-                [p + 7 * u, -45, 60, 3.7, 2.6],
-                [p * 0.72 + 16 * u, -52, 68, 5.1, 2.9],
-                [p * 0.55 + u * 21 + 1.2 * bend, -55 + 4 * r, 78 + 1.4 * wave, 4.4 - 0.58 * r, 2.3],
-                [
-                    p * 0.28 + u * 23 + 1.97 * bend,
-                    -55 + 5 * r,
-                    84 + 2.92 * wave,
-                    4.5 * taper + 0.85 * r,
-                    1.82 * taper + 0.32,
-                ],
-                [u * 25 + 2.24 * bend, -54 + 6 * r, 96, 3.1 * taper + 0.23 * r, 1.22 * taper],
-                [
-                    xx + 0.68 * bend + 0.74 * wave,
-                    -54 + 7 * r,
-                    96 + (end - 96) * 0.67,
-                    1.16 * taper,
-                    0.82 * taper,
-                ],
-                [tip, -54 + 6 * r, end, 0, 0],
-            ]
-            key = "Veil" + str(j + 5)
+    def veil(self):
+        """Comb a triangular section forward and divert its shoulders towards the temples."""
+        loose = 1 - ramp(self.weight, 0.08, 0.90)
+        # The centre and the two swept wings are cut separately. The guide
+        # spacing, long points and short interior strands belong to a section.
+        # Each row is (part of half span, lateral stroke, turn at end, length).
+        guides = (
+            (-1.00, -0.34, -4.5, 5.1),
+            (-0.85, -0.52, -4.1, 2.8),
+            (-0.68, 0.52, -3.1, 1.3),
+            (-0.55, -1.76, 4.3, -0.5),
+            (-0.32, -1.32, 4.5, 2.2),
+            (-0.17, 0.22, 2.4, 2.9),
+            (0.031, 1.51, -6.4, 2.1),
+            (0.216, 1.63, -3.8, 3.6),
+            (0.355, 0.85, -1.47, 1.1),
+            (0.584, 1.68, 3.1, -0.3),
+            (0.801, 3.42, -2.2, 4.7),
+        )
+        q = np.array([0, 0.115, 0.24, 0.37, 0.52, 0.66, 0.79, 0.91, 0.965, 1.0])
+        light = np.array([0.93, 2.58, 2.86, 2.06, 1.18, 0.59, 0.295, 0.139, 0.064, 0])
+        full = np.array([1.5, 3.55, 4.86, 5.12, 5.03, 4.71, 4.05, 3.42, 2.45, 0])
+        scale = self.width
+        for j, (u, bend, flick, height) in enumerate(guides):
+            r = abs(u)
+            wave = sin(2.33 * j + 0.27)
+            wing = ramp(r, 0.24, 0.93)
+            source = self.part * (1 - 0.5 * r) + u * (1.9 + 7.9 * r)
+            start = 48.7 + 11.9 * r + 1.38 * wave + (self.row - 85) * 0.24
+            # A far side part on a small crown must still exit the scalp.
+            limit = 0.76 * self.face.head(start)[0]
+            source = np.clip(source, -limit, limit)
+            # For a heavy fringe the perimeter is cut across a broad,
+            # overlapping section. Fine strands separate above the brows.
+            fine_end = 110.4 + height - 1.9 * wing
+            tier = sin(2.67 * j - 0.36)
+            blunt = 110.3 + 0.42 * height + 1.19 * tier + 1.86 * wing
+            end = blunt + (fine_end - blunt) * loose + (self.cfg["bangs"] - 1) * 31
+            t = start + q * (end - start)
+            front = 23 * u * scale + 0.2 * self.part - 0.61 * self.swing
+            x = source + (front - source) * (1 - (1 - q) ** 1.75)
+            x += bend * q**2 * (1 - q) * 6.75
+            x += flick * q ** (5.22 + 0.82 * wave) * (0.19 + 0.81 * loose)
+            x += 0.72 * loose * wave * np.sin(q * pi * 2.23) * q
+            x += (1 - loose) * (1.77 * tier + 1.24 * u) * q**4
+            # Roots leave different places on the forehead plane. The
+            # narrow inner leaves bow forward, then turn back at the cut.
+            spring = 3.69 + 1.4 * self.lift + 0.74 * wave + 0.7 * wing
+            gap = spring * np.sin(q * 2.48) ** 0.84 + 1.35 * q
+            gap += (
+                3.5 * ramp(q, 0, 0.20) * ramp(q, 0.62, 0.25)
+                + 0.67 * ramp(q, 0, 0.3)
+                - 1.57 * ramp(q, 0.78, 1)
+            )
+            y = self.face.surface(x, t) - gap
+            y[0] += 2.75
+            y[1:-1] += 0.155 * (y[:-2] + y[2:] - 2 * y[1:-1])
+            # Reduce the whole forward section for a light fringe. Do not
+            # choke a thick stem down to a thread at the hairline.
+            w = full * (1 - loose) * (1 - tier * 0.47 * ramp(q, 0.61, 1)) + loose * light * (
+                1 + 0.46 * wing + 0.25 * wave
+            )
+            d = w * (0.235 + 0.24 * (1 - loose) * ramp(q, 1, 0.72)) + 0.41 * (1 - q)
+            keys = np.stack((x, y, t, w, d), axis=1)
+            key = "Veil" + str(j)
+            normal = (u * 0.47, -1, -0.12)
             self.add(
                 key,
                 keys,
                 "fringe",
                 "primary" if j % 2 == 0 else "secondary",
-                (s * 0.23, -1, -0.1),
+                normal,
                 1,
-                s * 16,
-                1.0 + 0.09 * wave,
+                5 * wave,
+                1.0 + 0.04 * wave,
             )
             if self.fine > 0.24:
-                for i in range(1 + int(self.fine > 0.72 and j % 3 == 1)):
-                    path = np.array(keys[2:], float)
-                    path[:, 0] += (1 if i else -1) * np.array([0, 1.1, 1.93, 2.16, 2.06, 1.98 + wave])
-                    path[:, 1] += [0, -0.75, -1.15, -1.25, -1.18, -0.93]
-                    path[:, 2] += sin(2.3 * j + i) * np.array([0, 0, 1.0, 1.9, 2.1, 2.55])
-                    path[:, 3:] = np.array(
-                        [[0.35, 0.24], [0.54, 0.37], [0.33, 0.29], [0.18, 0.14], [0.10, 0.095], [0, 0]]
-                    ) * (0.6 + 0.44 * self.fine)
+                split = self.fine > 0.72 and (j % 3 == 1 or (loose > 0.62 and j % 3 == 2))
+                for i in range(2 if split else 1):
+                    track = keys.copy()
+                    sign = (-1 if i else 1) * (-1 if j % 3 == 0 else 1)
+                    arc = ramp(q, 0.14, 0.76)
+                    track[:, 0] += (
+                        sign * (2.83 + 1.48 * wave) * arc
+                        + (2.75 * wave - 0.37 * flick - 0.66 * sign) * q**5
+                    )
+                    track[:, 1] -= 0.85 * np.sin(q * 2.59) + 0.4 * q
+                    track[:, 2] += sin(2.3 * j + i) * 1.7 * q**2
+                    track[:, 3] = (0.086 + 0.149 * self.fine) * np.array(
+                        [0.44, 0.62, 0.87, 1, 0.83, 0.62, 0.39, 0.26, 0.13, 0]
+                    )
+                    track[:, 4] = 0.52 * track[:, 3]
                     self.add(
-                        "Silk" + str(j + 5) + str(i),
-                        path,
+                        "Silk" + str(j) + str(i),
+                        track,
                         "fringe",
                         "accent",
-                        (0, -1, 0),
+                        normal,
                         0,
                         4 * wave,
-                        1.14,
+                        1.11,
                         parent=key,
                     )
 
@@ -941,6 +1268,8 @@ class Coiffure:
                 y = oy * (1 - t) + t * (5.8 + 52.7 * dy)
                 x += (dx * (1 - share) * 3.2 - dy * (1.87 + k)) * turn
                 y += (dx * 3.8 + k * 1.48 - 2.8 * (1 - share)) * turn
+                if self.fringe == "straight" and not j:
+                    y += 8.4 * t**1.3
                 xy.append((x, y))
                 controls.append((side + "Crest" + str(j), dx, dy, k))
         x, y = np.moveaxis(np.asarray(xy), 1, 0)
@@ -1010,34 +1339,55 @@ class Coiffure:
                 ],
                 float,
             )
+            if self.fringe == "straight":
+                # A wisp can leave the outline for a while before it falls
+                # back into the mass. Avoid isolated stiff outside points.
+                rise = 1.58 + 2.46 * k
+                row[:, 0] += s * self.fine * rise * np.array([0, 0, 0, 0.22, 0.84, 1, 0.52, 0.12, 0])
+                arc *= 0.72
             row[:, 3:] *= arc
             self.add(side + "Wisp" + str(j), row, "back", "accent", (s, -0.5, 0), 0, s * 7, 1.10 + 0.28 * k)
 
     def shoulder(self, s, side):
         """The front edge of a long bob turns towards the collar."""
-        end = 154 + 12 * self.length
+        hem = 81 + 86 * self.length
         for j in range(3):
             k = sin(j * 3.7 + 0.78 * s)
-            u = j / 2
-            x = self.radius(s, 131)
+            x = self.radius(s, 137)
+            front = j < 2
+            zone = "temple" if front else "back"
+            end = min(197, hem - 14 + 6.2 * j) + 2.85 * k
+            span = end - 121
+            # Layered perimeter. One loose wisp at the collar, a longer
+            # panel behind the ear and a deeper section with the nape.
             row = np.array(
                 [
-                    (s * 31, -7 + 6 * j, 83, 1.7, 1.3),
-                    (s * (self.radius(s, 101) - 12), -9 + 4 * j, 102, 4, 3.1),
-                    (s * (self.radius(s, 123) - 8 - 3 * u), -6 + 4 * j, 121, 5.3, 3.2),
-                    (s * (x - 13 + 2 * k), -9 + 4 * j, 140 + 2 * k, 5.6, 3.4),
-                    (s * (x - 18.8 + 2 * k), -14 + 3 * j, 140 + (end - 140) * 0.45, 4.7, 2.8),
-                    (s * (x - 23 + 2.2 * k), -21 + 2 * j, 140 + (end - 140) * 0.78, 3.1, 2.3),
-                    (s * (x - 27 + 2.2 * k), -24 + j, 140 + (end - 140) * 0.93, 1.81, 1.32),
-                    (s * (x - 33 + 3 * k), -24, end + 1.15 * k, 0, 0),
+                    (s * 31, -5 + 5 * j, 83, 1.7, 1.23),
+                    (s * (self.radius(s, 101) - 12), 3 + 6 * j, 100, 4.2, 2.13),
+                    (s * (self.radius(s, 119) - 7 + 1.3 * j), 10 + 1.3 * j, 121, 5.23, 2.81),
+                    (s * (x - 10 + 1.9 * j + k), 5 + 2.1 * j, 121 + 0.24 * span, 6.6, 3.21),
+                    (s * (x - 11 + 3.11 * j + 1.7 * k), -3 + 2 * j, 121 + 0.49 * span, 6.4, 2.97),
+                    (s * (x - 12.5 + 3.51 * j + 1.7 * k), -8 + 1 * j, 121 + 0.68 * span, 5.7, 2.49),
+                    (s * (x - 16.7 + 4.17 * j + 1.8 * k), -15 + 2 * j, 121 + 0.85 * span, 3.66, 1.65),
+                    (s * (x - 22.4 + 5.2 * j + 2 * k), -18 + 3 * j, 121 + 0.958 * span, 1.72, 0.81),
+                    (s * (x - 32.7 + 5.8 * j + 3.84 * k), -18 + 4 * j, end, 0, 0),
                 ],
                 float,
             )
-            row[:, 3:] *= 0.32 if j == 0 else 0.17
+            if not j:
+                row[:, 3:] *= 0.127
+                row[-2:, 3:] *= 0.68
+                row[3:, 1] = [2, -6, -14, -21, -24, -24.5]
+            elif j == 1:
+                row[:, 3:] *= 0.76
+                row[-3:, 3:] *= 0.64
+            else:
+                row[:, 3:] *= 0.97 + 0.17 * k
+                row[3:, 1] = [11, 10, 12, 14, 17, 17]
             self.add(
                 side + "Drape" + str(j),
                 row,
-                "temple",
+                zone,
                 "secondary",
                 (s * 0.67, -0.83, 0),
                 1,
@@ -1046,14 +1396,14 @@ class Coiffure:
                 2,
             )
             if self.fine > 0.47:
-                row[:, 0] += s * np.array([0, 1, 3, 3, 4, 3.6, 1.7, 2.1]) * (1 if j % 2 == 0 else -1)
-                row[:, 1] -= 2.7
-                row[:, 2] += np.array([0, 0, 0, 0, 1, 2, 3.5, 1.2])
-                row[:, 3:] *= 0.14
+                row[:, 0] += s * np.array([0, 1, 3, 3, 5.6, 5.1, 2.3, 1.7, 2.1]) * (1 if j % 2 == 0 else -1)
+                row[:, 1] -= 2.7 + 5 * ramp(row[:, 2], 140, 164)
+                row[:, 2] += np.array([0, 0, 0, 0, 2, 4, 5.5, 4.1, 2.3])
+                row[:, 3:] *= (0.24, 0.067, 0.04)[j]
                 self.add(
                     side + "Drift" + str(j),
                     row,
-                    "temple",
+                    zone,
                     "accent",
                     (s * 0.67, -0.83, 0),
                     0,
@@ -1089,7 +1439,8 @@ class Coiffure:
         # blocking curves. They attach to the same deformation chain.
         if self.crop:
             return
-        for i in range(int(3.6 * f)):
+        count = 0 if self.fringe == "straight" else int(3.6 * f)
+        for i in range(count):
             if self.cfg["clips"] != "none" and s > 0:
                 continue
             a = sin(2.7 * i + s * 0.75)

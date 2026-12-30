@@ -1,0 +1,185 @@
+{
+  "blender": "4.5.10 LTS",
+  "baseline": {
+    "plan": "c6e7ab9ea217d06b635062118f6935260bf313a3d00642d0166174c7227be039",
+    "median": 0.72597,
+    "worst": 0.8392,
+    "locks": [
+      {
+        "lock": "Veil5",
+        "row": 79.5,
+        "before": 8.09633,
+        "after": 1.30185,
+        "drop": 0.8392
+      },
+      {
+        "lock": "Veil7",
+        "row": 76.0,
+        "before": 7.96325,
+        "after": 1.65142,
+        "drop": 0.79262
+      },
+      {
+        "lock": "Veil3",
+        "row": 76.5,
+        "before": 7.85336,
+        "after": 1.70379,
+        "drop": 0.78305
+      },
+      {
+        "lock": "Veil4",
+        "row": 78.5,
+        "before": 7.98156,
+        "after": 1.7899,
+        "drop": 0.77575
+      },
+      {
+        "lock": "Veil6",
+        "row": 77.75,
+        "before": 7.98513,
+        "after": 1.83384,
+        "drop": 0.77034
+      },
+      {
+        "lock": "Veil2",
+        "row": 77.0,
+        "before": 7.59002,
+        "after": 2.07986,
+        "drop": 0.72597
+      },
+      {
+        "lock": "Veil8",
+        "row": 77.75,
+        "before": 7.56664,
+        "after": 2.38232,
+        "drop": 0.68516
+      },
+      {
+        "lock": "Veil9",
+        "row": 81.0,
+        "before": 6.49638,
+        "after": 2.16209,
+        "drop": 0.66719
+      },
+      {
+        "lock": "Veil1",
+        "row": 80.25,
+        "before": 6.66586,
+        "after": 2.30172,
+        "drop": 0.6547
+      },
+      {
+        "lock": "Veil0",
+        "row": 80.75,
+        "before": 6.32354,
+        "after": 2.47441,
+        "drop": 0.6087
+      },
+      {
+        "lock": "Veil10",
+        "row": 79.5,
+        "before": 6.59858,
+        "after": 2.70587,
+        "drop": 0.58993
+      }
+    ],
+    "review": [
+      "Veil5",
+      "Veil7",
+      "Veil3",
+      "Veil4",
+      "Veil6",
+      "Veil2",
+      "Veil8",
+      "Veil9",
+      "Veil1"
+    ],
+    "scope": "Downward fringe locks only. Maximum 3D ring diameter loss over 8 head units, starting at rows 71–95 in 0.25 steps, excluding the last 10 units. Review drops of 65% or more by eye."
+  },
+  "current": {
+    "plan": "be65bd0e9b68926a69557a42bc81cd6ec488f77f0899730235dee078cf992f5c",
+    "median": 0.46723,
+    "worst": 0.51158,
+    "locks": [
+      {
+        "lock": "Veil1",
+        "row": 94.0,
+        "before": 2.0503,
+        "after": 1.00141,
+        "drop": 0.51158
+      },
+      {
+        "lock": "Veil3",
+        "row": 91.75,
+        "before": 1.81501,
+        "after": 0.88731,
+        "drop": 0.51112
+      },
+      {
+        "lock": "Veil0",
+        "row": 91.5,
+        "before": 2.904,
+        "after": 1.5068,
+        "drop": 0.48113
+      },
+      {
+        "lock": "Veil10",
+        "row": 95.0,
+        "before": 1.53708,
+        "after": 0.79878,
+        "drop": 0.48032
+      },
+      {
+        "lock": "Veil9",
+        "row": 85.5,
+        "before": 3.04684,
+        "after": 1.61074,
+        "drop": 0.47134
+      },
+      {
+        "lock": "Veil8",
+        "row": 94.0,
+        "before": 1.25391,
+        "after": 0.66804,
+        "drop": 0.46723
+      },
+      {
+        "lock": "Veil2",
+        "row": 84.25,
+        "before": 2.6703,
+        "after": 1.48913,
+        "drop": 0.44234
+      },
+      {
+        "lock": "Veil6",
+        "row": 86.0,
+        "before": 2.49975,
+        "after": 1.44291,
+        "drop": 0.42278
+      },
+      {
+        "lock": "Veil4",
+        "row": 84.5,
+        "before": 2.35189,
+        "after": 1.38386,
+        "drop": 0.4116
+      },
+      {
+        "lock": "Veil5",
+        "row": 94.5,
+        "before": 1.0767,
+        "after": 0.63879,
+        "drop": 0.40671
+      },
+      {
+        "lock": "Veil7",
+        "row": 84.75,
+        "before": 1.96401,
+        "after": 1.20719,
+        "drop": 0.38535
+      }
+    ],
+    "review": [],
+    "scope": "Downward fringe locks only. Maximum 3D ring diameter loss over 8 head units, starting at rows 71–95 in 0.25 steps, excluding the last 10 units. Review drops of 65% or more by eye."
+  }
+}

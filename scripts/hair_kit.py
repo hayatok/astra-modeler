@@ -9,19 +9,21 @@ from pathlib import Path
 
 from package import DIST, ROOT, VERSION
 from portrait_report import digest, read
-from style_kit import PORTRAITS, RECIPES, VIEWER, payload, viewer, write_zip
+from style_kit import PORTRAITS, RECIPES, payload, viewer, write_zip
 from style_report import ART, SUBJECTS, dump
 
-DOC = ROOT / "docs/v13"
+DOC = ROOT / "docs/v131"
 CUTS = ROOT / "examples/cuts"
-EVIDENCE = ROOT / "results/v13"
-VARIANTS = ("baseline", "initial", "v13")
+EVIDENCE = ROOT / "results/v131"
+VARIANTS = ("baseline", "initial", "v131")
 FRAMES = ("front", "turn")
 WIDE = ("wide", "far", "back")
 ADDITIONAL = ("high", "crown", "side")
-BASE = DIST / "Astra-0.12.0-Recipes.zip"
-EXT_OLD = DIST / "astra_modeler-0.12.0.zip"
+BASE = DIST / "Astra-0.13.0-Recipes.zip"
+EXT_OLD = DIST / "astra_modeler-0.13.0.zip"
 GAME = DIST / f"Astra-{VERSION}-Game.zip"
+VIEWER = DIST / f"Astra-{VERSION}-Mio-ja.html"
+PREVIOUS = ROOT / "results/v13/study.json"
 
 
 def means(study):
@@ -47,7 +49,7 @@ def recipes(source):
         "adjustments.json": (CUTS / "adjustments.json").read_bytes(),
     }
     for name in SUBJECTS:
-        cur = source / "v13" / name
+        cur = source / "v131" / name
         prefix = name + "/"
         for key in ("recipe", "guide", "measurement", "distance", "hair"):
             files[prefix + key + ".json"] = (cur / (key + ".json")).read_bytes()
@@ -60,7 +62,7 @@ def recipes(source):
 def models(source):
     files = {"README-ja.md": (DOC / "portraits-ja.md").read_bytes()}
     for name in SUBJECTS:
-        cur = source / "v13" / name
+        cur = source / "v131" / name
         prefix = name + "/"
         for key in (
             "model.blend",
@@ -79,7 +81,7 @@ def models(source):
         game[name + "/export.json"] = files[name + "/export.json"]
     write_zip(PORTRAITS, files)
     write_zip(GAME, game)
-    VIEWER.write_bytes(viewer(game["Jewel/model.glb"]))
+    VIEWER.write_bytes(viewer(game["Mio/model.glb"], "ミオ・水彩"))
 
 
 def evidence(source):
@@ -92,10 +94,12 @@ def evidence(source):
         recipe_pack_sha256=digest(BASE),
         features=read(source / "features.json"),
         subjects={},
-        interpretation="Matched rendering of six drawings and four identities. All six informed development. Only the haircut including its material treatment changes. Initial uses the new fit before per-sheet scalar edits. Metrics are descriptive, not preference scores.",
+        baseline_study_sha256=digest(PREVIOUS),
+        interpretation="Matched 0.13.0 and 0.13.1 renders of six drawings of four identities. Identical final recipes, including hair. All six informed development. Initial is a secondary 0.13.1 run with the archived pre-adjustment parameters. Metrics are descriptive, not preferences.",
     )
     frames = {}
     boundaries = {}
+    previous = read(PREVIOUS)
     with zipfile.ZipFile(BASE) as base:
         for name in SUBJECTS:
             recipe = json.loads(base.read(name + "/recipe.json"))
@@ -117,7 +121,18 @@ def evidence(source):
                 assert capture["source"] == subject["image"]
                 assert capture["render_samples"] == 6 and capture["percent"] == 100
                 assert capture["camera"] == guide["portrait"]["camera"]
-                assert capture["baseline"] == info["recipe_pack_sha256"]
+                if run == "baseline":
+                    # The released 0.13.0 renders carry the hash of the
+                    # 0.12.0 input that originally produced those recipes.
+                    archived = previous["subjects"][name]["runs"]["v13"]["capture"]
+                    assert capture["plan"] == archived["plan"]
+                    assert capture["frames"] == archived["frames"]
+                    assert capture["baseline"] in (
+                        previous["recipe_pack_sha256"],
+                        info["recipe_pack_sha256"],
+                    )
+                else:
+                    assert capture["baseline"] == info["recipe_pack_sha256"]
                 assert all(
                     cfg[k] == value
                     for k, value in recipe.items()
@@ -130,7 +145,7 @@ def evidence(source):
                     assert cfg["hair"]["construction"] == "contour"
                     assert cfg["hair_outline"] == read(folder / "measurement.json")["hair_outline"]
                 row = dict(capture=capture, recipe=digest(folder / "recipe.json"))
-                if run == "v13":
+                if run == "v131":
                     for f in (
                         "model.blend",
                         "hair.blend",
@@ -144,7 +159,7 @@ def evidence(source):
                     assert checks["passed"] and not checks["review"], (name, checks["review"])
                     automatic = read(source / "initial" / name / "recipe.json")
                     automatic["hair"].update(subject["adjustments"]["after_fit"])
-                    assert automatic == cfg
+                    assert automatic == cfg == recipe
                 for view, details in capture["frames"].items():
                     path = folder / (view + ".png")
                     assert digest(path) == details["sha256"]

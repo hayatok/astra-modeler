@@ -26,8 +26,7 @@ async function gallery(page) {
     for (const angle of angles) {
       await pick("angles", angle);
       await decode("#wall img");
-      const columns = ["front", "turn"].includes(angle) ? 3 :
-        ["high", "crown", "side"].includes(angle) ? 1 : 2;
+      const columns = ["front", "turn"].includes(angle) ? 3 : 2;
       assert.equal(await page.locator("#wall img").count(), columns);
       await checkWidth();
     }
@@ -75,7 +74,15 @@ async function design(page) {
     const key = await page.locator("#parts").inputValue();
     assert(key && (await b.innerText()).includes(key));
   }
-  console.log("All four deviations selected their named clumps.");
+  await page.click("#taperReport summary");
+  const taper = page.locator("#taperList button");
+  assert.equal(await taper.count(), 11);
+  for (const b of await taper.all()) {
+    await b.click();
+    const key = await page.locator("#parts").inputValue();
+    assert(key.startsWith("Veil") && (await b.innerText()).startsWith(key + "　"));
+  }
+  console.log("All four deviations and eleven fringe checks selected their named clumps.");
 }
 
 async function check(review, plan) {

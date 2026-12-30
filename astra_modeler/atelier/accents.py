@@ -419,6 +419,10 @@ class Canvas:
         depth = np.array([bvh.ray_cast(p, direction, 28)[3] or 30 for p in positions.tolist()])
         mask = np.zeros_like(x)
         mask[sel] = 0.87 * ramp(depth, 28, 12) + 0.13 * bell(depth, 2, 12)
+        if figure.locks.layout.cut and cfg["hair"]["fringe"] == "straight":
+            # A handful of fine strands casts a softer shadow than a full bang.
+            sparse = 1 - ramp(cfg["hair"]["density"], 0.09, 0.77)
+            mask *= 1 - 0.74 * sparse * ramp(abs(x), 34, 21)
         # Supersample the boundary with a separable tent, preserving tips.
         mask[:, 1:-1] = (mask[:, :-2] + 2 * mask[:, 1:-1] + mask[:, 2:]) * 0.25
         mask[1:-1] = (mask[:-2] + 2 * mask[1:-1] + mask[2:]) * 0.25

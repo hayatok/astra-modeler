@@ -48,6 +48,66 @@ def synthetic():
     assert not Layout(resolve({"hair": {"style": "braids"}})).cut
 
 
+def sectioning():
+    from astra_modeler.atelier.coiffure import supported_outline
+    from astra_modeler.atelier.face import Face
+    from astra_modeler.atelier.sight import rings
+
+    # An isolated pin or a missing patch of ink cannot set the shape
+    # of the whole crown. A broad asymmetric silhouette can.
+    widths = [[65, 40, 41], [70, 42, 43], [75, 43, 45], [80, 44, 47], [85, 45, 48]]
+    narrow = [[65, 40, 41], [70, 42, 43], [75, 121, 11], [80, 44, 47], [85, 45, 48]]
+    bounded = supported_outline(narrow)
+    assert narrow[2] == [75, 121, 11]
+    assert np.allclose(bounded[2], [75, 45.5, 41.5])
+    assert np.array_equal(bounded[[0, 1, 3, 4]], np.array(widths)[[0, 1, 3, 4]])
+    broad = [[60, 38, 37], [67, 41, 44], [79, 53, 49], [82, 53, 50], [98, 49, 48]]
+    assert np.array_equal(supported_outline(broad), broad)
+    assert not len(supported_outline([]))
+
+    def fringe(outline=None, **changes):
+        cfg = dict(style="bob", fringe="straight", density=0.18, feather=1, tuck="both")
+        cfg.update(changes)
+        base = {"hair": cfg}
+        if outline:
+            base["hair_outline"] = outline
+        return Layout(resolve(base))
+
+    a, b = fringe(widths), fringe(narrow)
+    assert a.outline == widths and b.outline == narrow
+    assert any(x["target"] == 121 for x in hairfit.residuals(b)["samples"])
+    keys = [f"Veil{i}" for i in range(11)]
+    assert all(a.paths[k] == b.paths[k] for k in keys)
+    assert len({tuple(a.paths[k][0][:3]) for k in keys}) == 11
+    assert np.ptp([a.paths[k][0][2] for k in keys]) > 7
+    light = fringe()
+    heavy = fringe(density=1)
+    assert sum(light.paths[k][4][3] for k in keys) < 0.6 * sum(heavy.paths[k][4][3] for k in keys)
+    for density in (0.08, 0.18, 0.44, 0.72, 1):
+        for part in (-1, 0, 1):
+            layout = fringe(density=density, part=part)
+            head = Face(None, layout.face)
+            report = hairfit.fringe_taper(layout)
+            assert len(report["locks"]) == 11 and not report["review"], (density, part, report)
+            for key in keys:
+                x, y, t, _, _ = layout.paths[key][0]
+                assert abs(x) < head.head(t)[0] and y > head.surface(x, t)
+                grid = next(rings(layout, key, layout.records[key]))
+                assert np.isfinite(grid).all() and np.ptp(grid[-1], axis=0).max() < 1e-8
+    assert fringe(framing=0).paths["RLayer0"][-1][2] < fringe(framing=1).paths["RLayer0"][-1][2]
+    assert fringe(tuck="right").paths["LLayer2"] != light.paths["LLayer2"]
+    assert fringe(tuck="right").paths["RLayer2"] == light.paths["RLayer2"]
+    # A constant spatial diameter must survive a camera-independent twist.
+    t = np.linspace(54, 115, 62)
+    angle = np.arange(12) * np.pi / 6 + t[:, None] * 0.12
+    circle = np.stack((np.cos(angle), np.sin(angle), np.broadcast_to(t[:, None], angle.shape)), axis=2)
+    assert hairfit.taper(circle)["drop"] == 0
+    assert hairfit.taper(circle[::-1]) is None and hairfit.taper(circle[:23]) is None
+    circle[t >= 82, :, :2] *= 0.16
+    assert hairfit.taper(circle)["drop"] == 0.84
+    print("FRINGE SECTION PASS", flush=True)
+
+
 def exercise(name, root):
     art = ROOT / "examples/styles"
     seed = resolve(read(ROOT / "examples/cuts" / (name + ".json")))
@@ -93,6 +153,7 @@ def exercise(name, root):
 if __name__ == "__main__":
     assert __debug__
     synthetic()
+    sectioning()
     with tempfile.TemporaryDirectory() as root:
         for name in ("Mio", "Cel", "Sora", "Wash", "Jewel", "Ink"):
             exercise(name, Path(root))

@@ -3,7 +3,7 @@ name: astra-modeler
 description: Use Astra Modeler to design, build, edit and verify original anime characters in Blender. Plan hair clumps, fit a rigged body to views, change the face, pose, compare edits and export GLB. Combine with SVG & 3D Design for reference matching, custom meshes and final visual review.
 ---
 
-# Astra Modeler 0.13.0
+# Astra Modeler 0.13.1
 
 Resolve AGENT to the absolute path of `scripts/astra_modeler/agent.py` in this installed skill. In a source checkout it is `astra_modeler/agent.py`. Use Python 3 and Blender 4.3+ on PATH or set BLENDER to the executable. Run locally with trusted inputs. Each Atelier call uses a new background Blender process with automatic script execution disabled. Work outside the installation, keep source files intact and choose a fresh directory for each call. Parse stdout as JSON. Do not overwrite a user's edits.
 
@@ -19,6 +19,13 @@ python "$AGENT" atelier --recipe hair/recipe.json --guide hair/guide.json --draw
 
 3. Review `hair-fit.json` for measured rows, then `hair-distance.json` and the green dashed outline in the plan. Positive deviations are wider. The named locks are the most extreme swept guides at those rows. Skin, ears, hats, linework and the scalp lining can change the visible boundary. Check actual renders before editing. Skip remeasurement when replaying an approved draft. For a busy background omit `--fit-hair` and supply `hair_outline` in head units or design by eye. Braids and free designs use `pattern`. Avoid importing earlier named locks across construction modes.
 4. Review the shape of negative space around brows first. Adjust `opening` and `hairline` for a split, `density` for the veil or sweep, `framing` for the length over the cheek, `drape` for depth, `feather` for smaller accents. Recheck the upper silhouette with the entire head visible. Inspect the far temple, the side of the clip, the crown, the free ends near clothing and any crossing in the bend pose. Inspect both the exported GLB and the editable model. Report remaining mismatches and human tuning separately from automatic fitting.
+
+### Section the fringe before adding strands
+
+- Decide where the roots leave the head, what is combed forward, what turns behind each ear and what falls across the cheek. Look at the gaps between groups and the length of exposed brow. In a sheer fringe, send more hair to the temples and reduce the entire forward section. In a blunt fringe, keep more overlap at the perimeter. Use the cut and the part to set direction before adding fine strands.
+- Inspect `handoff.json` → `fringe_taper` in a fresh hair plan. It can be null for folded, very short or unmeasurable guides. For downward primary and secondary fringe locks it reports the largest proportional decrease of the three-dimensional section diameter over eight units of descent, ignoring the last ten units. Check the locks in `review` first. The 65% trigger is a visual prompt. A deliberate split can be valid. Select the lock in the report, compare a quarter view and the profile, and adjust neighbouring widths together where a thick section pinches into a thread. Regenerate the plan after edits.
+- Keep the measured outline for verification. A pin, a flyaway or a quiet gap between two dark strokes can give an isolated extreme. Let the outer layer bridge that row when the rows on either side agree. Never force the centre fringe onto an exterior contour. If necessary, edit the hanging group directly and leave the fitted face unchanged.
+- Check the export in motion. Verify that the hairline stays covered between wide separations, that the ear tuck goes behind the helix, and that the shortest front layers clear the collar. Compare the same crop, cameras and light before accepting a change.
 
 ## Match an illustrated face
 

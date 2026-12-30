@@ -75,6 +75,30 @@ def tile(index, shine, amount, base):
     return np.clip(base * (1 + amount * gain), 0, 1)
 
 
+def dry_brush(art, u, t, index, strength, shine):
+    """Alternate tapered light and dark lines along the same UV grain."""
+    rng = np.random.default_rng(227 + index)
+    brush = np.zeros_like(t)
+    for i in range(32):
+        # Keep strands in loose families, with a short offset break.
+        phase = rng.uniform(-1, 1)
+        centre = (i + 0.27 * phase - 15.5) / 16
+        wave = 0.075 * np.sin(3.3 * t + index + centre)
+        strand = u - centre - wave - 0.09 * phase * (t - 0.5)
+        offset = 0.51 + 0.25 * rng.uniform(-1, 1)
+        weight = bell(t, offset, 0.17 + 0.44 * rng.random())
+        stroke = bell(strand, 0, 0.009 + 0.014 * rng.random())
+        brush += weight * stroke * (0.58 if i % 3 else -0.47)
+        if i % 5 == 0:
+            brush -= 0.34 * weight * bell(strand, 0.024, 0.015)
+    # Narrow, broken light on the outer part of the bend.
+    facet = t - 0.42 + 0.021 * np.sin(7.5 * u + index) + 0.027 * u
+    teeth = (0.51 + 0.22 * np.sin(18 * u) + 0.27 * np.sin(67 * u + 3 * index)) ** 2
+    light = bell(facet, 0, 0.03) * (0.12 + 1.62 * teeth) * bell(u, 0, 0.71)
+    gain = np.clip(brush * 1.98 + 2.14 * light * shine, -0.74, 1.7)
+    art[:] = np.clip(art * (1 + strength * gain[..., None]), 0, 1)
+
+
 def apply(canvas, figure, objects, layer, size):
     settings = figure.cfg
     power = settings["finish"]["accents"] * settings["hair"]["rhythm"]
@@ -109,6 +133,10 @@ def apply(canvas, figure, objects, layer, size):
         minimum = 0.089 if look.cel else 0.046
         limit = np.clip(base * 1.43 + minimum, 0.048, 1)
         peak = peak * (1 - look.amount) + look.amount * np.minimum(peak, limit)
+    if look.wash and figure.locks.layout.cut:
+        # Trade a little local contrast at the top of a reflection
+        # for room to draw individual strokes with the shared atlas.
+        peak = peak * (1 - 0.16 * look.wash * (1 if settings["hair"]["fringe"] == "straight" else 0.25))
     if look.ink:
         peak = peak * (1 - look.ink) + look.ink * np.full(3, 0.031)
     for i in range(N):
@@ -153,6 +181,11 @@ def apply(canvas, figure, objects, layer, size):
                     12 * u + np.cos(13 * t)
                 ) * np.sin(16 * t + u)
                 art[:] *= 1 + noise[..., None] * look.wash * power
+                if figure.locks.layout.cut:
+                    brush = 0.97 if settings["hair"]["fringe"] == "straight" else 0.29
+                    dry_brush(
+                        art, u, t, i, look.wash * power * brush, look.hair_gloss * settings["hair"]["shine"]
+                    )
             else:
                 strand = t - 0.019 * u - 0.009 * np.sin(11 * u + 3.3 * i)
                 d = abs(strand - 0.49)
@@ -201,6 +234,14 @@ def apply(canvas, figure, objects, layer, size):
                 height = np.clip(0.5 + (row - center) / 101 + 0.27 * carry * ramp(depth, -35, 13), 0, 1)
             layer_mix = look.cel + look.jewel
             v = v * (1 - layer_mix) + (ROW + 6 + 172 * height) * layer_mix
+        if look.wash and figure.locks.layout.cut:
+            dx, depth, row = figure.local[label].T
+            centre = 71.3 - 0.05 * dx + 5.1 * np.sin(0.08 * abs(dx)) + 1.35 * np.sin(ix * 1.7)
+            centre -= ramp(abs(dx), 14, 4) * 25
+            shift = ramp(row, 94, 74) * ramp(depth, -5, -27)
+            y = np.clip(0.42 + (row - centre) / 106, 0, 1)
+            blend = look.wash * shift
+            v = v * (1 - blend) + (ROW + 6 + 172 * y) * blend
         uv = np.column_stack((u / size, 1 - v / size))
         loop = array(mesh.loops, "vertex_index", 1, np.int32).ravel()
         attr = mesh.uv_layers.new(name=layer)
