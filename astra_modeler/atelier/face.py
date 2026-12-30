@@ -4,6 +4,7 @@
 import numpy as np
 
 from ..character.geometry import angles, mix, rgb, section, stack
+from . import facial_forms
 from .geometry import bell, ramp, ribbon, stroke
 from .style import Look
 
@@ -108,25 +109,16 @@ class Face:
         c = np.sqrt(np.clip(1 - (x / np.maximum(0.001, r)) ** 2, 0, 1))
         return (b + f) * 0.5 - (b - f) * 0.5 * c**power + self.relief(x, t) * ramp(c, 0.03, 0.40)
 
+    def face_y(self, x, t):
+        return self.surface(x, t) + facial_forms.cheek(self, x, t)
+
     def skull(self):
         # Densify only the front half for the bridge and lip curve.
         g = self.g
         n = g.q(74, 112)
         front = np.linspace(-np.pi / 2, np.pi / 2, n + 1)
         a = np.r_[front, np.linspace(np.pi / 2, 3 * np.pi / 2, g.q(21, 36))[1:-1]][None, :]
-        x0 = self.profile[:, 0]
-        # Fixed count under chin edits. Keep rows well separated even near the tip.
-        v = np.r_[
-            x0[:3],
-            np.linspace(53, 107, 20),
-            np.linspace(109, self.chin - 4.8, g.q(47, 70)),
-            self.chin - np.array([3.8, 2.9, 2.1, 1.45, 0.9, 0.54, 0.25, 0.08, 0.0]),
-        ][:, None]
-        r, f, b, power = self.head(v)
-        c = np.cos(a)
-        x = r * np.sin(a)
-        y = (b + f) * 0.5 + (b - f) * 0.5 * np.maximum(-c, 0.0)
-        y = np.where(c > 0, self.surface(x, v), y)
+        x, y, v, c = facial_forms.skull_rows(self, a, n)
         p = stack(x, y, v)
         p[[0, -1]] = p[[0, -1], :1]
         col = self.skin(x, v, c)
@@ -254,20 +246,14 @@ class Face:
         return (1 - b) * upper + b * (shut - 0.07), (1 - b) * lower + b * (shut + 0.07)
 
     def eye_y(self, x, t):
-        u = (x - self.center) / self.half
-        up, down = self.bounds(u, 0.0)
-        v = (t - up) / np.maximum(0.001, down - up)
-        # Shallow double curvature instead of a planar card. At the rims the
-        # white already turns under the lid. The surface follows the cheek.
-        dome = np.maximum(0.0, 1 - u**2) * np.maximum(0.0, 4 * v * (1.0 - v))
-        return self.surface(x, t) - 0.36 - 0.84 * dome
+        return facial_forms.cornea(self, x, t)
 
     def aperture(self, g):
         n = g.q(20, 32)
         u = -np.cos(np.linspace(0.041, np.pi - 0.041, n))[:, None]
         x = self.center + self.half * u
         upper, lower = self.bounds(u, 0.0)
-        v = np.linspace(0, 1, g.q(7, 12))[None, :]
+        v = np.linspace(0, 1, g.q(10, 15))[None, :]
         t = upper + (lower - upper) * v
         back = self.blink * 0.87
         p = stack(x, self.eye_y(x, t) + back, t)
@@ -280,7 +266,8 @@ class Face:
             color = mix(
                 color, g.color("glint"), weight * 0.26 * bell(v, 0.68, 0.26) * bell(abs(u), 0.63, 0.27)
             )
-        ribbon(g, "Sclera", "sclera", p, p + [0, 2.05, 0], color)
+        thickness = 2.0 + 4.25 * np.maximum(0, 1 - u * u) * (4 * v * (1 - v))
+        ribbon(g, "Sclera", "sclera", p, p + stack(0, thickness, 0), color)
         self.iris(g)
         self.lids(g)
 
@@ -296,13 +283,19 @@ class Face:
         shut = self.bounds(u, 1)
         for i, (key, s) in enumerate((("LidTop", 1), ("LidBottom", -1))):
             edge = (1 - self.blink) * opened[i] + self.blink * shut[i]
-            anchor = opened[i] - s * (1.42 + 0.60 * w)
+            anchor = opened[i] - s * ((1.25 if i == 0 else 0.68) + 0.42 * w)
             t = anchor * (1 - v) + (edge + s * (0.10 + 0.13 * self.blink)) * v
-            arch = 0.71 + 1.20 * self.blink * w**0.36
             # The fold at the fixed boundary sinks into the facial surface.
-            proud = arch * np.sin(v * 1.62) ** 0.84 - 0.31 * (1 - v) ** 3
-            proud -= 1.22 * ramp(abs(u), 0.996, 1.043)
-            p = stack(x, self.surface(x, t) - proud, t)
+            proud = 0.71 * np.sin(v * 1.62) ** 0.84 - 0.31 * (1 - v) ** 3
+            proud = proud - 1.22 * ramp(abs(u), 0.996, 1.043)
+            # The margin wraps into the rim of the socket at each
+            # canthus. A rolled inner edge is proud of the cornea.
+            shift = (0.81 * u * u - 0.04) * v**1.35
+            roll = (0.25 if i == 0 else 0.10) * np.sin(v * np.pi)
+            proud = proud - shift + roll - 0.72 * (1 - v) - (0.22 if i == 1 else 0.0) * w
+            seated = 0.16 + 0.91 * w**0.62 - (1 - v) * 1.12
+            proud = proud * (1 - self.blink) + seated * self.blink
+            p = stack(x, self.face_y(x, t) - proud, t)
             # Borrow the head's paint at the seam. Vertex colours are
             # static in glTF, so sample an intermediate position.
             row = anchor * (1 - v) + (0.52 * opened[i] + 0.48 * shut[i]) * v
@@ -408,6 +401,10 @@ class Face:
                         cel=0.22, ink=0.25, wash=0.62, jewel=1.06, control=self.look.eye_lustre
                     ),
                 )
+            if k == 0:
+                gain *= 1 - 0.23 * self.look.wash - 0.09 * self.look.ink
+            if k:
+                gain *= 1 + 0.75 * self.look.wash
             w, h = w * gain, h * gain
             room = self.half - w - 0.38
             if k and gaze and (self.look.ink or self.look.cel):
@@ -427,6 +424,8 @@ class Face:
                 # cap to the eye, including its occluded back and the pole.
                 star = (abs(np.cos(a)) ** 0.68 + abs(np.sin(a)) ** 0.68) ** (-1 / 0.68)
                 r = r * (1 + self.look.jewel * (star * (1.37 if k == 0 else 1.1) - 1))
+            if self.look.wash:
+                r = r * (1.0 + self.look.wash * (0.084 * np.sin(a * 3) + 0.061 * np.cos(a * 4)))
             x = xx + w * r * np.cos(a)
             t = zz + h * r * np.sin(a)
             y = self.eye_y(x, t) + np.array([0.2, -0.44, -0.56, -0.66])[:, None] + self.blink * 0.87
@@ -459,7 +458,13 @@ class Face:
 
     def lash_height(self, u):
         arc = np.maximum(0, 1.0 - u * u)
-        return (1 - self.blink * 0.34) * self.p["lash"] * arc**0.26 * (2.02 + 0.95 * u)
+        return (
+            (1 - self.blink * 0.34)
+            * self.p["lash"]
+            * arc**0.26
+            * (2.02 + 0.95 * u)
+            * self.look.blend(cel=1.07, wash=1.25, jewel=1.18, ink=1.12)
+        )
 
     def wing_tip(self):
         outer = self.center + self.half
@@ -469,7 +474,7 @@ class Face:
 
     def wing_depth(self, x, t):
         limit = self.center + self.half * 0.94
-        return self.surface(np.minimum(x, limit), t) - 1.31 + 0.24 * np.maximum(x - limit, 0)
+        return self.face_y(np.minimum(x, limit), t) - 1.31 + 0.24 * np.maximum(x - limit, 0)
 
     def lashes(self, g):
         params = self.p
@@ -502,13 +507,15 @@ class Face:
                 t = self.brow_row(u)
                 width = (1 - u * u) ** 0.56 * (0.85 - 0.36 * u) * params["brow_weight"]
                 role = "brow"
-            y = self.surface(x, t) - (1.04 if k == "Upper" else 0.9 if k == "Lower" else 0.49)
+            y = self.face_y(x, t) - (1.04 if k == "Upper" else 0.9 if k == "Lower" else 0.49)
             if k in ("Upper", "Lower", "Fold"):
                 y -= (
                     self.blink
-                    * (1.40 if k == "Upper" else 1.21 if k == "Lower" else 1.33)
+                    * (0.36 if k == "Upper" else 0.34 if k == "Lower" else 0.73)
                     * np.maximum(0.0, 1 - u**2) ** 0.36
                 )
+            if k in ("Upper", "Lower"):
+                y += (0.83 if k == "Upper" else 0.73) * u * u - 0.046
             path = stack(x, y, t)
             shade = (
                 color
@@ -567,7 +574,7 @@ class Face:
                 x = self.center + self.half * u
                 a, b = self.bounds(u)
                 t = (a - self.lash_height(u) - 0.45) if i == 0 else b + 0.28
-                d = self.surface(x, t) - 0.88 - self.blink * 1.32 * np.maximum(0, 1 - u**2) ** 0.36
+                d = self.face_y(x, t) - 0.88 - self.blink * 0.22 * np.maximum(0, 1 - u**2) ** 0.36
                 path = stack(x, d, t)
                 w = np.sin(np.pi * q) ** 0.86 * (0.156 if i == 0 else 0.114)
                 w[[0, -1]] = 0
@@ -578,18 +585,23 @@ class Face:
         # Extra ink at the tail is a separate tapered stroke, so the
         # visible white aperture and the fitted outer corner stay intact.
         if look.jewel or look.ink or look.wash:
-            for i, origin in enumerate((-0.61, -0.42, -0.19, 0.08, 0.32, 0.58, 0.79)):
+            for i, origin in enumerate(
+                (-0.65, -0.53, -0.36, -0.17, -0.02, 0.13, 0.24, 0.41, 0.53, 0.65, 0.75, 0.85)
+            ):
                 x = self.center + self.half * origin
-                length = 1.43 + 0.52 * np.sin(4.94 * i) + 0.69 * (1 + origin)
+                length = 1.21 + 0.47 * np.sin(3.91 * i) + 0.73 * (1 + origin)
                 length *= 1 + 0.23 * look.jewel
                 base = self.bounds(origin)[0] - 0.48 * self.lash_height(origin)
                 q = np.linspace(0, 1, 8)
-                xx = x + q * (1.27 + 1.36 * origin + 0.31 * i)
-                t = base - length * q**1.65 - self.lash_height(origin) * 0.25 * q
-                path = stack(xx, self.wing_depth(xx, t) - self.blink * 1.34 * (1 - q), t)
+                xx = x + q * (1.78 + 2.14 * origin + 0.37 * np.sin(4.35 * i))
+                t = base - length * q**1.86 - self.lash_height(origin) * 0.15 * q
+                t += self.blink * length * 1.31 * q**1.26
+                root = 0.96 + 0.44 * self.blink - 0.59 * origin * origin
+                depth = 0.78 + 0.42 * origin - 0.22 * self.blink
+                path = stack(xx, self.wing_depth(xx, t) + 1.31 - root - depth * np.sin(q * 1.76), t)
                 radius = (
-                    (0.117 + 0.062 * origin)
-                    * (1 + 0.77 * look.jewel + 0.50 * look.wash + 0.17 * look.ink)
+                    (0.121 + 0.053 * origin)
+                    * (1 + 0.77 * look.jewel + 0.66 * look.wash + 0.23 * look.ink)
                     * (1 - q**1.1)
                     * max(0.28, look.amount)
                     * (1 - 0.55 * self.blink)
@@ -623,7 +635,7 @@ class Face:
             )
             t -= self.blink * s**2 * 0.89
             y = self.wing_depth(x, t)
-            y -= self.blink * 1.36 * (1 - s)
+            y -= self.blink * 0.39 * (1 - s)
             w = (1 - s) ** 0.89 * (0.83 + 0.53 * np.sin(s * np.pi)) * weight * params["lash"]
             emphasis = look.blend(cel=1.5 if i < 3 else 0.58, ink=0.76, wash=1.17, jewel=1.48)
             w *= (1 - 0.45 * self.blink) * emphasis
@@ -643,21 +655,37 @@ class Face:
                 n=7,
                 colors=tint,
             )
-        for i, u in enumerate([0.16, 0.38, 0.56, 0.73, 0.85]):
+        tail = (
+            [-0.32, -0.16, 0.03, 0.19, 0.33, 0.45, 0.56, 0.72, 0.84, 0.91]
+            if look.wash or look.jewel or look.ink
+            else [0.16, 0.38, 0.56, 0.73, 0.85]
+        )
+        for i, u in enumerate(tail):
             x = self.center + self.half * u
             t = self.bounds(u)[1]
             q = np.linspace(0, 1, 5)
-            xs = x + (0.41 + 0.99 * u) * q
-            ts = t + (0.86 + 0.34 * u) * q**0.6 * (1 + 0.38 * look.jewel + 0.25 * look.ink) - 0.12
+            xs = x + (0.43 + 1.61 * u + 0.26 * np.sin(2.8 * i)) * q**1.24
+            spread = (0.79 + 0.34 * u + 0.28 * np.sin(3.5 * i)) * (
+                1 + 0.45 * look.jewel + 0.36 * look.ink + 0.56 * look.wash
+            )
+            ts = t + spread * q**0.79 - 0.12
             stroke(
                 g,
                 "Silk" + str(i),
                 "brow",
-                stack(xs, self.surface(xs, ts) - 0.87 - self.blink * (1 - q), ts),
+                stack(
+                    xs,
+                    self.face_y(xs, ts)
+                    - 0.84
+                    + 0.62 * u * u
+                    - self.blink * 0.29 * (1 - q)
+                    - 0.59 * q**0.65,
+                    ts,
+                ),
                 (0.103 + 0.036 * u)
                 * (1 - q**1.5)
                 * (1 - self.blink * 0.75)
-                * look.blend(cel=0.51, ink=1.23, wash=0.92, jewel=1.55),
+                * look.blend(cel=0.71, ink=1.32, wash=1.25, jewel=1.55),
             )
 
     def makeup(self, g):
@@ -665,7 +693,7 @@ class Face:
             x = 16.6 + 1.94 * i
             xs = x + np.linspace(0.71, -0.71, 5)
             t = 129.6 + self.row * 0.70 - i * 0.16 + np.linspace(-1.4, 1.4, 5)
-            path = stack(xs, self.surface(xs, t) - 0.19, t)
+            path = stack(xs, self.face_y(xs, t) - 0.19, t)
             g.cord(
                 "Flush" + str(i),
                 "rose",
@@ -682,7 +710,7 @@ class Face:
                 ),
             )
         x, t = 24.0, 126.3 + self.row * 0.7
-        g.oval("Spark", "glint", [x, self.surface(x, t) - 0.26, t], [0.24, 0.22, 0.20], n=8)
+        g.oval("Spark", "glint", [x, self.face_y(x, t) - 0.26, t], [0.24, 0.22, 0.20], n=8)
 
     def mouth_curve(self, x):
         """Corners, upper edge and aperture in head space, shared with the fitter."""
@@ -708,7 +736,6 @@ class Face:
         v = np.array([0, 0.05, 0.064, 0.17, 0.186, 0.29, 0.32, 0.46, 0.68, 0.88, 0.97, 1.0])[None, :]
         # Row stations follow the arcs of the teeth and tongue. All
         # expression targets reuse this topology and the same pigment.
-        arc = np.clip(1 - x**2, 0, 1)
         t = lo + h * v * (1 + (1.0 - v) * x**2 * (0.72 + 0.38 * bell(v, 0.40, 0.17)))
         enamel = ramp(abs(x), 0.83, 0.76) * ramp(v, 0.05, 0.064) * ramp(v, 0.186, 0.17)
         tongue = ramp(abs(x), 0.90, 0.71) * ramp(v, 0.29, 0.32)
@@ -728,21 +755,19 @@ class Face:
             paper = mix(rgb("151515"), rgb("FFFFFF"), enamel)
             paper = mix(paper, rgb("999999"), tongue * 0.73)
             color = mix(color, paper, look.ink)
-        y = self.surface(xx, t) - 0.40 + 0.13 * (v * (1 - v) * 4)
-        p = stack(xx, y, t)
-        ribbon(g, "Smile", "mouth", p, p + [0, 0.94, 0], color)
+        y = facial_forms.oral(self, g, x, xx, t, v, color)
         # Feather two rounded volumes into the cheek surface. The band
         # lies below the lip line and follows the mouth through all morphs.
         q = np.linspace(0.0, 1.0, 6)[None, :]
         inner = (1 - np.abs(x) ** 1.62) ** 0.78
         for label, edge, amount, tone in (
-            ("Cupid", lo, -1.44 - 0.43 * bell(abs(x), 0.26, 0.14), 0.72),
-            ("Vermilion", lo + h, 3.04, 0.93),
+            ("Cupid", lo, -1.14 - 0.29 * bell(abs(x), 0.26, 0.14), 0.72),
+            ("Vermilion", lo + h, 2.68, 0.93),
         ):
             amount *= look.blend(cel=1.04, ink=1.38, wash=1.36, jewel=1.44)
             row = edge + amount * inner * q * (1 - 0.61 * opening)
-            proud = 0.31 + 0.23 * np.sin(q * np.pi) * arc - (0.47 - 0.12 * look.amount) * q**3
-            panel = stack(xx, self.surface(xx, row) - proud, row)
+            proud = facial_forms.lip_roll(x, q, label)
+            panel = stack(xx, self.face_y(xx, row) - proud, row)
             shade = tone * self.p["lip_tint"] * ramp(q, 0.95, 0.30) * ramp(abs(x), 0.96, 0.38)
             light = mix(g.color("skin"), rgb("FFF4DE"), 0.102)
             solid = tone * self.p["lip_tint"] * ramp(q, 1, 0.82) * ramp(abs(x), 0.99, 0.75)
@@ -756,18 +781,18 @@ class Face:
                     tint, rgb("FFD8C0"), look.jewel * 0.32 * bell(q, 0.41, 0.24) * bell(x, -0.45, 0.22)
                 )
             ribbon(g, label, "lip", panel, panel + [0, 0.9, 0], tint)
-        path = stack(xx[:, 0], y[:, 0] - 0.18, lo[:, 0])
+        path = stack(xx[:, 0], y[:, 0] - 0.25, lo[:, 0])
         u = x[:, 0]
         w = (0.18 + 0.198 * bell(abs(u), 0.92, 0.11) - 0.043 * bell(u, -0.17, 0.20)) * (1 - u * u) ** 0.23
-        w *= look.blend(cel=1.16, ink=1.38, wash=1.30, jewel=1.24)
+        w *= look.blend(cel=1.16, ink=1.38, wash=0.84, jewel=1.05)
         tone = mix(g.color("mouth"), g.color("ink"), ramp(abs(u), 0.43, 0.95) * 0.6)
         line = mix(tone, g.color("skin"), 0.18 * bell(u, -0.06, 0.16))
         g.cord("Line", "mouth", path, w, colors=line[:, None, :], steps=1, n=8)
         # Frame the open smile with a tapered inner contour. Keep it just
         # behind the upper ink when closed, including expression morphs.
         bottom = (lo + h)[:, 0]
-        rim = stack(xx[:, 0], self.surface(xx[:, 0], bottom) - 0.48, bottom)
-        width = (0.059 + 0.095 * opening) * (1 - u * u) ** 0.32 * (0.66 + 0.66 * abs(u))
+        rim = stack(xx[:, 0], self.face_y(xx[:, 0], bottom) - 0.83, bottom)
+        width = (0.054 + 0.128 * opening) * (1 - u * u) ** 0.32 * (0.66 + 0.66 * abs(u))
         g.cord("Lower", "mouth", rim, width, colors=tone[:, None, :], steps=1, n=6)
         # A cast wedge grazes the skin below the volume of the lower lip.
         # It follows the morph curve, with clearance from the chin tip.
@@ -781,10 +806,10 @@ class Face:
             )
             clearance = np.clip(self.chin - row - 1.21, 0.0, 1.0)
             row = np.minimum(self.chin - 1.22, row) - (0.43 * x**2)
-            span = look.blend(cel=2.36, ink=3.89, wash=3.32, jewel=3.23, start=2.7)
+            span = look.blend(cel=1.93, ink=3.64, wash=2.34, jewel=2.86, start=2.7)
             xx = x * span
-            path = stack(xx, self.surface(xx, row) - 0.21, row)
-            w = (1 - x**2) ** 0.74 * look.blend(cel=0.56, ink=0.22, wash=0.55, jewel=0.73, start=0.33)
+            path = stack(xx, self.face_y(xx, row) - 0.21, row)
+            w = (1 - x**2) ** 0.74 * look.blend(cel=0.30, ink=0.22, wash=0.26, jewel=0.36, start=0.33)
             shadow = look.blend(cel=0.51, ink=0.81, wash=0.15, jewel=0.17, start=0) * min(
                 1, look.lip_colour
             )
@@ -796,12 +821,12 @@ class Face:
         x = np.linspace(-2.2, 1.1, 11)
         q = mid + depth + (1.23 - 0.052 * x * x) * (1 - 0.45 * opening)
         shine = look.blend(cel=0.0, ink=0.0, wash=0.87, jewel=1.35)
-        path = stack(x, self.surface(x, q) - 0.61 + 0.85 * max(0, 1 - shine), q)
+        path = stack(x, self.face_y(x, q) - 1.32 + 1.63 * max(0, 1 - shine), q)
         stroke(g, "Shine", "glint", path, 0.148 * max(0.36, shine) * bell(x, -0.7, 1.14))
 
     def draw(self, moving_only=False):
+        self.skull()
         if not moving_only:
-            self.skull()
             graphic = self.look.cel * min(1, self.look.bridge_ink)
             # A tapered angular bridge wrapping the relief. Keep the same
             # seven stations as the small nose dot for continuous blending.
@@ -814,7 +839,7 @@ class Face:
             self.g.cord(
                 "Nose",
                 "brow",
-                stack(x, self.surface(x, t) - 0.19, t),
+                stack(x, self.face_y(x, t) - 0.19, t),
                 np.array([0.0, 0.13, 0.25, 0.22, 0.174, 0.115, 0]) * (1 + 1.67 * graphic),
                 steps=1,
                 n=6,
@@ -835,20 +860,22 @@ class Face:
                 "glint",
                 stack(
                     x,
-                    self.surface(x, t)
+                    self.face_y(x, t)
                     - 0.30
                     + self.look.blend(start=0, cel=1.36, ink=1.36, wash=0.23, jewel=-0.01),
                     t,
                 ),
                 np.array([0.0, 0.31, 0.61, 0.72, 0.55, 0.0])
-                * (1 + 0.53 * self.look.jewel)
+                * (1 + 0.49 * self.look.jewel - 0.72 * self.look.wash)
                 / self.p["nose_bridge"] ** 0.55,
             )
         for side, s in (("L", 1), ("R", -1)):
             g = self.g.child(side, scale=(s, 1, 1))
             if not moving_only:
                 self.ear(g)
-                self.makeup(g)
+            self.makeup(g)
             self.aperture(g.child("Eye"))
             self.lashes(g.child("Eye"))
         self.lips()
+        if self.joy:
+            facial_forms.smile(self)

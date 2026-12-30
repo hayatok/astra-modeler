@@ -1,0 +1,65 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "subjects": {
+    "Cel": {
+      "sha256": "79bbc23489f28b1c0b95b81d7ce7f00eccca3d7e73197040d0a92764be12be05",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 85528,
+      "triangles": 168456
+    },
+    "Ink": {
+      "sha256": "5ba3d59061a5f943e8647e06deb57a7a88a6221dbb20c256769b224e94f845f0",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 78404,
+      "triangles": 154088
+    },
+    "Jewel": {
+      "sha256": "11ca1da2eb5f98e9fc6b044999525015d1faf45f7fd5772947aebbcd871643e0",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 89885,
+      "triangles": 177022
+    },
+    "Mio": {
+      "sha256": "1e62e47cb4878cd4a1f229113e965b9e5f9634a3a6ff88689975fc5b8a848c1c",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 99498,
+      "triangles": 196056
+    },
+    "Sora": {
+      "sha256": "4dce9b24f114ab76b33a6ce9c5ce500e6813610816843bc1cc339d7bc84a4eae",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 72127,
+      "triangles": 141510
+    },
+    "Wash": {
+      "sha256": "b87f608cfaf940ed7c6b315d66bdeb3953cad3b8cb552589e38b873da9d126e7",
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "vertices": 89998,
+      "triangles": 177244
+    }
+  }
+}

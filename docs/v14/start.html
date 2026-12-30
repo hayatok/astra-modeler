@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Astra Modeler 0.14.0 を始める</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1150px;padding:clamp(16px,4vw,58px);font:16px/1.8 system-ui,sans-serif;background:#f8f6f1;color:#202f38}
+small{color:#10644e;font-weight:bold;letter-spacing:.16em}h1,h2{margin:.4em 0;line-height:1.45}h1{font-size:clamp(28px,4vw,43px)}h2{font-size:21px}
+p{margin:7px 0 19px;color:#516269}section{border-top:1px solid #d9d8d2;padding:18px 0;margin:20px 0}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+nav a{color:#202f38;text-decoration:none;padding:19px;background:white;border:1px solid #e7e1d8;border-radius:6px}
+nav a:first-child{background:#113b34;color:white}a:hover,a:focus-visible{outline:2px solid #10644e}
+b{display:block;font-size:18px}span{display:block;font-size:14px;opacity:.88;margin-top:6px}
+pre{background:#eeeae3;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;font:14px/1.8 monospace}
+</style></head>
+<body><small>ASTRA　 /　 ATELIER　　 0.14.0</small>
+<h1>原画の顔と3つのモデルを見比べる</h1>
+<p>一括版を展開してからこのページを開いてください。最初の2つは画像と3Dを収録しているので、Blender のインストール前に試せます。</p>
+<nav>
+<a href="Astra-0.14.0-Review-ja.html"><b>目・口・顔全体の比較</b><span>原画6枚と初回・再試験の計180カット。初めは方式名を隠しています。自分で選んだ後に判定を表示できます。</span></a>
+<a href="Astra-0.14.0-Mio-ja.html"><b>ミオを回して見る</b><span>水彩の全身モデルです。WebGL 2 対応ブラウザでまばたきや笑顔を試せます。</span></a>
+<a href="Astra-0.14.0-Guide-ja.html"><b>自分の設定画を計測する</b><span>正面の顔を囲み、目や眉、鼻、口の位置を指定して JSON を保存します。</span></a>
+</nav>
+<section><h2>Blender で作る</h2>
+<p>Blender 4.3 以降で「プリファレンス → エクステンションを入手 → ディスクからインストール」から拡張本体の ZIP を指定します。3D ビューで N キーを押し、Astra のパネルで下書きを読み込みます。「髪」で設定画と計測用 JSON を指定し、「原画の髪に合わせる」を実行します。</p>
+<nav>
+<a href="astra_modeler-0.14.0.zip"><b>Blender 拡張本体</b><span>この ZIP は展開せずにインストールします。</span></a>
+<a href="Astra-0.14.0-Recipes.zip"><b>設定画と生成設定</b><span>計測前の下書き、計測点、毛束の設計、調整後のレシピを6枚分収録。</span></a>
+<a href="Astra-0.14.0-Portraits.zip"><b>毛束と完成モデル</b><span>曲線を編集する hair.blend、全身の model.blend。Blender 4.5 LTS 推奨です。</span></a>
+<a href="Astra-0.14.0-Game.zip"><b>ゲーム用モデル</b><span>表情7種とアニメーションを含む6点の GLB。エンジンでの確認に使います。</span></a>
+</nav></section>
+<section><h2>Codex と使う</h2>
+<p>Codex 用の ZIP 内にある astra-modeler フォルダーをスキルの検索先に置きます。以下の例は scripts/astra_modeler に設定画 ZIP の Mio フォルダーを置き、同じ場所で実行します。Python 3 と Blender が必要です。</p>
+<pre>python agent.py atelier --recipe Mio/recipe.json --guide Mio/guide.json --drawing Mio/Mio.png --views face quarter reverse profile --glb --motion --require-pass -o mio
+python agent.py atelier --recipe Sora/recipe.json --guide Sora/guide.json --drawing Sora/Sora.png --views face quarter reverse profile --glb --motion --require-pass -o sora</pre>
+<p>2行目は同じ場所に Sora フォルダーを置いた場合です。出力した model.blend を開き、目線と笑顔の強さを変えて確認してください。</p>
+<nav>
+<a href="astra-modeler-codex-0.14.0.zip"><b>Codex スキル</b><span>設計、比較、再生成をエージェントから実行する手順と本体。</span></a>
+<a href="astra_modeler_godot-0.14.0.zip"><b>Godot 連携</b><span>ゲーム側での動作を確認するための補助機能。</span></a>
+<a href="ATELIER-ja.md"><b>制作マニュアル</b><span>髪、画風、顔、身体、衣装、ポーズ、書き出し。</span></a>
+</nav></section>
+<section><h2>検証を読む</h2><p><a href="results-ja.md">0.13.1 と陰影案・立体案の比較結果</a>　・　<a href="SHA256SUMS.txt">ファイルの照合値</a></p>
+<p>ビューアーと計測はオフラインで使えます。比較結果から GitHub の図やソースを開く場合はインターネット接続が必要です。</p></section>
+</body></html>

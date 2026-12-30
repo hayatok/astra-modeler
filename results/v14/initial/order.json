@@ -1,0 +1,92 @@
+{
+  "reference-Mio": [
+    "shade",
+    "control",
+    "form"
+  ],
+  "reference-Sora": [
+    "control",
+    "shade",
+    "form"
+  ],
+  "reference-Ink": [
+    "form",
+    "shade",
+    "control"
+  ],
+  "reference-Cel": [
+    "control",
+    "form",
+    "shade"
+  ],
+  "reference-Wash": [
+    "control",
+    "shade",
+    "form"
+  ],
+  "reference-Jewel": [
+    "form",
+    "control",
+    "shade"
+  ],
+  "depth-Mio": [
+    "shade",
+    "control",
+    "form"
+  ],
+  "depth-Sora": [
+    "shade",
+    "control",
+    "form"
+  ],
+  "depth-Ink": [
+    "shade",
+    "form",
+    "control"
+  ],
+  "depth-Cel": [
+    "control",
+    "shade",
+    "form"
+  ],
+  "depth-Wash": [
+    "form",
+    "control",
+    "shade"
+  ],
+  "depth-Jewel": [
+    "form",
+    "control",
+    "shade"
+  ],
+  "expression-Mio": [
+    "shade",
+    "form",
+    "control"
+  ],
+  "expression-Sora": [
+    "shade",
+    "form",
+    "control"
+  ],
+  "expression-Ink": [
+    "control",
+    "shade",
+    "form"
+  ],
+  "expression-Cel": [
+    "shade",
+    "form",
+    "control"
+  ],
+  "expression-Wash": [
+    "form",
+    "shade",
+    "control"
+  ],
+  "expression-Jewel": [
+    "form",
+    "control",
+    "shade"
+  ]
+}

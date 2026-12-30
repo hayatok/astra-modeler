@@ -1,0 +1,24 @@
+{
+  "protocol": "06067da8826bbfd87710075b4595e62f0410f5c09094e9e56d04e58911919005",
+  "order": "b8c552e8f71b8093521ec02a2dc7016da23ac8bfe3e7263ea989599fd2245cf0",
+  "cards": {
+    "reference-Mio": "948e7f15117a6506df6650e7583221db2cbe29da5b024d524beb6b28b298a9b5",
+    "reference-Sora": "367c648a6d5485d9bd367f578ff536a23fffe7ba229b9c2bd7d4e6e7abbcb675",
+    "reference-Ink": "6c8dd4aea5db8f8b477bf6c5fd517fe667807e6f1bf002ad675c2b209e9aa84b",
+    "reference-Cel": "2cc38b8b1a8624a9c5dd14c7b2de5fd97bf26584fc0fc11b0a1acd969ce822be",
+    "reference-Wash": "a07e3ade624223d9d915e8079c1fb30dc56667ceea28bf499eb8f977eb4bcaa6",
+    "reference-Jewel": "89dc5d548f26a793f8748253cc69ef92d988e816f20298de12ce9a5758658fe4",
+    "depth-Mio": "2c77c6da2242e65abcb166f4c4a31dc73e3b169d85680e77ec9f63c639768564",
+    "depth-Sora": "6ececbee2ea1fa75aeabcf2f77663a56bddb09c3bb9ff60863bee3f2689dbd82",
+    "depth-Ink": "4f72282ed2a68c5c96c8c9298b008dfc336ae70144a3ba35186271e4f51f287c",
+    "depth-Cel": "f1863b8ae176850f8652b4415e8b4fe4b4a1d5d0a45977470b8945b6131715ac",
+    "depth-Wash": "5f9a3dac8f624c3f7ad18c13c70c774bfc53af44522f88c0d44d641f46299d10",
+    "depth-Jewel": "09a692c4ce0bcca0e3ed427fccd4f1806fb6bba51701047d99c6e03ebd7bba49",
+    "expression-Mio": "44c533ae7ee6237cfd21b4ad679a77203e16149ba52216a233bf20a42a8c3bb6",
+    "expression-Sora": "5321c9100c7220dfb213059abee2abca9c68acf7a911526d6ffa58fd83761dfd",
+    "expression-Ink": "8a4a3717cb3487a7103e0660f17195c3d325775b468f9b7a70cddf5f789d7a72",
+    "expression-Cel": "306846f7cd237acdbf5be61274b6a3ed6f482cfc599265c773371ff3d27ae75a",
+    "expression-Wash": "6d28a02d0bd81b5278b7532848288408a56917b8404d8da14485312342738ae5",
+    "expression-Jewel": "4ee768790a29286188a97d176aa82fa31bbcffd618dbbd515d082d79b0ca5a05"
+  }
+}

@@ -3,9 +3,15 @@ name: astra-modeler
 description: Use Astra Modeler to design, build, edit and verify original anime characters in Blender. Plan hair clumps, fit a rigged body to views, change the face, pose, compare edits and export GLB. Combine with SVG & 3D Design for reference matching, custom meshes and final visual review.
 ---
 
-# Astra Modeler 0.13.1
+# Astra Modeler 0.14.0
 
 Resolve AGENT to the absolute path of `scripts/astra_modeler/agent.py` in this installed skill. In a source checkout it is `astra_modeler/agent.py`. Use Python 3 and Blender 4.3+ on PATH or set BLENDER to the executable. Run locally with trusted inputs. Each Atelier call uses a new background Blender process with automatic script execution disabled. Work outside the installation, keep source files intact and choose a fresh directory for each call. Parse stdout as JSON. Do not overwrite a user's edits.
+
+## Evaluate a face in motion
+
+Keep the reference crop, pose, hair design, camera and light fixed when comparing changes. Inspect both eyes at matching scale and include the jaw and temples. Judge gaze, eyelid weight, mouth corners and how the whole expression reads. Use a front and a 35-degree view for likeness. At 62 degrees check the far eyelid, the nose silhouette and the lip line. A dark line at rest can hide a detached surface.
+
+Check the rig in Blender. Return earlier controls to zero between poses. Try Blink at 1 with Look.L at 1. Sweep Joy through 0.5 and 0.85 to 1, then check Joy 0.85 with Look.R 0.56. Look for broken outlines, skin appearing on the tongue, eye glints escaping the eyelids and colour patches on closed eyes. Check the exported GLB separately. Blender outline shells and dynamic grazing light do not transfer exactly. If two options look equivalent, record a tie. Separate visual judgments from geometry and export checks.
 
 ## Fit the haircut to the head
 

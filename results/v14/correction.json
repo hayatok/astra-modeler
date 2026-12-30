@@ -1,0 +1,74 @@
+{
+  "Mio": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 318,
+    "added": {
+      "Basis": "4a53fa64309a74e0c9cb4f2e3600763a4d0794465fc3e28414758886009af715",
+      "Joy": "ad31ee856dd7951357ac01432ae6f8fd09df1f185ef86c9cdecd4ee5b8e83912"
+    }
+  },
+  "Sora": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 202,
+    "added": {
+      "Basis": "1e800d509887dff8e2e090a88091944cd0741113b7b05fe91c5c78ef3078dce9",
+      "Joy": "1418b3b8776d7eedd1a0c97aac03cb33e6a2508940cf512d7d81c09711da7b91"
+    }
+  },
+  "Ink": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 263,
+    "added": {
+      "Basis": "42fb9aa405f0c223878c93281729c23a20efc0b4bfa34522f5b17d51bd40e71f",
+      "Joy": "bcc8f9ffc98e2d204803b79179a72eca8d5f5cde192f2e78646d3bdd3e2bb5bd"
+    }
+  },
+  "Cel": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 241,
+    "added": {
+      "Basis": "7ad6f37d21f276fdc7f73af74f562e978b831820cb27ff386f13d52640a03fa2",
+      "Joy": "d93a27cd915ff8e25f0ab70cf7ccb01e199184e0283bc8d914757492ce597c85"
+    }
+  },
+  "Wash": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 279,
+    "added": {
+      "Basis": "c2e967f364e25588ad11bf02b578b91ce2cc9e74078aa4b15e239b884d9187fc",
+      "Joy": "54d0797a6823aa3b5cecb88d719acd0e7d43a9309bd5b8d1bf90861d07b91ce0"
+    }
+  },
+  "Jewel": {
+    "changed": {
+      "Face.Head": [
+        "keys"
+      ]
+    },
+    "pieces": 278,
+    "added": {
+      "Basis": "7c93c93cb8e0c77a7e5e1de59ac200f5983b11471ffd1860d20b1cdad8d17ff0",
+      "Joy": "552bfa4b9049cb63d672dc16ea92495c2cc0c0df40c402ead5d16a450d584863"
+    }
+  }
+}

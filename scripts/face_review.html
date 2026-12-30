@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>顔の印象を見比べる｜Astra Modeler __VER__</title>
+<style>
+:root{--ink:#162b39;--green:#006c5e;--line:#cdd6d3;--paper:#f6f5ef;--muted:#49626a;--box:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif}
+main{width:min(97%,1750px);margin:0 auto;padding:26px 12px 40px}
+header,.controls,nav,.caption,.byline,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px}
+.byline{gap:18px;justify-content:flex-start}
+.brand,b,th{font-weight:750}
+.brand{letter-spacing:.07em;color:var(--green);font-size:14px}
+h1{font-size:clamp(22px,2.2vw,35px);letter-spacing:.015em;margin:0;line-height:1.25}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:.25em 0}
+small,.muted{color:var(--muted);font-size:13px}
+button{border:1px solid var(--line);border-radius:7px;background:var(--box);cursor:pointer;padding:.56em .94em;font:inherit;color:var(--ink);font-weight:600;transition:border-color .13s}
+button:hover{border-color:var(--green);color:var(--green)}
+button:focus-visible{outline:3px solid #c16631;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{color:#fffbdc;background:#00564a}
+nav{gap:6px;justify-content:flex-start}
+#subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:17px 0 14px}
+#subjects button{display:flex;align-items:center;gap:10px;padding:6px 9px;font-size:14px;line-height:1.4;text-align:left}
+#subjects img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+#views button,#rounds button{font-size:14px}
+#views,#rounds{margin:2px 0}
+#views button:nth-child(3),#views button:nth-child(5){margin-left:6px}
+#roundNote{font-size:13px;margin:7px 0 0;color:var(--muted)}
+#views button small{display:block;text-align:left;font-size:11px}
+#views button[aria-pressed=true] small{color:white}
+@media(max-width:700px){#views{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:100%}#views button:nth-child(n){margin:0;padding:6px 0!important}#views button small{font-size:10px;text-align:center}}
+#views .key{font-size:11px;padding-left:6px;opacity:.7}
+#notice{padding:12px 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+figure{overflow:hidden;margin:0;background:var(--box);border:1px solid var(--line);border-radius:10px}
+figure.active{box-shadow:0 0 0 2px var(--green);border-color:var(--green)}
+figure button.inspect{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;width:100%;border:0;border-radius:0;padding:0;cursor:zoom-in;background:#ece9e1}
+figure button.inspect:focus-visible{outline-offset:-4px}
+figure img{width:100%;height:auto;display:block;position:absolute;left:0;top:0}
+.crop figure button.inspect{aspect-ratio:628/533}
+.crop figure img{width:141.24204%;left:var(--start);top:-42.2139%}
+figcaption{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.tag{font-size:12px;padding:2px 8px;color:var(--green);background:#e2f1e9;border-radius:5px;font-weight:700}
+.caption{margin-top:14px}
+.caption small{max-width:68%}
+#decision{background:var(--box);border:1px solid var(--line);border-radius:10px;margin-top:18px;padding:17px 20px}
+.result{display:grid;grid-template-columns:minmax(300px,1fr) 1.2fr;gap:30px}
+#ranking{margin:8px 0 12px}
+.score{display:grid;grid-template-columns:64px 1fr 58px;gap:10px;margin:7px 0;align-items:center;font-variant-numeric:tabular-nums}
+.track{background:#f1eee7;border-radius:4px;overflow:hidden}
+.track div{height:13px;background:#849aa0}
+.best .track div{background:var(--green)}
+.best{color:var(--green)}
+#reason{font-size:16px;line-height:1.85;margin:.45em 0}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+dialog{width:min(96vw,960px);border:0;background:var(--box);border-radius:12px;color:var(--ink);padding:12px}
+dialog::backdrop{background:#0b1f2ae6}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:10px auto 2px;object-fit:contain}
+@media(max-width:1050px){#subjects{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:1fr;gap:10px}.caption small{max-width:100%}}
+@media(max-width:615px){main{padding:13px 6px 26px}.byline{display:grid;gap:5px}#subjects{grid-template-columns:repeat(2,1fr);gap:6px}#subjects img{width:29px;height:29px}#subjects button{font-size:13px;padding:5px 7px}.grid{gap:6px}figcaption{font-size:13px;padding:7px 6px;flex-wrap:wrap}.controls button{font-size:13px!important;padding:7px 9px}.key{display:none}.primary{font-size:14px}#decision{padding:13px}.caption{margin-top:9px}.tag{font-size:11px}}
+</style>
+<main>
+<header><div class="byline"><span class="brand">ASTRA &nbsp; ／ &nbsp; __VER__</span><h1>顔の印象を見比べる</h1></div>
+<button id="reveal" class="primary" aria-expanded="false" aria-controls="decision">方式名と判定を見る</button></header>
+<nav aria-label="設定画" id="subjects"></nav>
+<div class="controls">
+<nav aria-label="比較した版" id="rounds"></nav>
+<nav aria-label="視点と表情" id="views"></nav>
+<nav aria-label="倍率"><button id="crop">顔を拡大</button><button id="full">全体</button></nav>
+</div>
+<p id="notice" aria-live="polite"></p>
+<div id="gallery" class="grid"></div>
+<div class="caption"><small>画像を押すと1枚ずつ開きます。左右キーで視点を切り替えられます。比較画像はすべて同じ倍率です。</small>
+<button id="shuffle">表示順を入れ替える</button></div>
+<p id="roundNote"></p>
+<section id="decision" hidden>
+<div class="result">
+<div><h2 id="winner"></h2><div id="ranking"></div>
+<small>4人を等しく扱い、ナオは3枚の平均で集計。原画の印象45%、立体感30%、表情25%。棒は他の2案との勝ちを1、同順位を0.5とした相対点です。</small></div>
+<div><h2 id="topic"></h2><p id="reason"></p><small id="detail"></small><p id="note" class="muted"></p></div>
+</div>
+</section>
+<footer><small>原画6枚と、Blender 4.5.10 LTS で撮影した2回分の全180カットを収録。この画面では表示用にWebPに圧縮しています。採点にはPNGを使用しました。通信・送信・保存は行いません。評価者は制作も担当したCodexです。表示順を伏せて判定しましたが、特徴から区別できるため完全な盲検ではありません。</small></footer>
+</main>
+<dialog id="zoom"><div class="flex"><b id="zoomTitle"></b><button id="close">閉じる</button></div><img id="zoomImg" alt=""></dialog>
+<script id="data" type="application/json">__PACKET__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const modes={front:"正面",turn:"35°",oblique:"35°",profile:"62°",blink:"閉眼",joy:"笑顔"};
+const sections={front:"原画",turn:"原画",oblique:"立体感",profile:"立体感",blink:"表情",joy:"表情"};
+const aspects={reference:"原画の印象",depth:"角度を変えたときの立体感",expression:"表情"};
+const left={front:135,turn:38,profile:0,blink:181,joy:218};
+let nameKey="Mio", view="front", cropped=true, shown=false, phase=0, arrangement={};
+function topic(){return ["profile","oblique"].includes(view)?"depth":["joy","blink"].includes(view)?"expression":"reference"}
+function group(){return topic()+"-"+nameKey}
+function orderKey(){return phase+"-"+group()}
+function activeOrder(){return arrangement[orderKey()]||data.rounds[phase].orders[group()]}
+function button(parent,label,value,action,thumbnail){
+
+  const b=document.createElement("button");
+  if(thumbnail){const i=new Image();i.alt="";i.src=thumbnail;b.append(i)}
+  if(parent==="views"){
+    const head=document.createElement("small");head.textContent=sections[value];b.append(head);
+  }
+  b.append(document.createTextNode(label)); b.dataset.key=value;b.onclick=()=>{action(value);render()};$(parent).append(b)
+}
+for(const [k,v] of Object.entries(data.subjects))button("subjects",v,k,s=>nameKey=s,data.images[k].art.front);
+button("rounds","初回　0.13.1","first",()=>phase=1);
+button("rounds","再試験　配布候補","final",()=>phase=0);
+for(const [k,v] of Object.entries(modes))button("views",v,k,s=>view=s);
+function selected(id,value){for(const b of $(id).children)b.setAttribute("aria-pressed",b.dataset.key===value)}
+function panel(source,label,mark,start){
+  const fig=document.createElement("figure"),btn=document.createElement("button"),i=new Image();
+  btn.className="inspect";btn.setAttribute("aria-label",label+"を開く");i.alt=data.subjects[nameKey]+"　"+label;i.src=source;
+  i.style.setProperty("--start",-start*100/628+"%");btn.append(i);fig.append(btn);
+  btn.onclick=()=>{$("zoomTitle").textContent=i.alt;$("zoomImg").src=source;$("zoomImg").alt=i.alt;$("zoom").showModal()};
+  const caption=document.createElement("figcaption"),b=document.createElement("b");b.textContent=label;caption.append(b);
+  if(mark){const a=document.createElement("span");a.className="tag";a.textContent=mark;caption.append(a)}
+  fig.append(caption);$("gallery").append(fig);
+  return fig
+}
+function render(){
+  selected("subjects",nameKey);selected("views",view);selected("rounds",phase?"first":"final");
+  const trial=data.rounds[phase], frame=view==="oblique"?"turn":view;
+  $("roundNote").textContent=phase?"初回は配布版 0.13.1、陰影変更のみ、立体変更のみを比較。初回の首位には不具合が残ったため、修正した3案を再試験しました。":"再試験では現行と陰影の両方で、笑うと口の中に肌が見える問題を補正。陰影のまぶたと立体の輪郭・まぶたも修正しました。";
+  $("crop").setAttribute("aria-pressed",cropped);$("full").setAttribute("aria-pressed",!cropped);
+  $("gallery").classList.toggle("crop",cropped);$("gallery").replaceChildren();
+  $("reveal").textContent=shown?"方式名と判定を隠す":"方式名と判定を見る";$("decision").hidden=!shown;
+  $("reveal").setAttribute("aria-expanded",shown);$("shuffle").hidden=shown;
+  const side=frame==="turn"||frame==="profile", ref=side?"turn":"front", winner=trial.scores.ranking[0];
+  const order=activeOrder();
+  $("notice").textContent=(shown?"方式名を表示中。":"方式名は伏せています。観点が変わると順番も変わります。")+
+    (side?" 斜めの設定画は角度が厳密には一致しません。":view==="blink"||view==="joy"?" 表情用の原画はないため、通常の顔を基準にしています。":" 目線・口角・まぶたの形を見比べてください。");
+  panel(data.images[nameKey].art[ref],"設定画",side?"斜め":"正面",side?42:left.front);
+  order.forEach((key,j)=>{
+    const shots=data.images[nameKey][key][frame];
+    const fig=panel(shots[phase]||shots[0],shown?data.methods[key]:"候補 "+(j+1),shown&&key===winner?(phase?"初回首位":"採用"):"",left[frame]);
+    if(shown&&key===winner)fig.className="active"
+  });
+  if(!shown)return;
+  $("winner").textContent=(phase?"初回首位　":"再試験　")+data.methods[winner]+(phase?"方式":"方式を採用");$("ranking").replaceChildren();
+  for(const k of trial.scores.ranking){
+    const n=trial.scores.headline[k], bar=document.createElement("div");
+    bar.className="score"+(k===winner?" best":"");
+    bar.innerHTML='<b></b><div class="track"><div></div></div><span></span>';
+    bar.firstChild.textContent=data.methods[k];bar.querySelector(".track div").style.width=n+"%";bar.lastChild.textContent=n.toFixed(1);$("ranking").append(bar)
+  }
+  $("topic").textContent=data.subjects[nameKey]+"　／　"+aspects[topic()];
+  const [ordering,reason]=trial.ballots[group()];
+  $("reason").textContent=reason;
+  $("detail").textContent="この観点の順位　"+ordering.replace(/[123]/g,d=>data.methods[trial.orders[group()][Number(d)-1]]).replace(/>/g," ＞ ").replace(/=/g," ＝ ");
+  $("note").textContent=topic()==="depth"?"35°と62°を合わせて判定。":topic()==="reference"?"正面と35°を合わせて判定。":"閉眼と笑顔を合わせて判定。";
+}
+$("reveal").onclick=()=>{shown=!shown;render()};
+$("shuffle").onclick=()=>{const a=[...activeOrder()];a.push(a.shift());arrangement[orderKey()]=a;render()};
+$("close").onclick=()=>$("zoom").close();
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close()};
+$("crop").onclick=()=>{cropped=true;render()};$("full").onclick=()=>{cropped=false;render()};
+window.addEventListener("keydown",ev=>{
+  if($("zoom").open || !["ArrowRight","ArrowLeft"].includes(ev.key))return;
+  ev.preventDefault();const a=Object.keys(modes);view=a[(a.indexOf(view)+(ev.key==="ArrowRight"?1:a.length-1))%a.length];render()
+});
+render()
+</script>
+</html>

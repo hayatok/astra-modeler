@@ -1,0 +1,126 @@
+{
+  "addon": "086e0fc7d6716afe1c31ecfaabd059928afb27d5b67e98edb8041f3c136efd16",
+  "archive": "b19365938e6735eb7b92e68815fd4922ae676fbcaafdec6a47e085bb1380d448",
+  "examples": {
+    "Cel/recipe.json": {
+      "recipe": "6f22684d28aee86f37a229b18c19dc68a9e64e39c274fc6f6c1efa1eb9a4eeb9",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        19,
+        63,
+        71
+      ],
+      "plan": "45b6c3aeb2361e4e79580cf7408c0d4fa7a89fae98aacb71edd286e94a3e8bc2",
+      "triangles": 171696,
+      "joints": 119,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Ink/recipe.json": {
+      "recipe": "d17db2f8685903b6f6add03fe677cff94314980df9c85c0273fec0929de2b31a",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        14,
+        57,
+        87
+      ],
+      "plan": "4247439a650f0dbee85cf5ed855744c46cc4ee96d326767816d7d6c65d28bf95",
+      "triangles": 158468,
+      "joints": 54,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Jewel/recipe.json": {
+      "recipe": "24da32b52cbcb753a360fb0b1970002cbf3a9b73b115dcf5872d2516098bb1d4",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        19,
+        63,
+        88
+      ],
+      "plan": "7dc7c6a4a6c2e00e6ebe2a0735e9ec29ed6754e690e5485e0dc051f38b6be0b7",
+      "triangles": 181402,
+      "joints": 119,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Mio/recipe.json": {
+      "recipe": "a3f294bed2da8e895e1f987ed2d1a52e06a5aae66de4535171b32f461662a926",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        23,
+        84,
+        139
+      ],
+      "plan": "be65bd0e9b68926a69557a42bc81cd6ec488f77f0899730235dee078cf992f5c",
+      "triangles": 200436,
+      "joints": 127,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Sora/recipe.json": {
+      "recipe": "79d962fc1edd7375712872c17cbb4ebc9915ab9501ec16125f9d051f90a413fd",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        18,
+        66,
+        70
+      ],
+      "plan": "2ccac6ff2a78a54d190dde88b04e892a0f7cd4c92697e4fa367f9c4f497ec54f",
+      "triangles": 144750,
+      "joints": 62,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    },
+    "Wash/recipe.json": {
+      "recipe": "39402ece9d98e69d8308a0f74af1f3d0b79db071c5b9515113c80bb4353d9cab",
+      "blender": "4.5.10 LTS",
+      "clumps": [
+        19,
+        63,
+        89
+      ],
+      "plan": "6f69409127ce00d7deb7a5926991bb5765ae1ee4b81faa3e077f9a6aae117b1e",
+      "triangles": 181624,
+      "joints": 119,
+      "poses": [
+        "current",
+        "stand",
+        "present",
+        "wave",
+        "bend"
+      ],
+      "paint": 0
+    }
+  }
+}

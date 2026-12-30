@@ -153,6 +153,9 @@ def make(context, settings, *, samples=8, height=1200):
 
         bake(figure, objects, figure.cfg["finish"]["occlusion"])
         paint.apply(figure, objects)
+        from .facial_forms import shell_clearance
+
+        shell_clearance(objects["Face.Head"], figure)
         if "paint" in figure.cfg:
             info["applied_paint"] = figure.pigment
         stage._settings(scene, "cel", samples)

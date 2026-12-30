@@ -98,9 +98,9 @@ def commands():
         ROOT / "README.md",
         ROOT / "codex/SKILL.md",
         SOURCE / "ATELIER-ja.md",
-        ROOT / "docs/v131/start.html",
-        ROOT / "docs/v131/recipes-ja.md",
-        ROOT / "docs/v131/codex-ja.md",
+        ROOT / "docs/v14/start.html",
+        ROOT / "docs/v14/recipes-ja.md",
+        ROOT / "docs/v14/codex-ja.md",
     ):
         doc = p.read_text(encoding="utf-8")
         assert VERSION in doc

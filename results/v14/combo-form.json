@@ -1,0 +1,762 @@
+{
+  "blender": "4.5.10 LTS",
+  "joy": 1.0,
+  "subjects": {
+    "Wash": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    },
+    "Jewel": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    },
+    "Mio": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    },
+    "Sora": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    },
+    "Ink": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    },
+    "Cel": {
+      "game": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ],
+      "studio": [
+        {
+          "gaze": "Look.L",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.L",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Look.R",
+          "blink": 1.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.0,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.5,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 0.8,
+          "errors": []
+        },
+        {
+          "gaze": "Center",
+          "blink": 1.0,
+          "errors": []
+        }
+      ]
+    }
+  }
+}

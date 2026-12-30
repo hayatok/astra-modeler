@@ -1,0 +1,314 @@
+{
+  "weights": {
+    "reference": 45,
+    "depth": 30,
+    "expression": 25
+  },
+  "subjects": {
+    "Mio": {
+      "reference": {
+        "control": 0,
+        "shade": 100,
+        "form": 50
+      },
+      "depth": {
+        "control": 0,
+        "shade": 100,
+        "form": 50
+      },
+      "expression": {
+        "control": 0,
+        "shade": 50,
+        "form": 100
+      },
+      "total": {
+        "control": 0.0,
+        "shade": 87.5,
+        "form": 62.5
+      }
+    },
+    "Sora": {
+      "reference": {
+        "control": 75,
+        "shade": 75,
+        "form": 0
+      },
+      "depth": {
+        "control": 50,
+        "shade": 100,
+        "form": 0
+      },
+      "expression": {
+        "control": 100,
+        "shade": 50,
+        "form": 0
+      },
+      "total": {
+        "control": 73.75,
+        "shade": 76.25,
+        "form": 0.0
+      }
+    },
+    "Ink": {
+      "reference": {
+        "control": 100,
+        "shade": 50,
+        "form": 0
+      },
+      "depth": {
+        "control": 100,
+        "shade": 50,
+        "form": 0
+      },
+      "expression": {
+        "control": 50,
+        "shade": 0,
+        "form": 100
+      },
+      "total": {
+        "control": 87.5,
+        "shade": 37.5,
+        "form": 25.0
+      }
+    },
+    "Cel": {
+      "reference": {
+        "control": 50,
+        "shade": 100,
+        "form": 0
+      },
+      "depth": {
+        "control": 75,
+        "shade": 75,
+        "form": 0
+      },
+      "expression": {
+        "control": 25,
+        "shade": 25,
+        "form": 100
+      },
+      "total": {
+        "control": 51.25,
+        "shade": 73.75,
+        "form": 25.0
+      }
+    },
+    "Wash": {
+      "reference": {
+        "control": 50,
+        "shade": 0,
+        "form": 100
+      },
+      "depth": {
+        "control": 50,
+        "shade": 100,
+        "form": 0
+      },
+      "expression": {
+        "control": 0,
+        "shade": 50,
+        "form": 100
+      },
+      "total": {
+        "control": 37.5,
+        "shade": 42.5,
+        "form": 70.0
+      }
+    },
+    "Jewel": {
+      "reference": {
+        "control": 0,
+        "shade": 50,
+        "form": 100
+      },
+      "depth": {
+        "control": 0,
+        "shade": 100,
+        "form": 50
+      },
+      "expression": {
+        "control": 50,
+        "shade": 0,
+        "form": 100
+      },
+      "total": {
+        "control": 12.5,
+        "shade": 52.5,
+        "form": 85.0
+      }
+    }
+  },
+  "people": {
+    "Mio": {
+      "reference": {
+        "control": 0.0,
+        "shade": 100.0,
+        "form": 50.0
+      },
+      "depth": {
+        "control": 0.0,
+        "shade": 100.0,
+        "form": 50.0
+      },
+      "expression": {
+        "control": 0.0,
+        "shade": 50.0,
+        "form": 100.0
+      },
+      "total": {
+        "control": 0.0,
+        "shade": 87.5,
+        "form": 62.5
+      }
+    },
+    "Sora": {
+      "reference": {
+        "control": 75.0,
+        "shade": 75.0,
+        "form": 0.0
+      },
+      "depth": {
+        "control": 50.0,
+        "shade": 100.0,
+        "form": 0.0
+      },
+      "expression": {
+        "control": 100.0,
+        "shade": 50.0,
+        "form": 0.0
+      },
+      "total": {
+        "control": 73.75,
+        "shade": 76.25,
+        "form": 0.0
+      }
+    },
+    "Rei": {
+      "reference": {
+        "control": 100.0,
+        "shade": 50.0,
+        "form": 0.0
+      },
+      "depth": {
+        "control": 100.0,
+        "shade": 50.0,
+        "form": 0.0
+      },
+      "expression": {
+        "control": 50.0,
+        "shade": 0.0,
+        "form": 100.0
+      },
+      "total": {
+        "control": 87.5,
+        "shade": 37.5,
+        "form": 25.0
+      }
+    },
+    "Nao": {
+      "reference": {
+        "control": 33.333333,
+        "shade": 50.0,
+        "form": 66.666667
+      },
+      "depth": {
+        "control": 41.666667,
+        "shade": 91.666667,
+        "form": 16.666667
+      },
+      "expression": {
+        "control": 25.0,
+        "shade": 25.0,
+        "form": 100.0
+      },
+      "total": {
+        "control": 33.75,
+        "shade": 56.25,
+        "form": 60.0
+      }
+    }
+  },
+  "criteria": {
+    "reference": {
+      "control": 52.083333,
+      "shade": 68.75,
+      "form": 29.166667
+    },
+    "depth": {
+      "control": 47.916667,
+      "shade": 85.416667,
+      "form": 16.666667
+    },
+    "expression": {
+      "control": 43.75,
+      "shade": 31.25,
+      "form": 75.0
+    }
+  },
+  "headline": {
+    "control": 48.75,
+    "shade": 64.375,
+    "form": 36.875
+  },
+  "ranking": [
+    "shade",
+    "control",
+    "form"
+  ],
+  "equal_sheets": {
+    "control": 43.75,
+    "shade": 61.666667,
+    "form": 44.583333
+  },
+  "equal_sheets_ranking": [
+    "shade",
+    "form",
+    "control"
+  ],
+  "leave_one_out": {
+    "Mio": {
+      "control": 65.0,
+      "shade": 56.666667,
+      "form": 28.333333
+    },
+    "Sora": {
+      "control": 40.416667,
+      "shade": 60.416667,
+      "form": 49.166667
+    },
+    "Rei": {
+      "control": 35.833333,
+      "shade": 73.333333,
+      "form": 40.833333
+    },
+    "Nao": {
+      "control": 53.75,
+      "shade": 67.083333,
+      "form": 29.166667
+    }
+  },
+  "comparisons": {
+    "control": {
+      "win": 14,
+      "tie": 3,
+      "loss": 19
+    },
+    "shade": {
+      "win": 20,
+      "tie": 3,
+      "loss": 13
+    },
+    "form": {
+      "win": 17,
+      "tie": 0,
+      "loss": 19
+    }
+  },
+  "leave_one_out_winners": {
+    "Mio": "control",
+    "Sora": "shade",
+    "Rei": "shade",
+    "Nao": "shade"
+  },
+  "scope": "One evaluator, masked order, not an independent panel. Rank points are relative to this set. No improvement percentages."
+}

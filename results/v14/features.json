@@ -1,0 +1,188 @@
+{
+  "checkpoint": "Xenova/dinov2-small@c2bb04a51fab207c420665f1946016107bffc701/onnx/model.onnx",
+  "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+  "onnxruntime": "1.22.1",
+  "samples": {
+    "Cel": {
+      "front": {
+        "control": {
+          "head": 0.914967,
+          "inner": 0.93768
+        },
+        "shade": {
+          "head": 0.914773,
+          "inner": 0.936067
+        },
+        "form": {
+          "head": 0.914299,
+          "inner": 0.936902
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.892631,
+          "inner": 0.922797
+        },
+        "shade": {
+          "head": 0.892075,
+          "inner": 0.921729
+        },
+        "form": {
+          "head": 0.893483,
+          "inner": 0.92435
+        }
+      }
+    },
+    "Ink": {
+      "front": {
+        "control": {
+          "head": 0.82573,
+          "inner": 0.812075
+        },
+        "shade": {
+          "head": 0.827861,
+          "inner": 0.811694
+        },
+        "form": {
+          "head": 0.829588,
+          "inner": 0.809878
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.814818,
+          "inner": 0.80213
+        },
+        "shade": {
+          "head": 0.815711,
+          "inner": 0.805484
+        },
+        "form": {
+          "head": 0.816644,
+          "inner": 0.809363
+        }
+      }
+    },
+    "Wash": {
+      "front": {
+        "control": {
+          "head": 0.83345,
+          "inner": 0.839543
+        },
+        "shade": {
+          "head": 0.839716,
+          "inner": 0.838364
+        },
+        "form": {
+          "head": 0.833464,
+          "inner": 0.839659
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.785701,
+          "inner": 0.811025
+        },
+        "shade": {
+          "head": 0.803579,
+          "inner": 0.811458
+        },
+        "form": {
+          "head": 0.787344,
+          "inner": 0.810064
+        }
+      }
+    },
+    "Jewel": {
+      "front": {
+        "control": {
+          "head": 0.88461,
+          "inner": 0.902671
+        },
+        "shade": {
+          "head": 0.887151,
+          "inner": 0.900935
+        },
+        "form": {
+          "head": 0.883693,
+          "inner": 0.901807
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.894835,
+          "inner": 0.919808
+        },
+        "shade": {
+          "head": 0.898124,
+          "inner": 0.920294
+        },
+        "form": {
+          "head": 0.889094,
+          "inner": 0.911848
+        }
+      }
+    },
+    "Sora": {
+      "front": {
+        "control": {
+          "head": 0.915213,
+          "inner": 0.942292
+        },
+        "shade": {
+          "head": 0.913782,
+          "inner": 0.942264
+        },
+        "form": {
+          "head": 0.915101,
+          "inner": 0.942351
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.868087,
+          "inner": 0.930033
+        },
+        "shade": {
+          "head": 0.86766,
+          "inner": 0.930534
+        },
+        "form": {
+          "head": 0.867623,
+          "inner": 0.934644
+        }
+      }
+    },
+    "Mio": {
+      "front": {
+        "control": {
+          "head": 0.83374,
+          "inner": 0.829625
+        },
+        "shade": {
+          "head": 0.844522,
+          "inner": 0.874175
+        },
+        "form": {
+          "head": 0.83952,
+          "inner": 0.849098
+        }
+      },
+      "turn": {
+        "control": {
+          "head": 0.886997,
+          "inner": 0.870452
+        },
+        "shade": {
+          "head": 0.90219,
+          "inner": 0.902462
+        },
+        "form": {
+          "head": 0.889449,
+          "inner": 0.867848
+        }
+      }
+    }
+  },
+  "scope": "Cosine similarity of DINOv2 ViT-S/14 class tokens, fixed 224px windows, reference vs render. Higher indicates more similar features. Neither a human preference nor a beauty score."
+}

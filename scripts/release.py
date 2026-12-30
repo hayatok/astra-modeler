@@ -15,7 +15,7 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 def start():
     """Return a self-contained production guide without any reference images."""
-    root = ROOT / "docs/v131"
+    root = ROOT / "docs/v14"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
@@ -24,7 +24,7 @@ def start():
 
 def portable_results():
     """Keep every figure and citation reachable when the Markdown is downloaded alone."""
-    document = ROOT / "docs/v131/results-ja.md"
+    document = ROOT / "docs/v14/results-ja.md"
     source = document.read_text(encoding="utf-8")
     repo = "hayatok/astra-modeler"
 

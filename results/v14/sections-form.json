@@ -1,0 +1,1022 @@
+{
+  "Cel": {
+    "base": {
+      "height_mm": 2.321,
+      "width_mm": 27.498,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.481,
+      "floor_behind_vault_mm": 1.525
+    },
+    "slight": {
+      "height_mm": 6.555,
+      "width_mm": 28.383,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 4.262,
+      "vault_behind_upper_lip_mm": 4.332,
+      "floor_behind_vault_mm": 1.976
+    },
+    "half": {
+      "height_mm": 14.082,
+      "width_mm": 29.958,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 11.366,
+      "vault_behind_upper_lip_mm": 9.474,
+      "floor_behind_vault_mm": 2.818
+    },
+    "joy": {
+      "height_mm": 22.314,
+      "width_mm": 31.68,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.135,
+      "vault_behind_upper_lip_mm": 15.138,
+      "floor_behind_vault_mm": 3.745
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 32.418,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 17.592,
+      "floor_behind_vault_mm": 4.142
+    },
+    "concern": {
+      "height_mm": 3.537,
+      "width_mm": 27.114,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 3.628,
+      "floor_behind_vault_mm": 1.8
+    },
+    "rest": {
+      "height_mm": 1.029,
+      "width_mm": 26.973,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.482,
+      "floor_behind_vault_mm": 1.525
+    },
+    "resolve": {
+      "height_mm": 0.893,
+      "width_mm": 26.668,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.482,
+      "floor_behind_vault_mm": 1.525
+    }
+  },
+  "Ink": {
+    "base": {
+      "height_mm": 0.826,
+      "width_mm": 30.435,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.524,
+      "floor_behind_vault_mm": 1.528
+    },
+    "slight": {
+      "height_mm": 4.563,
+      "width_mm": 31.617,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 4.262,
+      "vault_behind_upper_lip_mm": 4.086,
+      "floor_behind_vault_mm": 1.985
+    },
+    "half": {
+      "height_mm": 12.804,
+      "width_mm": 33.716,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 11.366,
+      "vault_behind_upper_lip_mm": 8.637,
+      "floor_behind_vault_mm": 2.829
+    },
+    "joy": {
+      "height_mm": 21.931,
+      "width_mm": 36.013,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.135,
+      "vault_behind_upper_lip_mm": 13.612,
+      "floor_behind_vault_mm": 3.756
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 36.998,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 15.745,
+      "floor_behind_vault_mm": 4.153
+    },
+    "concern": {
+      "height_mm": 3.537,
+      "width_mm": 30.945,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 3.485,
+      "floor_behind_vault_mm": 1.807
+    },
+    "rest": {
+      "height_mm": 1.029,
+      "width_mm": 30.783,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.522,
+      "floor_behind_vault_mm": 1.528
+    },
+    "resolve": {
+      "height_mm": 0.893,
+      "width_mm": 30.435,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.524,
+      "floor_behind_vault_mm": 1.528
+    }
+  },
+  "Jewel": {
+    "base": {
+      "height_mm": 3.324,
+      "width_mm": 31.426,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.434,
+      "floor_behind_vault_mm": 1.527
+    },
+    "slight": {
+      "height_mm": 7.377,
+      "width_mm": 32.341,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 4.262,
+      "vault_behind_upper_lip_mm": 4.145,
+      "floor_behind_vault_mm": 1.98
+    },
+    "half": {
+      "height_mm": 14.583,
+      "width_mm": 33.967,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 11.366,
+      "vault_behind_upper_lip_mm": 9.037,
+      "floor_behind_vault_mm": 2.82
+    },
+    "joy": {
+      "height_mm": 22.465,
+      "width_mm": 35.746,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.135,
+      "vault_behind_upper_lip_mm": 14.426,
+      "floor_behind_vault_mm": 3.742
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 36.508,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 16.763,
+      "floor_behind_vault_mm": 4.138
+    },
+    "concern": {
+      "height_mm": 3.537,
+      "width_mm": 30.535,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 3.455,
+      "floor_behind_vault_mm": 1.806
+    },
+    "rest": {
+      "height_mm": 1.029,
+      "width_mm": 30.376,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.435,
+      "floor_behind_vault_mm": 1.527
+    },
+    "resolve": {
+      "height_mm": 0.893,
+      "width_mm": 30.033,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.435,
+      "floor_behind_vault_mm": 1.527
+    }
+  },
+  "Mio": {
+    "base": {
+      "height_mm": 1.085,
+      "width_mm": 27.064,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.358,
+      "floor_behind_vault_mm": 1.528
+    },
+    "slight": {
+      "height_mm": 4.539,
+      "width_mm": 28.114,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 4.262,
+      "vault_behind_upper_lip_mm": 3.543,
+      "floor_behind_vault_mm": 1.99
+    },
+    "half": {
+      "height_mm": 12.666,
+      "width_mm": 29.982,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 11.366,
+      "vault_behind_upper_lip_mm": 7.49,
+      "floor_behind_vault_mm": 2.836
+    },
+    "joy": {
+      "height_mm": 21.889,
+      "width_mm": 32.024,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.135,
+      "vault_behind_upper_lip_mm": 11.847,
+      "floor_behind_vault_mm": 3.765
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 32.899,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 13.739,
+      "floor_behind_vault_mm": 4.163
+    },
+    "concern": {
+      "height_mm": 3.537,
+      "width_mm": 27.517,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 3.163,
+      "floor_behind_vault_mm": 1.809
+    },
+    "rest": {
+      "height_mm": 1.029,
+      "width_mm": 27.373,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.355,
+      "floor_behind_vault_mm": 1.529
+    },
+    "resolve": {
+      "height_mm": 0.893,
+      "width_mm": 27.064,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.357,
+      "floor_behind_vault_mm": 1.528
+    }
+  },
+  "Sora": {
+    "base": {
+      "height_mm": 17.102,
+      "width_mm": 32.89,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 17.102,
+      "vault_behind_upper_lip_mm": 8.931,
+      "floor_behind_vault_mm": 3.467
+    },
+    "slight": {
+      "height_mm": 18.067,
+      "width_mm": 33.422,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 18.067,
+      "vault_behind_upper_lip_mm": 9.178,
+      "floor_behind_vault_mm": 3.595
+    },
+    "half": {
+      "height_mm": 20.375,
+      "width_mm": 34.368,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.784,
+      "vault_behind_upper_lip_mm": 9.695,
+      "floor_behind_vault_mm": 3.823
+    },
+    "joy": {
+      "height_mm": 24.202,
+      "width_mm": 35.403,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 21.661,
+      "vault_behind_upper_lip_mm": 10.324,
+      "floor_behind_vault_mm": 4.071
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 35.846,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 10.63,
+      "floor_behind_vault_mm": 4.177
+    },
+    "concern": {
+      "height_mm": 3.425,
+      "width_mm": 29.982,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 2.867,
+      "floor_behind_vault_mm": 1.808
+    },
+    "rest": {
+      "height_mm": 1.017,
+      "width_mm": 29.825,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.41,
+      "floor_behind_vault_mm": 1.528
+    },
+    "resolve": {
+      "height_mm": 0.614,
+      "width_mm": 29.488,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.41,
+      "floor_behind_vault_mm": 1.528
+    }
+  },
+  "Wash": {
+    "base": {
+      "height_mm": 2.664,
+      "width_mm": 31.323,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.378,
+      "floor_behind_vault_mm": 1.526
+    },
+    "slight": {
+      "height_mm": 6.836,
+      "width_mm": 32.299,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 4.262,
+      "vault_behind_upper_lip_mm": 4.104,
+      "floor_behind_vault_mm": 1.979
+    },
+    "half": {
+      "height_mm": 14.253,
+      "width_mm": 34.033,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 11.366,
+      "vault_behind_upper_lip_mm": 9.007,
+      "floor_behind_vault_mm": 2.819
+    },
+    "joy": {
+      "height_mm": 22.365,
+      "width_mm": 35.929,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 19.135,
+      "vault_behind_upper_lip_mm": 14.4,
+      "floor_behind_vault_mm": 3.742
+    },
+    "full": {
+      "height_mm": 25.842,
+      "width_mm": 36.742,
+      "invalid": {},
+      "samples": 1333,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 22.465,
+      "vault_behind_upper_lip_mm": 16.734,
+      "floor_behind_vault_mm": 4.139
+    },
+    "concern": {
+      "height_mm": 3.537,
+      "width_mm": 30.731,
+      "invalid": {},
+      "samples": 1209,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 2.708,
+      "vault_behind_upper_lip_mm": 3.407,
+      "floor_behind_vault_mm": 1.805
+    },
+    "rest": {
+      "height_mm": 1.029,
+      "width_mm": 30.571,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.379,
+      "floor_behind_vault_mm": 1.526
+    },
+    "resolve": {
+      "height_mm": 0.893,
+      "width_mm": 30.225,
+      "invalid": {},
+      "samples": 0,
+      "exposed_skin": 0,
+      "parts": [
+        "Below",
+        "Cupid",
+        "Enamel",
+        "Line",
+        "Lower",
+        "Shine",
+        "Smile",
+        "Tongue",
+        "Vermilion"
+      ],
+      "center_gap_mm": 0.266,
+      "vault_behind_upper_lip_mm": 1.379,
+      "floor_behind_vault_mm": 1.526
+    }
+  }
+}

@@ -1,0 +1,1290 @@
+{
+  "blender": "4.5.10 LTS",
+  "unit": "head-space design units",
+  "subjects": {
+    "Mio": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.192883
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.105686
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.018489
+          },
+          {
+            "joy": 0.2,
+            "crossings": 8,
+            "nearest": -0.038606
+          },
+          {
+            "joy": 0.25,
+            "crossings": 18,
+            "nearest": -0.053759
+          },
+          {
+            "joy": 0.3,
+            "crossings": 19,
+            "nearest": -0.068732
+          },
+          {
+            "joy": 0.35,
+            "crossings": 26,
+            "nearest": -0.083557
+          },
+          {
+            "joy": 0.4,
+            "crossings": 40,
+            "nearest": -0.136924
+          },
+          {
+            "joy": 0.45,
+            "crossings": 51,
+            "nearest": -0.250786
+          },
+          {
+            "joy": 0.5,
+            "crossings": 51,
+            "nearest": -0.33603
+          },
+          {
+            "joy": 0.55,
+            "crossings": 41,
+            "nearest": -0.393742
+          },
+          {
+            "joy": 0.6,
+            "crossings": 37,
+            "nearest": -0.45205
+          },
+          {
+            "joy": 0.65,
+            "crossings": 38,
+            "nearest": -0.425324
+          },
+          {
+            "joy": 0.7,
+            "crossings": 33,
+            "nearest": -0.335459
+          },
+          {
+            "joy": 0.75,
+            "crossings": 29,
+            "nearest": -0.235248
+          },
+          {
+            "joy": 0.8,
+            "crossings": 21,
+            "nearest": -0.135045
+          },
+          {
+            "joy": 0.85,
+            "crossings": 5,
+            "nearest": -0.037313
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.090573
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.210706
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.233968
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.174733
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.094372
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.013919
+          },
+          {
+            "joy": 0.2,
+            "crossings": 14,
+            "nearest": -0.044473
+          },
+          {
+            "joy": 0.25,
+            "crossings": 30,
+            "nearest": -0.073652
+          },
+          {
+            "joy": 0.3,
+            "crossings": 44,
+            "nearest": -0.102832
+          },
+          {
+            "joy": 0.35,
+            "crossings": 62,
+            "nearest": -0.105156
+          },
+          {
+            "joy": 0.4,
+            "crossings": 68,
+            "nearest": -0.136637
+          },
+          {
+            "joy": 0.45,
+            "crossings": 87,
+            "nearest": -0.274086
+          },
+          {
+            "joy": 0.5,
+            "crossings": 73,
+            "nearest": -0.398374
+          },
+          {
+            "joy": 0.55,
+            "crossings": 61,
+            "nearest": -0.42143
+          },
+          {
+            "joy": 0.6,
+            "crossings": 55,
+            "nearest": -0.461931
+          },
+          {
+            "joy": 0.65,
+            "crossings": 56,
+            "nearest": -0.437886
+          },
+          {
+            "joy": 0.7,
+            "crossings": 48,
+            "nearest": -0.367966
+          },
+          {
+            "joy": 0.75,
+            "crossings": 39,
+            "nearest": -0.266659
+          },
+          {
+            "joy": 0.8,
+            "crossings": 29,
+            "nearest": -0.152266
+          },
+          {
+            "joy": 0.85,
+            "crossings": 8,
+            "nearest": -0.036861
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.086517
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.208413
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.255029
+          }
+        ]
+      }
+    },
+    "Sora": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.244728
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.224153
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.209719
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.197868
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.187119
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.17429
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.168948
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.15987
+          },
+          {
+            "joy": 0.45,
+            "crossings": 0,
+            "nearest": 0.150784
+          },
+          {
+            "joy": 0.5,
+            "crossings": 0,
+            "nearest": 0.141702
+          },
+          {
+            "joy": 0.55,
+            "crossings": 0,
+            "nearest": 0.14477
+          },
+          {
+            "joy": 0.6,
+            "crossings": 0,
+            "nearest": 0.15794
+          },
+          {
+            "joy": 0.65,
+            "crossings": 0,
+            "nearest": 0.171109
+          },
+          {
+            "joy": 0.7,
+            "crossings": 0,
+            "nearest": 0.184274
+          },
+          {
+            "joy": 0.75,
+            "crossings": 0,
+            "nearest": 0.197444
+          },
+          {
+            "joy": 0.8,
+            "crossings": 0,
+            "nearest": 0.208796
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.219602
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.236951
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.241225
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.241479
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.24957
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.220407
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.199976
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.18785
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.168792
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.159355
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.153652
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.150285
+          },
+          {
+            "joy": 0.45,
+            "crossings": 0,
+            "nearest": 0.146268
+          },
+          {
+            "joy": 0.5,
+            "crossings": 0,
+            "nearest": 0.142256
+          },
+          {
+            "joy": 0.55,
+            "crossings": 0,
+            "nearest": 0.139472
+          },
+          {
+            "joy": 0.6,
+            "crossings": 0,
+            "nearest": 0.151298
+          },
+          {
+            "joy": 0.65,
+            "crossings": 0,
+            "nearest": 0.163116
+          },
+          {
+            "joy": 0.7,
+            "crossings": 0,
+            "nearest": 0.174938
+          },
+          {
+            "joy": 0.75,
+            "crossings": 0,
+            "nearest": 0.184127
+          },
+          {
+            "joy": 0.8,
+            "crossings": 0,
+            "nearest": 0.198579
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.214563
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.233992
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.253207
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.255509
+          }
+        ]
+      }
+    },
+    "Ink": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.204546
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.119842
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.090226
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.061991
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.033912
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.005929
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.002959
+          },
+          {
+            "joy": 0.4,
+            "crossings": 1,
+            "nearest": -0.02461
+          },
+          {
+            "joy": 0.45,
+            "crossings": 17,
+            "nearest": -0.213977
+          },
+          {
+            "joy": 0.5,
+            "crossings": 29,
+            "nearest": -0.261588
+          },
+          {
+            "joy": 0.55,
+            "crossings": 33,
+            "nearest": -0.309191
+          },
+          {
+            "joy": 0.6,
+            "crossings": 37,
+            "nearest": -0.352026
+          },
+          {
+            "joy": 0.65,
+            "crossings": 34,
+            "nearest": -0.39643
+          },
+          {
+            "joy": 0.7,
+            "crossings": 29,
+            "nearest": -0.314858
+          },
+          {
+            "joy": 0.75,
+            "crossings": 21,
+            "nearest": -0.212526
+          },
+          {
+            "joy": 0.8,
+            "crossings": 17,
+            "nearest": -0.105391
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.003716
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.112094
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.211443
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.235068
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.197465
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.120238
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.07779
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.037802
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.000144
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.002942
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.005755
+          },
+          {
+            "joy": 0.4,
+            "crossings": 3,
+            "nearest": -0.026945
+          },
+          {
+            "joy": 0.45,
+            "crossings": 27,
+            "nearest": -0.21403
+          },
+          {
+            "joy": 0.5,
+            "crossings": 41,
+            "nearest": -0.301875
+          },
+          {
+            "joy": 0.55,
+            "crossings": 49,
+            "nearest": -0.349347
+          },
+          {
+            "joy": 0.6,
+            "crossings": 53,
+            "nearest": -0.412066
+          },
+          {
+            "joy": 0.65,
+            "crossings": 54,
+            "nearest": -0.377196
+          },
+          {
+            "joy": 0.7,
+            "crossings": 45,
+            "nearest": -0.321253
+          },
+          {
+            "joy": 0.75,
+            "crossings": 37,
+            "nearest": -0.23138
+          },
+          {
+            "joy": 0.8,
+            "crossings": 27,
+            "nearest": -0.130033
+          },
+          {
+            "joy": 0.85,
+            "crossings": 4,
+            "nearest": -0.009848
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.108379
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.224001
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.255536
+          }
+        ]
+      }
+    },
+    "Cel": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.251825
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.235593
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.222629
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.216302
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.203804
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.176155
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.14851
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.058646
+          },
+          {
+            "joy": 0.45,
+            "crossings": 8,
+            "nearest": -0.104365
+          },
+          {
+            "joy": 0.5,
+            "crossings": 16,
+            "nearest": -0.19278
+          },
+          {
+            "joy": 0.55,
+            "crossings": 23,
+            "nearest": -0.27289
+          },
+          {
+            "joy": 0.6,
+            "crossings": 25,
+            "nearest": -0.239439
+          },
+          {
+            "joy": 0.65,
+            "crossings": 29,
+            "nearest": -0.214979
+          },
+          {
+            "joy": 0.7,
+            "crossings": 30,
+            "nearest": -0.161892
+          },
+          {
+            "joy": 0.75,
+            "crossings": 26,
+            "nearest": -0.103677
+          },
+          {
+            "joy": 0.8,
+            "crossings": 7,
+            "nearest": -0.037841
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.0554
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.152618
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.229336
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.231553
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.253155
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.244419
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.232239
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.22046
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.213341
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.197248
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.183858
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.056132
+          },
+          {
+            "joy": 0.45,
+            "crossings": 12,
+            "nearest": -0.116897
+          },
+          {
+            "joy": 0.5,
+            "crossings": 22,
+            "nearest": -0.236531
+          },
+          {
+            "joy": 0.55,
+            "crossings": 35,
+            "nearest": -0.255122
+          },
+          {
+            "joy": 0.6,
+            "crossings": 39,
+            "nearest": -0.252012
+          },
+          {
+            "joy": 0.65,
+            "crossings": 43,
+            "nearest": -0.196997
+          },
+          {
+            "joy": 0.7,
+            "crossings": 47,
+            "nearest": -0.186317
+          },
+          {
+            "joy": 0.75,
+            "crossings": 38,
+            "nearest": -0.114736
+          },
+          {
+            "joy": 0.8,
+            "crossings": 11,
+            "nearest": -0.037543
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.056533
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.149449
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.248339
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.250359
+          }
+        ]
+      }
+    },
+    "Wash": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.258545
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.262922
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.264299
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.247469
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.230195
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.21195
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.197103
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.006061
+          },
+          {
+            "joy": 0.45,
+            "crossings": 12,
+            "nearest": -0.187763
+          },
+          {
+            "joy": 0.5,
+            "crossings": 21,
+            "nearest": -0.282612
+          },
+          {
+            "joy": 0.55,
+            "crossings": 29,
+            "nearest": -0.321049
+          },
+          {
+            "joy": 0.6,
+            "crossings": 31,
+            "nearest": -0.351436
+          },
+          {
+            "joy": 0.65,
+            "crossings": 35,
+            "nearest": -0.307842
+          },
+          {
+            "joy": 0.7,
+            "crossings": 35,
+            "nearest": -0.307831
+          },
+          {
+            "joy": 0.75,
+            "crossings": 30,
+            "nearest": -0.201771
+          },
+          {
+            "joy": 0.8,
+            "crossings": 19,
+            "nearest": -0.096701
+          },
+          {
+            "joy": 0.85,
+            "crossings": 0,
+            "nearest": 0.0092
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.114923
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.222704
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.237742
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.266646
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.259798
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.253349
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.249437
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.240708
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.227341
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.200176
+          },
+          {
+            "joy": 0.4,
+            "crossings": 1,
+            "nearest": -0.011814
+          },
+          {
+            "joy": 0.45,
+            "crossings": 18,
+            "nearest": -0.188946
+          },
+          {
+            "joy": 0.5,
+            "crossings": 31,
+            "nearest": -0.317478
+          },
+          {
+            "joy": 0.55,
+            "crossings": 41,
+            "nearest": -0.349978
+          },
+          {
+            "joy": 0.6,
+            "crossings": 45,
+            "nearest": -0.357242
+          },
+          {
+            "joy": 0.65,
+            "crossings": 49,
+            "nearest": -0.313888
+          },
+          {
+            "joy": 0.7,
+            "crossings": 51,
+            "nearest": -0.308388
+          },
+          {
+            "joy": 0.75,
+            "crossings": 44,
+            "nearest": -0.208736
+          },
+          {
+            "joy": 0.8,
+            "crossings": 30,
+            "nearest": -0.109791
+          },
+          {
+            "joy": 0.85,
+            "crossings": 4,
+            "nearest": -0.008198
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.105085
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.224094
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.256074
+          }
+        ]
+      }
+    },
+    "Jewel": {
+      "game": {
+        "columns": 33,
+        "samples_per_level": 396,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.264839
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.266677
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.268531
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.264208
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.253294
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.23688
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.224737
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.006284
+          },
+          {
+            "joy": 0.45,
+            "crossings": 12,
+            "nearest": -0.158718
+          },
+          {
+            "joy": 0.5,
+            "crossings": 21,
+            "nearest": -0.267251
+          },
+          {
+            "joy": 0.55,
+            "crossings": 29,
+            "nearest": -0.350016
+          },
+          {
+            "joy": 0.6,
+            "crossings": 33,
+            "nearest": -0.335665
+          },
+          {
+            "joy": 0.65,
+            "crossings": 34,
+            "nearest": -0.365565
+          },
+          {
+            "joy": 0.7,
+            "crossings": 35,
+            "nearest": -0.280561
+          },
+          {
+            "joy": 0.75,
+            "crossings": 29,
+            "nearest": -0.195565
+          },
+          {
+            "joy": 0.8,
+            "crossings": 21,
+            "nearest": -0.104531
+          },
+          {
+            "joy": 0.85,
+            "crossings": 3,
+            "nearest": -0.012644
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.099565
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.219858
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.237706
+          }
+        ]
+      },
+      "studio": {
+        "columns": 47,
+        "samples_per_level": 564,
+        "levels": [
+          {
+            "joy": 0.05,
+            "crossings": 0,
+            "nearest": 0.266274
+          },
+          {
+            "joy": 0.1,
+            "crossings": 0,
+            "nearest": 0.266029
+          },
+          {
+            "joy": 0.15,
+            "crossings": 0,
+            "nearest": 0.265784
+          },
+          {
+            "joy": 0.2,
+            "crossings": 0,
+            "nearest": 0.265532
+          },
+          {
+            "joy": 0.25,
+            "crossings": 0,
+            "nearest": 0.255006
+          },
+          {
+            "joy": 0.3,
+            "crossings": 0,
+            "nearest": 0.245636
+          },
+          {
+            "joy": 0.35,
+            "crossings": 0,
+            "nearest": 0.220533
+          },
+          {
+            "joy": 0.4,
+            "crossings": 0,
+            "nearest": 0.006413
+          },
+          {
+            "joy": 0.45,
+            "crossings": 16,
+            "nearest": -0.181908
+          },
+          {
+            "joy": 0.5,
+            "crossings": 31,
+            "nearest": -0.292867
+          },
+          {
+            "joy": 0.55,
+            "crossings": 41,
+            "nearest": -0.358999
+          },
+          {
+            "joy": 0.6,
+            "crossings": 45,
+            "nearest": -0.348433
+          },
+          {
+            "joy": 0.65,
+            "crossings": 49,
+            "nearest": -0.366828
+          },
+          {
+            "joy": 0.7,
+            "crossings": 53,
+            "nearest": -0.301905
+          },
+          {
+            "joy": 0.75,
+            "crossings": 39,
+            "nearest": -0.227669
+          },
+          {
+            "joy": 0.8,
+            "crossings": 29,
+            "nearest": -0.126884
+          },
+          {
+            "joy": 0.85,
+            "crossings": 6,
+            "nearest": -0.017366
+          },
+          {
+            "joy": 0.9,
+            "crossings": 0,
+            "nearest": 0.100467
+          },
+          {
+            "joy": 0.95,
+            "crossings": 0,
+            "nearest": 0.223281
+          },
+          {
+            "joy": 1.0,
+            "crossings": 0,
+            "nearest": 0.254876
+          }
+        ]
+      }
+    }
+  }
+}

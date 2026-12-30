@@ -1,0 +1,957 @@
+{
+  "Mio": {
+    "model.blend": "f03c553b0c89a6cb10672f97a3237e8cd5a9415bb7b47dc2558b152519a9399c",
+    "model.glb": "7e6665f0ee84022e546c89b55ca3d2d3a9a018852e86135aa96fac129df52940",
+    "hair.blend": "676b0bc6b23fb87971981de2e2c73cd67a6e40bb2b2dffa0285e2c6e800867e4",
+    "hair.json": "bdee3092d0ad8f4f5af4026a33c0c7db26235ac0365864271e0c6a2a553eb12a",
+    "distance.json": "a60f07b2d31ab47af049f5f83e1ec6a25f55cbb333f147f4f422bbb6cc1e59ee",
+    "audit.json": "4ef3eb99da408e703ef98ea167189413755306acbe3e7fb48ade39590085f77f",
+    "recipe": "a3f294bed2da8e895e1f987ed2d1a52e06a5aae66de4535171b32f461662a926",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "296951366fbf135ae7f97a5285d67922fbe9245c9335e14de7520f1f4a418241",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "be65bd0e9b68926a69557a42bc81cd6ec488f77f0899730235dee078cf992f5c",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 7.148936170212766,
+        "offset": [
+          458.75,
+          404.0
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 7.148936170212766,
+            "offset": [
+              458.75,
+              404.0
+            ]
+          },
+          "sha256": "9cf8368ff9cd5323d825557213693ea3e030db26bb122f8b0cc4812c44032465"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.148936170212766,
+            "offset": [
+              493.54255319148933,
+              404.0
+            ]
+          },
+          "sha256": "0c8c439ea3b6064102be87d7c651172b6cdfcd9398165f7a8687408c3f1f01e8"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.148936170212766,
+            "offset": [
+              493.54255319148933,
+              404.0
+            ]
+          },
+          "sha256": "9064110315ce6a3b96b1f20d5dac0ee41d7b9234f33939e9fae193cc252ee0e4"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.148936170212766,
+            "offset": [
+              393.45744680851067,
+              404.0
+            ]
+          },
+          "sha256": "f2dffc31574736f86767c43732a728e772396dae61a5696922dcc380ff813c23"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.148936170212766,
+            "offset": [
+              393.45744680851067,
+              404.0
+            ]
+          },
+          "sha256": "4cd6a1a65a9f3c20b10e9dbd3cd9d3890a1b15ae1706b0f5ef65853c30e98512"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 9476428,
+        "vertices": 99498,
+        "triangles": 196056,
+        "joints": 127,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 318,
+    "face_vertices": 18536,
+    "fields": {
+      "vertices": "3bffe7b78d2ffa314835281b7fab9f4bda199c5145c36a42c2456d11f33316ad",
+      "faces": "e8edf199748608158358fa6e746f34323be7951f0005959c16da16785b438d57",
+      "transform": "54721aae91255a2bfc714a07318bac104daebe7731229fdda4ab58f115bb076c",
+      "mesh": "f30ea036ba0469818117b83c97e642cc4ef60a7cc74f62b3a9eb9fa1b1a8beab",
+      "keys": "83047d3fa67566e75e74a2fdd3dfc2303ff83eb365d5df98cd5d8237092d988a",
+      "colors": "7a5598c363f35330b02af00fc1fa63a15c431634e04e9b93dd26fd864c548f2e",
+      "normals": "3ce4624b0aa9f97f6acbb3e1afba523cefb446ec2f85d734eb5f6abab7b5fb59",
+      "uv": "0708d9c98a11d01c27678e16469aa78f4001128159f100365c66dc0bd59352f6"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.L.Eye.Upper",
+        "Face.Lip.Below",
+        "Face.Lip.Cupid",
+        "Face.Lip.Line",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.NoseLight",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera",
+        "Face.R.Eye.Upper"
+      ],
+      "extra": []
+    }
+  },
+  "Sora": {
+    "model.blend": "b061762c14c3a16a3d6e6510ce26386a54b79db53fcb4667e3820897bfb92c35",
+    "model.glb": "babc934c050085af337f1c6da9f3edaec6d5364d42fdb54043eec3c3deb16a1a",
+    "hair.blend": "cebd2de90a9a7fc085fc507965926676b01997c834f0132de89dcaa9adbc1646",
+    "hair.json": "9adcd0e5f1d9f8933d5ecc77286e1a9c173e172360ba4a7a1d5dfaf9ea32b795",
+    "distance.json": "cef676181eda829a5c23c26a6f3d5744d96fe1b451c4ad4aa36b1ef44443e2c1",
+    "audit.json": "a12086deba6eb1881a0297a1c4f9a17a0b08f7de634888eca02b60e41c4b4fda",
+    "recipe": "79d962fc1edd7375712872c17cbb4ebc9915ab9501ec16125f9d051f90a413fd",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "2940ddf5c05b1d74f75ccfeb7147b74f7a8cf785f03ffbd624d37ff4d1ab54a9",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "2ccac6ff2a78a54d190dde88b04e892a0f7cd4c92697e4fa367f9c4f497ec54f",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 6.829787234042553,
+        "offset": [
+          443.5,
+          432.0
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 6.829787234042553,
+            "offset": [
+              443.5,
+              432.0
+            ]
+          },
+          "sha256": "39688a4ae67d135a7e541a926aeab46a59b2edc63fc06ea2ddf0edb9a8eade8b"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.829787234042553,
+            "offset": [
+              491.3085106382979,
+              432.0
+            ]
+          },
+          "sha256": "1bb11ef2a8b3398e069bffc648ce54a4671370e41cb4b36ea039e401c0d32a2d"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.829787234042553,
+            "offset": [
+              491.3085106382979,
+              432.0
+            ]
+          },
+          "sha256": "77336eea000e64873254423449d93f4e06158e439fa36323cd5b29af1b4e061b"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.829787234042553,
+            "offset": [
+              395.6914893617021,
+              432.0
+            ]
+          },
+          "sha256": "d9e551a4769ac6950f0dbbf9a6cd4b170ba310ad51bda17a12daedc77154a88f"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.829787234042553,
+            "offset": [
+              395.6914893617021,
+              432.0
+            ]
+          },
+          "sha256": "25b7cd05fc01afb84c572490205f23b7bd36a002624d151e9eb4faeafb7440a0"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 6736540,
+        "vertices": 72127,
+        "triangles": 141510,
+        "joints": 62,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 202,
+    "face_vertices": 17540,
+    "fields": {
+      "vertices": "98aee16ef080f64fe13fb92e8d73e924b53a3410b815669f6a759da9d509a0b0",
+      "faces": "83a4c02c55cf454ba3793e0d0e1f67e36ab8b452d7b76847b4b36ba34bf31166",
+      "transform": "412f16d03c2b73b77bee3811f39c12da3db4d984443f427f37ce564052b14e8b",
+      "mesh": "aaad482bab030c22ab8a7c34fdd959095de92582b6d936521b81b9005da6ac8e",
+      "keys": "0fe5393d067a43abf14ca03b2d401799f1f74daf102eefab855d908e403135a0",
+      "colors": "62e157f0b038be5505ff1fc1261b45d3d4c1779e1be23d3a2df09e07cba001ae",
+      "normals": "bfe2da84d49d531d4de0f271fe969ed1995fbceb4b09723235e6d7bc8a9e6348",
+      "uv": "bc17a5da8f833b39b3080ce42fd32fbec10654898af21991b4bb8186fe730972"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.Lip.Cupid",
+        "Face.Lip.Line",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.Nose",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera"
+      ],
+      "extra": []
+    }
+  },
+  "Ink": {
+    "model.blend": "65eb02a4e42c0fbba226b26bd3fd06d67f9e50c7e58ee65155dd7afe46028e02",
+    "model.glb": "c5672d873f32420be2e6827b93dbe111e6765dc379709d2b78de5639c7c6b904",
+    "hair.blend": "69ef62cc05749cf0df585a4a258ff0651cc3c320a750063393590dc174191dc3",
+    "hair.json": "c51237de266e0ea630ddb9b9964e449564e67a121fe517d3527a4b06af2f856f",
+    "distance.json": "1e178a63935e673aabd31de474f3a96ecb66de313258d430f25b18e80fb38aa9",
+    "audit.json": "5935ed99bbbbf67f5204771fb674d666445ed614b1f1c52802b5709ddb80c116",
+    "recipe": "d17db2f8685903b6f6add03fe677cff94314980df9c85c0273fec0929de2b31a",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "81f0e15a4819f31bad77cf83681356a0a62da472afdcc92f9ce14557200d5fc9",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "4247439a650f0dbee85cf5ed855744c46cc4ee96d326767816d7d6c65d28bf95",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 7.50531914893617,
+        "offset": [
+          464.5,
+          393.25
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 7.50531914893617,
+            "offset": [
+              464.5,
+              393.25
+            ]
+          },
+          "sha256": "f1a79c3642da15fd8d38d254befdfe358d93cbe431e9cb075d7872b213de86f6"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.50531914893617,
+            "offset": [
+              496.0372340425532,
+              393.25
+            ]
+          },
+          "sha256": "daa9945eaacf03f9a20fdf7541dd00314b69a3dc46ae35b2da4d8f03b214de4c"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.50531914893617,
+            "offset": [
+              496.0372340425532,
+              393.25
+            ]
+          },
+          "sha256": "6897073a0285e1332ebf66a248db6a7126af7eaa65d07f45704e601a5b0707a1"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.50531914893617,
+            "offset": [
+              390.9627659574468,
+              393.25
+            ]
+          },
+          "sha256": "d26986025b5c67ad3ba7341f21759fb56095327ecc6827569408fc3349ae8978"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 7.50531914893617,
+            "offset": [
+              390.9627659574468,
+              393.25
+            ]
+          },
+          "sha256": "7699b26913c5b5c5ad298fae8457d35170e9cbebc0960e6a288ab5a8b56211c9"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 7363764,
+        "vertices": 78404,
+        "triangles": 154088,
+        "joints": 54,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 263,
+    "face_vertices": 18044,
+    "fields": {
+      "vertices": "c63cefa8a71726b50aa6263e442f23af42d2e3d964b87e8d6f004c9c9e8b3125",
+      "faces": "5cbf4ca2e06d82e5e81716a14f9a120f77274b0ae3d3b4c145ca2423747b4fe2",
+      "transform": "cce418b7fdb158e7481805d7a7018d2f1b4cebc2917e44e701dba1423ecc19b2",
+      "mesh": "7aa668abac16f4d686bb544b8dee27262de0c93cd149c1770b4a57c7547ca206",
+      "keys": "fb4d8e33181e04c998499cb3c7bb2e3ffc796d5e49780ed8bd3183f9e9a7328c",
+      "colors": "a51274bf0e1de83d2d9897d4bd1419727b3b28ebdb3247ead001699ba3cc2ce0",
+      "normals": "e38e74dbf50ba5eca31ad26308f5d4cb8e1efe78530c8522db5725d098fe1302",
+      "uv": "ae9513f08ab8de262b0733df87d9a419bcc4f92f43c4e0936daafa512db0e6be"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.L.Eye.Upper",
+        "Face.Lip.Cupid",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.Nose",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera",
+        "Face.R.Eye.Upper"
+      ],
+      "extra": []
+    }
+  },
+  "Cel": {
+    "model.blend": "e6ac929fbe2ddf7dc8eab45183e3210fbfb8703a90425a644ace7d8b002f6160",
+    "model.glb": "1a27aae70954652a2d5ab9b25e792f513a590f39837a81c5243fde53a0c46de3",
+    "hair.blend": "487819f761e81aa6bd54948b3e42110e0c98bf27ec069cb61d18c367f634e0d0",
+    "hair.json": "3e9e7f982627dcc3e1e6a851438177abaa3d8e8046c9e1dd29ce2813e9545a0d",
+    "distance.json": "4cdf4c1fbcfef08ab57abf5973fc99cee746491212d1cec8b003006e94eef86b",
+    "audit.json": "6f0370931d586b9012213831783061a000556f9833af72b08c63b23ded1fc1de",
+    "recipe": "6f22684d28aee86f37a229b18c19dc68a9e64e39c274fc6f6c1efa1eb9a4eeb9",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "a2e59c73868304f8efd38cae2b1782183a1966d327ecce6bbc62b2bc8920bcb3",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "45b6c3aeb2361e4e79580cf7408c0d4fa7a89fae98aacb71edd286e94a3e8bc2",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 6.718085106382978,
+        "offset": [
+          444.25,
+          390.25
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 6.718085106382978,
+            "offset": [
+              444.25,
+              390.25
+            ]
+          },
+          "sha256": "8a4be37b35f82f599db15fa8c212d777a2d9c4da6e146637bf039b70ea6835e1"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.718085106382978,
+            "offset": [
+              490.52659574468083,
+              390.25
+            ]
+          },
+          "sha256": "3424030a466a85e1dcf39eae5e896df007d3c947e42e2ba0ee6e63634716047c"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.718085106382978,
+            "offset": [
+              490.52659574468083,
+              390.25
+            ]
+          },
+          "sha256": "630c3cd889ac462c3fcccb1449998e158c838551229cdcc938aecda408243639"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.718085106382978,
+            "offset": [
+              396.47340425531917,
+              390.25
+            ]
+          },
+          "sha256": "cfd51ae3e92283a0ea030be1b8d67c17f11de1a1fe225dcf855bcc3a84832191"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.718085106382978,
+            "offset": [
+              396.47340425531917,
+              390.25
+            ]
+          },
+          "sha256": "b3c1ce4c397b232b4529f1067146c300a7d8a6a1e4552cd7415dff186d68748a"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 7925388,
+        "vertices": 85528,
+        "triangles": 168456,
+        "joints": 119,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 241,
+    "face_vertices": 17540,
+    "fields": {
+      "vertices": "3894827259ace358b55aa1f86dca5dad4ec649a7d81af9a4fb3ee22e5271d3d0",
+      "faces": "2349ac68e3d04884c07c92d17d6792d44322c3fd94bd9144ccd8c03024edb477",
+      "transform": "8d61385a4b17a33721efc58471e1e53cf2f5b1131b9ff3cf2564ba7fd8f6b4b9",
+      "mesh": "7145ba3b835e15af2aa5749079c28f84c7102b3f49309a26510d4e00e62039e0",
+      "keys": "56614d69cc3853b7a5a5b428cab7de3a50484c97e9bf73b0f8d24db637601217",
+      "colors": "3d9d588404fe217d1e8a47ea46206bb964e1f295cc1bc5e1109bb9267f588f91",
+      "normals": "16bb33c71badfb5de455427885e1ede19e44cd7913eb094176f19fe141291326",
+      "uv": "00a369a1647a37ce970e410f874eff92ab2aa26736279298cef719ea47981cd1"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.Lip.Cupid",
+        "Face.Lip.Line",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera"
+      ],
+      "extra": []
+    }
+  },
+  "Wash": {
+    "model.blend": "e252ac14f767d2fa7a95b1eee4cba53e06f4c58327b2a1628bbd45880973f2d8",
+    "model.glb": "f48602c8754398e640bc69295e59906c8c9a18ce1bf876cfa272fc48ac4c2a3b",
+    "hair.blend": "eea67d0550f67f701923aca28d5f46a08b4c2acf81726b65f3d79d34332e73d4",
+    "hair.json": "bf882171aa9509a3800a1aa4a71a43a5b9ddf56ea6218f89a20b6524ee17a2d9",
+    "distance.json": "4113370dd35dac506c05fa7145114160b8614bd31422776f5028983bba1cd35a",
+    "audit.json": "166d1b91df135fa11f35645d5e87e83667e8755797b151814df5c03afc2c2c1c",
+    "recipe": "39402ece9d98e69d8308a0f74af1f3d0b79db071c5b9515113c80bb4353d9cab",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "a8825b6845bd8fef358b0dfc403f6dd4300e27ed360c26fb5a343c5c006ddc28",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "6f69409127ce00d7deb7a5926991bb5765ae1ee4b81faa3e077f9a6aae117b1e",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 6.452127659574468,
+        "offset": [
+          443.25,
+          395.75
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 6.452127659574468,
+            "offset": [
+              443.25,
+              395.75
+            ]
+          },
+          "sha256": "fec4845534deac3d40edd671cf77663c63a5f1fc77c00efed90f762e9516ff25"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.452127659574468,
+            "offset": [
+              488.6648936170213,
+              395.75
+            ]
+          },
+          "sha256": "7322cba803d1db3b6e5bc59eddb1b172ded76827630e6eea1ebbb0cb7fedfb7e"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.452127659574468,
+            "offset": [
+              488.6648936170213,
+              395.75
+            ]
+          },
+          "sha256": "6cccddcd3432691335853505b12393fabc43f23fc44257b17a17b9e96c721925"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.452127659574468,
+            "offset": [
+              398.3351063829787,
+              395.75
+            ]
+          },
+          "sha256": "08b3ee4b6fa24f1f9c52b878bf39ef2f42b4579f596c7dda8986748ef54d8019"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.452127659574468,
+            "offset": [
+              398.3351063829787,
+              395.75
+            ]
+          },
+          "sha256": "ac9ec5725a4fed4fde1bc6cfea4628248cba8a344ee02f693511b510e071ee4f"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 8641108,
+        "vertices": 89998,
+        "triangles": 177244,
+        "joints": 119,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 279,
+    "face_vertices": 18536,
+    "fields": {
+      "vertices": "454199f5de3e6f1d21bdcf47ba03514497249e639cd74d6e714a8e3e11b15af2",
+      "faces": "a1d8affefbeb8eb13ba3f1d9c90cb2e67d4c074684cb8d9e29f5cd92e49b440b",
+      "transform": "bad45fd81327c2b81b0920f4e4c4efcf18bea51b41c913db965f43efc97a8771",
+      "mesh": "41fdfadc6d7e21e02a5f603719d36bcfa8d59a8d1196e2d7c3daf8f86d81e83e",
+      "keys": "939b3cefb2aab8d1a2566ed9276c23914e003b7721131a2bdfad91dcefb9a7e3",
+      "colors": "51fce73cd41a4e9d172065d361c700fbc8ddde90a635119c1da3b513a99e0bf5",
+      "normals": "807a93840d50d47f5e4c140af2aa3142d064a0e7df85d355c04e563080791201",
+      "uv": "4f357d9c92d11964c4f9f1c31d56d1e0d57b97602c0409862770553e5b891859"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.L.Eye.Upper",
+        "Face.Lip.Below",
+        "Face.Lip.Cupid",
+        "Face.Lip.Line",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.NoseLight",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera",
+        "Face.R.Eye.Upper"
+      ],
+      "extra": []
+    }
+  },
+  "Jewel": {
+    "model.blend": "3e1884a24be3f06f0b14c65d5f8ab3b6ccfa8fde98c34fe23be98369f6057649",
+    "model.glb": "bbfd2e673ded2aa8cf70555397db0186149080d6f7f8e948fbe9b029fc4dbf6c",
+    "hair.blend": "d0d72f9a6bdfc3cfd0f5ee3b0d742db36b3ea54b8d5c82b5f9b7f97c7512e17a",
+    "hair.json": "776b7197316eeb4b2da5336aac33afa70d1fac0314bcee73341aabb5344e4517",
+    "distance.json": "477ac5a395797ce5645e318ee79f5022cf9669b4eaf9281f23c3833ed00431ba",
+    "audit.json": "89311fa0dc2b91a67ca51388bdaaee9ac287ea970f5f1e880264fe1186e25204",
+    "recipe": "24da32b52cbcb753a360fb0b1970002cbf3a9b73b115dcf5872d2516098bb1d4",
+    "capture": {
+      "blender": "4.5.10 LTS",
+      "source": "276bbc28fb84fb5fa8f29f546c8fcae1d3ccdd864e868ee3bca2b19afee5849b",
+      "baseline": "835e3a0f6dd8e26722cd8d959502582783a0a7f23be9306fff0c671d2b2973d1",
+      "plan": "7dc7c6a4a6c2e00e6ebe2a0735e9ec29ed6754e690e5485e0dc051f38b6be0b7",
+      "render_samples": 6,
+      "percent": 100,
+      "camera": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "roll": 0.0,
+        "scale": 6.430851063829787,
+        "offset": [
+          447.75,
+          393.75
+        ]
+      },
+      "frames": {
+        "front": {
+          "camera": {
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "roll": 0.0,
+            "scale": 6.430851063829787,
+            "offset": [
+              447.75,
+              393.75
+            ]
+          },
+          "sha256": "312eab0d551f572188b0a2a2b0ed96563cf80a1b495e6de5d8cb4003cdf681fd"
+        },
+        "turn": {
+          "camera": {
+            "yaw": 35,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.430851063829787,
+            "offset": [
+              488.5159574468085,
+              393.75
+            ]
+          },
+          "sha256": "2040cac8d49503fdcbefcf1746c386b05511484edb284d2aca8cfd94d5efffa0"
+        },
+        "profile": {
+          "camera": {
+            "yaw": 62,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.430851063829787,
+            "offset": [
+              488.5159574468085,
+              393.75
+            ]
+          },
+          "sha256": "d98c1d3da584e1ad72656352dd84a3b976372a5ed41d2273ec0c3708e36d99ff"
+        },
+        "blink": {
+          "camera": {
+            "yaw": -18,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.430851063829787,
+            "offset": [
+              398.4840425531915,
+              393.75
+            ]
+          },
+          "sha256": "bd15218b014f0fa8312baf6e2f894795926b829a24a6c227ddedfb4e0f3bfcbd"
+        },
+        "joy": {
+          "camera": {
+            "yaw": -26,
+            "pitch": 0,
+            "roll": 0,
+            "scale": 6.430851063829787,
+            "offset": [
+              398.4840425531915,
+              393.75
+            ]
+          },
+          "sha256": "9a6b399a0ae05b7347d7ceb231d10de23409c02a43be0b49d57a48dad001ff2d"
+        }
+      },
+      "game": {
+        "file": "model.glb",
+        "bytes": 8563172,
+        "vertices": 89885,
+        "triangles": 177022,
+        "joints": 119,
+        "targets": [
+          "Joy",
+          "Concern",
+          "Resolve",
+          "Blink",
+          "Look.L",
+          "Look.R",
+          "Rest"
+        ],
+        "animated": true,
+        "preserve_volume_unsupported": [],
+        "shading": "cel",
+        "skipped": [],
+        "textures": 1,
+        "scope": "Bind pose, tagged meshes, linear skinning, vertex colors and optional local paint. No inverted contours."
+      }
+    },
+    "pieces": 278,
+    "face_vertices": 18568,
+    "fields": {
+      "vertices": "e5852c85b311a39ace05cdc7b85fe4322491225ac966d3d71e27a51c26fdd6af",
+      "faces": "7eeef34d24f251bc0f24e650467ee43de6710eb573d7a61ba718e9f888c9c20a",
+      "transform": "a05d8750a7381970371f8638c75523ae1439d84387b2e9bd1fece4bccbc07bb9",
+      "mesh": "c87b94eb3c240698521d14d248166f5c938693b0b023bed6be64212d15f00cb3",
+      "keys": "2981c85eb004b5f28a00cc72729474f4112850f2a03254c86d50bcbf75b3bf07",
+      "colors": "e2f69a807193d928b4485f35a7ec6768a1a339b8c2d4d9b451a886453646f27a",
+      "normals": "bed7a439f03cc2ba5f4b8f9109a14d2f0805918bf4a65276d4c9d6de50c24e43",
+      "uv": "4e27a2910942f4672567f00e101c421fd839f62f53ef369b56313ad450fab664"
+    },
+    "changed": {
+      "vertices": [],
+      "faces": [],
+      "transform": [],
+      "mesh": [],
+      "normals": [],
+      "uv": [],
+      "keys": [],
+      "colors": [
+        "Face.Head",
+        "Face.L.Eye.Fold",
+        "Face.L.Eye.Iris",
+        "Face.L.Eye.LidBottom",
+        "Face.L.Eye.LidTop",
+        "Face.L.Eye.Lower",
+        "Face.L.Eye.Sclera",
+        "Face.L.Eye.Upper",
+        "Face.Lip.Cupid",
+        "Face.Lip.Smile",
+        "Face.Lip.Vermilion",
+        "Face.Nose",
+        "Face.R.Eye.Fold",
+        "Face.R.Eye.Iris",
+        "Face.R.Eye.LidBottom",
+        "Face.R.Eye.LidTop",
+        "Face.R.Eye.Lower",
+        "Face.R.Eye.Sclera",
+        "Face.R.Eye.Upper"
+      ],
+      "extra": []
+    }
+  }
+}
