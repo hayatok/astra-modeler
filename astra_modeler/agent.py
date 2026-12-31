@@ -69,7 +69,11 @@ def main(argv):
             result = run(args)
         else:
             _package()
-            if args.command == "revise":
+            if args.command == "workflow":
+                from _astra_local.atelier.workflows.workflow_cli import run as workflow
+
+                result = workflow(args)
+            elif args.command == "revise":
                 from _astra_local.atelier.pack_edit import run as revise
 
                 result = revise(args)
@@ -77,7 +81,9 @@ def main(argv):
                 from _astra_local.atelier.preflight import check
 
                 result = check(args)
-        if args.command in ("opinion", "doctor", "revise"):
+        if args.command in ("opinion", "doctor", "revise") or (
+            args.command == "workflow" and args.action != "inspect"
+        ):
             print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
             return 0
     except EXPECTED as exc:

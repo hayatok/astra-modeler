@@ -871,6 +871,9 @@ class ASTRA_PT_Atelier(Panel):
         if context.mode != "OBJECT":
             ui.label(text_ctxt=ATELIER, text="Use Object Mode", icon="INFO")
             return
+        from .workflows import panel
+
+        panel.draw(ui, context, built)
         if s.last:
             button(ui, "output", "Open latest folder", "FILE_FOLDER")
         if not bpy.data.is_saved and (not s.folder or s.folder.startswith("//")):

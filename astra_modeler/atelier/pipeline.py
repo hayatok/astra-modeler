@@ -7,7 +7,7 @@ import bpy
 
 from ..commands import save_as
 from ..observe import dump, fresh
-from ..spec import InputError, read
+from ..spec import InputError, digest, read
 from ..surface.stage import render
 from . import audit, measure, stage
 from .options import validate, weights_from_args
@@ -279,6 +279,7 @@ def run(context, args, out):
             comparison,
             glb,
             source=args.blend is not None,
+            scene_sha256=digest(args.blend or folder / "model.blend"),
             against=args.against,
             make_ballot=args.ballot,
             capture=snapshot,

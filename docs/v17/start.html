@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Astra Modeler 0.17.0　制作を始める</title>
+<style>
+*{box-sizing:border-box}html{font:15px/1.8 system-ui,"Yu Gothic",sans-serif;color:#193538;background:#f5f4ed}body{margin:0}
+main,header>div{width:min(1090px,93%);margin:auto}header{padding:34px 0;background:#17393a;color:#f8faf4}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,3.4vw,44px);line-height:1.38;letter-spacing:-.03em;margin:.24em 0}h2{font-size:23px;margin-bottom:10px}h3{font-size:17px;margin-bottom:6px}p{margin-block:5px}a{color:#056963;text-underline-offset:.21em}a:hover{color:#b94c28}header a{color:#123b3b;text-decoration:none;font-weight:650;background:#a0e4c7;display:inline-block;padding:8px 16px;border-radius:6px}header a+a{background:#faf8ef}nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+section{margin:24px 0 34px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.box{padding:20px;background:#fff;border:1px solid #d2dbd6;border-radius:12px}.tag{font-size:13px;color:#a04522;font-weight:680;letter-spacing:.09em}header .tag{color:#94ddc8}ol{padding-left:1.5em;margin-top:6px;margin-bottom:0}pre{color:#183431;background:#e8efea;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;font-size:13px;line-height:1.66}details summary{cursor:pointer;color:#075750;font-weight:620}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto}figure{overflow:hidden;border-radius:6px;background:#f7f6f1}img{width:100%;display:block}figcaption{padding:4px 8px;font-size:13px;color:#536962}figure+figure figcaption{color:#006b62;font-weight:bold}.crop{overflow:hidden}.crop img{transform:scale(2.05);transform-origin:50% 46%}.links a{display:inline-block;padding-right:16px}.rule{border-top:1px solid #d3dad3;padding-top:12px;margin-top:14px}footer{padding-bottom:32px;color:#526463;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}header{padding:20px 0}.box{padding:14px}h2{font-size:20px}nav a{font-size:14px;padding:8px 12px}}
+</style></head>
+<body>
+<header><div><div class="tag">ASTRA MODELER　/　0.17.0</div>
+<h1>原画を見比べ、直す場所を選ぶ。</h1>
+<p>Blender と Codex で同じ制作ノートを使います。初案を手元に残し、選んだ案と理由を次の工程へ渡せます。</p>
+<nav><a href="astra_modeler-0.17.0.zip" download>Blender 拡張</a><a href="astra-modeler-codex-0.17.0.zip" download>Codex スキル</a><a href="Astra-0.17.0-Example.zip" download>ミオとナオの作例</a></nav></div></header>
+<main>
+<section class="grid">
+<div class="box"><div class="tag">01　BLENDER</div><h2>気になる部位から始める</h2>
+<ol><li>Blender 4.3 以降で、プリファレンスの「ディスクからインストール」から拡張 ZIP を選択します。</li>
+<li>3D ビューで N を押し、Astra のアトリエで生成済みのシーンを開きます。</li>
+<li>「エージェントとの制作工程」で目標と守る特徴を記入。技法を選んで撮影し、工程フォルダーの <code>index.html</code> を開きます。</li></ol></div>
+<div class="box"><div class="tag">02　CODEX</div><h2>同じノートで続きを作る</h2>
+<p>スキルを展開し、<code>astra-modeler</code> フォルダーをプロジェクトの <code>.agents/skills/</code> に置きます。保存した .blend と工程フォルダーを同じ環境で読めるようにします。</p>
+<p>「Codex への引き継ぎ文をコピー」を使います。Codex が記録を更新したら、Blender の「進捗を読む」で再開できます。</p>
+<p><a href="WORKFLOW-ja.md">操作ガイドと手順を読む</a></p></div>
+</section>
+<section><div class="tag">03　比較の実例</div><h2>同じカメラで、何が変わったかを見る</h2>
+<div class="grid">
+<article class="box"><h3>ミオ　目元から前髪へ</h3>
+<div class="pair">
+<figure><div class="crop"><img src="../../results/v17/mio-base.png" alt="眉の上で細い線になる前髪"></div><figcaption>初案</figcaption></figure>
+<figure><div class="crop"><img src="../../results/v17/mio-choice.png" alt="中央に太い束を残した前髪"></div><figcaption>採用案</figcaption></figure></div>
+<p>髪を隠してまぶたを確認し、目の造形を保ちました。4案を比べ、中央のまとまりと左右の隙間を残す案を選びました。原画に比べると中央はまだ重めです。</p>
+<details class="rule"><summary>斜めから見る</summary>
+<div class="pair"><figure><img src="../../results/v17/mio-side-base.png" alt="前髪の初案を斜めから"><figcaption>初案</figcaption></figure><figure><img src="../../results/v17/mio-side-choice.png" alt="前髪の採用案を斜めから"><figcaption>採用案</figcaption></figure></div></details></article>
+<article class="box"><h3>ナオ　袖を外して肩を見る</h3>
+<div class="pair"><figure><img src="../../results/v17/nao-base.png" alt="腕を水平にしたときの肩のくぼみ"><figcaption>初案</figcaption></figure>
+<figure><img src="../../results/v17/nao-choice.png" alt="ウェイトを再配分した肩"><figcaption>採用案</figcaption></figure></div>
+<p>鎖骨と上腕の間でウェイトを調整しました。初案より肩の谷が浅くなっています。腕を上げきると、まだくびれが残ります。</p>
+<details class="rule"><summary>腕を上げた状態で見る</summary>
+<div class="pair"><figure><img src="../../results/v17/nao-up-base.png" alt="挙腕時の初案"><figcaption>初案</figcaption></figure><figure><img src="../../results/v17/nao-up-choice.png" alt="挙腕時の採用案"><figcaption>採用案</figcaption></figure></div></details></article>
+</div></section>
+<section class="box"><div class="tag">04　作例を試す</div><h2>顔の確認から始める</h2>
+<p>作例 ZIP を展開した <code>atelier</code> フォルダーで実行します。Python 3.11 以降を用意し、環境変数 <code>AGENT</code> にスキルの <code>scripts/astra_modeler/agent.py</code> の絶対パスを指定してください。</p>
+<pre>python "$AGENT" workflow start notes --reference Mio.png --plan face-plan.json --goal "前髪の抜けを合わせる" --keep "目の光と眉の傾き"
+python "$AGENT" atelier --recipe Mio.json --views face profile -o base
+python "$AGENT" workflow inspect notes base/model.blend --step face --method occlusion</pre>
+<p>続きは <code>notes/index.html</code> と作例フォルダーの <code>README-ja.md</code> から進めます。</p></section>
+<section class="links"><h2>技法の根拠と資料</h2>
+<p><a href="head-ja.md">顔と髪</a><a href="body-ja.md">身体と変形</a><a href="clothing-ja.md">衣装と装飾</a><a href="shading-ja.md">画風と印象</a></p>
+<p><a href="results-ja.md">実験と限界</a><a href="checks.json">撮影・計測記録</a><a href="ATELIER-ja.md">操作手引き</a><a href="EXTENSIONS-ja.md">拡張方法</a></p>
+<p><a href="Astra-0.17.0-Guide-ja.html">原画ガイドを編集</a><a href="astra_modeler_godot-0.17.0.zip" download>Godot 連携</a><a href="SHA256SUMS.txt">ファイル照合</a></p></section>
+<footer>このページは一括版を展開した場所で開いてください。比較は2キャラクターの局所例です。外観の採用とゲーム環境での確認は別に扱います。</footer>
+</main></body></html>

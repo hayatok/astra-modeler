@@ -1,0 +1,918 @@
+{
+  "format": "astra-workflow-example-1",
+  "version": "0.17.0",
+  "blender": "4.3.2",
+  "reviewer": "Codex",
+  "mio": {
+    "review": {
+      "overall": "visual_pending",
+      "technical": "passed",
+      "review": "clear",
+      "visual": "pending",
+      "error_count": 0,
+      "review_count": 0
+    },
+    "scene": "b996626172b7b4f73ca8d1412bd6e30ee5fb8440cdf9f2792276bd5110fe1bcf",
+    "approval": {
+      "hair": 12,
+      "face": 15,
+      "impression": 17
+    },
+    "revisions": 17,
+    "selected": 10,
+    "moved": 4124,
+    "reweighted": 0,
+    "roots": 16,
+    "max_root_mm": 0.0,
+    "alternatives": {
+      "4": {
+        "lock": "Veil6",
+        "rank": "primary",
+        "zone": "fringe",
+        "parent": null,
+        "length_mm": 145.813,
+        "profile": [
+          {
+            "s": 0.0,
+            "width_mm": 3.8809,
+            "thickness_mm": 2.0605
+          },
+          {
+            "s": 0.0567,
+            "width_mm": 5.7992,
+            "thickness_mm": 2.4518
+          },
+          {
+            "s": 0.1145,
+            "width_mm": 7.8625,
+            "thickness_mm": 2.8779
+          },
+          {
+            "s": 0.1701,
+            "width_mm": 9.6358,
+            "thickness_mm": 3.2341
+          },
+          {
+            "s": 0.2206,
+            "width_mm": 10.6837,
+            "thickness_mm": 3.4155
+          },
+          {
+            "s": 0.2656,
+            "width_mm": 11.1884,
+            "thickness_mm": 3.4688
+          },
+          {
+            "s": 0.3068,
+            "width_mm": 11.5962,
+            "thickness_mm": 3.5089
+          },
+          {
+            "s": 0.3447,
+            "width_mm": 11.869,
+            "thickness_mm": 3.5339
+          },
+          {
+            "s": 0.3794,
+            "width_mm": 11.9684,
+            "thickness_mm": 3.5418
+          },
+          {
+            "s": 0.4109,
+            "width_mm": 11.6343,
+            "thickness_mm": 3.4507
+          },
+          {
+            "s": 0.4396,
+            "width_mm": 10.8167,
+            "thickness_mm": 3.2298
+          },
+          {
+            "s": 0.4671,
+            "width_mm": 9.7928,
+            "thickness_mm": 2.9534
+          },
+          {
+            "s": 0.4946,
+            "width_mm": 8.8399,
+            "thickness_mm": 2.6962
+          },
+          {
+            "s": 0.5229,
+            "width_mm": 7.9627,
+            "thickness_mm": 2.4603
+          },
+          {
+            "s": 0.552,
+            "width_mm": 7.0348,
+            "thickness_mm": 2.2116
+          },
+          {
+            "s": 0.5813,
+            "width_mm": 6.1363,
+            "thickness_mm": 1.9689
+          },
+          {
+            "s": 0.6097,
+            "width_mm": 5.3476,
+            "thickness_mm": 1.7511
+          },
+          {
+            "s": 0.6372,
+            "width_mm": 4.6555,
+            "thickness_mm": 1.5566
+          },
+          {
+            "s": 0.6641,
+            "width_mm": 4.0113,
+            "thickness_mm": 1.3742
+          },
+          {
+            "s": 0.6906,
+            "width_mm": 3.4409,
+            "thickness_mm": 1.2081
+          },
+          {
+            "s": 0.7167,
+            "width_mm": 2.9703,
+            "thickness_mm": 1.0629
+          },
+          {
+            "s": 0.7424,
+            "width_mm": 2.584,
+            "thickness_mm": 0.9366
+          },
+          {
+            "s": 0.7676,
+            "width_mm": 2.2471,
+            "thickness_mm": 0.8232
+          },
+          {
+            "s": 0.7924,
+            "width_mm": 1.9565,
+            "thickness_mm": 0.7207
+          },
+          {
+            "s": 0.817,
+            "width_mm": 1.7095,
+            "thickness_mm": 0.627
+          },
+          {
+            "s": 0.8427,
+            "width_mm": 1.4969,
+            "thickness_mm": 0.5386
+          },
+          {
+            "s": 0.8691,
+            "width_mm": 1.3099,
+            "thickness_mm": 0.4556
+          },
+          {
+            "s": 0.8939,
+            "width_mm": 1.1464,
+            "thickness_mm": 0.3819
+          },
+          {
+            "s": 0.915,
+            "width_mm": 1.0037,
+            "thickness_mm": 0.3216
+          },
+          {
+            "s": 0.9313,
+            "width_mm": 0.8854,
+            "thickness_mm": 0.2749
+          },
+          {
+            "s": 0.9442,
+            "width_mm": 0.7855,
+            "thickness_mm": 0.2361
+          },
+          {
+            "s": 0.9553,
+            "width_mm": 0.6882,
+            "thickness_mm": 0.2003
+          },
+          {
+            "s": 0.9658,
+            "width_mm": 0.5774,
+            "thickness_mm": 0.1626
+          },
+          {
+            "s": 0.9755,
+            "width_mm": 0.4453,
+            "thickness_mm": 0.1221
+          },
+          {
+            "s": 0.9839,
+            "width_mm": 0.2996,
+            "thickness_mm": 0.0813
+          },
+          {
+            "s": 0.9918,
+            "width_mm": 0.1485,
+            "thickness_mm": 0.0405
+          },
+          {
+            "s": 1.0,
+            "width_mm": 0.0,
+            "thickness_mm": 0.0
+          }
+        ],
+        "width_minima": []
+      },
+      "6": {
+        "lock": "Veil6",
+        "rank": "primary",
+        "zone": "fringe",
+        "parent": null,
+        "length_mm": 145.813,
+        "profile": [
+          {
+            "s": 0.0,
+            "width_mm": 3.8809,
+            "thickness_mm": 2.0605
+          },
+          {
+            "s": 0.0567,
+            "width_mm": 5.7992,
+            "thickness_mm": 2.4518
+          },
+          {
+            "s": 0.1145,
+            "width_mm": 7.8625,
+            "thickness_mm": 2.8779
+          },
+          {
+            "s": 0.1701,
+            "width_mm": 9.6358,
+            "thickness_mm": 3.2341
+          },
+          {
+            "s": 0.2206,
+            "width_mm": 10.6837,
+            "thickness_mm": 3.4155
+          },
+          {
+            "s": 0.2656,
+            "width_mm": 11.1884,
+            "thickness_mm": 3.4688
+          },
+          {
+            "s": 0.3068,
+            "width_mm": 11.5962,
+            "thickness_mm": 3.5089
+          },
+          {
+            "s": 0.3447,
+            "width_mm": 11.869,
+            "thickness_mm": 3.5339
+          },
+          {
+            "s": 0.3794,
+            "width_mm": 11.9684,
+            "thickness_mm": 3.5418
+          },
+          {
+            "s": 0.4109,
+            "width_mm": 11.6343,
+            "thickness_mm": 3.4507
+          },
+          {
+            "s": 0.4396,
+            "width_mm": 10.9166,
+            "thickness_mm": 3.2298
+          },
+          {
+            "s": 0.4671,
+            "width_mm": 10.2096,
+            "thickness_mm": 2.9534
+          },
+          {
+            "s": 0.4946,
+            "width_mm": 9.5789,
+            "thickness_mm": 2.6962
+          },
+          {
+            "s": 0.5229,
+            "width_mm": 8.9866,
+            "thickness_mm": 2.4603
+          },
+          {
+            "s": 0.552,
+            "width_mm": 8.2366,
+            "thickness_mm": 2.2116
+          },
+          {
+            "s": 0.5813,
+            "width_mm": 7.4572,
+            "thickness_mm": 1.9699
+          },
+          {
+            "s": 0.6097,
+            "width_mm": 7.1179,
+            "thickness_mm": 1.7734
+          },
+          {
+            "s": 0.6372,
+            "width_mm": 6.7169,
+            "thickness_mm": 1.5948
+          },
+          {
+            "s": 0.6641,
+            "width_mm": 6.2277,
+            "thickness_mm": 1.4237
+          },
+          {
+            "s": 0.6906,
+            "width_mm": 5.7135,
+            "thickness_mm": 1.2654
+          },
+          {
+            "s": 0.7167,
+            "width_mm": 5.2476,
+            "thickness_mm": 1.1252
+          },
+          {
+            "s": 0.7424,
+            "width_mm": 4.8962,
+            "thickness_mm": 0.9984
+          },
+          {
+            "s": 0.7676,
+            "width_mm": 4.5485,
+            "thickness_mm": 0.8831
+          },
+          {
+            "s": 0.7924,
+            "width_mm": 4.2098,
+            "thickness_mm": 0.7778
+          },
+          {
+            "s": 0.817,
+            "width_mm": 3.8944,
+            "thickness_mm": 0.6809
+          },
+          {
+            "s": 0.8427,
+            "width_mm": 3.6071,
+            "thickness_mm": 0.5885
+          },
+          {
+            "s": 0.8691,
+            "width_mm": 3.3339,
+            "thickness_mm": 0.501
+          },
+          {
+            "s": 0.8939,
+            "width_mm": 2.8531,
+            "thickness_mm": 0.415
+          },
+          {
+            "s": 0.915,
+            "width_mm": 2.444,
+            "thickness_mm": 0.3457
+          },
+          {
+            "s": 0.9313,
+            "width_mm": 2.1191,
+            "thickness_mm": 0.293
+          },
+          {
+            "s": 0.9442,
+            "width_mm": 1.854,
+            "thickness_mm": 0.25
+          },
+          {
+            "s": 0.9553,
+            "width_mm": 1.6049,
+            "thickness_mm": 0.2109
+          },
+          {
+            "s": 0.9658,
+            "width_mm": 1.2294,
+            "thickness_mm": 0.1696
+          },
+          {
+            "s": 0.9755,
+            "width_mm": 0.8057,
+            "thickness_mm": 0.1259
+          },
+          {
+            "s": 0.9839,
+            "width_mm": 0.4588,
+            "thickness_mm": 0.0829
+          },
+          {
+            "s": 0.9918,
+            "width_mm": 0.1885,
+            "thickness_mm": 0.0409
+          },
+          {
+            "s": 1.0,
+            "width_mm": 0.0,
+            "thickness_mm": 0.0
+          }
+        ],
+        "width_minima": []
+      },
+      "9": {
+        "lock": "Veil6",
+        "rank": "primary",
+        "zone": "fringe",
+        "parent": null,
+        "length_mm": 144.761,
+        "profile": [
+          {
+            "s": 0.0,
+            "width_mm": 4.1103,
+            "thickness_mm": 2.2912
+          },
+          {
+            "s": 0.057,
+            "width_mm": 5.9867,
+            "thickness_mm": 2.7548
+          },
+          {
+            "s": 0.1151,
+            "width_mm": 7.9814,
+            "thickness_mm": 3.2513
+          },
+          {
+            "s": 0.171,
+            "width_mm": 9.7396,
+            "thickness_mm": 3.6811
+          },
+          {
+            "s": 0.2217,
+            "width_mm": 10.9064,
+            "thickness_mm": 3.9444
+          },
+          {
+            "s": 0.267,
+            "width_mm": 11.6322,
+            "thickness_mm": 4.0825
+          },
+          {
+            "s": 0.3084,
+            "width_mm": 12.2501,
+            "thickness_mm": 4.1952
+          },
+          {
+            "s": 0.3464,
+            "width_mm": 12.6798,
+            "thickness_mm": 4.2708
+          },
+          {
+            "s": 0.3813,
+            "width_mm": 12.8409,
+            "thickness_mm": 4.2976
+          },
+          {
+            "s": 0.4129,
+            "width_mm": 12.603,
+            "thickness_mm": 4.2168
+          },
+          {
+            "s": 0.4418,
+            "width_mm": 12.0169,
+            "thickness_mm": 4.0205
+          },
+          {
+            "s": 0.4694,
+            "width_mm": 11.2735,
+            "thickness_mm": 3.7727
+          },
+          {
+            "s": 0.497,
+            "width_mm": 10.564,
+            "thickness_mm": 3.5373
+          },
+          {
+            "s": 0.5254,
+            "width_mm": 9.8838,
+            "thickness_mm": 3.3146
+          },
+          {
+            "s": 0.5546,
+            "width_mm": 9.1449,
+            "thickness_mm": 3.0746
+          },
+          {
+            "s": 0.584,
+            "width_mm": 8.4131,
+            "thickness_mm": 2.8362
+          },
+          {
+            "s": 0.6125,
+            "width_mm": 7.7541,
+            "thickness_mm": 2.6183
+          },
+          {
+            "s": 0.64,
+            "width_mm": 7.1697,
+            "thickness_mm": 2.4229
+          },
+          {
+            "s": 0.667,
+            "width_mm": 6.6216,
+            "thickness_mm": 2.2387
+          },
+          {
+            "s": 0.6936,
+            "width_mm": 6.115,
+            "thickness_mm": 2.0647
+          },
+          {
+            "s": 0.7197,
+            "width_mm": 5.6554,
+            "thickness_mm": 1.9
+          },
+          {
+            "s": 0.7454,
+            "width_mm": 5.236,
+            "thickness_mm": 1.7443
+          },
+          {
+            "s": 0.7706,
+            "width_mm": 4.848,
+            "thickness_mm": 1.5969
+          },
+          {
+            "s": 0.7955,
+            "width_mm": 4.493,
+            "thickness_mm": 1.4557
+          },
+          {
+            "s": 0.8201,
+            "width_mm": 4.1732,
+            "thickness_mm": 1.3187
+          },
+          {
+            "s": 0.8456,
+            "width_mm": 3.8919,
+            "thickness_mm": 1.1815
+          },
+          {
+            "s": 0.8718,
+            "width_mm": 3.64,
+            "thickness_mm": 1.0461
+          },
+          {
+            "s": 0.8965,
+            "width_mm": 3.4002,
+            "thickness_mm": 0.9202
+          },
+          {
+            "s": 0.9174,
+            "width_mm": 3.1551,
+            "thickness_mm": 0.8114
+          },
+          {
+            "s": 0.9334,
+            "width_mm": 2.919,
+            "thickness_mm": 0.7249
+          },
+          {
+            "s": 0.9461,
+            "width_mm": 2.6948,
+            "thickness_mm": 0.6522
+          },
+          {
+            "s": 0.9568,
+            "width_mm": 2.4481,
+            "thickness_mm": 0.5796
+          },
+          {
+            "s": 0.967,
+            "width_mm": 2.1446,
+            "thickness_mm": 0.4938
+          },
+          {
+            "s": 0.9764,
+            "width_mm": 1.7168,
+            "thickness_mm": 0.3851
+          },
+          {
+            "s": 0.9845,
+            "width_mm": 1.1686,
+            "thickness_mm": 0.2595
+          },
+          {
+            "s": 0.9921,
+            "width_mm": 0.5723,
+            "thickness_mm": 0.1276
+          },
+          {
+            "s": 1.0,
+            "width_mm": 0.0,
+            "thickness_mm": 0.0
+          }
+        ],
+        "width_minima": []
+      },
+      "10": {
+        "lock": "Veil6",
+        "rank": "primary",
+        "zone": "fringe",
+        "parent": null,
+        "length_mm": 146.021,
+        "profile": [
+          {
+            "s": 0.0,
+            "width_mm": 4.1103,
+            "thickness_mm": 2.2912
+          },
+          {
+            "s": 0.0565,
+            "width_mm": 5.9867,
+            "thickness_mm": 2.7548
+          },
+          {
+            "s": 0.1141,
+            "width_mm": 7.9814,
+            "thickness_mm": 3.2513
+          },
+          {
+            "s": 0.1695,
+            "width_mm": 9.7396,
+            "thickness_mm": 3.6811
+          },
+          {
+            "s": 0.2198,
+            "width_mm": 10.9064,
+            "thickness_mm": 3.9444
+          },
+          {
+            "s": 0.2648,
+            "width_mm": 11.6322,
+            "thickness_mm": 4.0825
+          },
+          {
+            "s": 0.3068,
+            "width_mm": 12.2501,
+            "thickness_mm": 4.1952
+          },
+          {
+            "s": 0.3459,
+            "width_mm": 12.6798,
+            "thickness_mm": 4.2708
+          },
+          {
+            "s": 0.3821,
+            "width_mm": 12.954,
+            "thickness_mm": 4.3107
+          },
+          {
+            "s": 0.415,
+            "width_mm": 13.1564,
+            "thickness_mm": 4.2807
+          },
+          {
+            "s": 0.4449,
+            "width_mm": 13.0683,
+            "thickness_mm": 4.1418
+          },
+          {
+            "s": 0.4733,
+            "width_mm": 12.7983,
+            "thickness_mm": 3.9487
+          },
+          {
+            "s": 0.5013,
+            "width_mm": 12.4961,
+            "thickness_mm": 3.7604
+          },
+          {
+            "s": 0.5295,
+            "width_mm": 12.1111,
+            "thickness_mm": 3.5721
+          },
+          {
+            "s": 0.5584,
+            "width_mm": 11.5928,
+            "thickness_mm": 3.3584
+          },
+          {
+            "s": 0.5875,
+            "width_mm": 11.1973,
+            "thickness_mm": 3.1251
+          },
+          {
+            "s": 0.6158,
+            "width_mm": 10.969,
+            "thickness_mm": 2.895
+          },
+          {
+            "s": 0.6431,
+            "width_mm": 10.721,
+            "thickness_mm": 2.6878
+          },
+          {
+            "s": 0.6699,
+            "width_mm": 10.4263,
+            "thickness_mm": 2.4915
+          },
+          {
+            "s": 0.6962,
+            "width_mm": 10.1053,
+            "thickness_mm": 2.3052
+          },
+          {
+            "s": 0.7221,
+            "width_mm": 9.7792,
+            "thickness_mm": 2.1279
+          },
+          {
+            "s": 0.7476,
+            "width_mm": 9.1997,
+            "thickness_mm": 1.9536
+          },
+          {
+            "s": 0.7726,
+            "width_mm": 8.6478,
+            "thickness_mm": 1.7885
+          },
+          {
+            "s": 0.7972,
+            "width_mm": 8.1333,
+            "thickness_mm": 1.6303
+          },
+          {
+            "s": 0.8216,
+            "width_mm": 7.6633,
+            "thickness_mm": 1.4769
+          },
+          {
+            "s": 0.8469,
+            "width_mm": 7.2524,
+            "thickness_mm": 1.3233
+          },
+          {
+            "s": 0.8729,
+            "width_mm": 6.8844,
+            "thickness_mm": 1.1716
+          },
+          {
+            "s": 0.8974,
+            "width_mm": 5.9349,
+            "thickness_mm": 1.0116
+          },
+          {
+            "s": 0.9181,
+            "width_mm": 4.8895,
+            "thickness_mm": 0.8708
+          },
+          {
+            "s": 0.934,
+            "width_mm": 4.085,
+            "thickness_mm": 0.7635
+          },
+          {
+            "s": 0.9465,
+            "width_mm": 3.451,
+            "thickness_mm": 0.6765
+          },
+          {
+            "s": 0.9572,
+            "width_mm": 2.8878,
+            "thickness_mm": 0.5934
+          },
+          {
+            "s": 0.9673,
+            "width_mm": 2.4099,
+            "thickness_mm": 0.502
+          },
+          {
+            "s": 0.9766,
+            "width_mm": 1.8687,
+            "thickness_mm": 0.3897
+          },
+          {
+            "s": 0.9847,
+            "width_mm": 1.2365,
+            "thickness_mm": 0.2615
+          },
+          {
+            "s": 0.9922,
+            "width_mm": 0.5892,
+            "thickness_mm": 0.1281
+          },
+          {
+            "s": 1.0,
+            "width_mm": 0.0,
+            "thickness_mm": 0.0
+          }
+        ],
+        "width_minima": []
+      }
+    }
+  },
+  "nao": {
+    "review": {
+      "overall": "visual_pending",
+      "technical": "passed",
+      "review": "clear",
+      "visual": "pending",
+      "error_count": 0,
+      "review_count": 0
+    },
+    "scene": "9a6afc64747bacaa225a803f415ba5906c98990fc122c166e6465e566986822c",
+    "approval": {
+      "rig": 6,
+      "body": 8,
+      "clothing": 11,
+      "impression": 13
+    },
+    "revisions": 13,
+    "selected": 5,
+    "moved": 0,
+    "reweighted": 752,
+    "region": "shoulder",
+    "side": "both",
+    "requested": 0.73,
+    "applied": 0.73,
+    "self_pairs": {
+      "arms_down": [
+        0,
+        0
+      ],
+      "arms_level": [
+        0,
+        0
+      ],
+      "arms_up": [
+        0,
+        0
+      ],
+      "hand_mouth": [
+        0,
+        0
+      ]
+    },
+    "check": "Review the animated shoulder and clothing separately",
+    "outline": {
+      "method": "R-G > 32, first row in columns 101..171 inclusive, max depth from chord in pixels",
+      "height": 336,
+      "before": 12.0,
+      "after": 7.6
+    }
+  },
+  "captures": {
+    "fringe": [
+      {
+        "revision": 4,
+        "file": "mio-base.png",
+        "sha256": "97287a6d94d02c0cd7808fd254b7255498c3e92d7241e8e27bb0ac903e95ee43",
+        "projection": "6367241ce11f6b835b4dfd125c413b24ff51bed7edc1bcfe7c8f2d0b4fccff67"
+      },
+      {
+        "revision": 10,
+        "file": "mio-choice.png",
+        "sha256": "40aaf8321b8fbfb86cffe86a8f28a4ab9b8a49d631794cb2e9bc81eb287d251b",
+        "projection": "6367241ce11f6b835b4dfd125c413b24ff51bed7edc1bcfe7c8f2d0b4fccff67"
+      }
+    ],
+    "quarter": [
+      {
+        "revision": 4,
+        "file": "mio-side-base.png",
+        "sha256": "be98cc15abfc8adf299fd8865decc4e9e12cc76ed92eaf9bd9ed4c019d46a0cf",
+        "projection": "cb6b0fd1dad41ddd0ac1587823d83bd8049d1f9f7208ff860103ae4e73ee0296"
+      },
+      {
+        "revision": 10,
+        "file": "mio-side-choice.png",
+        "sha256": "ff0d9e27b5aa8dc1ea7d7cd4986edfe1739f5d88475001289b44be8132d627da",
+        "projection": "cb6b0fd1dad41ddd0ac1587823d83bd8049d1f9f7208ff860103ae4e73ee0296"
+      }
+    ],
+    "shoulder": [
+      {
+        "revision": 4,
+        "file": "nao-base.png",
+        "sha256": "e06623ed396fe715a66d51d85d7b78e0a11d439774d402cdd7e05c8774310579",
+        "projection": "82665e195ee1503cfe744d7688fdcaf3ca63c76e6331bc545c8abebe419e6081"
+      },
+      {
+        "revision": 5,
+        "file": "nao-choice.png",
+        "sha256": "79f7a45ac5603882f678248666f61ac4074e05f3b2c7405944fd70d3ca661d64",
+        "projection": "82665e195ee1503cfe744d7688fdcaf3ca63c76e6331bc545c8abebe419e6081"
+      }
+    ],
+    "raised": [
+      {
+        "revision": 4,
+        "file": "nao-up-base.png",
+        "sha256": "dd1bea80110a10cf703a1762e97342a6ef208b0c1f8334f1b3eab67637f5074b",
+        "projection": "82665e195ee1503cfe744d7688fdcaf3ca63c76e6331bc545c8abebe419e6081"
+      },
+      {
+        "revision": 5,
+        "file": "nao-up-choice.png",
+        "sha256": "ab92355b352ce9ae1a745fc459ea91222b9a2cadde34db10a7edd53e8a04c1d2",
+        "projection": "82665e195ee1503cfe744d7688fdcaf3ca63c76e6331bc545c8abebe419e6081"
+      }
+    ]
+  }
+}

@@ -113,6 +113,7 @@ def publish(
     scene,
     against=None,
     make_ballot=False,
+    scene_sha256=None,
 ):
     title = info["name"]
     steps = suggest(views, report, comparison)
@@ -195,6 +196,23 @@ def publish(
         dict(
             format="astra-atelier-review-1",
             workflow="SVG & 3D Design / inspect rendered geometry in context",
+            scene_sha256=scene_sha256,
+            production=dict(
+                format="astra-workflow-1",
+                start=[
+                    "workflow",
+                    "start",
+                    "journal",
+                    "--goal",
+                    "<target>",
+                    "--keep",
+                    "<protected feature>",
+                ],
+                continue_with=["workflow", "status", "journal"],
+                models="Inspect the saved .blend or the active scene. Keep source files and evidence separate.",
+                scopes=["body", "face", "hair", "clothing", "shading", "rig"],
+                decision="agent_or_artist_required",
+            ),
             name=title,
             mode="reopened" if source else "new",
             renders=records,

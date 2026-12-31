@@ -1,0 +1,29 @@
+{
+  "format": "astra-adjust-1",
+  "id": "Mio-Rhythm",
+  "hair": [
+    {
+      "region": "lock", "locks": ["Veil2", "Veil8"], "root": 0.29,
+      "out_mm": 2.3, "down_mm": -2.1,
+      "profile": [[0,1,1],[0.42,1,1],[0.68,1.45,1.06],[0.85,1.9,1.05],[0.97,1.18,1],[1,1,1]]
+    },
+    {
+      "region": "lock", "locks": ["Veil3", "Veil9"], "root": 0.33,
+      "out_mm": 3.6, "down_mm": -4.5, "width": 0.79
+    },
+    {
+      "region": "lock", "locks": ["Veil4"], "root": 0.37,
+      "out_mm": -2.4, "down_mm": 1.4, "back_mm": -0.7,
+      "profile": [[0,1,1],[0.4,1,1],[0.7,1.54,1.12],[0.85,1.59,1.11],[1,1,1]]
+    },
+    {
+      "region": "lock", "locks": ["Veil6"], "root": 0.24,
+      "down_mm": 1.7,
+      "profile": [[0,1,1],[0.37,1,1],[0.57,1.29,1.1],[0.72,1.73,1.12],[0.88,1.9,1.12],[0.96,1.15,1.02],[1,1,1]]
+    },
+    {
+      "region": "lock", "locks": ["Veil5", "Veil7"], "root": 0.41,
+      "out_mm": -1.4, "down_mm": -0.75, "width": 0.89
+    }
+  ]
+}

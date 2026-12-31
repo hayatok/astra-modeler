@@ -2,6 +2,7 @@
 """Stage the exact, previously tested release assets, or verify a downloaded copy."""
 
 import argparse
+import base64
 import hashlib
 import io
 import re
@@ -15,16 +16,23 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 def start():
     """Return the offline landing page shared by the packaged assets."""
-    root = ROOT / "docs/v16"
+    root = ROOT / "docs/v17"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
+    for image in sorted((ROOT / "results/v17").glob("*.png")):
+        key = "../../results/v17/" + image.name
+        if key not in source:
+            raise ValueError("Missing comparison on the landing page: " + image.name)
+        source = source.replace(
+            key, "data:image/png;base64," + base64.b64encode(image.read_bytes()).decode("ascii")
+        )
     return source.encode("utf-8")
 
 
 def portable_results():
-    """Keep checks.jpg beside this document in the downloadable set."""
-    return (ROOT / "docs/v16/results-ja.md").read_bytes()
+    """The comparison images are embedded in the portable landing page."""
+    return (ROOT / "docs/v17/results-ja.md").read_bytes()
 
 
 COLLECTION = f"Astra-{VERSION}-Complete-ja.zip"
@@ -42,14 +50,25 @@ def bundle(assets):
     return zip_items(items, f"Astra-{VERSION}")
 
 
+def example_files():
+    source = ROOT / "examples"
+    files = [
+        source / "cuts/Mio.json",
+        source / "styles/Mio.png",
+        source / "styles/Jewel.png",
+        *(source / "v16").glob("*.json"),
+        *(source / "v17").glob("*.json"),
+        source / "v17/README-ja.md",
+    ]
+    entries = {p.name: p.read_bytes() for p in files}
+    if len(entries) != len(files):
+        raise ValueError("Example files have colliding names")
+    return entries
+
+
 def example():
-    source = ROOT / "examples/v16"
-    entries = {
-        k: (source / k).read_bytes()
-        for k in ("concert.json", "singer.json", "guide.json", "finish.json", "README-ja.md")
-    }
-    entries["Jewel.png"] = (ROOT / "examples/styles/Jewel.png").read_bytes()
-    return zip_items({**entries, "SHA256SUMS.txt": sums(entries)}, "concert")
+    entries = example_files()
+    return zip_items({**entries, "SHA256SUMS.txt": sums(entries)}, "atelier")
 
 
 def zip_items(items, directory):
@@ -88,10 +107,12 @@ def files():
         GODOT,
         ROOT / "astra_modeler/ATELIER-ja.md",
         ROOT / "astra_modeler/EXTENSIONS-ja.md",
-        ROOT / "docs/v16/checks.jpg",
-        ROOT / "docs/v16/astra-research-ja.md",
-        ROOT / "docs/v16/opus-research-ja.md",
-        ROOT / "results/v16/checks.json",
+        ROOT / "astra_modeler/WORKFLOW-ja.md",
+        ROOT / "docs/v17/head-ja.md",
+        ROOT / "docs/v17/body-ja.md",
+        ROOT / "docs/v17/clothing-ja.md",
+        ROOT / "docs/v17/shading-ja.md",
+        ROOT / "results/v17/checks.json",
     ]
     assets = {
         **{p.name: p.read_bytes() for p in result},

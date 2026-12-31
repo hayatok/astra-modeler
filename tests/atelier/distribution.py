@@ -99,8 +99,9 @@ def commands():
         ROOT / "codex/SKILL.md",
         SOURCE / "ATELIER-ja.md",
         SOURCE / "EXTENSIONS-ja.md",
-        ROOT / "examples/v16/README-ja.md",
-        ROOT / "docs/v16/start.html",
+        SOURCE / "WORKFLOW-ja.md",
+        ROOT / "examples/v17/README-ja.md",
+        ROOT / "docs/v17/start.html",
     ):
         doc = p.read_text(encoding="utf-8")
         assert VERSION in doc

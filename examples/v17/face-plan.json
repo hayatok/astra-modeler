@@ -1,0 +1,6 @@
+{
+  "format": "astra-plan-1",
+  "stages": ["face", "hair", "impression"],
+  "holdout": "reverse",
+  "studies": {"face": "eyes", "hair": "layers", "impression": "overview"}
+}

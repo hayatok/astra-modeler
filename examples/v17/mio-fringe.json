@@ -1,0 +1,12 @@
+{
+  "format": "astra-adjust-1",
+  "id": "Mio-Fringe",
+  "hair": [
+    {
+      "region": "lock", "locks": ["Veil2", "Veil4", "Veil6", "Veil8", "Veil10"],
+      "root": 0.27, "children": false,
+      "profile": [[0, 1, 1], [0.43, 1, 1], [0.58, 1.21, 1], [0.72, 1.78, 1.06],
+                  [0.87, 2.55, 1.1], [0.96, 2.32, 1.05], [1, 1.0, 1]]
+    }
+  ]
+}

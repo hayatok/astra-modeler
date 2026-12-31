@@ -15,7 +15,64 @@ def _source(p, optional=False):
         p.add_argument("blend", type=Path, help="Local source .blend (read only)")
 
 
+def _workflows(commands):
+    workflow = commands.add_parser("workflow", help="Coordinate part studies and recorded visual decisions")
+    actions = workflow.add_subparsers(dest="action", required=True)
+    actions.add_parser("list", help="Show available studies or a stage with its sources").add_argument(
+        "--step"
+    )
+    start = actions.add_parser("start", help="Create a shared project journal")
+    status = actions.add_parser("status", help="Resume with the current brief, views and allowed decisions")
+    status.add_argument("--history", action="store_true")
+    status.add_argument(
+        "--html", type=Path, help="Save a standalone copy with all reference and review images"
+    )
+    add = actions.add_parser("add", help="Attach a local data-only technique to this project")
+    record = actions.add_parser("record", help="Record an observed outcome and select the next step")
+    inspect = actions.add_parser("inspect", help="Render the current study on a saved scene")
+    for p in (start, status, add, record, inspect):
+        p.add_argument("folder", type=Path, help="Workflow directory, shared with Blender")
+    for p in (inspect, record, add):
+        p.add_argument("--revision", type=int, help="Reject a stale handoff if the revision has changed")
+    for p in (inspect, record):
+        p.add_argument("--step", required=True, help="Expected current step ID")
+    start.add_argument("--goal", required=True, help="Visual target, in your own words")
+    start.add_argument("--keep", required=True, help="One feature to preserve")
+    start.add_argument("--reference", type=Path, help="Copy one primary PNG or JPEG into this journal")
+    start.add_argument("--card", action="append", type=Path, help="Load a technique, repeatable")
+    plan = start.add_mutually_exclusive_group()
+    plan.add_argument("--focus", nargs="+", help="Only these parts, then an overall review")
+    plan.add_argument("--plan", type=Path, help="Reusable astra-plan-1 JSON, including a held-out angle")
+    start.add_argument("--holdout", help="Reserve an angle for the overall review (default reverse)")
+    add.add_argument("card", type=Path)
+    _source(inspect)
+    pick = inspect.add_mutually_exclusive_group()
+    pick.add_argument("--method", help="Use the study from a technique attached to this stage")
+    pick.add_argument("--test", help="Study preset, default depends on current stage")
+    inspect.add_argument("--views", nargs="+", help="Override the study cameras")
+    inspect.add_argument("--poses", nargs="+", help="Override the study poses")
+    inspect.add_argument("--lock", help="Overlay a strand ID, required for the strand study")
+    inspect.add_argument("--repeat", type=int, help="Repeat an inspection revision with matched cameras")
+    inspect.add_argument(
+        "--edits", type=Path, help="With --repeat, apply an edit to a new copy of that source"
+    )
+    inspect.add_argument("--height", type=int)
+    inspect.add_argument("--samples", type=int)
+    record.add_argument("--choice", required=True, help="One decision ID from workflow status")
+    record.add_argument("--note", required=True, help="Observation and reason for the decision")
+    record.add_argument("--actor", default="agent", help="Reviewer or agent name")
+    record.add_argument("--method", help="Technique ID used to reach the decision")
+    record.add_argument("--change", help="Describe an actual edit so dependent approvals are revisited")
+    record.add_argument(
+        "--evidence", type=Path, nargs="+", help="Copy PNG or JPEG evidence from another tool"
+    )
+    record.add_argument("--seen", nargs="+", help="Shot IDs for external evidence, in the same order")
+    record.add_argument("--select", type=int, help="Adopt a specific inspected candidate by revision")
+    record.add_argument("--review", type=Path, help="Attach an Atelier technical review folder")
+
+
 def add_commands(commands):
+    _workflows(commands)
     capture = commands.add_parser("capture", help="Record pixel projection for saved animation frames")
     pick = commands.add_parser(
         "pick", help="Inspect recorded pixels on a saved model, without rendering or rebuilding"
@@ -263,6 +320,12 @@ def execute_command(context, args):
 
     from .atelier.pipeline import run
 
+    if args.command == "workflow":
+        from .atelier.workflows.workflow_cli import run as workflow
+
+        if not bpy.data.filepath or Path(bpy.data.filepath).resolve() != args.blend.resolve():
+            raise ValueError("Blender did not load the requested source.")
+        return workflow(args, context)
     if args.output.is_symlink():
         raise ValueError("Use a new output directory")
     if args.blend and (not bpy.data.filepath or Path(bpy.data.filepath).resolve() != args.blend.resolve()):

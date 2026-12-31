@@ -91,11 +91,18 @@ class Field:
         if axes:
             rel = points - along(t, r.t, r.center)
             w = np.interp(t, r.t, self.weight)
+            profile = self.rule.get("profile")
+            if profile:
+                samples, width, depth = np.asarray(profile).T
+                distance = np.interp(t, r.t, r.fraction)
             for key, axis in (("width", r.u), ("thickness", r.v)):
-                if self.rule[key] == 1:
+                if not profile and self.rule[key] == 1:
                     continue
                 vec = unit(along(t, r.t, axis))
-                delta += vec * ((rel * vec).sum(1) * w * (self.rule[key] - 1))[:, None]
+                scale = self.rule[key]
+                if profile:
+                    scale = np.interp(distance, samples, width if key == "width" else depth)
+                delta += vec * ((rel * vec).sum(1) * w * (scale - 1))[:, None]
         return project(self.rule.get("hold_view"), points, delta)
 
     def station(self, points):

@@ -148,6 +148,7 @@ class Buffer:
 
 def run_pass(context, info, passes, *, preview=False):
     from .dressing import fit
+    from .shoulder import redistribute
     from .trim import groom
 
     state = Buffer(context, info)
@@ -168,10 +169,10 @@ def run_pass(context, info, passes, *, preview=False):
         supports = {row["source"] for row in plan["layers"]}
         state.bases = {name: p.xyz.copy() for name, p in state.cache.items() if name in supports}
         group = dict(id=plan["id"], hair=[], layers=[])
-        for key, fun in (("hair", groom), ("layers", fit)):
-            for i, rule in enumerate(plan[key]):
+        for key, fun in (("hair", groom), ("joints", redistribute), ("layers", fit)):
+            for i, rule in enumerate(plan.get(key, [])):
                 try:
-                    group[key].append(fun(state, rule))
+                    group.setdefault(key, []).append(fun(state, rule))
                 except (ValueError, KeyError, IndexError) as exc:
                     raise InputError(
                         "invalid_adjustment", f"{plan['id']} {key}[{i}]: {exc}", group=key, index=i

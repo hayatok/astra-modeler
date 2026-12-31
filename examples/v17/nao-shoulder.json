@@ -1,0 +1,5 @@
+{
+  "format": "astra-adjust-1",
+  "id": "Nao-Shoulder",
+  "joints": [{"region": "shoulder", "side": "both", "strength": 0.73}]
+}

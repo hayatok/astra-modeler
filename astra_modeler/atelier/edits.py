@@ -52,7 +52,7 @@ def hair(rule):
     )
     keys(
         rule,
-        ("region", "side", "locks", "exclude", "children", "attach", "hold_view", *limits),
+        ("region", "side", "locks", "exclude", "children", "attach", "hold_view", "profile", *limits),
         ("region",),
         "hair edit",
     )
@@ -76,7 +76,24 @@ def hair(rule):
     elif hold is not None and (not isinstance(hold, str) or hold not in SHOTS):
         raise ValueError("Use an Atelier shot ID or a camera origin for hold_view")
     params = {k: number(rule.get(k, d), lo, hi, k) for k, (d, lo, hi) in limits.items()}
-    if all(params[k] == d for k, (d, _, _) in limits.items() if k != "root"):
+    # Multipliers are measured along the actual lock, independent of ring count.
+    # Keep the point at the scalp fixed and let the final pole close naturally.
+    if "profile" in rule:
+        profile = rule["profile"]
+        if rule["region"] != "lock" or not isinstance(profile, list) or not 2 <= len(profile) <= 16:
+            raise ValueError("A lock profile needs 2–16 [length fraction, width, thickness] rows")
+        if params["width"] != 1 or params["thickness"] != 1:
+            raise ValueError("Use profile instead of a uniform width or thickness change")
+        rows = []
+        for row in profile:
+            s, w, d = vector(row, name="profile row")
+            if not 0 <= s <= 1 or (rows and s <= rows[-1][0]):
+                raise ValueError("Profile positions must increase strictly from 0 to 1")
+            rows.append([s, number(w, 0.35, 3, "profile width"), number(d, 0.35, 2, "profile thickness")])
+        if rows[0] != [0, 1, 1] or rows[-1][0] != 1 or all(row[1:] == [1, 1] for row in rows):
+            raise ValueError("Start profile with [0,1,1], end at 1 and vary a scale")
+        params["profile"] = rows
+    if "profile" not in params and all(params[k] == d for k, (d, _, _) in limits.items() if k != "root"):
         raise ValueError("Specify a change to thickness, width, length, smoothing or offset")
     return dict(
         region=rule["region"],
@@ -151,12 +168,23 @@ def layer(rule):
     )
 
 
+def joint(rule):
+    keys(rule, ("region", "side", "strength"), ("region", "strength"), "joint edit")
+    if rule["region"] != "shoulder" or rule.get("side", "both") not in SIDES:
+        raise ValueError("Select the shoulder region and side L, R or both")
+    return dict(
+        region="shoulder",
+        side=rule.get("side", "both"),
+        strength=number(rule["strength"], 0.01, 1, "strength"),
+    )
+
+
 def plan(raw):
-    keys(raw, ("format", "id", "hair", "layers"), ("format", "id"), "adjustments")
+    keys(raw, ("format", "id", "hair", "layers", "joints"), ("format", "id"), "adjustments")
     if raw["format"] != FORMAT:
         raise ValueError(f"Choose {FORMAT}")
     data = dict(format=FORMAT, id=identifier(raw["id"]))
-    for group, validate in (("hair", hair), ("layers", layer)):
+    for group, validate in (("hair", hair), ("layers", layer), ("joints", joint)):
         rows = raw.get(group, [])
         if not isinstance(rows, list) or len(rows) > 32:
             raise ValueError(f"Use up to 32 {group} edits per pass")
@@ -168,8 +196,10 @@ def plan(raw):
                 raise InputError(
                     "invalid_adjustment", f"{group}[{i}]: {exc}", group=group, index=i
                 ) from exc
-    if not data["hair"] and not data["layers"]:
-        raise ValueError("Supply a hair or clothing adjustment")
+    if not any(data[k] for k in ("hair", "layers", "joints")):
+        raise ValueError("Supply a hair, joint or clothing adjustment")
+    if not data["joints"]:
+        del data["joints"]
     return data
 
 
@@ -190,3 +220,13 @@ def sequence(rows):
         used.add(name.casefold())
         result.append(data)
     return result
+
+
+def scoped(raw, group):
+    data = plan(raw)
+    if (
+        group is None
+        or not data.get(group)
+        or any(data.get(k) for k in ("hair", "layers", "joints") if k != group)
+    ):
+        raise ValueError("Keep the proposed adjustment within the active part")

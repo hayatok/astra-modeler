@@ -30,6 +30,7 @@ jobs:
       - run: python scripts/package.py --check
       - name: Check Atelier runtime, agent package and documentation
         run: python -S tests/atelier/distribution.py
+      - run: python -S tests/atelier/workflow.py
       - run: python scripts/check_release.py
       - name: Test the public asset set and checksums
         run: |

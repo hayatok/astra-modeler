@@ -2,8 +2,9 @@
 def _modules():
     from . import i18n
     from .atelier import ui
+    from .atelier.workflows import panel
 
-    return i18n, ui
+    return i18n, panel, ui
 
 
 def register():
