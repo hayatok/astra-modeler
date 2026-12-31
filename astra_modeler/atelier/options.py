@@ -42,6 +42,12 @@ DEFAULT = ("front", "turn", "side", "back", "portrait")
 
 
 def validate(args):
+    if args.edits and (args.blend or args.plan_hair or args.study_face):
+        raise ValueError("Use --edits with a new build or adjust for an existing model")
+    if args.ballot and (
+        not args.guide or not args.drawing or args.study_face or args.plan_hair or args.no_render
+    ):
+        raise ValueError("--ballot needs a rendered character, --guide and --drawing")
     if args.blend and args.extension:
         raise ValueError(
             "Saved scenes already contain their extensions. Register packs only for new builds."

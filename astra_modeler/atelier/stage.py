@@ -126,12 +126,30 @@ def make(context, settings, *, samples=8, height=1200, registry=None):
             info["extensions"] = figure.extensions
         info["pieces"] = sorted(objects)
         info["locks"] = figure.locks.paths
+        from .strand import index
+
+        info["strand_index"] = index(figure.locks, figure.local)
         plan = figure.locks.layout.description()
         info["hair_plan_id"] = plan["plan_id"]
         info["hair_budget"] = plan["budget"]
         from .rig import create
 
         info["rig"] = create(context, figure, objects, stage._group(scene, name + " • Controls"))
+        if figure.cfg.get("adjustments"):
+            from ..scene import local_vertices
+            from .adjust import run_pass
+
+            # Adjust first, so contact pigment, custom normals and forehead shadows
+            # see the final mesh. Keep the original attribute as the section key.
+            scene[STAMP] = json.dumps(info, allow_nan=False)
+            change = run_pass(context, info, figure.cfg["adjustments"])
+            for key in change["parts"]:
+                piece = figure.frame.pieces[key]
+                xyz = local_vertices(objects[key].data).astype(float)
+                if key.startswith("Hair."):
+                    scale = figure.space.unit * figure.cfg["body"]["head"]
+                    figure.local[key] = figure.local[key] + (xyz - piece.points) * [1, 1, -1] / scale
+                piece.points = xyz
         from .contact import bake
 
         bake(figure, objects, figure.cfg["finish"]["occlusion"])

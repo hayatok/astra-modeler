@@ -10,6 +10,7 @@ func _process_modification() -> void:
 	if skel == null:
 		return
 	for side in [".L", ".R"]:
+		_follow(skel, "UpperArm" + side, "ShoulderArc" + side)
 		_follow(skel, "Forearm" + side, "ElbowArc" + side)
 		_follow(skel, "Shin" + side, "KneeArc" + side)
 

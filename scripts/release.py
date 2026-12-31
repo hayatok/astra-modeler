@@ -15,7 +15,7 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 def start():
     """Return the offline landing page shared by the packaged assets."""
-    root = ROOT / "docs/v15"
+    root = ROOT / "docs/v16"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
@@ -24,7 +24,7 @@ def start():
 
 def portable_results():
     """Keep checks.jpg beside this document in the downloadable set."""
-    return (ROOT / "docs/v15/results-ja.md").read_bytes()
+    return (ROOT / "docs/v16/results-ja.md").read_bytes()
 
 
 COLLECTION = f"Astra-{VERSION}-Complete-ja.zip"
@@ -43,9 +43,10 @@ def bundle(assets):
 
 
 def example():
-    source = ROOT / "examples/v15"
+    source = ROOT / "examples/v16"
     entries = {
-        k: (source / k).read_bytes() for k in ("concert.json", "singer.json", "guide.json", "README-ja.md")
+        k: (source / k).read_bytes()
+        for k in ("concert.json", "singer.json", "guide.json", "finish.json", "README-ja.md")
     }
     entries["Jewel.png"] = (ROOT / "examples/styles/Jewel.png").read_bytes()
     return zip_items({**entries, "SHA256SUMS.txt": sums(entries)}, "concert")
@@ -87,7 +88,10 @@ def files():
         GODOT,
         ROOT / "astra_modeler/ATELIER-ja.md",
         ROOT / "astra_modeler/EXTENSIONS-ja.md",
-        ROOT / "docs/v15/checks.jpg",
+        ROOT / "docs/v16/checks.jpg",
+        ROOT / "docs/v16/astra-research-ja.md",
+        ROOT / "docs/v16/opus-research-ja.md",
+        ROOT / "results/v16/checks.json",
     ]
     assets = {
         **{p.name: p.read_bytes() for p in result},

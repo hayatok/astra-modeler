@@ -34,7 +34,17 @@ def destination(path):
 
 def check_files(args):
     destination(args.output)
-    for name in ("blend", "recipe", "guide", "drawing", "hair_svg", "paint_svg", "emblem_svg", "pins"):
+    for name in (
+        "blend",
+        "recipe",
+        "guide",
+        "drawing",
+        "hair_svg",
+        "paint_svg",
+        "emblem_svg",
+        "pins",
+        "edits",
+    ):
         path = getattr(args, name, None)
         if path is not None and not path.is_file():
             raise InputError("missing_file", f"Missing {name} file: {path}", field=name, path=str(path))
@@ -44,6 +54,10 @@ def check_files(args):
                 "missing_file", f"Missing extension file: {path}", field="extension", path=str(path)
             )
     against = getattr(args, "against", None)
+    if against and args.command == "capture":
+        if not (against / "fitting.json").is_file():
+            raise ValueError("Use the folder of a previous pose board with fitting.json")
+        return
     if against and not (against / "handoff.json").is_file():
         raise InputError("missing_review", f"Missing handoff.json in {against}", path=str(against))
 
@@ -57,6 +71,21 @@ def register(paths):
 
 def check(args):
     check_files(args)
+    from . import edits
+
+    if getattr(args, "split_morphs", False) and not args.glb:
+        raise ValueError("Use --split-morphs with --glb")
+    if args.command == "adjust":
+        if args.edits:
+            edits.plan(read(args.edits))
+            if args.posed or (args.preview and args.glb):
+                raise ValueError("Use --posed with --sections and --glb without --preview")
+            register(args.extension)
+        else:
+            if args.preview or args.glb or args.extension:
+                raise ValueError("--sections reads a saved mesh. Omit --preview, --extension and --glb")
+            edits.names(args.sections, "locks", edits.lock)
+        return
     if args.command == "retune":
         from ..api import extension
         from .pack_edit import VOICE, _edits
@@ -73,6 +102,27 @@ def check(args):
         return
     if args.command == "capture":
         integer(args.samples, 1, 256, "samples")
+        if args.poses is not None or args.views or args.trace_locks or args.only or args.against:
+            from .options import SHOTS
+
+            if args.frames or (args.views and args.camera):
+                raise ValueError(
+                    "Use pose boards separately from timeline capture, with --views or --camera"
+                )
+            if args.against and not args.render:
+                raise ValueError("Use --render to compare pose boards")
+            if args.only:
+                edits.names(args.only, "pieces", lambda k: edits.part(k, pattern=True))
+            if args.trace_locks:
+                edits.names(args.trace_locks, "locks", edits.lock)
+                if len(args.trace_locks) > 12:
+                    raise ValueError("Choose at most 12 locks per board")
+            for values, choices in (
+                (args.poses, (*edits.POSES, "current")),
+                (args.views, (*SHOTS, "arms")),
+            ):
+                if values and (len(set(values)) != len(values) or set(values) - set(choices)):
+                    raise ValueError("Choose distinct names from " + ", ".join(choices))
         if args.frames:
             if len(args.frames) > 120 or len(set(args.frames)) != len(args.frames):
                 raise ValueError("Choose up to 120 distinct timeline frames")
@@ -105,6 +155,8 @@ def check(args):
     if args.blend and (args.recipe or args.extension):
         raise ValueError("Inspect a saved Blender scene or check a recipe with extensions")
     cfg = resolve(read(args.recipe) if args.recipe else {}, preflight=True)
+    if getattr(args, "edits", None):
+        cfg["adjustments"] = edits.sequence([*cfg.get("adjustments", []), read(args.edits)])
     registry = register(args.extension)
     chosen = registry.select(cfg)
     labels = [*EXPRESSIONS, *(k for _, pack in chosen for k in pack.get("expressions", {}))]

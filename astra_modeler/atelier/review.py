@@ -99,13 +99,29 @@ def suggest(views, report, comparison):
     return steps
 
 
-def publish(folder, info, views, report, comparison, glb, *, source, capture, height, scene, against=None):
+def publish(
+    folder,
+    info,
+    views,
+    report,
+    comparison,
+    glb,
+    *,
+    source,
+    capture,
+    height,
+    scene,
+    against=None,
+    make_ballot=False,
+):
     title = info["name"]
     steps = suggest(views, report, comparison)
     records = []
     from .diagram import write
 
-    plan = write(folder, info["settings"], check=report["poses"]["current"].get("hair"))
+    plan = write(
+        folder, info["settings"], check=report["poses"]["current"].get("hair"), editable=not source
+    )
     requests = references.ask(info["settings"], plan, report, comparison)
     from . import audit, pigment
 
@@ -113,14 +129,17 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
     inventory, guides = pigment.inventory(pieces, info["settings"])
     colours = info["settings"].get("paint")
     dump(folder / "surfaces.json", inventory)
-    (folder / "paint-map.svg").write_text(pigment.sheet(colours, guides), encoding="utf-8")
+    if not source:
+        (folder / "paint-map.svg").write_text(pigment.sheet(colours, guides), encoding="utf-8")
     if colours:
         dump(folder / "paint.json", dict(at_generation=info.get("applied_paint", [])))
-    artwork = "emblem.svg" if "emblem" in info["settings"] else None
+    artwork = "emblem.svg" if not source and "emblem" in info["settings"] else None
     if glb:
         from .playback import write as player
 
-        glb["preview"] = player(folder / glb["file"], editor=folder / "hair.html", keys=plan["clumps"])
+        glb["preview"] = player(
+            folder / glb["file"], editor=None if source else folder / "hair.html", keys=plan["clumps"]
+        )
         dump(folder / "export.json", glb)
     stamp = fingerprint(info["settings"])
     unit = Proportions(info["settings"]["body"]).unit
@@ -165,7 +184,9 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
 
         matched = revision.inspect(folder, against, records, comparison)
         paired = revision.panel(matched)
-    if comparison and "portrait" in comparison:
+    if make_ballot and not (comparison and "portrait" in comparison):
+        raise ValueError("Use --ballot with a portrait in the guide")
+    if make_ballot:
         from . import ballot
 
         impression = ballot.publish(folder, comparison, records, matched)
@@ -199,8 +220,8 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             emblem=artwork,
             surface_design=dict(
                 inventory="surfaces.json",
-                editable="paint-map.svg",
-                source="paint.svg" if colours else None,
+                editable=None if source else "paint-map.svg",
+                source="paint.svg" if colours and not source else None,
                 report="paint.json" if colours else None,
                 action="After checking proportions, use SVG & 3D Design to draw local closed paths. Rebuild a copy with --paint-svg and check a second view and a pose.",
             ),
@@ -209,12 +230,14 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             hair_budget=plan["budget"],
             hair_design=dict(
                 plan_id=plan["plan_id"],
-                diagram="hair.svg",
-                editable_paths="strands.svg",
-                editor="hair.html",
+                diagram=None if source else "hair.svg",
+                editable_paths=None if source else "strands.svg",
+                editor=None if source else "hair.html",
+                applied=[p["id"] for p in info["settings"].get("adjustments", [])],
+                sections="adjust model.blend --sections -o rings",
                 counts=plan["counts"],
                 audit="audit.json#poses.current.hair",
-                source="Recipe in head coordinates before manual mesh edits",
+                source="Recipe before finishing passes and manual mesh edits. Read actual sections from the saved scene.",
             ),
             impression=impression,
             alignment="comparison.json" if comparison else None,
@@ -229,7 +252,8 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             next="Protect a good view. Make a local change on a copy. Compare the same framing and one unseen angle. Reopen exports.",
         ),
     )
-    (folder / "guide-editor.html").write_bytes(Path(__file__).with_name("guide.html").read_bytes())
+    if not source:
+        (folder / "guide-editor.html").write_bytes(Path(__file__).with_name("guide.html").read_bytes())
     links = [
         ("hair.html", "髪の設計"),
         ("guide-editor.html", "設定画の計測"),
@@ -265,6 +289,7 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
         links.append(("proposal.json", "局所修正案"))
     if impression:
         links.insert(0, ("impression.html", "顔の印象を見比べる"))
+    links = [(url, label) for url, label in links if (folder / url).is_file()]
     nav = "".join(f'<a href="{url}">{label}</a>' for url, label in links)
     shots = "".join(f'<a href="{k}.png"><img alt="{k}" src="{k}.png"><span>{k}</span></a>' for k in views)
     cells = ""

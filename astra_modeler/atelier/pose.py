@@ -8,10 +8,12 @@ import numpy as np
 from mathutils import Euler, Quaternion, Vector
 
 from ..spec import number
+from .edits import ARM_POSES
 from .options import EXPRESSIONS, expression_mix
 
 POSES = {
     "stand": {},
+    **{k: {} for k in ARM_POSES},
     "present": {
         "Spine": (0, -0.35, 0),
         "Chest": (2.0, -6.95, 7.0),
@@ -229,12 +231,75 @@ def relax(arm, t):
                 orient_quat(bone, Quaternion(axis, radians(angle * fraction * t)))
 
 
+def fitting(arm, pose, t):
+    """Rotate the clavicle and solve the arm in the rest frame, without a stored rig scale."""
+    bones = arm.pose.bones
+
+    def set_rotation(bone, q):
+        orient_quat(bone, Quaternion().slerp(q, t))
+
+    for suffix, sign in ((".R", -1), (".L", 1)):
+        shoulder, upper, fore, hand = [
+            bones[k + suffix] for k in ("Shoulder", "UpperArm", "Forearm", "Hand")
+        ]
+        base, start, elbow, wrist = [p.bone.head_local for p in (shoulder, upper, fore, hand)]
+        a, b = elbow - start, wrist - elbow
+        touching = pose == "hand_mouth" and suffix == ".R"
+        lift = {"arms_down": -2, "arms_level": 13, "arms_up": 29}.get(pose, 5 if touching else -2)
+        clavicle = Quaternion((0, 1, 0), radians(-sign * lift))
+        origin = base + clavicle @ (start - base)
+        if touching:
+            # The control point is the wrist, leaving room in front of the lips for fingers.
+            head = bones["Head"].bone
+            scale = head.length
+            lips = head.head_local + Vector((-0.045, -0.76, 0.1)) * scale
+            fingers = bones["Middle.03.R"].bone.tail_local - wrist
+            # Approach across the front of the face. A vertical palm forces
+            # the forearm through the inside of the upper arm on short rigs.
+            target = lips - Vector((0.28, 0.54, 0.82)).normalized() * fingers.length
+            v = target - origin
+            d = v.normalized()
+            length = min(a.length + b.length - 1e-5, max(abs(a.length - b.length) + 1e-5, v.length))
+            pole = Vector((-0.56, -0.24, -1))
+            axis = (pole - d * d.dot(pole)).normalized()
+            s = (a.length_squared + length**2 - b.length_squared) / (2 * length)
+            to_elbow = d * s + axis * sqrt(max(0, a.length_squared - s * s))
+            to_wrist = d * length - to_elbow
+        elif pose == "arms_level":
+            to_elbow = to_wrist = Vector((sign, 0, 0))
+        elif pose == "arms_up":
+            to_elbow = Vector((sign * 0.34, -0.15, 1))
+            to_wrist = Vector((sign * 0.19, -0.28, 1))
+        else:
+            to_elbow = Vector((sign * 0.159, 0.034, -1))
+            # Leave the fingers outside the hip even when the elbow hangs close.
+            outside = abs(bones["Thigh" + suffix].bone.head_local.x)
+            spread = max(0.22, min(0.49, (outside + 0.68 * b.length - abs(start.x)) / (1.57 * b.length)))
+            to_wrist = Vector((sign * spread, -0.154, -1))
+        above = (clavicle @ a).rotation_difference(to_elbow) @ clavicle
+        below = (above @ b).rotation_difference(to_wrist) @ above
+        set_rotation(shoulder, clavicle)
+        set_rotation(upper, clavicle.inverted() @ above)
+        set_rotation(fore, above.inverted() @ below)
+        if touching:
+            palm = (below @ fingers).rotation_difference(lips - (origin + d * length)) @ below
+            set_rotation(hand, below.inverted() @ palm)
+    if pose in ("arms_down", "hand_mouth"):
+        relax(arm, t * 0.74)
+
+
 def set_pose(arm, pose, amount=1.0, overrides=None):
     if not arm.get("atelier_rig") or pose not in POSES:
         raise ValueError("Choose an Atelier armature and pose")
     t = number(amount, 0, 1, "pose amount")
     if pose == "present" and t and any(k not in arm.pose.bones for k in PRESENT_KEYS):
         raise ValueError("Restore the Atelier leg and finger bones before posing")
+    if pose in ARM_POSES and t:
+        need = {k + "." + s for s in ("R", "L") for k in ("Shoulder", "UpperArm", "Forearm", "Hand")}
+        if pose in ("arms_down", "hand_mouth"):
+            need.update(PRESENT_KEYS)
+        if (need | {"Head"}) - set(arm.pose.bones.keys()):
+            raise ValueError("Restore the arm and finger bones before fitting")
     rotations = angles_for(pose, front_locks(arm) if pose == "present" else ())
     rotations.update(overrides or {})
     for bone in arm.pose.bones:
@@ -243,6 +308,12 @@ def set_pose(arm, pose, amount=1.0, overrides=None):
         bone.scale = (1, 1, 1)
         q = orient(bone, rotations.get(bone.name, (0, 0, 0)))
         bone.rotation_quaternion = Quaternion().slerp(q, t)
+    if pose in ARM_POSES and t:
+        fitting(arm, pose, t)
+        for key, value in (overrides or {}).items():
+            if key in arm.pose.bones:
+                b = arm.pose.bones[key]
+                b.rotation_quaternion = Quaternion().slerp(orient(b, value), t)
     if pose == "present" and t:
         plant(arm, t)
         relax(arm, t)

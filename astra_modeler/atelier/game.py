@@ -112,7 +112,7 @@ def skeleton(asset, arm):
             inverseBindMatrices=asset.put(matrices),
         )
     ]
-    asset.doc["skins"][0]["extras"] = {"astraHalfRotation": joints.DRIVERS}
+    asset.doc["skins"][0]["extras"] = {"astraHalfRotation": joints.drivers(arm)}
     return roots[0], num
 
 
@@ -134,13 +134,15 @@ def influences(obj, num, arm):
     return joints, weights / weights.sum(1)[:, None]
 
 
-def geometry(asset, arm, parts, num, info, shading):
+def geometry(asset, arm, parts, num, info, shading, split_morphs=False):
     chunks = {k: [] for k in ("POSITION", "NORMAL", "COLOR_0", "JOINTS_0", "WEIGHTS_0")}
     texture, gains = accents.texture(parts)
     if texture:
         chunks["TEXCOORD_0"] = []
     faces = []
     changes = {}
+    signed = set()
+    reserved = set(info["rig"].get("expressions", {}))
     offsets = []
     n = 0
     for k, obj in sorted(parts.items()):
@@ -191,6 +193,13 @@ def geometry(asset, arm, parts, num, info, shading):
             if not keys.use_relative:
                 raise ValueError(k + ": convert absolute shape keys to relative")
             for shape in list(keys.key_blocks)[1:]:
+                if split_morphs:
+                    from .dressing import CLOTH
+
+                    if not k.startswith(CLOTH):
+                        reserved.add(shape.name)
+                    elif shape.slider_min < 0:
+                        signed.add(shape.name)
                 delta = array(shape.data, "co", 3) - array(shape.relative_key.data, "co", 3)
                 changes.setdefault(shape.name, []).append((n, delta[vertices] @ np.array(mat.to_3x3()).T))
         offsets.append([k, n, len(points)])
@@ -205,6 +214,26 @@ def geometry(asset, arm, parts, num, info, shading):
     mesh = dict(name=info["name"], primitives=[primitive], extras={"astraRanges": offsets})
     if "extensions" in info:
         mesh["extras"]["astraExtensions"] = info["extensions"]
+    if signed:
+        if signed & reserved:
+            raise ValueError(
+                "Separate face and garment channels before splitting: "
+                + ", ".join(sorted(signed & reserved))
+            )
+        expanded = {}
+        pairs = {}
+        for label, entries in changes.items():
+            if label not in signed:
+                expanded[label] = entries
+                continue
+            positive, negative = label + ".Pos", label + ".Neg"
+            if positive in changes or negative in changes or len(positive.encode("utf-8")) > 63:
+                raise ValueError("Use a shorter unique morph name before splitting: " + label)
+            expanded[positive] = entries
+            expanded[negative] = [(start, -delta) for start, delta in entries]
+            pairs[label] = dict(positive=positive, negative=negative)
+        changes = expanded
+        mesh["extras"]["astraSignedMorphs"] = pairs
     if changes:
         primitive["targets"] = []
         for parts in changes.values():
@@ -284,7 +313,9 @@ def sample_clip(asset, arm, num, mesh_node, targets):
     asset.doc["animations"] = [dict(name="Wave", samplers=samplers, channels=channels)]
 
 
-def export(scene, path, *, shading="cel", motion=False):
+def export(scene, path, *, shading="cel", motion=False, split_morphs=False):
+    if type(split_morphs) is not bool:
+        raise ValueError("split_morphs must be boolean")
     if shading not in ("cel", "pigment"):
         raise ValueError("Choose cel or pigment shading")
     info = read_stage(scene)
@@ -306,7 +337,7 @@ def export(scene, path, *, shading="cel", motion=False):
         raise ValueError("Repair registered targets: " + ", ".join(issues))
     asset = Glb()
     root, num = skeleton(asset, arm)
-    vertices, triangles, labels = geometry(asset, arm, visible, num, info, shading)
+    vertices, triangles, labels = geometry(asset, arm, visible, num, info, shading, split_morphs)
     if "extensions" in info:
         meta = info["extensions"]
         absent = sorted(set(meta["garments"]) - visible.keys()) + sorted(
@@ -327,6 +358,7 @@ def export(scene, path, *, shading="cel", motion=False):
         triangles=triangles,
         joints=len(num),
         targets=labels,
+        signed_morphs=asset.doc["meshes"][0]["extras"].get("astraSignedMorphs", {}),
         extensions=info.get("extensions", {}),
         animated=motion,
         preserve_volume_unsupported=rig["preserve_volume"],

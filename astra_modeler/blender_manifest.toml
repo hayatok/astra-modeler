@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.15.0"
+version = "0.16.0"
 name = "Astra Modeler"
 tagline = "Create expressive rigged anime faces, hairstyles and bodies"
 maintainer = "Astra Modeler contributors"
@@ -24,6 +24,7 @@ paths = [
     "atelier/__init__.py",
     "atelier/accents.py",
     "atelier/activewear.py",
+    "atelier/adjust.py",
     "atelier/assembly.py",
     "atelier/audit.py",
     "atelier/balance.py",
@@ -38,9 +39,14 @@ paths = [
     "atelier/coverage.py",
     "atelier/diagram.py",
     "atelier/drapery.py",
+    "atelier/dressing.py",
+    "atelier/ease.py",
+    "atelier/edits.py",
     "atelier/face.py",
     "atelier/facial_forms.py",
     "atelier/fibres.py",
+    "atelier/fitting.html",
+    "atelier/fitting.py",
     "atelier/frames.py",
     "atelier/game.py",
     "atelier/geometry.py",
@@ -57,6 +63,7 @@ paths = [
     "atelier/joints.py",
     "atelier/landmarks.py",
     "atelier/locks.py",
+    "atelier/locks_color.py",
     "atelier/measure.py",
     "atelier/options.py",
     "atelier/outline.py",
@@ -84,9 +91,11 @@ paths = [
     "atelier/sight.py",
     "atelier/sketch.py",
     "atelier/stage.py",
+    "atelier/strand.py",
     "atelier/style.py",
     "atelier/tailor.py",
     "atelier/trace.py",
+    "atelier/trim.py",
     "atelier/ui.py",
     "atelier/vector.py",
     "character/__init__.py",

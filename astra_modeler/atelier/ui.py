@@ -26,6 +26,8 @@ from ..spec import read
 from ..surface.stage import _set
 from ..ui import blend_path, choices, new_folder, path_field
 from . import audit, game, guides, measure, stage
+from .edits import ARM_POSES, BODY_AREAS, HAIR_AREAS
+from .edits import FORMAT as ADJUST_FORMAT
 from .insignia import SITES
 from .options import EXPRESSIONS
 from .pack_edit import VOICE
@@ -220,6 +222,30 @@ class ASTRA_PG_Atelier(PropertyGroup):
     folder: blend_path(
         translation_context=ATELIER, name="Output folder", subtype="DIR_PATH", default="//Atelier/"
     )
+    adjust_file: blend_path(translation_context=ATELIER, name="Adjustment JSON", subtype="FILE_PATH")
+    adjust_mode: enum("Adjust", ("locks", "layers", "file"))
+    lock_area: enum("Area", HAIR_AREAS)
+    trim_root: FloatProperty(
+        translation_context=ATELIER, name="Fixed root", min=0.03, max=0.85, default=0.20, subtype="FACTOR"
+    )
+    trim_depth: FloatProperty(
+        translation_context=ATELIER, name="Thickness ratio", min=0.35, max=1.6, default=0.9
+    )
+    trim_width: FloatProperty(translation_context=ATELIER, name="Width ratio", min=0.45, max=1.5, default=1)
+    trim_length: FloatProperty(
+        translation_context=ATELIER, name="Length ratio", min=0.55, max=1.45, default=1
+    )
+    trim_back: FloatProperty(translation_context=ATELIER, name="Back (mm)", min=-30, max=30)
+    keep_face: BoolProperty(translation_context=ATELIER, name="Preserve front outline")
+    cloth_area: enum("Area", BODY_AREAS)
+    cloth_gap: FloatProperty(
+        translation_context=ATELIER, name="Minimum gap (mm)", min=0, max=20, default=1.2
+    )
+    cloth_weight: FloatProperty(
+        translation_context=ATELIER, name="Blend skin weights", min=0, max=1, default=0.5, subtype="FACTOR"
+    )
+    cloth_poses: BoolProperty(translation_context=ATELIER, name="Use arm poses")
+    split_morphs: BoolProperty(translation_context=ATELIER, name="Split signed cloth morphs")
     pins: blend_path(translation_context=ATELIER, name="Review pins", subtype="FILE_PATH")
     last: StringProperty(options={"HIDDEN", "SKIP_SAVE"}, translation_context=ATELIER, name="Latest folder")
     pose: enum("Test pose", POSES)
@@ -324,6 +350,89 @@ def draft(s):
     return resolve(cfg)
 
 
+def finish(context, s, task):
+    from uuid import uuid4
+
+    from ..api import adjust, capture_poses, hair_sections
+
+    info = audit.read_stage(context.scene)
+    selected = {o.get("astra_piece") for o in context.selected_objects if o.get("astra_piece")}
+    locks = sorted(
+        {k.split(".")[1] for k in selected if k.startswith("Hair.") and k.split(".")[1] in info["locks"]}
+    )
+    output = new_folder(s, task)
+    if task in ("fitting", "strand_views"):
+        if task == "fitting":
+            capture_poses(context, output)
+        else:
+            if not locks:
+                raise ValueError(tr("Select hair locks in the viewport"))
+            capture_poses(
+                context,
+                output,
+                poses=["current"],
+                views=["face", "reverse", "opposite", "profile"],
+                trace_locks=locks,
+            )
+        s.last = str(output)
+        return str(output / "index.html")
+    if task == "sections":
+        with fresh(output) as folder:
+            dump(folder / "sections.json", hair_sections(context, locks or None))
+        s.last = str(output)
+        return str(output / "sections.json")
+    plan = dict(format=ADJUST_FORMAT, id="finish-" + uuid4().hex[:12])
+    if s.adjust_mode == "locks":
+        if not locks:
+            raise ValueError(tr("Select hair locks in the viewport"))
+        rule = dict(
+            region=s.lock_area,
+            locks=locks,
+            root=s.trim_root,
+            thickness=s.trim_depth,
+            width=s.trim_width,
+            length=s.trim_length,
+            back_mm=s.trim_back,
+        )
+        if s.keep_face:
+            rule["hold_view"] = "face"
+        plan["hair"] = [rule]
+    elif s.adjust_mode == "layers":
+        active = context.active_object
+        support = active.get("astra_piece") if active else None
+        if support not in selected or len(selected) < 2:
+            raise ValueError(tr("Select garments, then the support last"))
+        plan["layers"] = [
+            dict(
+                region=s.cloth_area,
+                source=support,
+                pieces=sorted(selected - {support}),
+                weights=s.cloth_weight,
+                gap_mm=s.cloth_gap,
+                poses=list(ARM_POSES) if s.cloth_poses else [],
+            )
+        ]
+    else:
+        if not s.adjust_file:
+            raise ValueError(tr("Adjustment JSON"))
+        plan = read(Path(bpy.path.abspath(s.adjust_file)))
+    preview = task == "preview_pass"
+    with fresh(output) as folder:
+        dump(folder / "edits.json", plan)
+        report = adjust(context, plan, preview=preview)
+        dump(folder / "changes.json", report)
+        if not preview:
+            cfg = audit.read_stage(context.scene)["settings"]
+            dump(folder / "recipe.json", cfg)
+            if s.saved:
+                saved = json.loads(s.saved)
+                if saved.get("name") == cfg["name"]:
+                    saved["adjustments"] = cfg["adjustments"]
+                    s.saved = json.dumps(saved, allow_nan=False)
+    s.last = str(output)
+    return f"{tr('Moved vertices')} {report['moved_vertices']}　{tr('Weights')} {report['reweighted_vertices']}"
+
+
 def action(context, op):
     scene = context.scene
     s = scene.astra_builder
@@ -356,6 +465,8 @@ def action(context, op):
             "read_brows",
             "shading",
             "clip",
+            "adjust_file",
+            "split_morphs",
         ):
             setattr(target, key, getattr(s, key))
 
@@ -589,6 +700,8 @@ def action(context, op):
         s.last = str(output)
         s.file = str(output / "recipe.json")
         return s.file
+    elif task in ("apply_pass", "preview_pass", "sections", "fitting", "strand_views"):
+        return finish(context, s, task)
     elif task == "inspect":
         report = audit.inspect(context)
         output = new_folder(s, "inspection")
@@ -603,7 +716,9 @@ def action(context, op):
 
         output = new_folder(s, "game")
         with fresh(output) as temp:
-            report = game.export(scene, temp / "model.glb", shading=s.shading, motion=s.clip)
+            report = game.export(
+                scene, temp / "model.glb", shading=s.shading, motion=s.clip, split_morphs=s.split_morphs
+            )
             plan = diagram.write(temp, audit.read_stage(scene)["settings"])
             report["preview"] = playback.write(
                 temp / "model.glb", editor=temp / "hair.html", keys=plan["clumps"]
@@ -668,6 +783,11 @@ class ASTRA_OT_Atelier(Operator):
             "trace",
             "outline",
             "pose",
+            "apply_pass",
+            "preview_pass",
+            "sections",
+            "fitting",
+            "strand_views",
             "clear",
             "frame",
             "inspect",
@@ -827,6 +947,36 @@ class ASTRA_PT_Atelier(Panel):
                         if name in arm:
                             body.prop(arm, '["' + name + '"]', text=name, text_ctxt=ATELIER, slider=True)
                     button(body, "clear", "Clear expression")
+            header, pane = ui.panel("astra_atelier_finish", default_closed=True)
+            header.label(text_ctxt=ATELIER, text="Hair and garment fitting")
+            if pane:
+                pane.prop(s, "adjust_mode", text="")
+                if s.adjust_mode == "locks":
+                    pane.label(text_ctxt=ATELIER, text="Select hair locks in the viewport")
+                    pane.prop(s, "lock_area")
+                    for k in (
+                        "trim_root",
+                        "trim_depth",
+                        "trim_width",
+                        "trim_length",
+                        "trim_back",
+                        "keep_face",
+                    ):
+                        pane.prop(s, k)
+                elif s.adjust_mode == "layers":
+                    pane.label(text_ctxt=ATELIER, text="Select garments, then the support last")
+                    for k in ("cloth_area", "cloth_gap", "cloth_weight", "cloth_poses"):
+                        pane.prop(s, k)
+                else:
+                    path_field(pane, s, "adjust_file")
+                row = pane.row(align=True)
+                button(row, "preview_pass", "Preview changes", "INFO")
+                button(row, "apply_pass", "Apply changes", "CHECKMARK")
+                if s.adjust_mode == "locks":
+                    row = pane.row(align=True)
+                    button(row, "sections", "Save sections")
+                    button(row, "strand_views", "Trace locks")
+                button(pane, "fitting", "Render four arm poses", "RENDER_STILL")
             button(ui, "inspect", "Inspect deformations", "CHECKMARK")
             box = ui.box()
             path_field(box, s, "folder")
@@ -843,6 +993,7 @@ class ASTRA_PT_Atelier(Panel):
             box = ui.box()
             box.prop(s, "shading")
             box.prop(s, "clip")
+            box.prop(s, "split_morphs")
             button(box, "export", "Export game GLB", "EXPORT")
             button(ui, "recall", "Load this design", "FILE_REFRESH")
             if not s.saved:

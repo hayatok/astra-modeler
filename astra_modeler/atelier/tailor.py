@@ -68,7 +68,16 @@ def bodice(g, cfg):
     wrinkles = cfg["outfit"]["wrinkles"]
 
     def fitted(t, a, ease=0):
-        return front(t, a, bust, ease, wrinkles)
+        cloth = front(t, a, bust, ease, wrinkles)
+        if not under:
+            # Allow the back of the yoke to cross the moving scapula. Use the
+            # same pattern for the panel, its piping, darts and decorative seams.
+            back = ramp(-np.cos(a), 0.12, 0.6)
+            side = np.sin(a)
+            extra = 4.0 * back * bell(t, 223, 15) * bell(abs(side), 0.75, 0.27)
+            cloth[..., 0] += extra * side * 0.52
+            cloth[..., 1] += extra
+        return cloth
 
     trim = cfg["outfit"]["trim"]
     under = cfg["outfit"]["sleeve"] == "bolero"
@@ -90,6 +99,9 @@ def bodice(g, cfg):
         upper = (upper + 192 + np.hypot(upper - 192, 2.3)) * 0.5
     if under:
         upper = 182.5 + 94.5 * abs(s) ** 3.45
+    if not under:
+        # Cut the side of the armhole lower where the upper arm meets the ribs.
+        upper += 16 * abs(s) ** 8
     t = upper + u * (stop - upper)
     layer = fitted(t, a)
     if under:
@@ -134,7 +146,9 @@ def bodice(g, cfg):
         colors=np.concatenate([colors, colors[::-1] * 0.52]),
     )
     if not under:
-        stroke(g, "Binding", "gold" if not training else "ribbon", layer[0], 1.35, closed=True)
+        # The binding lies flatter along the bottom of both armholes.
+        welt = 1.35 - 0.82 * abs(s[0]) ** 10
+        stroke(g, "Binding", "gold" if not training else "ribbon", layer[0], welt, closed=True)
     for sign, side in SIDES:
         if under:
             t = np.linspace(276, 332, 22)
@@ -243,7 +257,7 @@ def shorts(g, cage):
         return
     belt = tube(
         [
-            [329, 0, -4, 46, 36],
+            [329, 0, -4, 47, 38.2],
             [333, 0, -4, 48, 40],
             [347, 0, -3, 53, 42],
             [357, 0, -3, 57, 45],
@@ -259,7 +273,7 @@ def shorts(g, cage):
     g.rings(
         "Shorts.Belt",
         "lining" if buckle else "jacket",
-        np.concatenate([belt, (belt - axis * 5.0)[::-1]]),
+        np.concatenate([belt, (belt - axis * 2.65)[::-1]]),
         closed=True,
     )
     if buckle:
@@ -578,6 +592,10 @@ def blouson(g, cfg):
     edge = (t <= 248) | (t >= 296)
     bias = bell(t, 259, 25) * np.maximum(0, sn) ** 3 * (1.8 + 2.0 * cfg["body"]["definition"])
     px = x + sn * (rx + 4.8 + extra * 0.78) + bias + extra * 0.51
+    # A puff sleeve gathers toward the outside. On the inward quadrant
+    # reserve space for the bodice instead of inflating into the rib cage.
+    gusset = ramp(-sn, 0.45, 0.98)
+    px += (4.9 + 1.65 * ramp(t, 248, 264)) * gusset * bell(t, 257, 25)
     py = y - cs * (ry + 5.4 + extra)
     level = t + slope * sn + bloom * (0.12 * cs + 0.07 * np.cos(2 * a))
     col = mix(g.color("shirt"), g.color("jacket"), edge)
@@ -586,7 +604,9 @@ def blouson(g, cfg):
     for s, k in SIDES:
         arm = g.child("Arm." + k)
         p = stack(s * px, py, level)
-        inner = p - stack(s * sn, -cs, 0) * 1.54
+        # Taper the folded facing at the narrowest point of the gathered seam.
+        thickness = 1.54 - 0.73 * gusset * bell(t, 244, 8)
+        inner = p - stack(s * sn, -cs, 0) * thickness[..., None]
         arm.rings(
             "Blouse",
             "shirt",
@@ -595,4 +615,16 @@ def blouson(g, cfg):
             closed=True,
         )
         for i, index in enumerate((0, 2, -3, -1)):
-            stroke(arm, "Lace" + str(i), "gold" if i in (0, 3) else "ribbon", p[index], 1.05, closed=True)
+            # Flatten and set the inner edge of the braid into the seam. A
+            # raised circular bead here digs into the chest when the arm rests.
+            tuck = gusset[0] if i < 2 else np.zeros_like(gusset[0])
+            route = p[index].copy()
+            route[:, 0] += s * 0.28 * tuck
+            stroke(
+                arm,
+                "Lace" + str(i),
+                "gold" if i in (0, 3) else "ribbon",
+                route,
+                1.05 - 0.68 * tuck,
+                closed=True,
+            )

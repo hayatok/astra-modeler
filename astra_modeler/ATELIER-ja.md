@@ -1,6 +1,68 @@
 # Astra アトリエで顔、髪、全身を設計する
 
-Astra Modeler 0.15.0 のキャラクター制作ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+Astra Modeler 0.16.0 のキャラクター制作ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+
+## 0.16.0　作ったモデルの毛束と衣装を仕上げる
+
+新規生成では肩に左右の補助骨を入れ、背面のゆとり、袖ぐり、パフスリーブ内側の膨らみ、裏地、パイピングとベルトを型紙の段階で整えます。「輪郭から設計」する髪は、こめかみ、後頭部、頭頂付近の隣接する束の色を空間的になじませます。仕上げの JSON は任意です。
+
+すでに作ったモデルは元の .blend を保管し、オブジェクトモードで開きます。「毛束と衣装の仕上げ」を展開します。
+
+1. **毛束**　ビューで対象を選びます。耳・頬・襟・毛先・束全体のどこを直すか決め、「根元の固定率」、厚み、幅、長さ、後方への移動量を指定します。「正面の輪郭を固定」で、設計時の正面に対して奥行きだけを変更できます。「断面を保存」は選択した束、選択がなければ全束の実測値を保存します。
+2. **衣装**　動かしたい部品を選び、下地を最後に選んでアクティブにします。例えば左右の袖を選び、次に素体を選びます。「腕の4姿勢を考慮」を有効にすると、下ろす、水平、頭上、口元の4姿勢を考慮して一つの基準形状を調整します。上着に付く縁取りは上着を下地にして続けます。下地の変更量も一緒に伝えるには、一つの JSON に下地側から順番に並べます。
+3. **確認と保存**　「変更量を確認」で `changes.json` を読みます。移動する頂点数、ウェイトを調整する数、部品、最大移動量を確認して「調整を適用」を押します。操作は取り消せます。元ファイルを残して別名で保存してください。手作業の彫りや塗り、ボーン編集はレシピだけでは再現できません。
+
+### 既存の .blend を指定する場合
+
+~~~sh
+python agent.py adjust base/model.blend --sections RWing RPoint -o rings
+python agent.py adjust base/model.blend --edits finish.json --preview -o preview
+python agent.py adjust base/model.blend --edits finish.json --glb -o revised
+python agent.py atelier revised/model.blend --views face opposite reverse turn --require-pass -o review
+~~~
+
+`--sections` だけなら全束を、`--posed` 併用時は保存したフレームで変形後の断面を `sections.json` に保存します。調整は常に基準形状に適用します。プレビューは計算のみです。適用後は `model.blend` とレシピ、適用した指示、変更量を保存します。使用したパックを `--extension` で渡すと再生成時に必要な JSON も保存します。
+
+新規生成の場合は `python agent.py atelier --recipe design.json --edits finish.json --views face profile front -o made` で調整後の形に合わせて接触の陰影や塗りを生成します。保存済みシーンに対する `adjust` では既存の塗りを維持します。出力レシピの `adjustments` にはすでに処理が含まれるため、再生成時に同じ `--edits` を重ねないでください。
+
+### 調整ファイルの例
+
+~~~json
+{
+  "format": "astra-adjust-1",
+  "id": "collar-fit-01",
+  "hair": [
+    {"region":"ear", "locks":["RWing","LWing"], "root":0.22, "thickness":0.85, "back_mm":4, "hold_view":"face", "exclude":["Hair.Slide.Pin"]},
+    {"region":"collar", "length":0.92, "thickness":0.88}
+  ],
+  "layers": [
+    {"source":"Body.Skin", "pieces":["Uniform.Top"], "region":"shoulder", "gap_mm":1.2, "weights":0.45, "poses":["arms_down","arms_level","arms_up","hand_mouth"]},
+    {"source":"Uniform.Top", "pieces":["Uniform.Binding","Uniform.Side*"], "region":"shoulder", "weights":0.8}
+  ]
+}
+~~~
+
+- レシピにつき16回まで、各回に毛束と衣装の指示を各32行まで指定できます。`id` は英数字で始まる英数字・ハイフン・下線の1〜63文字で、大文字小文字を区別せず重複を拒否します。例の部品名はナオのものです。手元のモデルの `surfaces.json` や `sections.json` で置き換えます。
+- **毛束**　`region` は `ear`、`cheek`、`collar`、`tips`、`lock`。最後の指定には `locks` が必要です。`side` は人物自身の `L`、`R`、`both`。領域は設計時の座標で滑らかに絞ります。`root` は実測した長さのうち根元から固定する割合で、既定は0.2です。`width`、`thickness` と `length` は倍率で、長さは対象区間の接線方向に変え、その先の位置にも反映します。`out_mm`、`back_mm`、`down_mm` の正値は外・後・下向きです。`smooth` は0〜1で根元と先端を残し途中の折れを和らげます。
+- **保護する視点**　`hold_view` に `face` などの標準カメラ名、または `{"origin_m":[0,-3,1.55]}` のようにリグ基準の透視カメラ位置をメートルで指定します。その視線方向の変位だけを使うので、幅などの指示が弱くなることがあります。輪郭点が同じ場所に投影されても、前後の重なりや目の見え方は変わります。別方向と本番の画角でも確認します。
+- **子部品**　枝の付け根や描き込み線は既定で親に追従します。頭皮から生える主束の根元を固定したまま、途中から分岐する子束の取り付け位置は親と一緒に動きます。固定ピンなど束に属さない髪の部品は対象外です。`exclude` で束名や正確な部品名を除外できます。`children:false` で自動追従を止めます。編み込み本体は一体です。毛先に付ける装飾は[公開 API の説明](EXTENSIONS-ja.md)を参照してください。
+- **衣装**　`region` は `shoulder`、`underarm`、`waist`、`piece`。`pieces`、`exclude`、`keep` は `*` と `?` を使用できます。`gap_mm` は下地の面の法線に沿う間隔です。`gap_mode` の既定 `minimum` は不足分だけ、`target` は離れすぎた箇所も寄せます。`poses` 指定時は `minimum` が必要です。`strength` と `weights` は独立した0〜1の割合です。`gap_mm` を省き `weights` を指定すればウェイトを調整し、同じ処理中に動かした下地の変位も引き継ぎます。既定の探索距離 `reach_mm` は28、1行あたりの移動上限 `max_step_mm` は3です。
+- **ウェイト**　下地の近傍三角形から補間します。肩・脇の袖と身頃で参照先を分け、ロックしたグループと `keep` で指定した骨の影響を保持します。既定の `keep` は `["Pleat.*","Sash.*"]`。変えた頂点は最大4本に正規化します。表裏の対応が確認できる身頃、袖、ベルトは両面を一緒に動かします。折れや自己交差を避けるため移動量を下げる場合があります。目標間隔は全姿勢での無干渉を保証しません。布シミュレーションは行いません。
+
+### 同じ画角で比較する
+
+~~~sh
+python agent.py capture base/model.blend --poses --render -o arm-a
+python agent.py capture revised/model.blend --poses --render --against arm-a -o arm-b
+python agent.py capture revised/model.blend --poses arms_up arms_level --views chest --only Body.Skin --render -o skin
+python agent.py capture revised/model.blend --poses current --views face opposite reverse --trace-locks RWing RPoint --render -o hair-turn
+~~~
+
+`--poses` の引数を省くと腕の4姿勢です。`current` は保存した状態を使います。`--camera` に既存カメラ名を指定する場合は `--views` を外します。`--against` は対応するポーズとカメラの投影、画像サイズを照合します。自動で作る `arms` カメラは比較元の位置と倍率も再利用します。`--only` は名前のある Atelier 部品を絞ります。先に素体、次に袖、最後に縁取りを表示すると原因を分けやすくなります。`--trace-locks` は最大12束まで、隠れている中心線も表示します。`index.html` の拡大は同じ画像の切り抜きです。
+
+`fitting.json` の `review.arm_influences` は、髪や顔、腰、上着の中心などに腕の影響が混じった場合の手掛かりです。意図した連動もあるため自動修正しません。撮影は検査と目視承認を兼ねません。実際の動きで気になる場合は固定姿勢の代わりに `capture --frames` で前後のコマも確認します。
+
+保存済みの .blend を `atelier` でレビューするときは、設計用の編集画面や再編集用 SVG の生成を省きます。元の設計を編集する場合はレシピで `--plan-hair` を使ってください。手直し後の中心線や厚みを知りたいときは `adjust --sections` を使います。
 
 ## まず一体を仕上げる
 
@@ -87,14 +149,14 @@ python astra_modeler/agent.py atelier --recipe hair/recipe.json --guide hair/gui
 ~~~sh
 python agent.py atelier --recipe seed.json --guide marks.json --drawing art.png --fit --trace-face --style auto --study-face -o study
 python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --style standard -o first
-python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --against first --glb -o next
+python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --against first --ballot --glb -o next
 ~~~
 
 最初のコマンドが保存した style.json に採用理由と適用値があります。2 回目と 3 回目は同じ計測点で画風を比べます。スタイルの一部を調整する場合は生成条件のコピーを編集し、改めて自動提案をかけずに作成します。保存済みの .blend に対しては画風を指定できません。
 
 ### 印象を記録する
 
-顔の計測点と原画を付けてレンダリングすると impression.html ができます。遠目、全体、顔の中心の順に確認します。同じ原画・切り抜き・カメラの前案を --against で渡せば版を隠した A/B 比較になります。別角度は指定したビューから選ばれます。視線とポーズやサンプル数は自分でも合わせてください。比較が成立しなければ revision.json の skipped を確認します。
+顔の計測点と原画を指定し、レンダリングに `--ballot` を付けた場合に限り、impression.html、impression.json、blind フォルダーを作ります。遠目、全体、顔の中心の順に確認します。同じ原画・切り抜き・カメラの前案を --against で渡せば版を隠した A/B 比較になります。別角度は指定したビューから選ばれます。視線とポーズやサンプル数は自分でも合わせてください。比較が成立しなければ revision.json の skipped を確認します。
 
 複数の候補で採用判断が変わり、作者や版を知らない独立した評価者がいるときに限り、以下の投票を使います。各項目を 1～5 で採点して根拠を記入すると、回答を JSON に保存できます。エージェントで採点するときは blind フォルダーだけを見せ、request.json の指示に沿って ballot.json のコピーを埋めます。評価できない項目がある場合は提出を見送ります。次のコマンドで画像の対応を確かめ、版ごとの結果を読みます。
 
@@ -423,7 +485,7 @@ python agent.py atelier second/model.blend --pose present --pose-amount 0.85 --e
 
 - 腰の付け根、足の接地、袖から手首へのつながりを見ます。左右の肘と膝は断面の面積を直立時と比べ、80% 未満、125% 超のときに確認を促します。体積や自然さを保証する値ではありません。
 - 各パーツ内の自己交差と、主な衣服・毛先の接触は別の検査です。重ね着、袖口、靴、独自形状を含めて、違うパーツ同士の全組み合わせは調べません。装飾はピンが台座と支持面の両方に触れているかを調べます。
-- 関節を支える ElbowArc と KneeArc は左右各 1 本です。Blender の回転コピー制約で肘・膝の曲げを半分ずつ受け持ちます。GLB の Wave には補助骨の回転も記録します。ゲーム側で別の動きを付ける場合は、補助骨の動きもベイクするか、対応する骨のローカル回転を単位回転から半分まで球面補間します。対応表はスキンの extras.astraHalfRotation にあります。
+- 新規生成で関節を支える ShoulderArc、ElbowArc、KneeArc は左右各 1 本です。Blender の回転コピー制約で肩・肘・膝の曲げを半分ずつ受け持ちます。GLB の Wave には補助骨の回転も記録します。ゲーム側で別の動きを付ける場合は、補助骨の動きもベイクするか、対応する骨のローカル回転を単位回転から半分まで球面補間します。対応表はスキンの extras.astraHalfRotation にあります。
 - **Astra • Brush** は 1024 × 1024 の編集用テクスチャです。額、左右の虹彩、主な毛束、肩や膝、布の張りを部分的に描き込んでいます。毛束の筋と反射は断面に沿い、複数の束が同じ模様を共有します。瞳の色はパレットの iris・iris_top・iris_light で調整できます。片方だけ塗り直す場合は、マテリアルプレビューで片目の Face.L.Eye.Iris または Face.R.Eye.Iris を選び、共通の画像をテクスチャペイントします。ソリッド表示の目は軽い確認用の頂点色で、画像の変更はレンダーで確認します。前髪の影は生成時の位置で固定されるため、揺れ幅の大きな前髪では fringe_shadow を下げます。共有領域があり、全身を個別に塗り分ける UV は別途必要です。GLB は埋め込みテクスチャと頂点色の両方を使います。
 
 ### 立体プレビュー

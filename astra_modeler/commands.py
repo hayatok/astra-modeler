@@ -23,6 +23,24 @@ def add_commands(commands):
     for parser in (capture, pick):
         _source(parser)
         _output(parser)
+    capture.add_argument(
+        "--poses",
+        nargs="*",
+        metavar="POSE",
+        help="Fit the arms in four poses, or name poses, e.g. current arms_up",
+    )
+    capture.add_argument(
+        "--views", nargs="+", help="Atelier shot IDs, including arms for a wide upper-body view"
+    )
+    capture.add_argument(
+        "--trace-locks", nargs="+", metavar="LOCK", help="Overlay the same strands on each camera"
+    )
+    capture.add_argument(
+        "--only", nargs="+", metavar="PART", help="Isolate named components, e.g. Body.Skin Arm.?.Blouse"
+    )
+    capture.add_argument(
+        "--against", type=Path, help="Compare a matching pose board from a previous capture"
+    )
     capture.add_argument("--frames", type=int, nargs="+", help="Timeline frames. Default: current frame")
     capture.add_argument(
         "--camera", help="Exact camera object name. Default: active scene camera per frame"
@@ -37,6 +55,19 @@ def add_commands(commands):
     pick.add_argument(
         "--pins", required=True, type=Path, help="astra-pins-2 or inspection-only astra-pins-1"
     )
+    adjust = commands.add_parser("adjust", help="Finish a saved character or read actual strand sections")
+    _source(adjust)
+    _output(adjust)
+    group = adjust.add_mutually_exclusive_group(required=True)
+    group.add_argument("--edits", type=Path, help="One astra-adjust-1 pass")
+    group.add_argument(
+        "--sections", nargs="*", metavar="LOCK", help="Read actual bind sections, all or named locks"
+    )
+    adjust.add_argument("--posed", action="store_true", help="Read evaluated sections at the saved frame")
+    adjust.add_argument(
+        "--preview", action="store_true", help="Report the planned changes without saving a scene"
+    )
+    adjust.add_argument("--glb", action="store_true", help="Export the adjusted character as GLB")
     doctor = commands.add_parser("doctor", help="Check local inputs and budgets without launching Blender")
     _source(doctor, optional=True)
     doctor.add_argument(
@@ -161,7 +192,14 @@ def add_commands(commands):
         action="store_true",
         help="Adjust body dimensions against front and side silhouettes. Requires --drawing and --guide.",
     )
-    atelier.add_argument("--pose", choices=("stand", "present", "wave", "bend"))
+    atelier.add_argument(
+        "--pose",
+        choices=("stand", "present", "wave", "bend", "arms_down", "arms_level", "arms_up", "hand_mouth"),
+    )
+    atelier.add_argument("--edits", type=Path, help="Finish a new build with one astra-adjust-1 pass")
+    atelier.add_argument(
+        "--ballot", action="store_true", help="Also prepare a blind face comparison for a marked reference"
+    )
     atelier.add_argument("--pose-amount", type=float, help="Mix the selected pose between 0 and 1")
     atelier.add_argument(
         "--expression",
@@ -187,7 +225,13 @@ def add_commands(commands):
         action="store_true",
         help="Reject technical errors and review warnings. Visual review remains pending.",
     )
-    for parser in (doctor, atelier, revise, retune):
+    for parser in (atelier, adjust, retune):
+        parser.add_argument(
+            "--split-morphs",
+            action="store_true",
+            help="Encode signed garment morphs as positive/negative GLB pairs",
+        )
+    for parser in (doctor, atelier, revise, retune, adjust):
         parser.add_argument(
             "--extension",
             type=Path,
@@ -223,6 +267,16 @@ def execute_command(context, args):
         raise ValueError("Use a new output directory")
     if args.blend and (not bpy.data.filepath or Path(bpy.data.filepath).resolve() != args.blend.resolve()):
         raise ValueError("Blender did not load the requested source.")
+    if args.command == "adjust":
+        from .atelier.adjust import run as adjust
+
+        return adjust(context, args)
+    if args.command == "capture" and (
+        args.poses is not None or args.views or args.trace_locks or args.only or args.against
+    ):
+        from .atelier.fitting import run as fit
+
+        return fit(context, args)
     if args.command == "retune":
         from .atelier.retune import run as retune
 

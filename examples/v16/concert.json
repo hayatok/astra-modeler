@@ -1,0 +1,229 @@
+{
+  "format": "astra-extension-1",
+  "id": "concert",
+  "version": "1.0.0",
+  "garments": {
+    "Braid.R": {
+      "kind": "cuff_trim",
+      "anchor": "Arm.R.Cuff",
+      "role": "gold",
+      "position": 0.52,
+      "radius": 1.3,
+      "check_against": [
+        "Body.Skin"
+      ]
+    },
+    "Braid.L": {
+      "kind": "cuff_trim",
+      "anchor": "Arm.L.Cuff",
+      "role": "gold",
+      "position": 0.52,
+      "radius": 1.3,
+      "check_against": [
+        "Body.Skin"
+      ]
+    },
+    "Gem.R": {
+      "kind": "mesh",
+      "role": "gem",
+      "anchor": "Arm.R.Stud.Cut",
+      "space": "arm",
+      "vertices": [
+        [
+          -136,
+          -26.85,
+          420.5
+        ],
+        [
+          -137.94,
+          -24.72,
+          420.5
+        ],
+        [
+          -136,
+          -24.72,
+          417.85
+        ],
+        [
+          -134.06,
+          -24.72,
+          420.5
+        ],
+        [
+          -136,
+          -24.72,
+          423.15
+        ],
+        [
+          -136,
+          -23.0,
+          420.5
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          5,
+          2,
+          1
+        ],
+        [
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          5,
+          1,
+          4
+        ]
+      ],
+      "weights": "surface",
+      "check_against": [
+        "Body.Skin"
+      ],
+      "max_gap_mm": 1
+    },
+    "Gem.L": {
+      "kind": "mesh",
+      "role": "gem",
+      "anchor": "Arm.L.Stud.Cut",
+      "space": "arm",
+      "vertices": [
+        [
+          136,
+          -26.85,
+          420.5
+        ],
+        [
+          134.06,
+          -24.72,
+          420.5
+        ],
+        [
+          136,
+          -24.72,
+          417.85
+        ],
+        [
+          137.94,
+          -24.72,
+          420.5
+        ],
+        [
+          136,
+          -24.72,
+          423.15
+        ],
+        [
+          136,
+          -23.0,
+          420.5
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          5,
+          2,
+          1
+        ],
+        [
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          5,
+          1,
+          4
+        ]
+      ],
+      "weights": "surface",
+      "check_against": [
+        "Body.Skin"
+      ],
+      "max_gap_mm": 1
+    }
+  },
+  "expressions": {
+    "Vowel.A": {
+      "mouth": 0.88,
+      "mouth_width": 0.97,
+      "mouth_shape": 0.75,
+      "smile": 0.55
+    },
+    "Vowel.I": {
+      "mouth": 0.24,
+      "mouth_width": 1.16,
+      "mouth_shape": 0.79,
+      "smile": 0.78
+    },
+    "Vowel.U": {
+      "mouth": 0.38,
+      "mouth_width": 0.62,
+      "mouth_shape": 0.83,
+      "smile": 0.1
+    },
+    "Vowel.E": {
+      "mouth": 0.51,
+      "mouth_width": 1.14,
+      "mouth_shape": 0.81,
+      "smile": 0.72
+    },
+    "Vowel.O": {
+      "mouth": 0.79,
+      "mouth_width": 0.66,
+      "mouth_shape": 0.76,
+      "smile": 0.32
+    }
+  }
+}

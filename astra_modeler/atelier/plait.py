@@ -52,6 +52,7 @@ def weave(locks, key, record):
     g = locks.g
     center, tracks = bundle(record, locks.cfg["volume"], g.quality == "studio")
     locks.clumps[key] = center
+    locks.paths[key] = np.asarray(record["path"]).tolist()
     a = angles(g.q(14, 20))[None, :]
     sn, cs = np.sin(a), np.cos(a)
     for j, (path, u, v, phase) in enumerate(tracks):

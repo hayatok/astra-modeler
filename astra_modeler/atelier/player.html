@@ -111,6 +111,7 @@ dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
 </div>
 <div id="blend" style="margin-top:10px"></div>
 </section>
+<section id="garment" hidden><h2>衣装の変形</h2><div id="morphs"></div><p>中央が元の形です。左右で負方向と正方向に切り替わります。</p></section>
 <section><h2>部品を調べる</h2>
 <select id="choice" aria-label="選択する部品"><option value="0">部品を選択</option></select>
 <output id="target"></output><a id="jump" hidden>毛束の設計に戻る ↗</a>
@@ -461,7 +462,9 @@ async function start(){
  const state={yaw:22,pitch:0,frame:"full",zoom:1,x:0,y:0,time:0,play:false,turn:false,selected:0,manual:null};
  const buttons=[...document.querySelectorAll("button[data-view]")];
  const regions=[...document.querySelectorAll("button[data-frame]")];
- const manualInputs=new Map(),moodButtons=new Map();
+ const manualInputs=new Map(),moodButtons=new Map(),clothInputs=new Map();
+ const signed=Object.entries(mesh.extras.astraSignedMorphs||{});
+ const cloth=new Set(signed.flatMap(([,pair])=>[pair.positive,pair.negative]));
  const names={Rest:"無表情",Joy:"笑顔",Concern:"心配",Resolve:"決意",Blink:"閉じる","Look.L":"左を見る","Look.R":"右を見る"};
  const mark=(el,on)=>el.setAttribute("aria-pressed",on?"true":"false");
  const clamp=(n,low,high)=>Math.min(high,Math.max(low,n));
@@ -523,6 +526,9 @@ async function start(){
     for(const [key,{el,out}] of manualInputs){
        const value=Math.round(factors[labels.indexOf(key)]*100);el.value=value;out.textContent=value;
     }
+    for(const {p,n,el,out} of clothInputs.values()){
+       const v=Math.round(100*(factors[p]-factors[n]));el.value=v;out.textContent=v;
+    }
     for(const [key,btn] of moodButtons)mark(btn,key===""?state.manual===null:factors[labels.indexOf(key)]>.99);
     if(!$("transition").hidden){
        const a=labels.indexOf($("sourceFace").value),b=labels.indexOf($("targetFace").value);
@@ -540,14 +546,27 @@ async function start(){
        if(key==="Look.L"||key==="Look.R"){
            const j=labels.indexOf(key==="Look.L"?"Look.R":"Look.L");if(j>=0)values[j]=0;
        }else if(key!=="Blink"){
-           labels.forEach((name,k)=>{if(!manualInputs.has(name))values[k]=0;});
+           labels.forEach((name,k)=>{if(!manualInputs.has(name)&&!cloth.has(name))values[k]=0;});
        }
        values[labels.indexOf(key)]=weight;state.manual=values;
     }
     redraw();
  }
- $("features").hidden=!labels.length;
- for(const key of ["",...labels]){
+ const faceLabels=labels.filter(k=>!cloth.has(k));
+ $("features").hidden=!faceLabels.length;
+ $("garment").hidden=!signed.length;
+ for(const [key,pair] of signed){
+    const p=labels.indexOf(pair.positive),n=labels.indexOf(pair.negative);
+    const label=document.createElement("label"),el=document.createElement("input"),out=document.createElement("output");
+    el.type="range";el.min=-100;el.max=100;el.value=0;
+    label.append(key,el,out);$("morphs").append(label);clothInputs.set(key,{p,n,el,out});
+    el.oninput=()=>{
+       state.play=false;
+       const v=Number(el.value)/100,vals=Array.from(state.manual||draw(state,null));
+       vals[p]=Math.max(0,v);vals[n]=Math.max(0,-v);state.manual=vals;redraw();
+    };
+ }
+ for(const key of ["",...faceLabels]){
     if(["Blink","Look.L","Look.R"].includes(key)){
        const label=document.createElement("label"),el=document.createElement("input"),out=document.createElement("output");
        el.type="range";el.min=0;el.max=100;el.value=0;el.setAttribute("aria-label",names[key]);
@@ -559,7 +578,7 @@ async function start(){
     }
  }
  // Use the exported morphs, preserving gaze and blink while mixing two mouth shapes.
- const moods=labels.filter(key=>!manualInputs.has(key));
+ const moods=faceLabels.filter(key=>!manualInputs.has(key));
  if(moods.length>1){
    const from=$("sourceFace"),to=$("targetFace"),mix=$("blendFace");
    for(const el of [from,to])for(const k of moods)el.add(new Option(names[k]||k,k));

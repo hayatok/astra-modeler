@@ -62,14 +62,23 @@ def inspect(obj, deps, xyz):
 
 DRIVERS = {
     f"{driver}.{side}": f"{helper}.{side}"
-    for driver, helper in (("Forearm", "ElbowArc"), ("Shin", "KneeArc"))
+    for driver, helper in (("UpperArm", "ShoulderArc"), ("Forearm", "ElbowArc"), ("Shin", "KneeArc"))
     for side in ("L", "R")
 }
 
 
+def drivers(arm):
+    """Reopened rigs can predate the shoulder helpers. Never add bones on file load."""
+    return {
+        driver: key
+        for driver, key in DRIVERS.items()
+        if not key.startswith("ShoulderArc.") or arm.get("astra_shoulder_arc") or key in arm.data.bones
+    }
+
+
 def unsupported(arm):
     missing = []
-    for driver, key in DRIVERS.items():
+    for driver, key in drivers(arm).items():
         p = arm.pose.bones.get(key)
         parent = arm.pose.bones.get(driver)
         c = p.constraints.get("Astra • Half bend") if p else None

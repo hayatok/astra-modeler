@@ -92,6 +92,7 @@ class Plan(Skeleton):
             clavicle = self.bone("Shoulder" + k, w([13 * s, 0, 203]), shoulder, "Chest", "Arms")
             arm = self.bone("UpperArm" + k, shoulder, elbow, clavicle, "Arms")
             lower = self.bone("Forearm" + k, elbow, wrist, arm, "Arms")
+            self.correctives[self.bone("ShoulderArc" + k, shoulder, elbow, clavicle, "Helpers")] = arm
             self.correctives[self.bone("ElbowArc" + k, elbow, wrist, arm, "Helpers")] = lower
             palm = self.bone("Hand" + k, wrist, w(digits["Middle"][0], "arm"), lower, "Arms")
             for finger, path in digits.items():
@@ -119,7 +120,13 @@ class Plan(Skeleton):
         weights = [trunk_weights(t) * np.maximum(0, 1 - tags[:, :4].sum(axis=1))[:, None]]
         for i, (_, side) in enumerate(SIDES):
             k = "." + side
-            upper = np.maximum(ramp(t, 207, 251), 0.77 * ramp(abs(xyz[:, 0]), 53, 81))
+            # Keep the clavicle attached to the chest, with one shared transition
+            # from the collar to the deltoid on both skin and sewn garments.
+            side_x = xyz[:, 0] * (1 if side == "L" else -1)
+            upper = np.maximum(ramp(t, 190, 250), 0.3 * ramp(side_x, 53, 81))
+            collar = 0.14 * weights[0][:, 2] * ramp(side_x, 18, 55) * ramp(t, 227, 197) * ramp(t, 174, 193)
+            weights[0][:, 2] -= collar
+            arc = 0.87 * np.minimum(upper, 1 - upper) * tags[:, i]
             span = self.elbow_span
             hand = ramp(t, 419, 449)
             # The thumb has its own web. Never select fingers by Euclidean proximity.
@@ -136,8 +143,9 @@ class Plan(Skeleton):
             weights.append(
                 np.column_stack(
                     [
-                        arm * (1 - upper),
-                        prox,
+                        arm * (1 - upper) - arc + collar,
+                        2 * arc,
+                        prox - arc,
                         distal,
                         middle,
                         np.maximum(0, flex - digits),
@@ -145,7 +153,9 @@ class Plan(Skeleton):
                     ]
                 )
             )
-            names.extend([p + k for p in ("Shoulder", "UpperArm", "Forearm", "ElbowArc", "Hand")])
+            names.extend(
+                [p + k for p in ("Shoulder", "ShoulderArc", "UpperArm", "Forearm", "ElbowArc", "Hand")]
+            )
             names.extend([f"{p}.{index:02d}{k}" for p in f.cage.fingers[side] for index in range(1, 4)])
             foot = ramp(t, 851, 906)
             first, second = joint_falloff(t, 631, self.knee_span, 0.842)
@@ -388,6 +398,7 @@ def create(context, figure, objects, collection):
     arm, stats = bind(context, figure.frame, plan, objects, collection)
     stats["expressions"] = expressions(arm, figure, objects)
     arm["atelier_rig"] = True
+    arm["astra_shoulder_arc"] = True
     arm.show_in_front = False
     for obj in objects.values():
         obj.parent = arm

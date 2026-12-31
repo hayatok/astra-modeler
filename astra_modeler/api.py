@@ -305,6 +305,20 @@ def build(context, recipe, *, registry=None, height=1200, samples=8):
     return make(context, recipe, registry=registry, height=height, samples=samples)
 
 
+def hair_sections(context, locks=None, *, posed=False):
+    """Actual mesh sections in world metres, including stable child and vertex IDs."""
+    from .atelier.strand import snapshot
+
+    return snapshot(context, locks, posed=posed)
+
+
+def adjust(context, plan, *, preview=False):
+    """Preview or apply one named bind-pose pass. Never saves or replaces the file."""
+    from .atelier.adjust import apply
+
+    return apply(context, plan, preview=preview)
+
+
 def retune(context, *, registry, name, expressions):
     """Update named mouth keys on the active character. Returns (registry, recipe, changes)."""
     from .atelier.retune import apply
@@ -328,13 +342,46 @@ def inspect(context, *, poses=True):
     return inspect_scene(context, poses=poses)
 
 
-def export(scene, path, *, shading="cel", motion=False):
+def export(scene, path, *, shading="cel", motion=False, split_morphs=False):
     """Export bind geometry and all keys, including registered channels."""
     from pathlib import Path
 
     from .atelier.game import export as write
 
-    return write(scene, Path(path), shading=shading, motion=motion)
+    return write(scene, Path(path), shading=shading, motion=motion, split_morphs=split_morphs)
+
+
+def capture_poses(
+    context,
+    output,
+    *,
+    poses=None,
+    views=None,
+    camera=None,
+    size=None,
+    trace_locks=None,
+    only=None,
+    samples=4,
+    render=True,
+    against=None,
+):
+    """Shoot named poses through fixed cameras. Restore the original pose, frame and render settings."""
+    from .atelier.edits import ARM_POSES
+    from .atelier.fitting import capture
+
+    return capture(
+        context,
+        output,
+        poses=ARM_POSES if poses is None else poses,
+        views=views,
+        camera=camera,
+        size=size,
+        trace_locks=trace_locks,
+        only=only,
+        samples=samples,
+        render=render,
+        against=against,
+    )
 
 
 def capture_frame(context, *, camera=None, frame=None, size=None):

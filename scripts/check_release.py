@@ -12,9 +12,9 @@ from pathlib import Path
 from package import EXT, GODOT, ROOT, SKILL, SOURCE, VERSION, package
 from release import COLLECTION, digest, files, sums, verify_bundle
 
-DOC = ROOT / "docs/v15"
-EXAMPLE = ROOT / "examples/v15"
-RESULT = ROOT / "results/v15"
+DOC = ROOT / "docs/v16"
+EXAMPLE = ROOT / "examples/v16"
+RESULT = ROOT / "results/v16"
 
 
 def check_hashes():
@@ -67,8 +67,8 @@ def documentation(assets):
 def sample(assets):
     sys.path.insert(0, str(ROOT))
     from astra_modeler.api import Registry
+    from astra_modeler.atelier.edits import ARM_POSES, sequence
     from astra_modeler.atelier.landmarks import guide
-    from astra_modeler.atelier.options import EXPRESSIONS
     from astra_modeler.atelier.settings import resolve
 
     expected = {p.name: p.read_bytes() for p in EXAMPLE.iterdir() if p.is_file()}
@@ -82,22 +82,35 @@ def sample(assets):
     registry = Registry()
     ref = registry.register(json.loads(expected["concert.json"]))
     cfg = resolve(json.loads(expected["singer.json"]), preflight=True)
-    assert cfg["extensions"] == [ref] == [checks["extension"]]
+    assert cfg["extensions"] == [ref]
     [(ref, pack)] = registry.select(cfg)
-    assert len(pack["garments"]) == checks["mounts"] == 4
-    assert set(checks["reimport"]["targets"]) == set(EXPRESSIONS) | set(pack["expressions"])
-    assert checks["reimport"]["distinct_vowels"] == len(pack["expressions"]) == 5
-    assert checks["movement_mm"]["Ripple"] > 1 > checks["movement_mm"]["Fall2"]
-    assert [(p["frame"], p["lock"]) for p in checks["picks_by_frame"]] == [
-        (frame, "Ripple") for frame in (1, 9, 17)
-    ]
-    fit = checks["fit"]
-    policy = guide(json.loads(expected["guide.json"]))["portrait"]["protect"]
-    assert fit["right_px"][1] <= policy["tolerances_px"]["outer.R"] < fit["right_px"][0]
-    assert fit["all_px"] < fit["lips_px"] < fit["before_px"]
-    assert checks["status"]["overall"] == "visual_pending"
-    assert checks["status_test"]["status"]["overall"] == "needs_review"
-    print("Verified example", ref["id"], ref["version"])
+    assert len(pack["garments"]) == 4 and len(pack["expressions"]) == 5
+    assert guide(json.loads(expected["guide.json"]))["portrait"]["protect"]
+    passes = sequence([json.loads(expected["finish.json"])])
+    assert passes[0]["hair"] and passes[0]["layers"]
+    assert checks["after"]["passes"] == [passes[0]["id"]]
+    assert checks["visual"] == "pending" and checks["format"] == "astra-example-fit-1"
+    hair = checks["hair"]
+    assert hair["pin_unchanged"] and hair["count"] == hair["roots_under_1um"] == 89
+    assert hair["wing_xyz_max_mm"][0] == hair["wing_xyz_max_mm"][2] == 0
+    assert hair["wing_xyz_max_mm"][1] > 1
+    assert assets["checks.json"] == (RESULT / "checks.json").read_bytes()
+    for label, expected_total in (("before", (696, 980)), ("unadjusted", (0, 56)), ("after", (0, 16))):
+        data = checks[label]
+        assert data["quality"] == cfg["quality"] and set(data["poses"]) == set(ARM_POSES)
+        assert set(data["other_poses"]) == {"wave", "bend"}
+        rows = data["poses"].values()
+        assert all(sum(row[k]["n"] for k in checks["groups"]) == 6062 for row in rows)
+        assert (
+            tuple(
+                sum(row[k][metric] for row in rows for k in checks["groups"])
+                for metric in ("below_1mm", "below_0_1mm")
+            )
+            == expected_total
+        )
+    assert checks["before"]["poses"]["arms_up"]["body_self_pairs"] == 42
+    assert checks["after"]["poses"]["arms_up"]["body_self_pairs"] == 0
+    print("Verified example", ref["id"], ref["version"], passes[0]["id"])
 
 
 if __name__ == "__main__":

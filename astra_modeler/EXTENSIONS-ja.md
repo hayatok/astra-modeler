@@ -1,18 +1,61 @@
-# Astra Modeler 0.15.0　制作ごとの衣装と表情
+# Astra Modeler 0.16.0　制作ごとの衣装と表情
 
 プロジェクト固有のメッシュや表情を JSON に書き出すと、アドオンの内部関数を変更せずに次の稿へ引き継げます。公開入口は `astra_modeler.api` です。Python の登録処理は標準ライブラリで動きます。シーンを作る処理から Blender が必要です。
 
 ## 付属の作例を再生成する
 
-配布物の `singer.json`、`concert.json`、`guide.json` を同じ作業フォルダーに置きます。ナオのゲーム調の作例に、金の縁、宝石、5母音、後頭部の飾り束を追加しています。コマンドの `agent.py` は展開したアドオン内の絶対パスに読み替えてください。各出力先には新しい名前を使います。
+配布物の `singer.json`、`concert.json`、`finish.json`、`guide.json` を同じ作業フォルダーに置きます。ナオのゲーム調の作例に、金の縁、宝石、5母音、後頭部の飾り束を追加しています。コマンドの `agent.py` は展開したアドオン内の絶対パスに読み替えてください。各出力先には新しい名前を使います。
 
 ~~~sh
 python agent.py doctor --recipe singer.json --extension concert.json --guide guide.json -o stage
-python agent.py atelier --recipe singer.json --extension concert.json --guide guide.json --views front face profile nape --glb --require-pass -o stage
+python agent.py atelier --recipe singer.json --extension concert.json --guide guide.json --edits finish.json --views front face profile nape --glb --require-pass -o stage
 python agent.py atelier stage/model.blend --pose wave --expression Vowel.O=0.85 --expression Look.L=0.3 --expression Blink=0.4 --views face hand -o check
 ~~~
 
 Blender では「読み込み・保存」で先にレシピを読み込み、「衣装・表情パック」で `concert.json` を選び「JSON を登録」します。「別シーンに生成」を押し、「表情」で操作します。登録中に「レシピを新規保存」を使うと、登録済みで必要なパックを隣の `extensions` フォルダーへ書き出します。パックを登録せずに保存するとレシピの参照だけが残ります。登録は開いているファイルの作業中だけ有効です。別のファイルを開いた後に**再生成**する場合は登録し直してください。保存済みのモデルを開いて動かすだけならパックは不要です。
+
+## 実際の毛束を読み、保存シーンを調整する
+
+Blender の Python から、モデルを表示しているオブジェクトモードで呼び出します。`api` はインストールした拡張の `api` モジュールです。次の例はソースを Python の検索パスに置いた場合です。
+
+~~~python
+import bpy
+from pathlib import Path
+from astra_modeler import api
+
+ctx = bpy.context
+lock = api.hair_sections(ctx, ["RWing"])["locks"]["RWing"]
+print(lock["root_m"], lock["tip_m"], lock["child_parts"])
+for station in lock["sections"]:
+    print(station["s"], station["width_mm"], station["thickness_mm"])
+
+plan = {
+    "format":"astra-adjust-1", "id":"ear-01",
+    "hair":[{"region":"ear", "locks":["RWing"], "back_mm":3, "hold_view":"face"}],
+}
+changes = api.adjust(ctx, plan, preview=True)
+print(changes["parts"], changes["moved_vertices"])
+if changes["moved_vertices"]:
+    api.adjust(ctx, plan)
+api.capture_poses(ctx, Path(bpy.path.abspath("//check-arms")), samples=4)
+~~~
+
+- `api.hair_sections(context, locks=None, posed=False)` は実際のメッシュをワールド座標のメートルで返します。`posed=True` では評価後の変形を使い、輪郭用の殻を外します。`centerline_m` は各断面の中心、`root_m` と `tip_m` は始点と先端、`child_locks` と `child_parts` は枝と子部品、`fixed` は毛束本体に含まれない髪の部品です。
+- 各断面の `vertices_m` は実際の頂点列です。`start` 以上 `stop` 未満がオブジェクトの頂点番号です。`s` は長さで正規化した位置、`t` は生成時の位置、`across` と `normal` は幅と厚みの軸です。独立した編み込みでは3本全体で中心と幅を計算します。主列は `vertices_m`、残り2列は `plaits_m` で読み取れます。標準の三つ編みは3束にそれぞれ名前があり、リボンと留め金が3本の先端の平均移動量に追従します。番号はその密度に限ります。対応が失われたリメッシュや並べ替えは拒否します。
+- `api.adjust` はプレビューまたは適用した内容を返します。ディスクには保存しません。オブジェクトの共有メッシュは単一ユーザーにしてから編集してください。基準形状の変化量をすべてのシェイプキーに加え、キー間の差分を保ちます。既存のボーンや手塗りは作り直しません。手を入れたシーンは .blend として別名で保存します。
+- `api.capture_poses` は出力先に新しいフォルダーを指定します。`poses` を省くと腕の4姿勢、`poses=["current"]` なら保存姿勢を使います。例えば `views=["face","opposite"]` と `trace_locks=["RWing"]` の組み合わせで投影した中心線が分かります。`render=False` なら JSON のみ、`against=Path("before")` なら対応する撮影結果と比較できます。処理後に表示、カメラ、姿勢を戻します。
+
+### 毛先の飾り
+
+`kind` が `mesh` の装飾は `space` を `head`、`anchor` を `Hair.RWing`、`weights` を `surface` にすると、その束のウェイトを使い、仕上げ時も束に追従します。後付けでは `hair` の一行に `"attach":{"Costume.Bead":"RWing"}` のように書き、`locks` に対象を含めます。登録済みの部品だけ指定できます。同じ部品を後で調整するときもこの対応を利用します。
+
+束の中心線に最も近い位置を求め、移動と向きの変化を飾り全体に渡します。`hold_view` 指定時には向きを維持します。飾りの形を潰さず、動かしたくない飾りは `exclude` で除外できます。`attach` は仕上げ中の連動です。アニメーションの取付先を変更したい場合はパックの `anchor` と `weights` を指定して作り直します。
+
+### 衣装の正負モーフをGLBに出す
+
+衣装の相対シェイプキーに負の値を使い、取り込み先が0〜1だけを受け付けるときに `--glb --split-morphs`、または `api.export(ctx.scene, path, split_morphs=True)` を選びます。通常の出力では分割しません。最小値が負の衣装キー `Cape.Swing` は `Cape.Swing.Pos` と `Cape.Swing.Neg` になり、対応表を `mesh.extras.astraSignedMorphs` に保存します。元の値を `v` とすると、それぞれ `max(v,0)` と `max(-v,0)` を渡します。元の絶対値が1を超えると、0〜1限定の環境では全域を表せません。
+
+顔の表情キーはそのままです。分割後の名前が既存キーと衝突するとき、または衣装と顔が同じ名前を使うときは名前を分けてください。任意のアニメーションを自動で変換する処理は含みません。
 
 ## まずボタンで作る
 

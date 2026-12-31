@@ -14,8 +14,9 @@ from mathutils.bvhtree import BVHTree
 
 from ..scene import array, local_vertices, transform
 from . import joints
+from .edits import BASE_POSES
 from .options import status
-from .pose import POSES, PRESENT_KEYS, channels, set_pose
+from .pose import PRESENT_KEYS, channels, set_pose
 from .stage import STAMP
 
 BODY = "Body.Skin"
@@ -403,7 +404,7 @@ def inspect(context, *, poses=True):
         )
         if poses:
             with restore_pose(context, arm):
-                for k in POSES:
+                for k in BASE_POSES:
                     try:
                         set_pose(arm, k)
                     except ValueError as exc:

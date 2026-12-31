@@ -243,6 +243,7 @@ def resolve(src, *, preflight=False):
             "hair_outline",
             "light",
             "sculpt",
+            "adjustments",
             "emblem",
             "paint",
             *LIMITS,
@@ -269,6 +270,10 @@ def resolve(src, *, preflight=False):
         light=light,
         sculpt=layers(src.get("sculpt", [])),
     )
+    if "adjustments" in src:
+        from .edits import sequence
+
+        result["adjustments"] = sequence(src["adjustments"])
     if "extensions" in src:
         from ..api import requirements
 

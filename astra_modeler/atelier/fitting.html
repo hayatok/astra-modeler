@@ -1,0 +1,118 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Astra Modeler | Fitting</title>
+<script type="application/json" id="data">__FITTING__</script>
+<style>
+:root{color-scheme:light;--ink:#172b32;--shade:#4f6066;--line:#d8ded9;--teal:#0e655d;--card:#fffefa;--paper:#f2f3ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.65 system-ui,"Yu Gothic",sans-serif;background:var(--paper);font-feature-settings:"palt"}main{max-width:1480px;margin:auto;padding:clamp(14px,3.4vw,48px)}
+small,.kicker,.caps{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.13em}
+.kicker,.caps{color:var(--teal)}.row,header,.band,.group,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;align-items:flex-end;margin-bottom:22px}h1,h2,p,figure{margin:0}
+h1{font-weight:680;font-size:clamp(26px,3.2vw,44px);line-height:1.3;letter-spacing:-.045em}h2{font-size:19px}
+p,.hint{color:var(--shade)}#status{font-size:13px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{font:inherit;font-size:14px;cursor:pointer;color:inherit;background:var(--card);border:1px solid #ccd4cf;padding:6px 13px;border-radius:9px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:hover,select:hover{box-shadow:0 0 0 2px #77b2ac80}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #de874b;outline-offset:3px}
+.band{gap:18px;padding:15px 0;border-block:1px solid #ccd5d0;margin-bottom:20px}.group{gap:5px}.meta{justify-content:space-between;margin-top:12px;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:15px;align-items:start}
+#grid.single{grid-template-columns:minmax(0, min(100%,920px));justify-content:center}
+figure{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 2px 5px #203c4210}
+figcaption{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:12px 15px;font-weight:640}
+figcaption button{font-weight:500;font-size:12px;padding:4px 9px}.pic{display:block;width:100%;height:auto;background:#fcf8f2;max-height:74vh}
+input[type=range]{accent-color:var(--teal);width:clamp(105px,15vw,220px);cursor:ew-resize}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 13px ui-monospace,monospace}
+.chip:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #2233}
+footer{border-top:1px solid #cdd5ce;margin:22px 0 0;padding-top:16px;font-size:13px}#legend{margin-bottom:14px;gap:16px}.hint{font-size:13px}
+[hidden]{display:none!important}@media(max-width:670px){.band{gap:10px}figcaption{padding:9px}#grid{grid-template-columns:1fr}.meta{font-size:12px}}
+</style>
+<main>
+<header><div><div class="kicker" id="kicker">ASTRA MODELER　 /　 FITTING</div><h1 id="title"></h1></div><div id="status"></div></header>
+<div class="band">
+<div class="group" id="compare"><button data-mode="before">A　変更前</button><button data-mode="split">重ねる</button><button data-mode="after">B　変更後</button></div>
+<label class="row" id="slider"><small>A</small><input id="divider" type="range" min="0" max="100" value="50" aria-label="変更前の表示割合"><small>B</small></label>
+<div class="group" id="crop"><button data-zoom="whole">全体</button><button data-zoom="chest">肩まわり</button><button data-zoom="face">顔</button></div>
+<button id="curves">毛束の軌跡</button><button id="reset" hidden>一覧に戻る</button>
+</div>
+<div id="legend" class="row"></div><section id="grid"></section>
+<div class="meta"><p id="hint"></p><span id="count" class="caps"></span></div>
+<footer><p id="warning"></p><p>目視判断は未確定です。形状やウェイトの技術検査は別に行います。</p></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),book=JSON.parse($("data").textContent);
+const all=book.items, paired=!!all[0].before,locks=book.trace_locks||[],colors=["#088f9e","#db5037","#7463d5","#236fc7","#b18c26","#bc3f96","#538837","#ad5918","#31a482","#575f8e","#ea6481","#396871"];
+const titles={arms_down:"腕下ろし",arms_level:"水平",arms_up:"頭上",hand_mouth:"口元",current:"保存姿勢",present:"立ち姿",stand:"基本姿勢",wave:"手振り",bend:"前屈",face:"正面",quarter:"斜め",reverse:"反対斜め",profile:"側面",opposite:"反対側面",nape:"後ろ",arms:"上半身",chest:"胸元",back:"背面",front:"全身",high:"俯瞰",portrait:"ポートレート"};
+let mode=paired?"split":"after",zoom="whole",focus=-1,show=!!locks.length;
+const text=(el,str)=>{el.textContent=str;return el},draw=(tag,parent,attrs={})=>{const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)el.setAttribute(k,attrs[k]);parent.append(el);return el};
+$("title").textContent=book.name+"　"+(book.poses.length>1?"ポーズ比較":"視点比較");
+$("status").textContent=paired?"A / B　同じカメラで比較":"保存されたカメラと姿勢";
+$("compare").hidden=!paired;$("curves").hidden=!locks.length;
+$("count").textContent=book.poses.length+" POSES　/　"+book.views.length+" VIEWS";
+$("warning").textContent=(book.review.arm_influences.length?"腕の影響を確認　"+book.review.arm_influences.map(x=>x.piece).join("、"):"")+(book.only.length?"　部分表示　"+book.only.join("、"):"");
+if(paired && Array.isArray(book.previous_only) && (book.previous_only.length||book.only.length)){
+ $("warning").textContent="A　"+(book.previous_only.join("、")||"全体")+"　/　B　"+(book.only.join("、")||"全体")+"　"+(book.review.arm_influences.length?"腕の影響を確認　"+book.review.arm_influences.map(x=>x.piece).join("、"):"");
+}
+function rect(row){
+ const [w,h]=row.camera.size;
+ if(zoom==="whole")return [0,0,w,h];
+ let b=row.face;
+ if(zoom==="chest"&&row.arms){
+  const [a,c]=[row.arms[0],row.arms[4]],cx=(a[0]+c[0])/2,cy=(a[1]+c[1])/2,d=Math.max(Math.hypot(a[0]-c[0],a[1]-c[1]),b?(b[2]-b[0])*.8:w*.2);
+  b=[cx-d*1.12,cy-d*.58,cx+d*1.12,cy+d*.82];
+ }
+ if(!b)return [0,0,w,h];
+ const d=Math.min(Math.max(w,h),Math.max(b[2]-b[0],b[3]-b[1])*(zoom==="face"?1.29:1.02));
+ const dx=Math.min(d,w),dy=Math.min(zoom==="face"?d:d*.72,h);
+ return [Math.min(w-dx,Math.max(0,(b[0]+b[2]-dx)/2)),Math.min(h-dy,Math.max(0,(b[1]+b[3]-dy)/2)),dx,dy];
+}
+function paths(g,tracks,ratio){
+ if(!show||!tracks)return;
+ locks.forEach((key,i)=>{
+ const pts=tracks[key];if(!pts?.length)return;const col=colors[i%colors.length];
+ const line=pts.map(p=>p.join(",")).join(" ");
+ for(const [stroke,width] of [["#102b35",4.4],[col,2.5]])draw("polyline",g,{points:line,fill:"none",stroke,"stroke-width":ratio*width,"stroke-linecap":"round","stroke-linejoin":"round"});
+ [pts[0],pts.at(-1)].forEach(([cx,cy],j)=>draw("circle",g,{cx,cy,r:ratio*(j?3:5),fill:j?col:"white",stroke:j?"#102b35":col,"stroke-width":ratio*1.9}));
+ });
+}
+function update(){
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ document.querySelectorAll("[data-zoom]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zoom===zoom));
+ $("curves").setAttribute("aria-pressed",show);$("legend").hidden=!show;$("legend").replaceChildren();
+ if(show){
+  locks.forEach((name,i)=>{let label=text(document.createElement("span"),name);label.className="chip";label.style.setProperty("--c",colors[i]);$("legend").append(label)});
+  let desc=text(document.createElement("span"),"白丸が根元、小さい点が毛先。隠れた区間も透過表示します。");desc.className="hint";$("legend").append(desc);
+ }
+ $("slider").hidden=mode!=="split";$("reset").hidden=focus<0;
+ $("grid").replaceChildren();$("grid").classList.toggle("single",focus>=0||all.length===1);
+ $("hint").textContent=mode==="split"?"スライダーで境界を移動できます。左が変更前、右が変更後です。":"寄りは同じ画像の切り抜きです。カメラの再調整はしていません。";
+ all.forEach((row,i)=>{
+ if(focus>=0&&i!==focus)return;
+ const fig=document.createElement("figure"),cap=document.createElement("figcaption");
+ const name=(titles[row.pose]||row.pose)+"　/　"+(titles[row.view]||row.name);
+ cap.append(text(document.createElement("span"),name));
+ if(all.length>1){const button=text(document.createElement("button"),focus<0?"拡大":"一覧");button.onclick=()=>{focus=focus<0?i:-1;update()};cap.append(button)}
+ fig.append(cap);$("grid").append(fig);
+ const [x,y,w,h]=rect(row), [width,height]=row.camera.size;
+ const svg=draw("svg",fig,{viewBox:[x,y,w,h].join(" "),class:"pic",role:"img","aria-label":name});
+ const size=w/(focus>=0?770:440),clip="clip"+i;
+ if(mode!=="before"){draw("image",svg,{href:row.image,width,height});paths(svg,row.locks,size)}
+ if(mode!=="after"){
+  const g=draw("g",svg);
+  if(mode==="split"){
+   const defs=draw("defs",svg),mask=draw("clipPath",defs,{id:clip});
+   draw("rect",mask,{x,y,height:h,width:w/2,class:"mask","data-width":w});g.setAttribute("clip-path","url(#"+clip+")");
+   draw("line",svg,{x1:x+w/2,x2:x+w/2,y1:y,y2:y+h,class:"seam","data-width":w,"data-x":x,stroke:"white","stroke-width":size*2});
+  }
+  draw("image",g,{href:row.before,width,height});paths(g,row.previous?.locks,size)
+ }
+ });
+ slide();
+}
+function slide(){
+ const t=$("divider").value/100;
+ document.querySelectorAll(".mask").forEach(el=>el.setAttribute("width",t*Number(el.dataset.width)));
+ document.querySelectorAll(".seam").forEach(el=>{for(let k of ["x1","x2"])el.setAttribute(k,t*Number(el.dataset.width)+Number(el.dataset.x))});
+}
+$("divider").oninput=slide;$("curves").onclick=()=>{show=!show;update()};$("reset").onclick=()=>{focus=-1;update()};
+document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{mode=el.dataset.mode;update()});
+document.querySelectorAll("[data-zoom]").forEach(el=>el.onclick=()=>{zoom=el.dataset.zoom;update()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){focus=-1;update()}});update();
+</script></html>

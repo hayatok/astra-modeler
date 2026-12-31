@@ -1,0 +1,123 @@
+{
+  "format": "astra-adjust-1",
+  "id": "Jewel-Fitting",
+  "hair": [
+    {
+      "region": "ear",
+      "locks": [
+        "RWing",
+        "LWing",
+        "RRoll0",
+        "LRoll0",
+        "RBridge0",
+        "LBridge0",
+        "RWisp0",
+        "LWisp0"
+      ],
+      "back_mm": 10,
+      "thickness": 0.72,
+      "hold_view": "face",
+      "exclude": [
+        "Hair.Slide.Pin"
+      ]
+    },
+    {
+      "region": "cheek",
+      "locks": [
+        "RPoint",
+        "LPoint"
+      ],
+      "thickness": 0.72,
+      "width": 0.94,
+      "length": 0.89,
+      "out_mm": 3
+    },
+    {
+      "region": "collar",
+      "length": 0.88,
+      "thickness": 0.8,
+      "back_mm": 2.5
+    }
+  ],
+  "layers": [
+    {
+      "source": "Body.Skin",
+      "pieces": [
+        "Uniform.Top"
+      ],
+      "region": "shoulder",
+      "gap_mm": 1.1,
+      "weights": 0.42,
+      "max_step_mm": 3.0,
+      "poses": [
+        "arms_down",
+        "arms_level",
+        "arms_up",
+        "hand_mouth"
+      ]
+    },
+    {
+      "source": "Body.Skin",
+      "pieces": [
+        "Arm.?.Blouse"
+      ],
+      "region": "piece",
+      "gap_mm": 1.1,
+      "weights": 0.42,
+      "max_step_mm": 3.0,
+      "poses": [
+        "arms_down",
+        "arms_level",
+        "arms_up",
+        "hand_mouth"
+      ]
+    },
+    {
+      "source": "Uniform.Top",
+      "pieces": [
+        "Uniform.Binding",
+        "Uniform.Side*"
+      ],
+      "region": "shoulder",
+      "weights": 0.8,
+      "max_step_mm": 3.0
+    },
+    {
+      "source": "Arm.R.Blouse",
+      "pieces": [
+        "Arm.R.Lace*"
+      ],
+      "region": "piece",
+      "weights": 0.8,
+      "max_step_mm": 3.0
+    },
+    {
+      "source": "Arm.L.Blouse",
+      "pieces": [
+        "Arm.L.Lace*"
+      ],
+      "region": "piece",
+      "weights": 0.8,
+      "max_step_mm": 3.0
+    },
+    {
+      "source": "Body.Skin",
+      "pieces": [
+        "Shorts.Belt"
+      ],
+      "region": "waist",
+      "gap_mm": 1.1,
+      "weights": 0.42,
+      "max_step_mm": 3.0
+    },
+    {
+      "source": "Shorts.Belt",
+      "pieces": [
+        "Shorts.Binding*"
+      ],
+      "region": "waist",
+      "weights": 0.8,
+      "max_step_mm": 3.0
+    }
+  ]
+}

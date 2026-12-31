@@ -1,0 +1,710 @@
+{
+  "format": "astra-example-fit-1",
+  "blender": "4.5.10 LTS",
+  "source": "Jewel game / concert",
+  "before": {
+    "quality": "game",
+    "joints": 119,
+    "passes": [],
+    "poses": {
+      "arms_down": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 195,
+          "below_1mm": 174,
+          "worst_mm": -9.375,
+          "pairs": 242,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 56,
+          "below_1mm": 34,
+          "worst_mm": -4.581,
+          "pairs": 258,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 63,
+          "below_1mm": 27,
+          "worst_mm": -5.506,
+          "pairs": 380,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 156,
+          "below_1mm": 132,
+          "worst_mm": -7.128,
+          "pairs": 292,
+          "self_pairs": 0
+        }
+      },
+      "arms_level": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 4.886,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 29,
+          "below_1mm": 22,
+          "worst_mm": -4.672,
+          "pairs": 160,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 63,
+          "below_1mm": 27,
+          "worst_mm": -5.506,
+          "pairs": 380,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 24,
+          "below_1mm": 19,
+          "worst_mm": -3.418,
+          "pairs": 128,
+          "self_pairs": 0
+        }
+      },
+      "arms_up": {
+        "body_self_pairs": 42,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 4.738,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 24,
+          "below_1mm": 13,
+          "worst_mm": -4.37,
+          "pairs": 146,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 63,
+          "below_1mm": 27,
+          "worst_mm": -5.506,
+          "pairs": 380,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 17,
+          "below_1mm": 9,
+          "worst_mm": -3.077,
+          "pairs": 104,
+          "self_pairs": 0
+        }
+      },
+      "hand_mouth": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 98,
+          "below_1mm": 87,
+          "worst_mm": -9.375,
+          "pairs": 120,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 40,
+          "below_1mm": 22,
+          "worst_mm": -4.5,
+          "pairs": 202,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 63,
+          "below_1mm": 27,
+          "worst_mm": -5.506,
+          "pairs": 380,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 89,
+          "below_1mm": 76,
+          "worst_mm": -7.128,
+          "pairs": 214,
+          "self_pairs": 0
+        }
+      }
+    },
+    "other_poses": {
+      "wave": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 4.042,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 28,
+          "below_1mm": 18,
+          "worst_mm": -4.669,
+          "pairs": 154,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 63,
+          "below_1mm": 27,
+          "worst_mm": -5.506,
+          "pairs": 380,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 26,
+          "below_1mm": 20,
+          "worst_mm": -3.725,
+          "pairs": 142,
+          "self_pairs": 0
+        }
+      },
+      "bend": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 4.004,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 28,
+          "below_1mm": 19,
+          "worst_mm": -5.12,
+          "pairs": 154,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 64,
+          "below_1mm": 27,
+          "worst_mm": -5.6,
+          "pairs": 394,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 28,
+          "below_1mm": 21,
+          "worst_mm": -4.86,
+          "pairs": 134,
+          "self_pairs": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "quality": "game",
+    "joints": 121,
+    "passes": [
+      "Jewel-Fitting"
+    ],
+    "poses": {
+      "arms_down": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.592,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.108,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 8,
+          "below_1mm": 0,
+          "worst_mm": -0.768,
+          "pairs": 56,
+          "self_pairs": 0
+        }
+      },
+      "arms_level": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.63,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.113,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.751,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "arms_up": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.697,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.118,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.535,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "hand_mouth": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.592,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.11,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 4,
+          "below_1mm": 0,
+          "worst_mm": -0.768,
+          "pairs": 32,
+          "self_pairs": 0
+        }
+      }
+    },
+    "other_poses": {
+      "wave": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.636,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.112,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.88,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "bend": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.656,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 1,
+          "below_1mm": 0,
+          "worst_mm": -0.107,
+          "pairs": 18,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.086,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.738,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      }
+    }
+  },
+  "hair": {
+    "count": 89,
+    "pin_unchanged": true,
+    "roots_under_1um": 89,
+    "max_root_mm": 0.0,
+    "wing_xyz_max_mm": [
+      0.0,
+      9.017418,
+      0.0
+    ]
+  },
+  "metric": "Nearest body triangle, outward normal distance in mm. Regional mask > 0.2 frozen on the before model. Counts are sampled vertices, not visible defects. Ink hulls excluded.",
+  "groups": {
+    "sleeves": [
+      "underarm",
+      [
+        "Arm.R.Blouse",
+        "Arm.L.Blouse"
+      ]
+    ],
+    "top": [
+      "shoulder",
+      [
+        "Uniform.Top"
+      ]
+    ],
+    "belt": [
+      "waist",
+      [
+        "Shorts.Belt"
+      ]
+    ],
+    "trim": [
+      "shoulder",
+      [
+        "Uniform.Binding",
+        "Arm.L.Lace0",
+        "Arm.R.Lace0",
+        "Uniform.Side0.L",
+        "Uniform.Side0.R",
+        "Uniform.Side1.L",
+        "Uniform.Side1.R"
+      ]
+    ]
+  },
+  "visual": "pending",
+  "unadjusted": {
+    "quality": "game",
+    "joints": 121,
+    "passes": [],
+    "poses": {
+      "arms_down": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 6,
+          "below_1mm": 0,
+          "worst_mm": -0.64,
+          "pairs": 82,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.384,
+          "pairs": 32,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 21,
+          "below_1mm": 0,
+          "worst_mm": -0.862,
+          "pairs": 110,
+          "self_pairs": 0
+        }
+      },
+      "arms_level": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 4,
+          "below_1mm": 0,
+          "worst_mm": -0.583,
+          "pairs": 46,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.39,
+          "pairs": 32,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.496,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "arms_up": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.465,
+          "pairs": 44,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.394,
+          "pairs": 38,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.24,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "hand_mouth": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 4,
+          "below_1mm": 0,
+          "worst_mm": -0.64,
+          "pairs": 62,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.387,
+          "pairs": 32,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 11,
+          "below_1mm": 0,
+          "worst_mm": -0.862,
+          "pairs": 60,
+          "self_pairs": 0
+        }
+      }
+    },
+    "other_poses": {
+      "wave": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 3,
+          "below_1mm": 0,
+          "worst_mm": -0.573,
+          "pairs": 46,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.389,
+          "pairs": 32,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.198,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 1.642,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      },
+      "bend": {
+        "body_self_pairs": 0,
+        "sleeves": {
+          "n": 2542,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.537,
+          "pairs": 44,
+          "self_pairs": 0
+        },
+        "top": {
+          "n": 1660,
+          "below_0_1mm": 2,
+          "below_1mm": 0,
+          "worst_mm": -0.385,
+          "pairs": 32,
+          "self_pairs": 0
+        },
+        "belt": {
+          "n": 480,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 2.085,
+          "pairs": 0,
+          "self_pairs": 0
+        },
+        "trim": {
+          "n": 1380,
+          "below_0_1mm": 0,
+          "below_1mm": 0,
+          "worst_mm": 0.961,
+          "pairs": 0,
+          "self_pairs": 0
+        }
+      }
+    }
+  }
+}

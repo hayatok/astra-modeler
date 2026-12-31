@@ -290,6 +290,25 @@ class Locks:
             elif rec["rank"] == "accent":
                 brightness = look.blend(start=0.26, wash=0.31, cel=0.10, ink=0.014, jewel=0.43)
                 color = mix(color, g.color("sheen"), brightness * gain * self.cfg["shine"])
+        if self.layout.cut and zone in ("crown", "back", "temple") and rec["rank"] != "accent":
+            from .locks_color import support
+
+            # Short crest pieces must not darken as though each one were a full
+            # lock ending at the jaw. Shade the outer volume in head space.
+            side = support(p.reshape(-1, 3)).reshape(p.shape[:2])
+            level = 0.65 + 0.25 * bell(t, 84, 35) + 0.045 * np.sin(p[..., 0] * 0.16 + 2 * yy + 0.018 * t)
+            mass = mix(g.color("shadow"), g.color("hair"), level)
+            band = bell(t - 3 * np.sin(p[..., 0] * 0.069) - 2.7 * np.cos(p[..., 1] * 0.077), 77, 12)
+            sheen = (
+                band
+                * look.blend(start=0.065, jewel=0.091, ink=0.012, wash=0.093, cel=0.065)
+                * self.cfg["shine"]
+                * look.hair_gloss
+            )
+            mass = mix(mass, g.color("sheen"), sheen)
+            color = mix(
+                color, mass, side * look.blend(start=0.45, cel=0.33, wash=0.39, ink=0.23, jewel=0.56)
+            )
         if self.cfg["ombre"]:
             h = center[:, 2, None]
             length = self.cfg["length"]

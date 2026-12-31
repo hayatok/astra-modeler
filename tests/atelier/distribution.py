@@ -99,8 +99,8 @@ def commands():
         ROOT / "codex/SKILL.md",
         SOURCE / "ATELIER-ja.md",
         SOURCE / "EXTENSIONS-ja.md",
-        ROOT / "examples/v15/README-ja.md",
-        ROOT / "docs/v15/start.html",
+        ROOT / "examples/v16/README-ja.md",
+        ROOT / "docs/v16/start.html",
     ):
         doc = p.read_text(encoding="utf-8")
         assert VERSION in doc
@@ -115,7 +115,7 @@ def commands():
             for pack in args.extension or []:
                 if pack.parts[:1] == ("examples",):
                     assert (ROOT / pack).is_file(), (p, pack)
-            for option in ("recipe", "guide", "drawing"):
+            for option in ("recipe", "guide", "drawing", "edits"):
                 v = getattr(args, option, None)
                 if v and v.parts[:1] == ("examples",):
                     assert (ROOT / v).is_file(), (p, option, v)

@@ -134,9 +134,11 @@ def material(role, frame, light, portrait, amount, overlay, key, look):
         fresnel = g.vec("MULTIPLY", "Rim colour", -23, -174, edge, rim)
         painted = g.vec("ADD", "Grazing light", 320, 410, painted, fresnel)
     if metal or hair or role == "boot":
-        power = 0.79 if metal else 0.955 if hair else 0.975
-        spot = mapped(g, "Specular", -512, -576, source.outputs["Gloss"], power, power + 0.049)
-        tint = (0.55, 0.49, 0.235) if metal else (0.061, 0.031, 0.038) if hair else (0.053, 0.035, 0.064)
+        power = 0.79 if metal else 0.92 if hair else 0.975
+        spot = mapped(
+            g, "Specular", -512, -576, source.outputs["Gloss"], power, power + (0.079 if hair else 0.049)
+        )
+        tint = (0.55, 0.49, 0.235) if metal else (0.031, 0.015, 0.018) if hair else (0.053, 0.035, 0.064)
         tint = np.asarray(tint) * look.blend(
             cel=0, ink=0, wash=0.54, jewel=1.63, control=look.hair_gloss if hair else 1.0
         )
@@ -213,6 +215,10 @@ def groom_normals(figure, objects):
         raw = array(mesh.vertices, "normal", 3)
         strength = look.blend(start=0.38, cel=0.46, wash=0.52, ink=0.46, jewel=0.32)
         strength += ramp(t, 78, 51) * (0.81 - strength)
+        if rec["zone"] in ("crown", "back", "temple"):
+            from .locks_color import support
+
+            strength += (0.78 - strength) * support(figure.local[key])
         mix = strength * ramp((plane * raw).sum(1), -0.36, 0.48) * ramp(t, 186, 128)
         if look.wash and figure.cfg["hair"]["fringe"] == "straight" and rec["zone"] in ("fringe", "temple"):
             mix += (1 - mix) * look.wash * 0.97 * ramp(t, 65, 97) * ramp((plane * raw).sum(1), -0.76, 0.13)
@@ -247,6 +253,9 @@ def vertex_normals(mesh):
 def apply(figure, objects):
     portrait_normals(figure, objects["Face.Head"].data)
     if figure.locks.layout.cut:
+        from .locks_color import blend
+
+        blend(figure.locks.layout.records, figure.local, objects, figure.cfg)
         groom_normals(figure, objects)
     frame = figure.frame
     finish = figure.cfg["finish"]

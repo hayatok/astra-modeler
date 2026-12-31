@@ -150,7 +150,7 @@ def run(context, args):
             from .game import export
             from .playback import write
 
-            report = export(context.scene, folder / "model.glb")
+            report = export(context.scene, folder / "model.glb", split_morphs=args.split_morphs)
             report["preview"] = write(folder / "model.glb")
             dump(folder / "export.json", report)
     return dict(

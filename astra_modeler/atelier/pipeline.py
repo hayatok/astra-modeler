@@ -21,6 +21,10 @@ def inputs(args):
     if args.blend:
         return None, layout, fitted
     settings = resolve(read(args.recipe) if args.recipe else {})
+    if args.edits:
+        from .edits import sequence
+
+        settings["adjustments"] = sequence([*settings.get("adjustments", []), read(args.edits)])
     if args.paint_svg:
         from . import pigment
 
@@ -260,7 +264,13 @@ def run(context, args, out):
             dump(folder / "comparison.json", comparison)
         glb = None
         if args.glb:
-            glb = game.export(scene, folder / "model.glb", shading=args.shading, motion=args.motion)
+            glb = game.export(
+                scene,
+                folder / "model.glb",
+                shading=args.shading,
+                motion=args.motion,
+                split_morphs=args.split_morphs,
+            )
         review.publish(
             folder,
             info,
@@ -270,6 +280,7 @@ def run(context, args, out):
             glb,
             source=args.blend is not None,
             against=args.against,
+            make_ballot=args.ballot,
             capture=snapshot,
             height=args.height,
             scene=scene,
@@ -290,7 +301,7 @@ def run(context, args, out):
             bones=report["rig"]["bones"],
             handoff="handoff.json",
         )
-        if comparison and "portrait" in comparison:
+        if args.ballot and comparison and "portrait" in comparison:
             result["impression"] = "impression.html"
         if args.style == "auto":
             result["style"] = "style.json"

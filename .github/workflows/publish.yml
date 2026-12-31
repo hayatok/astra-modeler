@@ -80,7 +80,7 @@ jobs:
             exit 1
           fi
           gh release create "$TAG" "$RUNNER_TEMP"/assets/* --draft --target "$GITHUB_SHA" \
-            --title "Astra Modeler $TAG — Atelier" --notes-file docs/v15/release-ja.md
+            --title "Astra Modeler $TAG — Atelier" --notes-file docs/v16/release-ja.md
           gh release download "$TAG" --dir "$RUNNER_TEMP/download"
           python scripts/release.py "$RUNNER_TEMP/download" --check
           gh release edit "$TAG" --draft=false --latest

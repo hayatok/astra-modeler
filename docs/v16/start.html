@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<title>Astra Modeler 0.16.0 ・ はじめ方</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#1c3035;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}main{max-width:1130px;margin:auto;padding:clamp(16px,4.6vw,60px)}header{border-top:4px solid #1c3035;padding:22px 0}small,em{font:700 13px/1.6 ui-monospace,monospace;color:#0d6f62;letter-spacing:.07em}h1,h2,h3,p{margin:0}h1{font-weight:650;letter-spacing:-.04em;font-size:clamp(35px,5vw,60px);line-height:1.16;margin:10px 0 12px}h2{font-size:25px;line-height:1.5;margin:12px 0}h3{line-height:1.5;font-size:20px}a{color:#0b655c;text-underline-offset:.25em;text-decoration-thickness:1px}a:hover{color:#923530}p{max-width:48em}li+li{margin-top:8px}section{border-top:1px solid #bacac5;padding:20px 0 26px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}article{border-radius:12px;padding:24px;background:#fffefa;border:1px solid #d5dfd9}article p{margin:14px 0}code,pre{font-family:ui-monospace,monospace;font-size:.9em}code{overflow-wrap:anywhere}pre{padding:16px 18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:white;background:#1c3035;border-radius:7px}
+.primary{display:inline-block;padding:9px 16px;background:#0d665e;color:white;text-decoration:none;font-weight:600;border-radius:8px}.primary:hover{background:#23494a;color:white}img{width:100%;display:block;border:1px solid #ced9d1;border-radius:6px;margin:15px 0}
+footer{font-size:.9em;color:#56676a}ul,ol{padding-left:1.4em}
+</style>
+</head>
+<body><main>
+<header><small>BLENDER　 /　 CODEX　　　0.16.0</small><h1>Astra Modeler</h1>
+<p>設定画からアニメ調の3Dキャラクターを作り、肩の動きや髪のまとまりを整えます。アドオン、スキルともにオフラインで使えます。</p></header>
+<div class="grid">
+<article><h3>Blenderで編集する</h3><p>Blender 4.3以降で「プリファレンス → エクステンションを入手 → ディスクからインストール」を開き、このZIPを展開せずに選びます。</p>
+<a class="primary" href="astra_modeler-0.16.0.zip">Blender拡張 ZIP</a></article>
+<article><h3>Codexから操作する</h3><p>スキルをプロジェクトの <code>.agents/skills/</code> に展開します。<code>astra-modeler/SKILL.md</code> と <code>scripts</code> が並ぶ構成です。Python 3.11以降とBlenderを用意します。</p>
+<a class="primary" href="astra-modeler-codex-0.16.0.zip">Codexスキル ZIP</a></article>
+</div>
+<section style="margin-top:28px"><em>01　 /　 EXAMPLE</em><h2>ナオのモデルを作る</h2>
+<ol><li><a href="Astra-0.16.0-Example.zip">設定画と作例 ZIP</a> を展開し、<code>concert</code> フォルダーを開きます。</li>
+<li>Blenderの3Dビューで N を押します。Astra アトリエの「読み込み・保存」で <code>singer.json</code> を読み込み、「衣装・表情パック」で <code>concert.json</code> を登録します。</li>
+<li>「別シーンに生成」を押します。「毛束と衣装の仕上げ」で「JSON 読み込み」を選び <code>finish.json</code> を指定します。「変更量を確認」の後で「調整を適用」を押し、別名で保存します。</li>
+<li>「腕の4姿勢を同じ画角で撮影」で袖の付け根を見ます。毛束を選択して「毛束を追って撮影」すると複数の方向から位置を追えます。</li></ol>
+<h3>コマンドで再現する場合</h3><p><code>AGENT</code> にスキル内の <code>scripts/astra_modeler/agent.py</code> の絶対パスを設定し、作例フォルダーから実行します。BlenderがPATHにないときは <code>BLENDER</code> を設定します。</p>
+<pre>python "$AGENT" atelier --recipe singer.json --extension concert.json --edits finish.json --glb --motion --views portrait --height 680 --samples 4 --require-pass -o nao
+python "$AGENT" capture nao/model.blend --poses --render --samples 4 -o arms</pre>
+<p><code>nao/model.blend</code> が編集用、<code>nao/model.html</code> がGLB表示用、<code>arms/index.html</code> が姿勢の一覧です。再実行時は別の出力名を使います。</p></section>
+<section><em>02　 /　 BEFORE &amp; AFTER</em><h2>同じ画角で違いを見る</h2>
+<a href="checks.jpg"><img src="checks.jpg" alt="0.15.0と0.16.0のナオを正面・横顔・挙腕時の肩で比較"></a>
+<p><a href="results-ja.md">実測と機能の棚卸し</a>　 <a href="checks.json">数値と測定部品 JSON</a></p></section>
+<section><em>03　 /　 GUIDES</em><h2>必要な資料を開く</h2>
+<ul><li><a href="ATELIER-ja.md">制作手順と調整項目</a>　 <a href="EXTENSIONS-ja.md">Python API、衣装、表情</a></li>
+<li><a href="Astra-0.16.0-Guide-ja.html">設定画の計測エディター</a>　 <a href="astra_modeler_godot-0.16.0.zip">Godot用補助スクリプト ZIP</a></li>
+<li>制作ノウハウの調査　 <a href="astra-research-ja.md">Astra編</a>　 <a href="opus-research-ja.md">Opus 5.6編</a></li></ul></section>
+<footer>資料のリンクを保つため、このページは一括版ZIPを展開したフォルダーで開いてください。 <a href="SHA256SUMS.txt">ファイルの照合</a></footer>
+</main></body></html>

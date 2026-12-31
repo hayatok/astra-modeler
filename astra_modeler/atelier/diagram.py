@@ -199,9 +199,13 @@ def flags(check):
     return concerns
 
 
-def write(folder, cfg, *, planning=False, check=None):
+def write(folder, cfg, *, planning=False, check=None, editable=True):
     layout = Layout(cfg)
     data = layout.description()
+    if not editable:
+        # Reopening a sculpt should not manufacture an editor for an old recipe.
+        dump(folder / "hair.json", data)
+        return data
     from . import groom
 
     forecast = None
