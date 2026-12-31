@@ -11,7 +11,7 @@ from bpy.types import Operator, PropertyGroup
 from ...i18n import ATELIER
 from ...ui import blend_path, new_folder, path_field
 from . import journal
-from .plan import HOLDOUTS, PARTS, STAGES, STUDIES
+from .plan import HOLDOUTS, PARTS, SHOTS_AND_ARMS, STAGES, STUDIES
 
 
 def _label(key):
@@ -48,8 +48,9 @@ class ASTRA_PG_Workflow(PropertyGroup):
     seen: EnumProperty(
         name="Image angle",
         translation_context=ATELIER,
-        items=[("unknown", "Unspecified", "")] + [(k, k, "") for k in HOLDOUTS],
+        items=[("unknown", "Unspecified", "")] + [(k, k, "") for k in SHOTS_AND_ARMS],
     )
+    piece: StringProperty(name="Garment part", translation_context=ATELIER, maxlen=80)
     lock: StringProperty(name="Strand ID", translation_context=ATELIER, maxlen=16)
     note: StringProperty(name="Observation", translation_context=ATELIER, maxlen=1200)
     change: StringProperty(name="Edit made", translation_context=ATELIER, maxlen=1200)
@@ -128,6 +129,8 @@ def _execute(context, action, choice):
         if action == "inspect":
             from .inspection import inspect
 
+            active = snap["methods"].get(s.method) if s.test == "auto" else None
+            study = s.test if s.test != "auto" else active["study"] if active else snap["study"]
             data = inspect(
                 context,
                 folder,
@@ -135,7 +138,10 @@ def _execute(context, action, choice):
                 revision=rev,
                 test=s.test if s.test != "auto" else None,
                 method=s.method.strip() if s.test == "auto" and s.method else None,
-                lock=s.lock.strip() or None,
+                lock=(s.lock.strip() or None)
+                if study in ("strand", "layers", "gloss", "parting")
+                else None,
+                piece=(s.piece.strip() or None) if study == "seam" else None,
             )
         elif action == "record":
             proof = _file(s.proof)
@@ -170,7 +176,7 @@ def _execute(context, action, choice):
     _read(s, data)
     if action in ("record", "load", "start"):
         s.test = "auto"
-        s.note = s.change = s.proof = s.review = s.lock = s.method = ""
+        s.note = s.change = s.proof = s.review = s.piece = s.lock = s.method = ""
         s.seen = "unknown"
         s.select = 0
 
@@ -258,8 +264,10 @@ def draw(layout, context, built):
             box.prop(s, "test")
             study = s.test if s.test != "auto" else active["study"] if active else info["study"]
             box.label(text=STUDIES[study]["title"], translate=False)
-            if study in ("strand", "layers", "gloss"):
+            if study in ("strand", "layers", "gloss", "parting"):
                 box.prop(s, "lock")
+            if study == "seam":
+                box.prop(s, "piece")
             _button(box, "inspect", "Capture current study", "RENDER_STILL")
     if info["proofs"]:
         box.label(text="画像　" + ", ".join("R" + str(i) for i in info["proofs"]), translate=False)

@@ -25,7 +25,7 @@ from ..projection import to_srgb
 from ..spec import read
 from ..surface.stage import _set
 from ..ui import blend_path, choices, new_folder, path_field
-from . import audit, game, guides, measure, stage
+from . import audit, contour, game, guides, measure, stage
 from .edits import ARM_POSES, BODY_AREAS, HAIR_AREAS
 from .edits import FORMAT as ADJUST_FORMAT
 from .insignia import SITES
@@ -223,7 +223,19 @@ class ASTRA_PG_Atelier(PropertyGroup):
         translation_context=ATELIER, name="Output folder", subtype="DIR_PATH", default="//Atelier/"
     )
     adjust_file: blend_path(translation_context=ATELIER, name="Adjustment JSON", subtype="FILE_PATH")
-    adjust_mode: enum("Adjust", ("locks", "layers", "file"))
+    adjust_mode: enum("Adjust", ("locks", "layers", "form", "file"))
+    form_region: EnumProperty(
+        translation_context=ATELIER,
+        name="Area",
+        items=[(key, label, "") for key, label in contour.LABELS.items()],
+    )
+    form_side: EnumProperty(
+        translation_context=ATELIER,
+        name="Form side",
+        items=[("both", "Both sides", ""), ("L", "Character left", ""), ("R", "Character right", "")],
+    )
+    face_mm: FloatProperty(translation_context=ATELIER, name="Outward (mm)", min=-3, max=3, default=0.6)
+    body_mm: FloatProperty(translation_context=ATELIER, name="Outward (mm)", min=-6, max=6, default=1)
     lock_area: enum("Area", HAIR_AREAS)
     trim_root: FloatProperty(
         translation_context=ATELIER, name="Fixed root", min=0.03, max=0.85, default=0.20, subtype="FACTOR"
@@ -397,6 +409,9 @@ def finish(context, s, task):
         if s.keep_face:
             rule["hold_view"] = "face"
         plan["hair"] = [rule]
+    elif s.adjust_mode == "form":
+        group = "face" if s.form_region in contour.FACE else "body"
+        plan[group] = [dict(region=s.form_region, side=s.form_side, mm=getattr(s, group + "_mm"))]
     elif s.adjust_mode == "layers":
         active = context.active_object
         support = active.get("astra_piece") if active else None
@@ -951,7 +966,7 @@ class ASTRA_PT_Atelier(Panel):
                             body.prop(arm, '["' + name + '"]', text=name, text_ctxt=ATELIER, slider=True)
                     button(body, "clear", "Clear expression")
             header, pane = ui.panel("astra_atelier_finish", default_closed=True)
-            header.label(text_ctxt=ATELIER, text="Hair and garment fitting")
+            header.label(text_ctxt=ATELIER, text="Local form and fitting")
             if pane:
                 pane.prop(s, "adjust_mode", text="")
                 if s.adjust_mode == "locks":
@@ -966,6 +981,11 @@ class ASTRA_PT_Atelier(Panel):
                         "keep_face",
                     ):
                         pane.prop(s, k)
+                elif s.adjust_mode == "form":
+                    pane.prop(s, "form_region")
+                    pane.prop(s, "form_side")
+                    pane.prop(s, "face_mm" if s.form_region in contour.FACE else "body_mm")
+                    pane.label(text_ctxt=ATELIER, text="Negative values reduce the selected surface")
                 elif s.adjust_mode == "layers":
                     pane.label(text_ctxt=ATELIER, text="Select garments, then the support last")
                     for k in ("cloth_area", "cloth_gap", "cloth_weight", "cloth_poses"):

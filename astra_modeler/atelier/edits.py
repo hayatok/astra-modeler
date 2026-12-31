@@ -5,6 +5,7 @@ import re
 from copy import deepcopy
 
 from ..spec import InputError, boolean_flags, identifier, keys, number, vector
+from . import contour
 from .options import SHOTS
 
 FORMAT = "astra-adjust-1"
@@ -52,7 +53,18 @@ def hair(rule):
     )
     keys(
         rule,
-        ("region", "side", "locks", "exclude", "children", "attach", "hold_view", "profile", *limits),
+        (
+            "region",
+            "side",
+            "locks",
+            "exclude",
+            "children",
+            "attach",
+            "hold_view",
+            "profile",
+            "bend",
+            *limits,
+        ),
         ("region",),
         "hair edit",
     )
@@ -76,6 +88,20 @@ def hair(rule):
     elif hold is not None and (not isinstance(hold, str) or hold not in SHOTS):
         raise ValueError("Use an Atelier shot ID or a camera origin for hold_view")
     params = {k: number(rule.get(k, d), lo, hi, k) for k, (d, lo, hi) in limits.items()}
+    if "bend" in rule:
+        bend = rule["bend"]
+        fields = ("peak", "end", "delta_mm")
+        keys(bend, fields, fields, "hair bend")
+        peak = number(bend["peak"], 0.1, 0.93, "peak")
+        end = number(bend["end"], 0.18, 1, "end")
+        shift = vector(bend["delta_mm"], name="delta_mm")
+        if rule["region"] != "lock" or peak - params["root"] < 0.06 or end - peak < 0.06:
+            raise ValueError("Bend a named lock. Separate root, peak and end by at least 0.06 each.")
+        if not 0.01 <= sum(d * d for d in shift) ** 0.5 <= 12:
+            raise ValueError("Use a 0.01–12 mm bend, in the armature's X, Y, Z axes")
+        if any(params[k] != d for k, (d, _, _) in limits.items() if k != "root") or "profile" in rule:
+            raise ValueError("Keep a fixed-end bend in its own edit. Change width or length separately.")
+        params["bend"] = dict(peak=peak, end=end, delta_mm=shift)
     # Multipliers are measured along the actual lock, independent of ring count.
     # Keep the point at the scalp fixed and let the final pole close naturally.
     if "profile" in rule:
@@ -93,7 +119,11 @@ def hair(rule):
         if rows[0] != [0, 1, 1] or rows[-1][0] != 1 or all(row[1:] == [1, 1] for row in rows):
             raise ValueError("Start profile with [0,1,1], end at 1 and vary a scale")
         params["profile"] = rows
-    if "profile" not in params and all(params[k] == d for k, (d, _, _) in limits.items() if k != "root"):
+    if (
+        "profile" not in params
+        and "bend" not in params
+        and all(params[k] == d for k, (d, _, _) in limits.items() if k != "root")
+    ):
         raise ValueError("Specify a change to thickness, width, length, smoothing or offset")
     return dict(
         region=rule["region"],
@@ -179,12 +209,41 @@ def joint(rule):
     )
 
 
+def form(rule, group):
+    allowed = ("region", "side", "mm") if group == "face" else ("region", "side", "mm", "follow")
+    keys(rule, allowed, ("region", "mm"), group)
+    choices = contour.FACE if group == "face" else contour.BODY
+    region, side = rule["region"], rule.get("side", "both")
+    if not isinstance(region, str) or region not in choices or side not in SIDES:
+        raise ValueError("Use a region from " + ", ".join(choices) + " and side L, R or both")
+    limit = contour.LIMITS[group]
+    mm = number(rule["mm"], -limit, limit, "mm")
+    if abs(mm) < 0.01:
+        raise ValueError("Choose a displacement of at least 0.01 mm")
+    output = dict(region=region, side=side, mm=mm)
+    if "follow" in rule:
+        carry = names(rule["follow"], "follow", part, True)
+        if any(p.startswith(("Body.", "Face.", "Hair.", "Hand.")) for p in carry):
+            raise ValueError("Only specify close-fitting leg garments in follow")
+        output["follow"] = carry
+    return output
+
+
+GROUPS = {
+    "hair": hair,
+    "layers": layer,
+    "joints": joint,
+    "face": lambda rule: form(rule, "face"),
+    "body": lambda rule: form(rule, "body"),
+}
+
+
 def plan(raw):
-    keys(raw, ("format", "id", "hair", "layers", "joints"), ("format", "id"), "adjustments")
+    keys(raw, ("format", "id", *GROUPS), ("format", "id"), "adjustments")
     if raw["format"] != FORMAT:
         raise ValueError(f"Choose {FORMAT}")
     data = dict(format=FORMAT, id=identifier(raw["id"]))
-    for group, validate in (("hair", hair), ("layers", layer), ("joints", joint)):
+    for group, validate in GROUPS.items():
         rows = raw.get(group, [])
         if not isinstance(rows, list) or len(rows) > 32:
             raise ValueError(f"Use up to 32 {group} edits per pass")
@@ -196,10 +255,11 @@ def plan(raw):
                 raise InputError(
                     "invalid_adjustment", f"{group}[{i}]: {exc}", group=group, index=i
                 ) from exc
-    if not any(data[k] for k in ("hair", "layers", "joints")):
-        raise ValueError("Supply a hair, joint or clothing adjustment")
-    if not data["joints"]:
-        del data["joints"]
+    if not any(data[k] for k in GROUPS):
+        raise ValueError("Supply a face, body, hair, joint or clothing adjustment")
+    for optional in ("joints", "face", "body"):
+        if not data[optional]:
+            del data[optional]
     return data
 
 
@@ -224,9 +284,5 @@ def sequence(rows):
 
 def scoped(raw, group):
     data = plan(raw)
-    if (
-        group is None
-        or not data.get(group)
-        or any(data.get(k) for k in ("hair", "layers", "joints") if k != group)
-    ):
+    if group is None or not data.get(group) or any(data.get(k) for k in GROUPS if k != group):
         raise ValueError("Keep the proposed adjustment within the active part")

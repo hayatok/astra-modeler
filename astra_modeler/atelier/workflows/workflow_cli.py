@@ -45,8 +45,15 @@ def run(args, context=None):
             seen=args.seen,
             select=args.select,
         )
+    if args.action == "locate":
+        record, image = journal.for_pixel(args.folder, args.blend, args.image, args.at)
+        if context is None:
+            return None
+        from .inspection import locate
+
+        return locate(context, record, image, args.at)
     if args.action == "inspect":
-        inputs = dict(test=args.test, views=args.views, poses=args.poses, lock=args.lock)
+        inputs = dict(test=args.test, views=args.views, poses=args.poses, lock=args.lock, piece=args.piece)
         if context is None:
             if not args.blend.is_file() or args.blend.suffix.lower() != ".blend":
                 raise ValueError("Choose a local .blend scene")
@@ -61,7 +68,9 @@ def run(args, context=None):
                 settings(state["plan"], args.step, **inputs)
             if args.edits is not None:
                 if args.repeat is None or args.step not in EDIT_SECTIONS:
-                    raise ValueError("Use --edits with --repeat on the hair, clothing or rig step")
+                    raise ValueError(
+                        "Use --edits with --repeat on the face, body, hair, clothing or rig step"
+                    )
                 edits.scoped(read(args.edits), EDIT_SECTIONS[args.step])
             return None
         from .inspection import inspect

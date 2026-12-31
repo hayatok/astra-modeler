@@ -16,12 +16,12 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 def start():
     """Return the offline landing page shared by the packaged assets."""
-    root = ROOT / "docs/v17"
+    root = ROOT / "docs/v18"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
-    for image in sorted((ROOT / "results/v17").glob("*.png")):
-        key = "../../results/v17/" + image.name
+    for image in sorted((ROOT / "results/v18").glob("*.png")):
+        key = "../../results/v18/" + image.name
         if key not in source:
             raise ValueError("Missing comparison on the landing page: " + image.name)
         source = source.replace(
@@ -32,7 +32,7 @@ def start():
 
 def portable_results():
     """The comparison images are embedded in the portable landing page."""
-    return (ROOT / "docs/v17/results-ja.md").read_bytes()
+    return (ROOT / "docs/v18/results-ja.md").read_bytes()
 
 
 COLLECTION = f"Astra-{VERSION}-Complete-ja.zip"
@@ -58,7 +58,9 @@ def example_files():
         source / "styles/Jewel.png",
         *(source / "v16").glob("*.json"),
         *(source / "v17").glob("*.json"),
-        source / "v17/README-ja.md",
+        *(source / "v18").glob("*.json"),
+        *(source / "v18").glob("sena-*.png"),
+        source / "v18/README-ja.md",
     ]
     entries = {p.name: p.read_bytes() for p in files}
     if len(entries) != len(files):
@@ -112,7 +114,8 @@ def files():
         ROOT / "docs/v17/body-ja.md",
         ROOT / "docs/v17/clothing-ja.md",
         ROOT / "docs/v17/shading-ja.md",
-        ROOT / "results/v17/checks.json",
+        ROOT / "docs/v18/research-ja.md",
+        ROOT / "results/v18/checks.json",
     ]
     assets = {
         **{p.name: p.read_bytes() for p in result},

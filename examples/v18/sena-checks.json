@@ -1,0 +1,186 @@
+{
+  "version": "0.18.0",
+  "character": "Sena",
+  "blender": "5.2.0",
+  "recipe_sha256": "e1918c99b5b6544fd9cee0b6436e0f1dc2c9ff9c3b6aff3e24de947de9ba80e2",
+  "captures": {
+    "sena-quarter.png": "469cefb11d68ac41b97b47481db80f6f185ab5772e57786a2f44c0f30495f9c1",
+    "sena-turn.png": "741581138c421934ec70bf311dea06dfab264ec508f7db336fa4cbba6c0053f4",
+    "sena-waist-before.png": "63c76bd5bd20ca3f8e3f86c32257d4916a040ccfd85e30cac092314a5b8435ed",
+    "sena-waist-after.png": "da7fb3e57d36c1a04892bf18d4374a276f255aabebd970baa48aa92552e8b11a"
+  },
+  "render": {
+    "views": [
+      "face",
+      "quarter",
+      "profile",
+      "front",
+      "turn",
+      "back"
+    ],
+    "height": 1024,
+    "samples": 9
+  },
+  "rig": {
+    "meshes": 318,
+    "triangles": 385982,
+    "bones": 128
+  },
+  "inspections": [
+    {
+      "run": "draft",
+      "errors": [],
+      "review": [
+        "present.clothing",
+        "wave.clothing",
+        "bend.clothing"
+      ],
+      "contacts": {
+        "current": [],
+        "stand": [],
+        "present": [
+          [
+            "Hair.Fall14",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.LRoll0",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.LRoll1",
+            "Uniform.Bolero"
+          ]
+        ],
+        "wave": [
+          [
+            "Hair.Fall14",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.LRoll0",
+            "Uniform.Bolero"
+          ]
+        ],
+        "bend": [
+          [
+            "Hair.Fall0",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.RRoll0",
+            "Body.Skin"
+          ],
+          [
+            "Hair.RRoll0",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.RRoll1",
+            "Body.Skin"
+          ],
+          [
+            "Hair.RRoll1",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.RRoll2",
+            "Uniform.Bolero"
+          ]
+        ]
+      }
+    },
+    {
+      "run": "audit2",
+      "errors": [],
+      "review": [
+        "bend.clothing"
+      ],
+      "contacts": {
+        "current": [],
+        "stand": [],
+        "present": [],
+        "wave": [],
+        "bend": [
+          [
+            "Hair.RRoll0",
+            "Uniform.Bolero"
+          ],
+          [
+            "Hair.RRoll1",
+            "Uniform.Bolero"
+          ]
+        ]
+      }
+    },
+    {
+      "run": "audit3",
+      "errors": [],
+      "review": [
+        "bend.clothing"
+      ],
+      "contacts": {
+        "current": [],
+        "stand": [],
+        "present": [],
+        "wave": [],
+        "bend": [
+          [
+            "Hair.RRoll1",
+            "Uniform.Bolero"
+          ]
+        ]
+      }
+    },
+    {
+      "run": "fitted",
+      "errors": [],
+      "review": [],
+      "contacts": {
+        "current": [],
+        "stand": [],
+        "present": [],
+        "wave": [],
+        "bend": []
+      }
+    }
+  ],
+  "waist": {
+    "projection": "9847b271198490cc1d42cbf78a8ec0600e2391f0d1a0a15b7b3158551a15f42e",
+    "view": "back",
+    "mode": "full",
+    "pose": "present",
+    "size": [
+      293,
+      512
+    ],
+    "samples": 3,
+    "pixels": [
+      {
+        "at": [
+          136,
+          196
+        ],
+        "before": "Skirt.Knife",
+        "after": "Sash.Silk"
+      },
+      {
+        "at": [
+          139,
+          195
+        ],
+        "before": "Skirt.Knife",
+        "after": "Sash.Silk"
+      },
+      {
+        "at": [
+          142,
+          194
+        ],
+        "before": "Skirt.Knife",
+        "after": "Sash.Silk"
+      }
+    ]
+  },
+  "scope": "Studio build with local authored adjustments. No target game or subjective quality score."
+}

@@ -30,7 +30,8 @@ def _workflows(commands):
     add = actions.add_parser("add", help="Attach a local data-only technique to this project")
     record = actions.add_parser("record", help="Record an observed outcome and select the next step")
     inspect = actions.add_parser("inspect", help="Render the current study on a saved scene")
-    for p in (start, status, add, record, inspect):
+    locate = actions.add_parser("locate", help="Identify the mesh at an inspection pixel without rendering")
+    for p in (start, status, add, record, inspect, locate):
         p.add_argument("folder", type=Path, help="Workflow directory, shared with Blender")
     for p in (inspect, record, add):
         p.add_argument("--revision", type=int, help="Reject a stale handoff if the revision has changed")
@@ -45,12 +46,26 @@ def _workflows(commands):
     plan.add_argument("--plan", type=Path, help="Reusable astra-plan-1 JSON, including a held-out angle")
     start.add_argument("--holdout", help="Reserve an angle for the overall review (default reverse)")
     add.add_argument("card", type=Path)
+    _source(locate)
+    locate.add_argument(
+        "--image", required=True, help="Recorded evidence path, e.g. 000001/current-face-full.png"
+    )
+    locate.add_argument(
+        "--at",
+        nargs=2,
+        type=int,
+        metavar=("X", "Y"),
+        required=True,
+        action="append",
+        help="Original pixel, zero-based from top left, repeat up to 32 times",
+    )
     _source(inspect)
     pick = inspect.add_mutually_exclusive_group()
     pick.add_argument("--method", help="Use the study from a technique attached to this stage")
     pick.add_argument("--test", help="Study preset, default depends on current stage")
     inspect.add_argument("--views", nargs="+", help="Override the study cameras")
     inspect.add_argument("--poses", nargs="+", help="Override the study poses")
+    inspect.add_argument("--piece", help="For seam, isolate a garment part or pattern, e.g. Uniform.Top")
     inspect.add_argument("--lock", help="Overlay a strand ID, required for the strand study")
     inspect.add_argument("--repeat", type=int, help="Repeat an inspection revision with matched cameras")
     inspect.add_argument(

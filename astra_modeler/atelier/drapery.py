@@ -5,7 +5,7 @@ import numpy as np
 
 from ..character.geometry import angles, stack
 from ..forms import _dense
-from .geometry import ribbon, stroke
+from .geometry import ramp, ribbon, stroke
 from .tailor import badge
 
 
@@ -85,7 +85,29 @@ def streamer(g, name, path, finish, role="enamel", stars=True):
         badge(g, name + ".Star", at, 9.3, 4, 0.41, turn=float(rot[-3, 0]), rot=-9.0)
 
 
-def sash(g, opts):
+def _wrap_pleats(band, radial, folds, skirt, sign):
+    """Fit the folded sash to the generated skirt at each station of its sloping hem."""
+    height = band[..., 2]
+    radius = (band * radial).sum(axis=-1)
+    # Take the outer support along each direction. Sampling the nearest
+    # pleat can seat the sash inside a valley, exposing both adjacent ridges.
+    support = np.full_like(height, -np.inf)
+    for column in skirt.transpose(1, 0, 2):
+        x, y, z = column.T
+        projection = sign * radial[..., 0] * np.interp(height, z, x)
+        projection += radial[..., 1] * np.interp(height, z, y)
+        support = np.maximum(support, projection)
+
+    # Start blending just above the top edge. Leave a shallower version
+    # of the folds where the cloth is pressed against the waistband.
+    fit = ramp(height, skirt[0, 0, 2] - 11, skirt[0, 0, 2])
+    shortfall = support + 2.55 + 0.31 * folds - radius
+    lift = 0.5 * (shortfall + np.hypot(shortfall, 0.8)) * fit
+    thickness = 4.1 + fit * (np.clip(radius + lift - support - 0.75, 0.75, 4.1) - 4.1)
+    return lift[..., None] * radial, thickness[..., None]
+
+
+def sash(g, opts, skirt):
     sign = 1 if opts["sash"] == "left" else -1
     g = g.child("Sash", scale=[sign, 1, 1])
     a = angles(56)[None, :]
@@ -97,17 +119,23 @@ def sash(g, opts):
     radial = stack(right, -front, 0)
     band = stack((55 + 11 * u) * right, -3 - (44 + 9 * u) * front, v)
     band += radial * folds[..., None]
+    lift, thickness = _wrap_pleats(band, radial, folds, skirt, sign)
+    band += lift
     color = g.color("enamel") * (0.85 + 0.069 * folds)[..., None]
     g.rings(
         "Silk",
         "enamel",
-        np.concatenate([band, (band - 4.1 * radial)[::-1]]),
+        np.concatenate([band, (band - thickness * radial)[::-1]]),
         colors=np.concatenate([color, color[::-1] * 0.66]),
         closed=True,
     )
     for i in [0, -1]:
         stroke(g, "Hem" + str(i), "dark", band[i], 0.91, closed=True)
     clasp = stack([-23, -29, -35], [-43.5, -47, -49], [334, 352, 367])
+    # Keep the fasteners on the same patch of fabric as before the fit.
+    for point in clasp:
+        distances = np.linalg.norm(band - lift - point, axis=-1)
+        point += lift[np.unravel_index(distances.argmin(), distances.shape)]
     stroke(g, "Clasp", "jacket", clasp, 6.8, depth=3.0, axis=[1, 0, 0], steps=3, n=8)
     for i, p in enumerate(clasp):
         g.oval("Bead" + str(i), "gold", p - [0, 3.0, 0], [3.2, 2.7, 4.0], n=10)

@@ -433,11 +433,11 @@ def make(g, cfg, cage, *, cloth=None):
     else:
         shoes(g, opts, cfg.get("emblem", {}).get("sites", []))
     if opts["style"] == "pleated":
-        pleats(g, opts)
+        skirt = pleats(g, opts)
         if opts["sash"] != "none":
             from .drapery import sash
 
-            sash(g, opts)
+            sash(g, opts, skirt)
     if opts["sleeve"] == "bolero":
         from .bolero import jacket
 

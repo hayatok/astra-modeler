@@ -12,6 +12,8 @@ from ..pose import channels, expression
 EXPRESSIONS = {
     "rest": {},
     "half": {"Blink": 0.5},
+    "closed": {"Blink": 1.0},
+    "gaze": {"Look.R": 0.65},
     "shut": {"Blink": 1.0, "Look.R": 0.65},
     "smile": {"Joy": 0.6},
 }
@@ -28,7 +30,7 @@ def _visible(key, obj, mode, table, attached, lock):
     hair = key.startswith("Hair.") or key in attached or key.startswith(("Emblem.hair.", "Emblem.Hair."))
     if not hair:
         return True
-    if mode in ("bare", "bare_color", "clean", "exposed", "contrast"):
+    if mode in ("bare", "bare_form", "bare_color", "clean", "exposed", "contrast"):
         return False
     tag = attached.get(key, key.split(".")[1])
     if mode == "without":
@@ -71,7 +73,23 @@ def _material(source, mode, owned, lights):
     owned.append(clone)
     graph = clone.node_tree
     nodes = graph.nodes
-    if mode == "relit":
+    if mode in {"clay", "clay_reverse"}:
+        # A fixed, continuous light independent of the character's cel ramp.
+        # The evaluated shading normal (including custom normals) is intentional.
+        normal = nodes.new("ShaderNodeNewGeometry")
+        key = nodes.new("ShaderNodeVectorMath")
+        key.operation = "DOT_PRODUCT"
+        side = -1 if mode == "clay_reverse" else 1
+        key.inputs[1].default_value = Vector((side * 0.82, -0.43, 0.44)).normalized()
+        graph.links.new(normal.outputs["Normal"], key.inputs[0])
+        ramp = nodes.new("ShaderNodeMapRange")
+        ramp.clamp = True
+        for socket, v in zip(list(ramp.inputs)[1:5], (-0.35, 1.0, 0.052, 0.77)):
+            socket.default_value = v
+        graph.links.new(key.outputs["Value"], ramp.inputs[0])
+        emission = next(n for n in nodes if n.type == "EMISSION")
+        graph.links.new(ramp.outputs[0], emission.inputs["Color"])
+    elif mode == "relit":
         old = nodes["Astra • Key"].node_tree
         if old not in lights:
             new = lights[old] = old.copy()
@@ -98,7 +116,7 @@ def _restore_slot(obj, link, source):
 
 
 @contextmanager
-def variant(context, arm, parts, info, mode, lock):
+def variant(context, arm, parts, info, mode, lock, selection=()):
     cache, lights, owned = {}, {}, []
     if mode in ("primary", "masses", "solo", "without"):
         table = strand.lookup(info)
@@ -108,7 +126,7 @@ def variant(context, arm, parts, info, mode, lock):
     for k, data in info.get("extensions", {}).get("garments", {}).items():
         if data["anchor"].startswith("Hair."):
             attached[k] = data["anchor"].split(".")[1]
-    shader = "color" if mode in ("bare_color", "clean") else mode
+    shader = "color" if mode in ("bare_color", "clean") else "clay" if mode == "bare_form" else mode
     stats = dict(hidden=0, materials=0, outlines=0)
     try:
         with ExitStack() as undo:
@@ -119,7 +137,12 @@ def variant(context, arm, parts, info, mode, lock):
             for k, obj in parts.items():
                 if obj.hide_render:
                     continue
-                if not _visible(k, obj, mode, table, attached, lock):
+                visible = _visible(k, obj, mode, table, attached, lock)
+                if mode == "removed":
+                    visible = k not in selection
+                if mode == "mounted":
+                    visible = k in selection or k.startswith(("Body.", "Face.", "Hand."))
+                if not visible:
                     undo.callback(setattr, obj, "hide_render", False)
                     obj.hide_render = True
                     stats["hidden"] += 1
@@ -130,7 +153,7 @@ def variant(context, arm, parts, info, mode, lock):
                             undo.callback(setattr, m, "show_render", True)
                             m.show_render = False
                             stats["outlines"] += 1
-                if shader not in ("matte", "relit", "color", *TINTS):
+                if shader not in ("matte", "relit", "color", "clay", "clay_reverse", *TINTS):
                     continue
                 if mode == "matte" and obj.get("astra_role") != "hair":
                     continue
@@ -149,7 +172,10 @@ def variant(context, arm, parts, info, mode, lock):
                     slot.link = "OBJECT"
                     obj.material_slots[0].material = cache[token]
                     stats["materials"] += 1
-            if shader in ("matte", "relit", "color", *TINTS) and not stats["materials"]:
+            if (
+                shader in ("matte", "relit", "color", "clay", "clay_reverse", *TINTS)
+                and not stats["materials"]
+            ):
                 raise ValueError("No compatible Atelier material for " + mode)
             if mode == "no_ink" and not stats["outlines"]:
                 raise ValueError("No enabled Atelier outline shell. Use a different study.")

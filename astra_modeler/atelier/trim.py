@@ -82,6 +82,16 @@ class Field:
         mid = (center[:-2] * d[1:, None] + center[2:] * d[:-1, None]) / (d[:-1] + d[1:])[:, None]
         shift += weight[:, None] * offset * 0.001
         shift[1:-1] += (mid - center[1:-1]) * (weight[1:-1] * rule["smooth"] * 0.65)[:, None]
+        if bend := rule.get("bend"):
+            # A minimum-jerk rise and fall leave the centreline tangent and
+            # curvature continuous at each end. Stationing uses measured arc.
+            s = rings.fraction
+            start, peak, end = rule["root"], bend["peak"], bend["end"]
+            t = np.clip(np.minimum((s - start) / (peak - start), (end - s) / (end - peak)), 0, 1)
+            envelope = t**3 * (10 + t * (-15 + 6 * t))
+            if rule["side"] != "both":
+                envelope *= ramp(guide[:, 0] * (1 if rule["side"] == "L" else -1), 0, 13)
+            shift = envelope[:, None] * np.asarray(bend["delta_mm"]) * 0.001
         self.shift = shift
         self.rule = rule
 
@@ -231,6 +241,7 @@ def groom(state, rule):
             result["locks"][key] = dict(
                 max_mm=round(float(np.linalg.norm(delta, axis=1).max() * 1000), 5),
                 root_mm=round(float(np.linalg.norm(after.center[0] - before.center[0]) * 1000), 5),
+                tip_mm=round(float(np.linalg.norm(after.center[-1] - before.center[-1]) * 1000), 5),
                 length_mm=[round(float(e.arc[-1] * 1000), 4) for e in (before, after)],
                 **({"follows": master} if parent else {}),
             )

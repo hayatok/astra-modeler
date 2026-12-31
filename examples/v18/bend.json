@@ -1,0 +1,11 @@
+{
+  "format": "astra-adjust-1",
+  "id": "Mio-Fringe-Arc",
+  "hair": [{
+    "region": "lock",
+    "locks": ["Veil6"],
+    "root": 0.12,
+    "bend": {"peak": 0.43, "end": 0.88, "delta_mm": [0, -2.5, 0]},
+    "hold_view": "face"
+  }]
+}

@@ -158,7 +158,7 @@ class Canvas:
         shoulder = tip - 3.8
         r = 1.12 * tint
         look = Look(cfg.get("style"))
-        strength *= look.blend(cel=0, ink=0, wash=1.4, jewel=1.45, control=look.bridge_ink)
+        strength *= look.blend(cel=0, ink=0, wash=0.36, jewel=1.45, control=look.bridge_ink)
         self.stroke(
             HEAD,
             (0.54, 0.22, 0.20),
@@ -321,14 +321,22 @@ class Canvas:
                 plane[:] *= 1 - (weight * grain * look.texture * pigment * look.wash)[..., None] * np.array(
                     [0.35, 0.91, 1.0]
                 )
-                border = np.interp(row, [-11.2, -2.0, 1.8], [-0.82, -4.77, -0.46])
-                end = np.interp(row, [-11.2, -2.0, 1.8], [-0.8, -0.68, -0.34])
-                tint = ramp(x - border, -0.27, 0.23) * ramp(x - end, 0.32, -0.23) * ramp(row, 1.71, 1.46)
-                tint *= ramp(row, -11.2, -10.7)
-                plane[:] *= 1 - tint[..., None] * power * np.array([0.029, 0.31, 0.35])
-                line(
-                    (0.57, 0.24, 0.22), 0.36, (-0.18, 1.23, 0.03), (-0.92, -1.85, 0.24), (-0.87, -9.9, 0.0)
-                )
+                # Reserve a crisp wedge for the cel treatment. Let the wash
+                # pool softly along the bridge and break before the nostrils.
+                shade = 1 if cfg["light"][0] < 0 else -1
+                bridge = bell(x, 1.35 * shade, 1.74) * bell(row, -4.6, 6.1)
+                base = bell(x, 0.42 * shade, 2.70) * bell(row, 0.57, 1.39)
+                tint = (0.62 * bridge + base) * (1 + 0.07 * bleed * look.texture)
+                plane[:] *= 1 - tint[..., None] * power * np.array([0.11, 0.30, 0.27])
+                for sign in (-1, 1):
+                    line(
+                        (0.22, 0.063, 0.12),
+                        0.74,
+                        (0.73 * sign, 1.26, 0.01),
+                        (1.45 * sign, 0.43, 0.115),
+                        (2.09 * sign, 0.32, 0.14),
+                        (2.74 * sign, 0.55, 0.01),
+                    )
             if look.jewel:
                 depth = bell(x, -1.36, 2.94) * bell(row, -2.3, 3.24)
                 plane[:] *= 1 - depth[..., None] * power * np.array([0.21, 0.55, 0.55])

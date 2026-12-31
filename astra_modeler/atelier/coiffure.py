@@ -1269,7 +1269,12 @@ class Coiffure:
                 x += (dx * (1 - share) * 3.2 - dy * (1.87 + k)) * turn
                 y += (dx * 3.8 + k * 1.48 - 2.8 * (1 - share)) * turn
                 if self.fringe == "straight" and not j:
-                    y += 8.4 * t**1.3
+                    # Turn over the front of the skull into the temple fan.
+                    # A short wide strip here ends in a raised pad above the
+                    # fine fringe. Let the leading ribbon enter the next mass.
+                    x += s * ((4.6 + 1.1 * k) * t**1.4 - 2.75 * (1 - t) ** 1.6)
+                    y += 6.8 * (1 - t) ** 1.6
+                    y += 4.1 * t**1.3
                 xy.append((x, y))
                 controls.append((side + "Crest" + str(j), dx, dy, k))
         x, y = np.moveaxis(np.asarray(xy), 1, 0)
@@ -1278,10 +1283,16 @@ class Coiffure:
         surface = self.crown_surface(x, y)
         for i, (key, dx, dy, k) in enumerate(controls):
             rise = 4.74 + 2.47 * self.lift + 0.46 * k
+            fringe_join = self.fringe == "straight" and key.endswith("Crest0")
+            if fringe_join:
+                rise *= 0.79
             z = surface[i] - rise * np.array([0.02, 0.81, 0.98, 1, 1.05, 1.05, 0.83, 0.35, -0.57])
             z[1:-1] = 0.56 * z[1:-1] + 0.22 * (z[2:] + z[:-2])
             w = np.array([1.38, 3.51, 5.26, 7.68, 9.29, 10.7, 10.47, 6.8, 0]) * (1 + 0.07 * k)
             depth = np.array([1.1, 1.45, 1.6, 1.87, 2.2, 2.44, 2.71, 2.31, 0])
+            if fringe_join:
+                w *= np.array([1, 1.17, 1.08, 0.98, 0.86, 0.76, 0.67, 0.6, 1])
+                depth *= 0.7
             track = np.stack([x[i], y[i], z, w, depth], axis=1)
             self.add(
                 key, track, "crown", "secondary", (dx * 0.50, dy * 0.54, -0.98), 1, k * 5, 1 + 0.04 * k

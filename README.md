@@ -1,24 +1,32 @@
-# Astra Modeler 0.17.0
+# Astra Modeler 0.18.0
 
 Blender と Codex で、設定画からアニメ調の3Dキャラクターを作るための拡張です。顔・髪・体型・衣装をレシピで調整し、全身リグと表情を備えた Blender ファイルや GLB に書き出せます。処理はローカルで完結します。
 
-[Blender 拡張](dist/astra_modeler-0.17.0.zip) ・ [Codex スキル](dist/astra-modeler-codex-0.17.0.zip) ・ [はじめ方](README-ja.md) ・ [公開 API](astra_modeler/EXTENSIONS-ja.md) ・ [作例](examples/v17) ・ [検証結果](docs/v17/results-ja.md)
+[Blender 拡張](dist/astra_modeler-0.18.0.zip) ・ [Codex スキル](dist/astra-modeler-codex-0.18.0.zip) ・ [はじめ方](README-ja.md) ・ [公開 API](astra_modeler/EXTENSIONS-ja.md) ・ [作例](examples/v18) ・ [比較結果](docs/v18/results-ja.md)
 
-## 0.17.0　Blender と Codex のあいだで判断を引き継ぐ
+## 航海士セナを作る
 
-顔に違和感があれば、まず同じ構図で前髪と影を外します。隠れていた目は原画に近いと分かったら、髪の工程へ移り、直した後に顔を再確認します。各工程で作る画像、残す特徴、採用した案を一つのフォルダーで共有します。
+[セナのレシピ](examples/v18/sena.json) と配布スキルで、既存シーンを使わずに生成したモデルです。後ろ髪の弧を調整し、腰の帯をプリーツの外側に沿わせています。[再現手順と測定条件](examples/v18/README-ja.md)
 
-| 初案 | 採用案 |
+| 斜め顔 | 全身 |
 | --- | --- |
-| ![ミオの前髪の初案](results/v17/mio-base.png) | ![ミオの前髪の採用案](results/v17/mio-choice.png) |
-| ![ナオの肩の初案](results/v17/nao-base.png) | ![ナオの肩の採用案](results/v17/nao-choice.png) |
+| ![セナの瞳と羅針盤の髪飾り](examples/v18/sena-quarter.png) | ![セナの全身と衣装](examples/v18/sena-turn.png) |
 
-- **9工程で判断を記録**　全身ラフ、身体、顔、髪、衣装、陰影、リグ、総合印象、出力。対象部位だけの工程も選べます。Blender の「エージェントとの制作工程」と Codex の `workflow` で共通の進捗を使います。
-- **同条件で比較**　18種類の確認撮影、骨や毛束の投影、断面のグラフ。編集案は別ファイルに保存し、元案を選び直せます。技術検査の合格と見た目の採用は別々です。
-- **実物を仕上げる**　途中で細くなりすぎる束の断面と、挙腕でへこむ肩のウェイトを部分的に調整できます。採用前に原画や他の姿勢を確認してください。
-- **制作例を取り込む**　出典と適用条件を明示した31件の技法を収録しました。自分の技法は JSON で案件ごとに追加できます。
+## 0.18.0　気になる箇所から実物の部品へ
 
-[制作工程とコマンド](astra_modeler/WORKFLOW-ja.md) ・ [ミオとナオの再現手順](examples/v17/README-ja.md) ・ [結果と限界](docs/v17/results-ja.md)
+ミオの鼻が三角に見える原因は水彩の塗りに、頭頂の段差は短い束の重なりにありました。拡大画像の一点から部品を照会し、形・塗り・光を切り分け、同じカメラで修正案を比較できます。
+
+| 変更前 | 水彩の鼻と頭頂の束を更新 |
+| --- | --- |
+| ![ミオの正面・変更前](results/v18/face-a.png) | ![ミオの正面・変更後](results/v18/face-b.png) |
+| ![ミオの斜め・変更前](results/v18/quarter-a.png) | ![ミオの斜め・変更後](results/v18/quarter-b.png) |
+
+- **一面を動かす**　頬の張りや下顎、腿、膝、ふくらはぎを個別に調整。毛束の両端を固定して途中だけ曲げられます。
+- **原因を絞る**　問題の画素から部品を特定し、毛束の構成、服の一部、左右の造形灯、視線と閉眼を個別に確認します。
+- **見比べる**　修正案を同じカメラで重ねて表示。小さな画面では案名を隠して第一印象を比べられます。
+- **エージェントに渡す**　9工程に29種類の撮影、出典と条件つきの42件の技法があります。症状に合うものだけを使います。
+
+[工程ガイド](astra_modeler/WORKFLOW-ja.md) ・ [試せる作例](examples/v18/README-ja.md) ・ [今回の調査](docs/v18/research-ja.md) ・ [結果と限界](docs/v18/results-ja.md)
 
 調査ノート　[顔と髪](docs/v17/head-ja.md) ・ [身体と変形](docs/v17/body-ja.md) ・ [衣装と装飾](docs/v17/clothing-ja.md) ・ [画風と印象](docs/v17/shading-ja.md)
 
@@ -67,7 +75,7 @@ python astra_modeler/agent.py retune draft/model.blend --extension draft/extensi
 ## 関連資料
 
 - [制作手順と設定項目](astra_modeler/ATELIER-ja.md) ・ [Codex 用ガイド](codex/SKILL.md) ・ [Godot 連携](integrations/godot/README-ja.md)
-- [0.17.0 の検証データ](results/v17/checks.json) ・ [ファイルの照合](SHA256SUMS.txt) ・ [ライセンス](astra_modeler/LICENSE)
+- [0.18.0 の比較データ](results/v18/checks.json) ・ [ファイルの照合](SHA256SUMS.txt) ・ [ライセンス](astra_modeler/LICENSE)
 - 旧版の記録　[0.16.0 の仕上げ](docs/v16/results-ja.md) ・ [0.15.0 の衣装と表情](docs/v15/results-ja.md) ・ [0.14.0 の顔の3方式比較](docs/v14/results-ja.md) ・ [6作例と旧版の配布物](https://github.com/hayatok/astra-modeler/releases/tag/v0.14.0)
 - [0.13.1 の前髪](docs/v131/results-ja.md) ・ [0.13.0 の髪](docs/v13/results-ja.md) ・ [0.12.0 の画風](docs/v12/results-ja.md) ・ [0.11.0 の顔](docs/v11/results-ja.md) ・ [0.10.0 の全身](docs/v10/results-ja.md) ・ [過去の配布版](https://github.com/hayatok/astra-modeler/releases)
 

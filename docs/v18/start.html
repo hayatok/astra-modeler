@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>ミオの造形比較 ｜ Astra Modeler 0.18.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f3f0ec;--white:#fcfaf8;--ink:#2c2432;--muted:#675d69;--rose:#8f3756;--green:#1c675f;--line:#d9d1cc;--fine:1px solid var(--line);--serif:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;--sans:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.78 var(--sans);font-feature-settings:"palt" 1}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header,footer,.rail,.tools,.modes,.sources,.info,.label,.guide{display:flex;align-items:center}
+header,footer,.rail,.tools,.info,.sources{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--ink)}
+.brand{font:600 23px/1.15 var(--serif);letter-spacing:-.8px;display:flex;align-items:center;gap:12px}
+.star{width:29px;height:29px;fill:var(--rose)}
+.edition,.eyebrow,small,.seq{font:600 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.edition{color:var(--muted)}.eyebrow,.seq{color:var(--rose)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);letter-spacing:.02em;line-height:1.35}
+h1{font-size:clamp(27px,4.1vw,51px);font-weight:600;margin-top:6px}
+.rail{padding:32px 0 26px;gap:18px;align-items:end}
+.rail p{max-width:29em;color:var(--muted);margin-bottom:2px;text-wrap:pretty}
+button,a,input{touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer;white-space:nowrap;background:none;padding:.58em .96em;border-radius:6px;line-height:1.45}
+button:hover{background:#e8e1e1}button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.tools{gap:10px;flex-wrap:wrap;padding:10px 0;border-top:var(--fine)}
+.modes,nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:14px}
+nav button:first-letter{font-family:var(--serif)}.modes{font-size:13px}
+.modes button[aria-pressed=true]{color:var(--green);background:#dce9e5}
+#focus{border:var(--fine);margin-left:8px}
+[hidden],body:not(.js) .tools,body:not(.js) #slider{display:none!important}
+figure{margin:0}
+.plate{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:var(--fine);border-radius:13px;overflow:hidden}
+.frame{position:relative;overflow:hidden;background:#faf8f6;aspect-ratio:1.13}
+img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .24s ease;user-select:none;pointer-events:none}
+.focus img{transform:scale(var(--detail));transform-origin:var(--point)}.js:not(.focus) img{transform:scale(1.06)}
+.label{position:absolute;top:16px;z-index:4;gap:9px;color:var(--muted);font-size:13px;padding:6px 12px;border-radius:100px;background:rgba(255,255,255,.9);box-shadow:0 1px 4px #44313c12;pointer-events:none}
+.label b{color:var(--rose);font:italic 700 16px var(--serif)}
+.old{left:16px}.new{right:16px}.new b{color:var(--green)}
+.mix .plate{grid-template-columns:1fr;max-height:690px;aspect-ratio:1.7;touch-action:pan-y;cursor:ew-resize}
+.mix .frame{aspect-ratio:auto;position:absolute;inset:0}
+.mix .frame:first-child{z-index:2;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.mix .plate:after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--rose);z-index:3;pointer-events:none}
+.mix .plate:before{content:"↔";position:absolute;left:var(--split);top:79%;z-index:4;color:white;background:var(--rose);width:38px;height:38px;font:24px/38px var(--sans);text-align:center;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.onlyA .new,.onlyB .old,.onlyA .plate:before,.onlyB .plate:before{display:none}
+#slider{display:flex;gap:13px;padding:8px 0;align-items:center;font-size:13px;color:var(--rose);font-weight:600}
+#slider input{flex:1;accent-color:var(--rose);min-width:0}
+.info{align-items:start;gap:28px;padding:24px 0 30px;border-bottom:var(--fine)}
+.info>div{flex:0 0 39%}.info p{flex:1;max-width:42em}
+h2{font-size:clamp(21px,2vw,28px);font-weight:600;margin:5px 0 0}
+small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:none;margin-top:9px;font-weight:500}
+.hint{color:var(--muted);font-size:13px;padding:14px 0 0}
+.guide{gap:4%;align-items:start;padding:44px 0 32px}.guide>div{flex:1;min-width:0}.guide p{margin-top:13px}
+.guide h2,.guide p{max-width:36em}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+.download{display:inline-block;border-radius:6px;background:var(--green);color:#fff;text-decoration:none;padding:10px 16px;font-weight:600;font-size:14px;margin-top:16px}
+.download:hover{background:#134f49}
+code,pre{font:13px/1.7 ui-monospace,"SFMono-Regular",Consolas,monospace}
+pre{background:var(--ink);color:var(--white);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;margin:1em 0 0}
+details{padding:15px 0;border-top:var(--fine)}
+summary{font-weight:600;cursor:pointer}
+.sources{justify-content:flex-start;gap:5px 25px;flex-wrap:wrap;padding:12px 4px;font-size:14px}
+footer{padding:20px 0 32px;border-top:1px solid var(--ink);font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap}
+@media(max-width:820px){.rail,.guide{display:block}.rail{padding:22px 0 14px}.rail p{margin-top:10px;max-width:none;font-size:14px}.guide{padding:24px 0}.guide>div+div{margin-top:30px}.tools{gap:5px}.frame{aspect-ratio:.91}.mix .plate{aspect-ratio:1.12}.info{gap:16px}.label{top:8px;font-size:12px;padding:4px 9px}.old{left:8px}.new{right:8px}.modes,nav{font-size:13px}button{padding:8px 10px}.brand{font-size:19px;gap:7px}.edition{font-size:10px}}
+@media(max-width:560px){main,header,footer{width:93%}header{padding:14px 0}.edition{letter-spacing:.06em}.frame{aspect-ratio:.78}.mix .plate{aspect-ratio:.88}.info{display:block;padding:17px 0}.info p{margin-top:12px;font-size:14px}.label{top:6px;gap:5px;font-size:11px}.label b{font-size:14px}.js:not(.focus) img{transform:scale(1.13)}nav,.modes{justify-content:space-between;width:100%}nav button{padding:8px 6px}.modes{justify-content:flex-start}#focus{margin-left:auto}.hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+@media print{.tools,#slider{display:none!important}figure[hidden]{display:block!important}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" class="star" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/><circle cx="26" cy="5" r="2.5"/></svg>Astra Modeler</div><div class="edition">Atelier &nbsp; / &nbsp; 0.18.0</div></header>
+<main>
+<div class="rail"><div><div class="eyebrow">Mio &nbsp; / &nbsp; Form study &nbsp; 01–05</div><h1>ミオの造形を見比べる</h1></div><p>同じカメラで撮った、変更前と変更後。正面と斜めは新規生成、頬・脚・前髪はそれぞれ一か所だけを編集した例です。</p></div>
+<div class="tools">
+<nav aria-label="比較する箇所"><button aria-pressed="true">正面</button><button aria-pressed="false">斜め</button><button aria-pressed="false">頬</button><button aria-pressed="false">脚</button><button aria-pressed="false">前髪</button></nav>
+<div class="modes"><button id="pair" aria-pressed="true">並べる</button><button id="compare" aria-pressed="false">重ねる</button><button id="focus" aria-pressed="true">部分を拡大</button></div>
+</div>
+<div id="gallery" style="--split:50%">
+<figure style="--detail:2.2;--point:50% 57%">
+<div class="plate"><div class="frame"><img src="../../results/v18/face-a.png" alt="変更前のミオの正面。鼻の下にはっきりした色面"></div><div class="frame"><img src="../../results/v18/face-b.png" alt="変更後のミオの正面。鼻先に淡い色と左右の短い点"></div><span class="label old"><b>A</b> 変更前</span><span class="label new"><b>B</b> 変更後</span></div>
+<figcaption class="info"><div><div class="seq">01 &nbsp; / &nbsp; 正面　水彩調</div><h2>鼻先の色を淡くする</h2></div><p>鼻の下に見える三角の影を見比べてください。水彩調だけ、硬い塗りをにじみと小さな点に分けました。目や唇の形は同じです。頭頂の束も調整しています。<small>同一レシピで新規生成　·　864 × 864 px　·　5 samples</small></p></figcaption>
+</figure>
+<figure style="--detail:2.4;--point:51% 25%">
+<div class="plate"><div class="frame"><img src="../../results/v18/quarter-a.png" alt="斜めから見た変更前。前髪と頭頂の境界が盛り上がる"></div><div class="frame"><img src="../../results/v18/quarter-b.png" alt="斜めから見た変更後。分け目から前髪につなぐ束を緩やかに"></div><span class="label old"><b>A</b> 変更前</span><span class="label new"><b>B</b> 変更後</span></div>
+<figcaption class="info"><div><div class="seq">02 &nbsp; / &nbsp; 斜め　水彩調</div><h2>分け目から前髪へつなぐ</h2></div><p>短い束が乗って見えた部分で、根元の重なりを残して先をなだらかにしました。B の原寸座標 (430, 219) は隣り合う2束の境目です。頬へ向かう細い毛先には、まだ太さの揃った部分があります。<small>同一レシピで新規生成　·　864 × 864 px　·　5 samples</small></p></figcaption>
+</figure>
+<figure style="--detail:3.1;--point:42% 62%">
+<div class="plate"><div class="frame"><img src="../../results/v18/cheek-a.png" alt="斜め顔を髪のない状態で見た頬の陰影"></div><div class="frame"><img src="../../results/v18/cheek-b.png" alt="頬の前側を張り出したときの陰影"></div><span class="label old"><b>A</b> 編集前</span><span class="label new"><b>B</b> 頬の前側</span></div>
+<figcaption class="info"><div><div class="seq">03 &nbsp; / &nbsp; 頬　局所編集</div><h2>目の下の面を前に出す</h2></div><p>顔の幅はそのまま、頬の前側を少し張り出しました。髪を隠した状態で、遠い側の目から口元へ抜ける輪郭と頬の明暗を追ってください。<small>Face.Head　·　944 頂点　·　最大 1.388 mm　·　384 × 384 px</small></p></figcaption>
+</figure>
+<figure style="--detail:1.9;--point:64% 62%">
+<div class="plate"><div class="frame"><img src="../../results/v18/calf-a.png" alt="立ち姿で横から見たふくらはぎの輪郭"></div><div class="frame"><img src="../../results/v18/calf-b.png" alt="ふくらはぎの後ろを最大3ミリ張り出した輪郭"></div><span class="label old"><b>A</b> 編集前</span><span class="label new"><b>B</b> 脚の後ろ</span></div>
+<figcaption class="info"><div><div class="seq">04 &nbsp; / &nbsp; 脚　局所編集</div><h2>膝裏から続く曲線を整える</h2></div><p>立ち姿のふくらはぎを後ろへ 3 mm。重ねた画面で右側の輪郭を往復してみてください。膝や足首を残して、曲線のいちばん膨らむ部分に変化を集めました。<small>Body.Skin　·　330 頂点　·　最大 3.000 mm　·　268 × 352 px</small></p></figcaption>
+</figure>
+<figure style="--detail:3.9;--point:30% 39%">
+<div class="plate"><div class="frame"><img src="../../results/v18/bend-a.png" alt="横顔で額に沿う前髪"></div><div class="frame"><img src="../../results/v18/bend-b.png" alt="根元と先端を残して中ほどを前に曲げた前髪"></div><span class="label old"><b>A</b> 編集前</span><span class="label new"><b>B</b> 束の中ほど</span></div>
+<figcaption class="info"><div><div class="seq">05 &nbsp; / &nbsp; 前髪　局所編集</div><h2>正面を保ち、横から浮かせる</h2></div><p>前髪の主束 Veil6 を、根元と毛先を残して途中だけ曲げました。中心線上の37点で、投影位置の差は正面で最大 0.00 px、横顔で 2.10 px。毛束の長さは約 2 mm 増えています。<small>Veil6 と補助束　·　計 432 頂点　·　最大 2.499 mm　·　360 × 360 px</small></p></figcaption>
+</figure>
+</div>
+<div id="slider" hidden><button id="allA">A のみ</button><input id="split" type="range" min="0" max="100" value="50" aria-label="左の変更前が占める割合"><button id="allB">B のみ</button></div>
+<p class="hint">A と B は開発中の比較です。局所編集の3例は別の保存シーンから、それぞれ独立に作成しました。<a href="results-ja.md">実験条件と限界</a>　<a href="checks.json">測定データ</a></p>
+<section class="guide"><div><div class="eyebrow">Blender &nbsp; / &nbsp; 4.3+</div><h2>Blender で形を編集する</h2><p>拡張 ZIP を展開せず「ディスクからインストール」で指定。3D ビューの N パネルから「Astra」を開き、作例の <code>mio-wash.json</code> を読み込んで別シーンに生成します。</p><a class="download" href="astra_modeler-0.18.0.zip">Blender 拡張を開く　↓</a>　<a href="Astra-0.18.0-Example.zip">作例と原画</a></div>
+<div><div class="eyebrow">Codex &nbsp; / &nbsp; Python 3.11+</div><h2>気になる場所を Codex に渡す</h2><p><a href="astra-modeler-codex-0.18.0.zip">スキル</a> を展開し、<code>AGENT</code> に <code>scripts/astra_modeler/agent.py</code> の絶対パスを設定。作例の <code>atelier</code> で実行します。座標を渡す手順は <a href="WORKFLOW-ja.md">制作工程ガイド</a> にあります。</p>
+<pre>python "$AGENT" atelier --recipe mio-wash.json --views face quarter --height 864 --samples 5 -o mio</pre></div></section>
+<details open><summary>技法と出典</summary><div class="sources"><a href="research-ja.md">9工程の追加調査と採否</a><a href="head-ja.md">顔と髪</a><a href="body-ja.md">身体と変形</a><a href="clothing-ja.md">衣装と装飾</a><a href="shading-ja.md">陰影</a></div></details>
+<details><summary>制作ツールと資料</summary><div class="sources"><a href="Astra-0.18.0-Guide-ja.html">部位の図解</a><a href="ATELIER-ja.md">入力と調整</a><a href="EXTENSIONS-ja.md">衣装と表情パック</a><a href="astra_modeler_godot-0.18.0.zip">Godot 連携</a><a href="SHA256SUMS.txt">ファイルの照合</a></div></details>
+</main>
+<footer><span>Astra Modeler　/　0.18.0</span><span>資料と ZIP のリンクは一括版を展開したフォルダーで使えます。</span></footer>
+<script>
+'use strict';
+const id = name => document.getElementById(name);
+const gallery=id('gallery'), slider=id('slider'), split=id('split');
+const figures=[...document.querySelectorAll('figure')], tabs=[...document.querySelectorAll('nav button')];
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const update=()=>{
+ const x=Number(split.value);
+ gallery.style.setProperty('--split',x+'%');
+ gallery.classList.toggle('onlyA',x===100);gallery.classList.toggle('onlyB',x===0);
+ split.setAttribute('aria-valuetext','変更前 '+x+'%、変更後 '+(100-x)+'%');
+};
+function setSplit(x){split.value=String(Math.max(0,Math.min(100,Math.round(x))));update()}
+function mode(mix){
+ gallery.classList.toggle('mix',mix);slider.hidden=!mix;
+ press(id('pair'),!mix);press(id('compare'),mix);setSplit(50);
+}
+function pick(n){
+ tabs.forEach((b,i)=>press(b,n===i));figures.forEach((f,i)=>f.hidden=n!==i);setSplit(50);
+}
+tabs.forEach((b,n)=>b.onclick=()=>pick(n));
+id('pair').onclick=()=>mode(false);id('compare').onclick=()=>mode(true);
+id('focus').onclick=()=>press(id('focus'),gallery.classList.toggle('focus'));
+id('allA').onclick=()=>setSplit(100);id('allB').onclick=()=>setSplit(0);
+split.oninput=update;
+for(const plate of document.querySelectorAll('.plate')){
+ const move=e=>{const r=plate.getBoundingClientRect();setSplit(100*(e.clientX-r.left)/r.width)};
+ plate.onpointerdown=e=>{if(!gallery.classList.contains('mix')||!e.isPrimary||e.button!==0)return;plate.setPointerCapture(e.pointerId);move(e)};
+ plate.onpointermove=e=>{if(plate.hasPointerCapture(e.pointerId))move(e)};
+}
+pick(0);mode(false);gallery.classList.add('focus');document.body.classList.add('js');
+</script>
+</body>
+</html>

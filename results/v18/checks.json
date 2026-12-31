@@ -1,0 +1,270 @@
+{
+  "format": "astra-local-form-1",
+  "version": "0.18.0",
+  "runtime": "Blender 5.2.0",
+  "scene": "Mio",
+  "captures": {
+    "face": [
+      {
+        "file": "face-a.png",
+        "sha256": "19bb7e8019a575563dd7c714f504d23e64f83de89bea6fadb16dca83bea0736b",
+        "projection": "e3736a5d2832cde72f4eaf9de8a216b6272788dda535331fc6f64f11c213833c",
+        "size": [
+          864,
+          864
+        ],
+        "samples": 5,
+        "pose": "current",
+        "mode": "full",
+        "view": "face"
+      },
+      {
+        "file": "face-b.png",
+        "sha256": "d54bd721d52a9f05850a6efa58e996f269e0bcc52db9980c355d3444cab69c05",
+        "projection": "e3736a5d2832cde72f4eaf9de8a216b6272788dda535331fc6f64f11c213833c",
+        "size": [
+          864,
+          864
+        ],
+        "samples": 5,
+        "pose": "current",
+        "mode": "full",
+        "view": "face"
+      }
+    ],
+    "quarter": [
+      {
+        "file": "quarter-a.png",
+        "sha256": "e49b92b55b27f00f1f9e8b9eca5e222ee42f610ff9bb7e065f83d458803f305c",
+        "projection": "417d7ac05feb4a88a8d0d2aad79092d0783fd1a5e7c32533c8735e7dbb60fc0d",
+        "size": [
+          864,
+          864
+        ],
+        "samples": 5,
+        "pose": "current",
+        "mode": "full",
+        "view": "quarter"
+      },
+      {
+        "file": "quarter-b.png",
+        "sha256": "289b10ecb396080e7a48f0d15ab89bb56c1d0e71ead85cd09ba07d7967309628",
+        "projection": "417d7ac05feb4a88a8d0d2aad79092d0783fd1a5e7c32533c8735e7dbb60fc0d",
+        "size": [
+          864,
+          864
+        ],
+        "samples": 5,
+        "pose": "current",
+        "mode": "full",
+        "view": "quarter"
+      }
+    ],
+    "cheek": [
+      {
+        "file": "cheek-a.png",
+        "sha256": "fb3dd3972acb5509424b22e3dee31f7185b71297ed35839d20948455defd0eb9",
+        "projection": "590c53ced0e478c1b25453349cbc93ea929a420af01ff7068ee8e66e888718b4",
+        "size": [
+          384,
+          384
+        ],
+        "samples": 3,
+        "pose": "current",
+        "mode": "bare_form",
+        "view": "quarter"
+      },
+      {
+        "file": "cheek-b.png",
+        "sha256": "91ee6d61ab108256be1ce4dd0bd3dd31c4709eb336d0e0b713f8b7c103460473",
+        "projection": "590c53ced0e478c1b25453349cbc93ea929a420af01ff7068ee8e66e888718b4",
+        "size": [
+          384,
+          384
+        ],
+        "samples": 3,
+        "pose": "current",
+        "mode": "bare_form",
+        "view": "quarter"
+      }
+    ],
+    "calf": [
+      {
+        "file": "calf-a.png",
+        "sha256": "619d30798eb3955d6aae158a98aaffb3e8b08266d7f3d9668cabac03e0f13b0c",
+        "projection": "8757670cb5157730396501b36530137f099d04caa592734fee3fde8866d5edd3",
+        "size": [
+          268,
+          352
+        ],
+        "samples": 2,
+        "pose": "stand",
+        "mode": "body",
+        "view": "leg_side"
+      },
+      {
+        "file": "calf-b.png",
+        "sha256": "0ef7c80085d91ad1a1b3672ed6babbbb481cc90429282e7c2cea642a80253aea",
+        "projection": "8757670cb5157730396501b36530137f099d04caa592734fee3fde8866d5edd3",
+        "size": [
+          268,
+          352
+        ],
+        "samples": 2,
+        "pose": "stand",
+        "mode": "body",
+        "view": "leg_side"
+      }
+    ],
+    "bend": [
+      {
+        "file": "bend-a.png",
+        "sha256": "4aa867e3b022690704b9dbdbe5ca04b95c4086ad91df418077abdde5f97e1ab2",
+        "projection": "80b5c9f56a9a159a063a21311d1b5ff4e825cec116efdadbfe130b8aac83e2be",
+        "size": [
+          360,
+          360
+        ],
+        "samples": 2,
+        "pose": "current",
+        "mode": "full",
+        "view": "profile"
+      },
+      {
+        "file": "bend-b.png",
+        "sha256": "b5d82402685758d81ec70d9a9b82323afb2c6ff45ca075d6af3a1eab43ef9275",
+        "projection": "80b5c9f56a9a159a063a21311d1b5ff4e825cec116efdadbfe130b8aac83e2be",
+        "size": [
+          360,
+          360
+        ],
+        "samples": 2,
+        "pose": "current",
+        "mode": "full",
+        "view": "profile"
+      }
+    ]
+  },
+  "measurement_notes": "Measured on the saved Mio R10. Each independent proposal used a new copy. The face and quarter pairs instead compare fresh builds with the same mio-wash.json recipe.",
+  "edits": {
+    "cheek": {
+      "parts": {
+        "Face.Head": {
+          "vertices": 944,
+          "weights": 0,
+          "max_mm": 1.38817
+        }
+      },
+      "reweighted": 0
+    },
+    "calf": {
+      "parts": {
+        "Body.Skin": {
+          "vertices": 330,
+          "weights": 0,
+          "max_mm": 3.0
+        }
+      },
+      "reweighted": 0
+    },
+    "bend": {
+      "lock": "Veil6",
+      "max_mm": 2.49914,
+      "root_mm": 0.0,
+      "tip_mm": 0.0,
+      "length_mm": [
+        146.0208,
+        148.0768
+      ],
+      "projected": {
+        "face": {
+          "delta_px": 0.0,
+          "samples": 37
+        },
+        "profile": {
+          "delta_px": 2.1,
+          "samples": 37
+        }
+      },
+      "vertices": 432,
+      "reweighted": 0,
+      "parts": {
+        "Hair.Silk60": {
+          "vertices": 144,
+          "weights": 0,
+          "max_mm": 2.49921
+        },
+        "Hair.Veil6": {
+          "vertices": 288,
+          "weights": 0,
+          "max_mm": 2.49914
+        }
+      }
+    }
+  },
+  "example_probe": {
+    "view": "quarter",
+    "image": "quarter-b.png",
+    "size": [
+      864,
+      864
+    ],
+    "points": [
+      {
+        "xy": [
+          430,
+          219
+        ],
+        "piece": "Hair.LCrest0",
+        "neighbours": {
+          "Hair.LCrest0": 5,
+          "Hair.LCrest1": 4
+        }
+      },
+      {
+        "xy": [
+          416,
+          215
+        ],
+        "piece": "Hair.LCrest0",
+        "neighbours": {
+          "Hair.LCrest0": 9
+        }
+      },
+      {
+        "xy": [
+          432,
+          260
+        ],
+        "piece": "Hair.LBridge0",
+        "neighbours": {
+          "Hair.LBridge0": 8,
+          "Hair.LWing": 1
+        }
+      },
+      {
+        "xy": [
+          411,
+          196
+        ],
+        "piece": "Hair.Cap",
+        "neighbours": {
+          "Hair.RCrest1": 3,
+          "Hair.Cap": 5,
+          "Hair.LCrest0": 1
+        }
+      },
+      {
+        "xy": [
+          50,
+          90
+        ],
+        "piece": null,
+        "neighbours": {
+          "background": 9
+        }
+      }
+    ]
+  },
+  "delivery": "Destination player and export not assessed"
+}

@@ -11,9 +11,20 @@ from pathlib import Path
 
 from ...observe import dump, fresh
 from ...spec import digest, fingerprint, read
+from .. import contour
 from ..references import INVARIANTS, POLICY
-from .methods import cards_for, method, text
-from .plan import COMMON, NEIGHBORS, SHOTS_AND_ARMS, STAGES, STUDIES, make_plan, recipe
+from .methods import CARDS, cards_for, method, text
+from .plan import (
+    COMMON,
+    EDIT_SECTIONS,
+    FINISH_STUDIES,
+    NEIGHBORS,
+    SHOTS_AND_ARMS,
+    STAGES,
+    STUDIES,
+    make_plan,
+    recipe,
+)
 
 FORMAT = "astra-workflow-1"
 MAX_PICTURES = 12
@@ -227,6 +238,123 @@ def _image_summary(image, revision):
     )
 
 
+# One discriminating reference per question. Text in a card or note stays
+# separate from the fixed brief, including when the study is user-supplied.
+REFERENCE_BY_STUDY = {
+    ("face", "planes"): ("頬と顎", "前髪を避け、目の高さから頬・口角・顎のつながる側面を一枚。"),
+    ("face", "acting"): (
+        "まぶた",
+        "口元と視線は同じまま、目を半分だけ閉じた斜め顔。まつ毛と頬の境を見せる。",
+    ),
+    ("hair", "parting"): (
+        "分け目",
+        "頭頂寄りから髪型単体を一枚。分け目、耳の位置、生え際から最初に曲がる所を見せる。",
+    ),
+    ("hair", "strand"): (
+        "前髪の奥行き",
+        "額から眉にかかる毛束の横顔を一枚。額との距離と先端の位置を見せる。",
+    ),
+    ("body", "leg_form"): (
+        "膝とふくらはぎ",
+        "横から腿・膝・足首を含む立ち姿の設定画。靴底と膝の位置を保つ。",
+    ),
+    ("body", "palm"): ("掌", "指の長さと親指の付け根を保ち、手の甲と掌の厚みが分かる斜めの手元。"),
+    ("body", "shift"): (
+        "骨盤と支持脚",
+        "片脚に体重を移した原画なら、胴体から足までを同じ斜めの角度で見せる。",
+    ),
+    ("clothing", "seam"): (
+        "服の取り付け",
+        "装飾を含む衣装単体の斜め図。袖付けや縁取りの位置と、どの布につくかを見せる。",
+    ),
+    ("shading", "clay"): (
+        "陰影の面",
+        "顔・髪の同じ角度で地色が読み取れる柔らかな光の資料。陰影の境界を強調しない。",
+    ),
+    ("rig", "reach"): ("手先と肩", "腕を水平にした姿勢で、肩から指先まで切れない正面図。"),
+}
+
+
+def _reference(s, step, spec):
+    event = next(e for e in reversed(s["events"]) if e.get("choice") == "reference")
+    inspected = [s["events"][i - 1] for i in event.get("used", [])]
+    recent = inspected[-1]["study"] if inspected else {}
+    method_id = event.get("method") or (inspected[-1].get("method") if inspected else None)
+    test = technique(s, method_id)["study"] if method_id else recent.get("test")
+    if not test:
+        test = s["plan"].get("studies", {}).get(step, spec["studies"][0])
+    title, brief = REFERENCE_BY_STUDY.get((step, test), (spec["title"], spec["reference"]))
+    actual = step == "delivery"
+    return dict(
+        study=test,
+        method=method_id,
+        subject=title,
+        brief=brief
+        if actual
+        else (
+            INVARIANTS
+            if test not in {"acting", "reach"}
+            else "同じ人物の設定画を基準に体格、顔立ち、配色、左右の向きを保つ。"
+        )
+        + brief,
+        reason=event["note"],
+        policy="Supply a real screenshot from the destination. Never generate a substitute."
+        if actual
+        else POLICY,
+        kind="destination_screenshot" if actual else "design_reference",
+        checked=[dict(revision=e["revision"], views=e["study"]["views"]) for e in inspected],
+        lock=recent.get("lock"),
+        piece=recent.get("piece"),
+    )
+
+
+def _task(item):
+    """Keep the handoff tied to the chosen study. Never silently pick an imported card."""
+    step = item["step"]
+    observations = item["observations"]
+    recent = observations[-1] if observations else {}
+    request = item.get("reference_request")
+    if request:
+        origin, test, chosen = "reference", request["study"], request.get("method")
+    elif recent:
+        origin, test, chosen = "inspection", recent["test"], recent.get("method")
+    else:
+        origin, test, chosen = "plan", item["study"]["id"], None
+    if chosen:
+        card = next((c for c in item["methods"] if c["id"] == chosen), None)
+    else:
+        card = next((c for c in CARDS if c["stage"] == step and c["study"] == test), None)
+    task = dict(origin=origin, study=test, method=None)
+    if card:
+        task.update(
+            method=card["id"],
+            title=card["title"],
+            when=card["when"],
+            steps=card["steps"],
+            protect=card["protect"],
+            avoid=card["avoid"],
+        )
+    if recent:
+        task["revision"] = recent["revision"]
+    for part in ("piece", "lock"):
+        if key := (request or recent).get(part):
+            task[part] = key
+    if step in EDIT_SECTIONS:
+        task["edit_section"] = EDIT_SECTIONS[step]
+        task["repeatable"] = [e["revision"] for e in observations if e["source"].get("sha256")]
+    if step in contour.LIMITS:
+        task.update(
+            regions=contour.FACE if step == "face" else contour.BODY,
+            mm_limit=contour.LIMITS[step],
+            sides=["both", "L", "R"],
+        )
+    if step == "hair":
+        task["bend"] = "Use one named lock. Fix root and tip. Inspect profile and the held projection."
+    if step == "clothing":
+        task["isolate"] = "Read garments.base_triangles in event.json and give seam one --piece pattern."
+    return task
+
+
 def _view(s, history=False):
     q = s["queue"]
     step = q[0] if q else None
@@ -257,6 +385,8 @@ def _view(s, history=False):
                 revision=e["revision"],
                 test=e["study"]["test"],
                 method=e.get("method"),
+                piece=e["study"].get("piece"),
+                lock=e["study"].get("lock"),
                 source=e["source"],
                 baseline=e.get("baseline"),
                 edit=e.get("edit"),
@@ -283,19 +413,22 @@ def _view(s, history=False):
         spec = STAGES[step]
         item.update(stage=spec, methods=cards_for(step, s["cards"]))
         if s["waiting"]:
-            item["reference_request"] = dict(
-                brief=INVARIANTS + spec["reference"], reason=s["last"]["note"], policy=POLICY
-            )
+            item["reference_request"] = _reference(s, step, spec)
         else:
             test = s["plan"].get("studies", {}).get(step, spec["studies"][0])
             item["study"] = dict(id=test, **STUDIES[test])
-            if test == "overview" and step in ("impression", "delivery"):
+            if (
+                test in FINISH_STUDIES
+                and step in ("impression", "delivery")
+                and item["holdout"] not in item["study"]["views"]
+            ):
                 item["study"]["views"] = [*item["study"]["views"], item["holdout"]]
             item["next"] = (
                 "Compare the actual images. Record an observed decision."
                 if s["proof"]
                 else ("Inspect the saved scene or supply existing visual evidence.")
             )
+        item["task"] = _task(item)
     if history:
         item["history"] = s["events"]
     return item
@@ -434,6 +567,38 @@ def baseline(state, revision):
     if event["kind"] != "inspect" or event["step"] != state["queue"][0]:
         raise ValueError("Select an inspection of this step")
     return event
+
+
+def for_pixel(folder, source, label, points):
+    """Resolve the path against the recorded list, never the user's filesystem path."""
+    if not source.is_file() or source.suffix.lower() != ".blend":
+        raise ValueError("Use the saved .blend captured for this inspection")
+    root = _root(folder)
+    state = _load(root)
+    for entry in state["events"]:
+        if entry["kind"] != "inspect":
+            continue
+        for image in entry["images"]:
+            if label != f"{entry['revision']:06d}/{image['file']}":
+                continue
+            if not image.get("source") or image["source"] != digest(source):
+                raise ValueError(
+                    "Use the exact saved file from the inspection. Live shots cannot be reconstructed."
+                )
+            if digest(_safe_file(root / f"{entry['revision']:06d}", image)) != image["sha256"]:
+                raise ValueError("The inspection image has changed")
+            camera = entry["cameras"][image["projection"]]
+            if fingerprint(camera) != image["projection"]:
+                raise ValueError("Camera data changed")
+            width, height = camera["size"]
+            if not 1 <= len(points) <= 32 or any(
+                not (0 <= x < width and 0 <= y < height) for x, y in points
+            ):
+                raise ValueError(f"Supply 1–32 pixels within {width} × {height}, starting at 0, 0")
+            return entry, image
+    raise ValueError(
+        "Choose a matching inspection path from workflow status, including its revision folder"
+    )
 
 
 def _technical(directory):

@@ -1,0 +1,382 @@
+{
+  "format": "astra-atelier-1",
+  "name": "Mio",
+  "quality": "game",
+  "palette": {
+    "skin": "F0E1EC",
+    "rose": "F2AECD",
+    "lip": "CF87A2",
+    "mouth": "82465A",
+    "ink": "4B3455",
+    "brow": "98809D",
+    "sclera": "F9F4FE",
+    "iris": "8EB4E8",
+    "iris_top": "4B4E84",
+    "iris_light": "DCDAEF",
+    "pupil": "404F89",
+    "glint": "F7F6FF",
+    "nail": "F9B4AE",
+    "hair": "C6B3D6",
+    "sheen": "F7F5FE",
+    "shadow": "886E99",
+    "jacket": "293272",
+    "lining": "232039",
+    "skirt": "383750",
+    "shirt": "2E3974",
+    "lace": "FBE9D6",
+    "tights": "211E37",
+    "ribbon": "C3B4EF",
+    "gold": "9B99BF",
+    "gem": "09CED5",
+    "boot": "302D49",
+    "leather": "FCE9CD",
+    "dark": "815865",
+    "sole": "281D26",
+    "thread": "DAA66E",
+    "enamel": "DB5255"
+  },
+  "light": [
+    -0.32,
+    -0.92,
+    0.46
+  ],
+  "sculpt": [],
+  "body": {
+    "height": 1.68,
+    "head": 1.0,
+    "shoulders": 1.0,
+    "torso": 1.0,
+    "chest": 1.0,
+    "thighs": 1.0,
+    "knees": 1.0,
+    "definition": 0.28,
+    "grip": 0.22,
+    "waist": 1.0,
+    "hips": 1.0,
+    "depth": 1.0,
+    "legs": 1.0,
+    "calves": 1.0,
+    "arms": 1.0,
+    "reach": 1.0,
+    "elbow": 1.0,
+    "stance": 1.0,
+    "spread": 1.0,
+    "bust": 1.0,
+    "slope_offset": 3.25,
+    "upper_offset": 0.0,
+    "hip_offset": 0.0,
+    "knee_offset": 0.0
+  },
+  "face": {
+    "width": 0.954511,
+    "cheeks": 0.826219,
+    "jaw": 0.943098,
+    "chin": 0.0,
+    "chin_length": 0.014536,
+    "chin_round": 1.047519,
+    "face_plane": 0.76,
+    "softness": 0.82,
+    "nose": 0.86,
+    "nose_level": 6.871833,
+    "nose_bridge": 0.86,
+    "eye_level": -0.006701,
+    "eyes": 0.866326,
+    "spacing": 0.885607,
+    "opening": 0.453056,
+    "tilt": -0.624406,
+    "lid_balance": 0.538471,
+    "lid_curve": 0.46,
+    "lower_curve": 0.838368,
+    "lid_peak": -0.077237,
+    "lower_peak": 0.104301,
+    "lash": 0.636983,
+    "wing": 0.765808,
+    "wing_lift": 0.508822,
+    "iris": 0.868925,
+    "iris_aspect": 1.08,
+    "iris_inset": 0.91,
+    "iris_level": -0.022427,
+    "pupil_size": 0.91,
+    "pupil_aspect": 1.04,
+    "glint_size": 1.095333,
+    "glint_x": 0.130018,
+    "glint_y": -0.43,
+    "brow": -0.659416,
+    "brow_level": 5.287945,
+    "brow_arch": -0.0671,
+    "brow_span": 1.181299,
+    "brow_offset": 0.233099,
+    "brow_hook": 0.0,
+    "brow_weight": 0.770739,
+    "blush": 1.07,
+    "freckles": 0.0,
+    "mouth_width": 1.023257,
+    "mouth_level": 1.228295,
+    "smile": -0.189107,
+    "mouth": 0.0,
+    "lip_bow": 0.22,
+    "lip_tint": 0.8,
+    "mouth_shape": 1.12
+  },
+  "hair": {
+    "length": 1.29,
+    "volume": 0.93,
+    "bangs": 1.02,
+    "swing": 0.55,
+    "shine": 1.03,
+    "clearance": 0.93,
+    "part": 0.04,
+    "hairline": 85.0,
+    "opening": 12.0,
+    "density": 0.345,
+    "framing": 1.24,
+    "drape": 1.0,
+    "whorl": 0.0,
+    "lift": 0.45,
+    "rhythm": 0.7,
+    "feather": 0.53,
+    "plaits": 8,
+    "waves": 0.0,
+    "braid_width": 1.0,
+    "ombre": 0.0,
+    "construction": "contour",
+    "style": "bob",
+    "ribbon": "none",
+    "clips": "none",
+    "tuck": "both",
+    "fringe": "straight"
+  },
+  "outfit": {
+    "lapel": 0.82,
+    "hem": 0.5,
+    "wrinkles": 0.78,
+    "length": 1.0,
+    "flare": 1.0,
+    "folds": 16,
+    "boot": 1.0,
+    "style": "tailored",
+    "shoes": "heel",
+    "sash": "none",
+    "neck": "plain",
+    "sleeve": "glove",
+    "trim": "piping"
+  },
+  "style": {
+    "strength": 1.0,
+    "outline_weight": 1.0,
+    "edge_softness": 1.0,
+    "eye_lustre": 1.0,
+    "bridge_ink": 0.587,
+    "lip_colour": 1.04,
+    "hair_gloss": 1.0,
+    "texture": 1.0,
+    "preset": "wash"
+  },
+  "finish": {
+    "stroke": 1.0,
+    "accents": 1.0,
+    "fringe_shadow": 0.62,
+    "occlusion": 0.69,
+    "shadow": 0.7
+  },
+  "locks": {},
+  "lock_style": {},
+  "adjustments": [
+    {
+      "format": "astra-adjust-1",
+      "id": "Mio-Rhythm",
+      "hair": [
+        {
+          "region": "lock",
+          "side": "both",
+          "locks": [
+            "Veil2",
+            "Veil8"
+          ],
+          "exclude": [],
+          "children": true,
+          "attach": {},
+          "root": 0.29,
+          "width": 1.0,
+          "thickness": 1.0,
+          "length": 1.0,
+          "back_mm": 0.0,
+          "out_mm": 2.3,
+          "down_mm": -2.1,
+          "smooth": 0.0,
+          "profile": [
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.42,
+              1.0,
+              1.0
+            ],
+            [
+              0.68,
+              1.45,
+              1.06
+            ],
+            [
+              0.85,
+              1.9,
+              1.05
+            ],
+            [
+              0.97,
+              1.18,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "region": "lock",
+          "side": "both",
+          "locks": [
+            "Veil3",
+            "Veil9"
+          ],
+          "exclude": [],
+          "children": true,
+          "attach": {},
+          "root": 0.33,
+          "width": 0.79,
+          "thickness": 1.0,
+          "length": 1.0,
+          "back_mm": 0.0,
+          "out_mm": 3.6,
+          "down_mm": -4.5,
+          "smooth": 0.0
+        },
+        {
+          "region": "lock",
+          "side": "both",
+          "locks": [
+            "Veil4"
+          ],
+          "exclude": [],
+          "children": true,
+          "attach": {},
+          "root": 0.37,
+          "width": 1.0,
+          "thickness": 1.0,
+          "length": 1.0,
+          "back_mm": -0.7,
+          "out_mm": -2.4,
+          "down_mm": 1.4,
+          "smooth": 0.0,
+          "profile": [
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.4,
+              1.0,
+              1.0
+            ],
+            [
+              0.7,
+              1.54,
+              1.12
+            ],
+            [
+              0.85,
+              1.59,
+              1.11
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "region": "lock",
+          "side": "both",
+          "locks": [
+            "Veil6"
+          ],
+          "exclude": [],
+          "children": true,
+          "attach": {},
+          "root": 0.24,
+          "width": 1.0,
+          "thickness": 1.0,
+          "length": 1.0,
+          "back_mm": 0.0,
+          "out_mm": 0.0,
+          "down_mm": 1.7,
+          "smooth": 0.0,
+          "profile": [
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.37,
+              1.0,
+              1.0
+            ],
+            [
+              0.57,
+              1.29,
+              1.1
+            ],
+            [
+              0.72,
+              1.73,
+              1.12
+            ],
+            [
+              0.88,
+              1.9,
+              1.12
+            ],
+            [
+              0.96,
+              1.15,
+              1.02
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "region": "lock",
+          "side": "both",
+          "locks": [
+            "Veil5",
+            "Veil7"
+          ],
+          "exclude": [],
+          "children": true,
+          "attach": {},
+          "root": 0.41,
+          "width": 0.89,
+          "thickness": 1.0,
+          "length": 1.0,
+          "back_mm": 0.0,
+          "out_mm": -1.4,
+          "down_mm": -0.75,
+          "smooth": 0.0
+        }
+      ],
+      "layers": []
+    }
+  ]
+}

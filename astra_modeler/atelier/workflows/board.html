@@ -20,11 +20,25 @@ code,pre{font:13px/1.5 ui-monospace,monospace;color:#175452}pre{padding:14px;bor
 #photos.all figure button{height:clamp(170px,23vw,304px);display:flex;align-items:center;justify-content:center}#photos.all img{max-height:100%;object-fit:contain}
 #photos .chosen{font-weight:600;color:var(--green)}#photos .chosen button{border-color:#4d9885}
 [hidden]{display:none!important}@media(max-width:820px){main{display:block}.wrap{padding-inline:14px}#steps{gap:5px;font-size:12px;margin:15px 0}#steps span{padding:3px 8px}#photos{grid-template-columns:repeat(2,minmax(0,1fr))}#photos figure:only-child{grid-column:1/-1}.paper{padding:14px}.decision{font-size:14px}h2{font-size:19px}}
+#comparison{margin-top:10px}#comparison button{padding:6px 10px;font-size:13px;color:var(--green)}
+#photos.small figure img,#photos.small figure button{height:118px;object-fit:contain}
+#photos.small figure svg{height:118px;object-fit:contain}
+#overlap,#blind{width:min(95vw,816px);padding:20px;color:var(--ink)}
+#stack{position:relative;margin:14px auto;background:#f5f4ee;overflow:hidden}
+#stack img{max-height:65vh}#over,#slice{position:absolute;inset:0}#slice{width:1px;background:var(--green);box-shadow:0 0 0 1px #fff8}
+#divider{flex:1;accent-color:var(--green);min-width:0}
+#blind-pair,#player-images{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+#blind-pair img{height:130px;object-fit:contain}#blind-pair button{background:#faf8f5}
+#piece-data{max-height:195px;overflow:auto;font:13px/1.7 ui-monospace,monospace;padding:10px 8px}
+#piece-data strong{background:#d2f0e6;display:block}#destination input{max-width:100%}
+#pin-info{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;margin:6px 0 0}
+#zoom .target{cursor:crosshair}#zoom img{max-height:72vh}
+#pin-wrap{position:relative}#pin-mark{position:absolute;width:17px;height:17px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #ba3c10,0 0 3px #0008 inset;transform:translate(-50%,-50%);pointer-events:none}
 </style></head>
 <body>
 <script type="application/json" id="data">__ASTRA_WORKFLOW__</script>
 <header><div class="wrap">
-<div class="row spread"><div class="mono brand">ASTRA MODELER &nbsp; / &nbsp; 0.17.0</div><div class="row"><span id="rev" class="mono rev"></span><span class="status" id="status"></span></div></div>
+<div class="row spread"><div class="mono brand">ASTRA MODELER &nbsp; / &nbsp; 0.18.0</div><div class="row"><span id="rev" class="mono rev"></span><span class="status" id="status"></span></div></div>
 <h1 id="title"></h1><p id="keep"></p></div></header>
 <div class="wrap"><div id="steps" aria-label="工程"></div>
 <main><section>
@@ -33,27 +47,59 @@ code,pre{font:13px/1.5 ui-monospace,monospace;color:#175452}pre{padding:14px;bor
 <select id="photo-list" aria-label="確認撮影を選ぶ"></select>
 <div id="reference" hidden><details><summary>主原画を開く</summary><button id="art" aria-label="主原画を拡大"></button></details></div>
 <div class="row" id="tools"><select id="view" aria-label="画角とポーズ"></select><label id="skeleton"><input id="bones" type="checkbox"> 関節と骨</label><label id="trace"><input id="lines" type="checkbox"> 毛束の中心線</label><select id="match" aria-label="同じ条件の比較対象"></select><label id="restrict"><input id="only" type="checkbox"> 完成表示だけ</label><label id="magnify"><input id="detail" type="checkbox"> 中央を拡大</label></div>
-<div id="photos"></div><div id="notices"></div><div id="plot"></div><p id="condition" hidden></p></article>
+<label id="miniature"><input id="small" type="checkbox"> 小さく表示</label>
+<div id="photos"></div>
+<div class="row" id="comparison" hidden></div>
+<details id="piece-list" hidden><summary id="piece-count"></summary>
+<small>表示中の衣装の元メッシュです。モディファイアや書き出し後の面数は含みません。部品名を seam の --piece に渡せます。</small><div id="piece-data"></div></details>
+<details id="destination" hidden open><summary>納品先の画面と照合</summary>
+<p id="player-note"></p><input type="file" id="screenshot" accept="image/png,image/jpeg" aria-label="プレイヤー画面を仮表示"><div id="player-images"></div></details><div id="notices"></div><div id="plot"></div><p id="condition" hidden></p></article>
 <article class="paper"><div class="eyebrow">02　理由と経過</div><h2>制作履歴</h2><div id="timeline"></div></article>
 </section>
-<aside><article class="paper"><div class="eyebrow" id="phase">次の作業</div><h2 id="heading"></h2><p id="goal"></p><ol id="actions"></ol><p id="check"></p>
+<aside><article class="paper"><div class="eyebrow" id="phase">次の作業</div><h2 id="heading"></h2><p id="goal"></p><ol id="actions"></ol><div id="cautions"></div><p id="check"></p>
 <div id="choices"></div><div id="agent"><details><summary>Codex に渡すメモ</summary><pre id="prompt"></pre><small>記録は Blender か workflow record で行います。ページを更新すると最新の状態を読めます。</small></details></div></article>
 <article class="paper" id="methods"><div class="eyebrow">手順と出典</div><h2 id="available">使える技法</h2></article></aside>
 </main><footer>ローカル制作ノート　／　撮影と技術検査、見た目の採用は別々に記録します。表示された外部リンクはクリックしたときだけ開きます。</footer></div>
-<dialog id="zoom"><div class="row"><b id="caption"></b><button id="close">閉じる</button></div><img id="large" alt="拡大画像"></dialog>
+<dialog id="overlap"><div class="row spread"><b id="over-label"></b><button id="done-wipe">閉じる</button></div>
+<div id="stack"><img id="under" alt="比較元"><img id="over" alt="比較する案"><span id="slice"></span></div>
+<div class="row"><button id="old-rev"></button><input type="range" min="0" max="100" id="divider" aria-label="左右の境界線"><button id="new-rev"></button></div>
+<small>左右のボタンで同じ位置のまま切り替え、中央のつまみで境界線を動かせます。</small></dialog>
+<dialog id="blind"><div class="row spread"><b>最初に残したかった特徴で選ぶ</b><button id="done-blind">閉じる</button></div>
+<p id="blind-keep"></p><div id="blind-pair"></div><button id="same">違いを判断できない</button><p id="result" aria-live="polite"></p></dialog>
+<dialog id="zoom"><div class="row"><b id="caption"></b><button id="close">閉じる</button></div><div id="pin-wrap"><img id="large" alt="拡大画像"><span id="pin-mark" hidden></span></div><p id="pin-info" aria-live="polite" hidden></p></dialog>
 <script>
 "use strict";
 const d=JSON.parse(document.getElementById("data").textContent);
 const $=id=>document.getElementById(id), put=(node,text)=>{node.textContent=text;return node},
 el=(tag,parent,value)=>{const n=document.createElement(tag);parent.appendChild(n);if(value!=null)put(n,value);return n},
 option=(p,v,label)=>{const o=el("option",p,label);o.value=v;return o}, rev=n=>String(n).padStart(2,"0");
-function large(src,label){$("large").src=src;put($("caption"),label);$("zoom").showModal()}
+function large(src,label,event,i){
+ const pic=$("large"),output=$("pin-info"),mark=$("pin-mark");
+ pic.src=src;put($("caption"),label);mark.hidden=true;
+ const enabled=!!(i?.source&&event?.study&&event.source?.sha256);
+ pic.classList.toggle("target",enabled);output.hidden=!enabled;pic.onclick=null;
+ if(enabled){
+  put(output,"気になる場所を押すと、部品の照会に使う座標を表示します。");
+  pic.onclick=click=>{
+   const r=pic.getBoundingClientRect(),w=pic.naturalWidth,h=pic.naturalHeight;
+   const scale=Math.min(r.width/w,r.height/h);
+   if(!Number.isFinite(scale)||scale<=0)return;
+   const mx=click.clientX-r.left,my=click.clientY-r.top;
+   const x=Math.floor((mx-(r.width-w*scale)/2)/scale),y=Math.floor((my-(r.height-h*scale)/2)/scale);
+   if(x<0||x>=w||y<0||y>=h)return;
+   mark.hidden=false;mark.style.left=mx+"px";mark.style.top=my+"px";
+   const file=String(event.revision).padStart(6,"0")+"/"+i.file;
+   put(output,"R"+rev(event.revision)+"　"+w+" × "+h+" px　左上から "+x+", "+y+"\nCodex に伝える　この撮影の保存元で workflow locate を実行  --image "+file+" --at "+x+" "+y+"\n細い境界では隣の部品も確認してください。")
+  }
+ }
+ $("zoom").showModal()
+}
 $("close").onclick=()=>$("zoom").close();
 function photo(i,n){const key=(n?String(n).padStart(6,"0")+"/":"")+i.file;
 if(!/^(?:[0-9]{6}\/)?[a-zA-Z0-9_-]+\.(?:png|jpg)$/.test(key))throw Error("Invalid local image");
 return d.assets?.[key]||key}
 const titles=d.titles;
-const names={current:"現在の姿勢",face:"顔正面",quarter:"斜め",profile:"真横",front:"正面全身",side:"側面",turn:"斜め全身",reverse:"逆側の斜め",shoulder_R:"右肩",shoulder_L:"左肩",arms_down:"腕を下ろす",arms_level:"水平",arms_up:"腕を上げる",hand_mouth:"手を口元へ",arms:"両腕",stand:"直立",bend:"曲げ",present:"片脚に重心",fingers_open:"伸ばす",fingers_relaxed:"軽く曲げる",hand:"手元"};
+const names={leg_side:"膝を横から",wide:"手足を含む全身",crown:"頭頂",knees:"膝",boot:"足元",portrait:"胸上",half_present:"重心移動の途中",mid_lift:"挙上の途中",current:"現在の姿勢",face:"顔正面",quarter:"斜め",profile:"真横",front:"正面全身",side:"側面",turn:"斜め全身",reverse:"逆側の斜め",shoulder_R:"右肩",shoulder_L:"左肩",arms_down:"腕を下ろす",arms_level:"水平",arms_up:"腕を上げる",hand_mouth:"手を口元へ",arms:"両腕",stand:"直立",bend:"曲げ",present:"片脚に重心",fingers_open:"伸ばす",fingers_relaxed:"軽く曲げる",hand:"手元"};
 const labels=([view,pose])=>[view,pose].filter(Boolean).map(x=>names[x]||x).join(" ・ ");
 put($("title"),d.goal);put($("rev"),"REV "+rev(d.revision));
 put($("keep"),"守る特徴　"+d.keep+"　　最後に見る角度　"+(names[d.holdout]||d.holdout));
@@ -88,8 +134,87 @@ const studies=d.events.filter(e=>e.images?.length).reverse();
 const accepted=new Set(d.events.filter(e=>e.adopted).map(e=>e.adopted.revision));
 const tag=e=>"R"+rev(e.revision)+(accepted.has(e.revision)?" 採用":"");
 function pick(i){$("photo-list").value=i;refresh()}
+function overlap(e,i,origin,o){
+ const box=$("overlap");put($("old-rev"),tag(origin));put($("new-rev"),tag(e));
+ put($("over-label"),labels([i.view,i.pose])+"　"+i.label);
+ $("under").src=photo(o,origin.revision);$("over").src=photo(i,e.revision);
+ const update=()=>{
+   const n=Number($("divider").value);
+   $("over").style.clipPath="inset(0 0 0 "+n+"%)";
+   $("slice").style.left=n+"%";$("slice").hidden=n===0||n===100
+ };
+ $("divider").value=50;$("divider").oninput=update;update();
+ $("old-rev").onclick=()=>{$("divider").value=100;update()};
+ $("new-rev").onclick=()=>{$("divider").value=0;update()};
+ box.showModal()
+}
+$("done-wipe").onclick=()=>$("overlap").close();
+$("done-blind").onclick=()=>$("blind").close();
+function blind(e,origin,pic,prev){
+ const set=[[e,pic],[origin,prev]];
+ if(Math.random()<.5)set.reverse();
+ const row=$("blind-pair");row.replaceChildren();put($("result"),"");
+ const reveal=v=>put($("result"),v+"　　A = "+tag(set[0][0])+"　／　B = "+tag(set[1][0])+"　　制作ノートの採否は未変更です。");
+ for(const [index,[x,i]] of set.entries()){
+  const b=el("button",row),p=el("img",b);
+  const letter=index?"B":"A";p.alt=letter;p.src=photo(i,x.revision);el("span",b,letter);
+  b.onclick=()=>reveal("選んだ案　"+letter)
+ }
+ $("same").onclick=()=>reveal("違いを判断できない");put($("blind-keep"),d.keep);$("blind").showModal()
+}
+function delivery(e,i){
+ const row=$("destination");row.hidden=e.step!=="delivery"||!i;
+ if(row.hidden)return;
+ const preview=$("player-images");preview.replaceChildren();
+ const chosen=$("screenshot");
+ const img=(src,text)=>{
+  const figure=el("figure",preview),btn=el("button",figure),p=el("img",btn);
+  p.src=src;p.alt=text;btn.onclick=()=>large(p.src,text);el("figcaption",figure,text)
+ };
+ const scene=e.study?e:studies.find(x=>x.revision===e.adopted?.revision);
+ const rendered=scene?.images.find(o=>o.view===i.view&&o.mode==="full"&&(!e.study||o.pose===i.pose));
+ if(!rendered){put($("player-note"),"比較できる制作画像はありません。実機で撮影した角度を選んでください。");return}
+ img(photo(rendered,scene.revision),"制作画像　"+labels([i.view,rendered.pose]));
+ const attached=!e.study&&i.origin==="external"?i:null;
+ if(attached)img(photo(attached,e.revision),"記録した実機画面");
+ chosen.hidden=!!attached;
+ put($("player-note"),"同じ角度、姿勢、表示サイズで照合します。仮表示の画像は保存されません。採用時は実機の画像と画角を記録してください。");
+ if(chosen.files?.length&&!attached){
+  const file=chosen.files[0];
+  if(!["image/png","image/jpeg"].includes(file.type)||file.size>64*1024*1024){
+   put($("player-note"),"64 MiB 以下の PNG または JPEG を選んでください。");return
+  }
+  const reader=new FileReader(),first=preview.firstChild;
+  reader.onload=()=>{if(first===preview.firstChild&&!row.hidden)img(reader.result,"実機画面の仮表示　"+file.name)};
+  reader.readAsDataURL(file)
+ }
+}
+$("screenshot").onchange=()=>{const e=studies[$("photo-list").value];$("view").value=== "all"?prepare():delivery(e,group(e)[0])};
+function extras(e,before,items){
+ const bar=$("comparison");bar.replaceChildren();
+ if(before){
+  for(const i of items){
+   const o=before.images.find(o=>o.view===i.view&&o.mode===i.mode&&o.pose===i.pose);
+   if(!o)continue;
+   const name=i.label+($("view").value==="all"?" "+labels([i.view,i.pose]):"");
+   el("button",bar,"重ねる　"+name).onclick=()=>overlap(e,i,before,o);
+   if(i.mode==="full"&&$("view").value!=="all")
+    el("button",bar,"案名を隠して比べる").onclick=()=>blind(e,before,i,o)
+  }
+ }
+ bar.hidden=!bar.childElementCount;
+ delivery(e,items[0]);
+ const parts=$("piece-list");parts.hidden=!e.garments;
+ if(e.garments){
+  const list=$("piece-data");list.replaceChildren();
+  const selected=e.garments.selected||[];
+  put($("piece-count"),"衣装の部品名と三角形数　"+(selected.length?selected.length+"部品を分離表示":""));
+  const rows=Object.entries(e.garments.base_triangles).sort((a,b)=>b[1]-a[1]);
+  for(const [k,n] of rows)el(selected.includes(k)?"strong":"div",list,k+"　"+n.toLocaleString("ja-JP"))
+ }
+}
 function matches(e,items){
- return studies.filter(x=>x.revision<e.revision&&x.study&&e.study&&x.samples===e.samples&&x.study.test===e.study.test&&x.study.lock===e.study.lock&&items.every(i=>x.images.some(o=>i.projection&&o.pose===i.pose&&o.view===i.view&&o.mode===i.mode&&o.projection===i.projection)))
+ return studies.filter(x=>x.revision<e.revision&&x.study&&e.study&&x.samples===e.samples&&x.study.test===e.study.test&&x.study.lock===e.study.lock&&(x.study.piece||null)===(e.study.piece||null)&&JSON.stringify(x.garments?.selected)===JSON.stringify(e.garments?.selected)&&items.every(i=>x.images.some(o=>i.projection&&o.pose===i.pose&&o.view===i.view&&o.mode===i.mode&&o.projection===i.projection)))
 }
 function group(e){return $("view").value==="all"?e.images:e.images.filter(i=>JSON.stringify([i.view,i.pose])===$("view").value)}
 function prepare(){
@@ -103,9 +228,10 @@ function prepare(){
 }
 function refresh(){
  const e=studies[$("photo-list").value];if(!e)return;
+ $("small").checked=e.study?.test==="read";
  put($("study"),e.study?.title||"外部の確認画像");$("view").replaceChildren();
  const rows=new Map(e.images.map(i=>[JSON.stringify([i.view,i.pose]),labels([i.view,i.pose])]));
- if(rows.size>1&&rows.size===e.images.length)option($("view"),"all","すべての画角・姿勢");
+ if(rows.size>1&&e.step!=="delivery"&&rows.size===e.images.length)option($("view"),"all","すべての画角・姿勢");
  for(const [k,v] of rows)option($("view"),k,v||"資料");
  $("view").hidden=rows.size<2;prepare()
 }
@@ -118,11 +244,11 @@ function show(){
  if(narrow&&$("only").checked)items=items.filter(i=>i.mode==="full");
  const all=$("view").value==="all",$p=$("photos");
  $("skeleton").hidden=!items.some(i=>i.skeleton);$("trace").hidden=all||!items.some(i=>i.trace);$("magnify").hidden=all;$p.replaceChildren();
- $p.className=[before||items.length===4?"pairs":items.length===1?"solo":"",all?"all":$("detail").checked?"zoom":""].join(" ");
+ $p.className=[$("small").checked?"small":"",before||items.length===4?"pairs":items.length===1?"solo":"",all?"all":$("detail").checked?"zoom":""].join(" ");
  function draw(x,i,tag){
   const fig=el("figure",$("photos")),btn=el("button",fig),pic=el("img",btn);
   const name=(tag?tag+"　":"")+i.label;pic.alt=name;pic.src=photo(i,x.revision);
-  btn.onclick=()=>large(pic.src,name+"　"+(i.view||""));
+  btn.onclick=()=>large(pic.src,name+"　"+(i.view||""),x,i);
   if(accepted.has(x.revision))fig.className="chosen";
   if(i.skeleton&&$("bones").checked){
     const [w,h]=x.cameras[i.projection].size;
@@ -139,15 +265,18 @@ function show(){
     for(const [color,thick] of [["#0d3542",4],["#4cffd0",2]])svg(g,"polyline",{points:i.trace.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":thick,"stroke-linecap":"round"})}
   const caption=el("figcaption",fig,name);el("small",caption,labels([i.view,i.pose==="current"?"":i.pose]))}
  for(const i of items){if(before)draw(before,before.images.find(o=>o.view===i.view&&o.mode===i.mode&&o.pose===i.pose),tag(before));draw(e,i,tag(e))}
- chart(e,items[0]?.pose,before);$("notices").replaceChildren();
+ extras(e,before,items);chart(e,items[0]?.pose,before);$("notices").replaceChildren();
+ if(e.garments?.selected)el("p",$("notices"),"部品　"+e.garments.selected.join("、")+"。素体・指定部品・完成画で、縁や接点を見ます。未選択の付属品は自動で追従しません。");
+ if(e.framing?.fits===false)el("p",$("notices"),"修正後の外形が比較元の画角からはみ出す可能性があります。別の撮影で全体も確認してください。");
  if(!$("skeleton").hidden&&$("bones").checked)el("p",$("notices"),"現在の姿勢の骨を投影しています。橙は本人の左、青緑は右と体幹です。手前の面に隠れた骨も表示されます。");
- const hint={palm:"四指の曲がりを変え、掌と付け根のつながりを比べます。親指の対立や握り切った形は別の姿勢で確認します。",shoulder:"鎖骨端から上腕へ、肩と脇の曲面がどう変わるかを見ます。撮影の中心は直立時の支点で固定します。",legs:"立ち姿と片脚の屈曲を比較します。床との接触と滑りは連続フレームで確認します。",eyes:"髪を隠しても地色に焼き付いた影は残ります。最後の単色表示は顔の肌だけを置換し、外形・目元の重なりを確認します。",gloss:"反射を外しても、描いた艶やリムライトは残ります。",lens:"正投影と、頭部中心の投影倍率を合わせた二つの透視投影です。カメラを変える試験のため、異なる列の画素差は使いません。",contact:"強調色は肌の見える場所を示します。意図的な開口部も含まれます。",strand:"単独表示には頭部のベースを残しています。中心線は隠れた区間も通ります。",sleeve:"服の本体は Atelier の素材分類による近似です。装飾や独自の部品は必要に応じて個別に確認してください。",motion:"四つの静止姿勢です。補間や復帰は実際の動きで確認します。",light:"地色に描き込みと焼き込みを残し、主光を反対側に移します。影と形は分けて判断してください。",ink:"Atelier の輪郭シェルだけを隠します。まつ毛や描いた線は残ります。"};
- if(hint[e.study?.test])el("p",$("notices"),hint[e.study.test]);
+ const hint={leg_form:"膝前、側面、ふくらはぎの後ろを別々に見ます。横からの画角では手前が本人の左脚です。",planes:"頬を前へ出す、横へ広げる、顎の角を調整する操作を分けます。髪や色を戻して初めの印象と比べます。",balance:"身体の支点、服と髪の外形、完成画の順に角度ごとに確認します。",shift:"中間は姿勢の強度を半分にした静止ポーズです。歩行の補間はタイムラインで見ます。",acting:"閉眼と視線の変化を分離しました。視線を変えても目頭・目尻の形が読めるかを見ます。",parting:"頭頂から分け目を見てから頬側に移ります。毛束を指定すると中心線と断面を表示できます。",seam:"素体、衣装本体、装飾込みの順に、腕が上がる途中でどの層から形が崩れるか見ます。",clay:"左右の造形灯は塗りやセル影を外し、シェーディング法線を連続した明暗で表示します。輪郭線や光を受けない素材は残ります。カスタム法線の影響も含みます。",read:"まず小さな表示で判断し、調整には使わなかった画角に移ります。",player:"納品先の画面と並べて、カメラ、色、ポーズが同じ条件かを確認します。",reach:"幅の広い固定画角で指先や足元を含む外形を確認します。服の干渉は袖口や肩の拡大でも見ます。",palm:"四指の曲がりを変え、掌と付け根のつながりを比べます。親指の対立や握り切った形は別の姿勢で確認します。",shoulder:"鎖骨端から上腕へ、肩と脇の曲面がどう変わるかを見ます。撮影の中心は直立時の支点で固定します。",legs:"立ち姿と片脚の屈曲を比較します。床との接触と滑りは連続フレームで確認します。",eyes:"髪を隠しても地色に焼き付いた影は残ります。最後の単色表示は顔の肌だけを置換し、外形・目元の重なりを確認します。",gloss:"反射を外しても、描いた艶やリムライトは残ります。",lens:"正投影と、頭部中心の投影倍率を合わせた二つの透視投影です。カメラを変える試験のため、異なる列の画素差は使いません。",contact:"強調色は肌の見える場所を示します。意図的な開口部も含まれます。",strand:"単独表示には頭部のベースを残しています。中心線は隠れた区間も通ります。",sleeve:"服の本体は Atelier の素材分類による近似です。装飾や独自の部品は必要に応じて個別に確認してください。",motion:"四つの静止姿勢です。補間や復帰は実際の動きで確認します。",light:"地色に描き込みと焼き込みを残し、主光を反対側に移します。影と形は分けて判断してください。",ink:"Atelier の輪郭シェルだけを隠します。まつ毛や描いた線は残ります。"};
+ if(hint[e.study?.test]&&!e.garments?.selected)el("p",$("notices"),hint[e.study.test]);
  const next=d.events.find(v=>v.used?.includes(e.revision))||(!e.study?e:null);
  $("condition").hidden=!next;if(next)put($("condition"),next.note)
 }
 for(const [i,e] of studies.entries())option($("photo-list"),i,tag(e)+"  "+titles[e.step]+"　"+(e.study?.title||"外部の確認画像")+(e.study?.lock?" · "+e.study.lock:""));
-$("view").onchange=prepare;$("bones").onchange=$("lines").onchange=$("only").onchange=$("detail").onchange=$("match").onchange=show;$("photo-list").onchange=refresh;
+$("small").onchange=()=>{$("detail").checked=false;show()};
+$("view").onchange=prepare;$("bones").onchange=$("lines").onchange=$("only").onchange=$("match").onchange=show;$("detail").onchange=()=>{$("small").checked=false;show()};$("photo-list").onchange=refresh;
 const pair=studies.find(x=>x.edit&&accepted.has(x.revision)&&matches(x,x.images).length);
 function compare(){
  pick(studies.indexOf(pair));
@@ -168,7 +297,7 @@ if(studies.length){
  if(pair){el("button",$("shortcuts"),"初案と採用案").onclick=compare;
  if(!d.step)compare()}
  if(studies.length>1)el("button",$("shortcuts"),"最新の確認画像").onclick=()=>pick(0)
-}else{$("photo-list").hidden=$("tools").hidden=true;put($("notices"),"現在のモデルを確認撮影するか、外部の比較画像を記録してください。")}
+}else{$("miniature").hidden=$("photo-list").hidden=$("tools").hidden=true;put($("notices"),"現在のモデルを確認撮影するか、外部の比較画像を記録してください。")}
 for(const e of [...d.events].reverse()){
  const c=el("div",$("timeline"));c.className="decision";
  el("div",c,rev(e.revision)).className="mono";const line=el("div",c);
@@ -185,10 +314,15 @@ for(const e of [...d.events].reverse()){
 if(!d.events.length)put($("timeline"),"開始時の目標と保護する特徴を記録しました。");
 put($("heading"),titles[d.step]||"選択した工程を完了");
 if(d.stage){
- put($("goal"),d.stage.goal);for(const action of d.stage.steps)el("li",$("actions"),action);
+ const task=d.task||{};
+ put($("goal"),task.title||d.stage.goal);
+ for(const action of (task.steps||d.stage.steps))el("li",$("actions"),action);
+ if(task.protect)el("small",$("cautions"),"手順で守る特徴　"+task.protect);
+ if(task.avoid)el("small",$("cautions"),"注意　"+task.avoid);
  put($("check"),d.reference_request?.brief||d.stage.check);el("h3",$("choices"),"観察から選ぶ");
  for(const [key,label] of Object.entries(d.choices)){const row=el("p",$("choices"));el("code",row,key+"  ");el("span",row,label)}
- put($("prompt"),"このフォルダーの next.json を読み、工程 "+d.step+" の確認を続けてください。"+(d.study?"推奨は "+d.study.id+" です。":"")+"元データを残し、画像で根拠を示してから revision "+d.revision+" に判断を記録してください。");
+ const guidance=d.reference_request?"追加資料の依頼内容を確認してください。":task.revision?"撮影 R"+task.revision+" の画像と原画を見比べてください。":d.study?"推奨撮影は "+d.study.id+" です。":"";
+ put($("prompt"),"このフォルダーの next.json を読み、工程 "+d.step+" の確認を続けてください。"+guidance+"元データを残し、画像で根拠を示してから revision "+d.revision+" に判断を記録してください。");
 }else{
  put($("phase"),"結果");put($("available"),"使用した技法");$("agent").hidden=true;put($("check"),d.last_decision?.note||"");put($("goal"),d.approved.delivery?"対象環境での確認内容は履歴を参照してください。":"部位別の検討は完了しました。書き出し確認は今回の範囲外です。")}
 const methods=d.methods||d.used_methods||[];

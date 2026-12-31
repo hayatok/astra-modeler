@@ -12,9 +12,9 @@ from pathlib import Path
 from package import EXT, GODOT, ROOT, SKILL, SOURCE, VERSION, package
 from release import COLLECTION, digest, example_files, files, sums, verify_bundle
 
-DOC = ROOT / "docs/v17"
-EXAMPLE = ROOT / "examples/v17"
-RESULT = ROOT / "results/v17"
+DOC = ROOT / "docs/v18"
+EXAMPLE = ROOT / "examples/v18"
+RESULT = ROOT / "results/v18"
 
 
 def check_hashes():
@@ -100,20 +100,46 @@ def sample(assets):
     assert item("Mio")["name"] == item("mio-density")["name"]
     assert item("Mio")["hair"] != item("mio-density")["hair"]
     checks = json.loads(assets["checks.json"])
-    assert checks["format"] == "astra-workflow-example-1" and checks["version"] == VERSION
+    assert checks["format"] == "astra-local-form-1" and checks["version"] == VERSION
+    for name, section in (("cheek", "face"), ("calf", "body"), ("bend", "hair")):
+        edits.scoped(item(name), section)
+        assert checks["edits"][name]["reweighted"] == 0
+    assert resolve(item("mio-wash"), preflight=True)["style"]["preset"] == "wash"
+    sena = resolve(item("sena"), preflight=True)
+    assert sena["name"] == "Sena" and sena["adjustments"][0]["hair"]
+    assert item("sena")["emblem"]["sites"] == ["hair.L"]
+    fit = item("sena-checks")
+    assert fit["version"] == VERSION and fit["recipe_sha256"] == digest(EXAMPLE / "sena.json")
+    for name, checksum in fit["captures"].items():
+        assert name in expected and checksum == digest(EXAMPLE / name)
+    final = fit["inspections"][-1]
+    assert final["run"] == "fitted" and final["errors"] == final["review"] == []
+    assert all(p["after"] == "Sash.Silk" for p in fit["waist"]["pixels"])
+    assert set(checks["captures"]) == {"face", "quarter", "calf", "cheek", "bend"}
+    assert set(checks["edits"]["cheek"]["parts"]) == {"Face.Head"}
+    assert set(checks["edits"]["calf"]["parts"]) == {"Body.Skin"}
+    bend = checks["edits"]["bend"]
+    assert bend["root_mm"] == bend["tip_mm"] == 0 and bend["max_mm"] > 0
+    assert bend["projected"]["face"]["delta_px"] == 0 < bend["projected"]["profile"]["delta_px"]
+    assert {c["stage"] for c in methods.TASKS} == set(plan.STAGES)
+    assert len(set(c["id"] for c in methods.CARDS)) == len(methods.CARDS)
+    assert all(c["study"] in plan.STAGES[c["stage"]]["studies"] for c in methods.TASKS)
     for pair in checks["captures"].values():
         assert len(pair) == 2 and pair[0]["projection"] == pair[1]["projection"]
         for image in pair:
             assert image["sha256"] == digest(RESULT / image["file"])
+    # Preserve the previously published fixtures as historical evidence.
+    checks = json.loads((ROOT / "results/v17/checks.json").read_text(encoding="utf-8"))
     for case in ("mio", "nao"):
         assert checks[case]["review"]["technical"] == "passed"
     assert checks["mio"]["max_root_mm"] == 0 and checks["mio"]["reweighted"] == 0
     assert checks["nao"]["reweighted"] > 0 and checks["nao"]["moved"] == 0
     assert all(a == b == 0 for a, b in checks["nao"]["self_pairs"].values())
     sources = "".join(
-        (DOC / (name + "-ja.md")).read_text(encoding="utf-8")
+        (ROOT / "docs/v17" / (name + "-ja.md")).read_text(encoding="utf-8")
         for name in ("head", "body", "clothing", "shading")
     )
+    sources += (DOC / "research-ja.md").read_text(encoding="utf-8")
     for card in methods.CARDS:
         assert card["source"] in sources, card["id"]
     print(

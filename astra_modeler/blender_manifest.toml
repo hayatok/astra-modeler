@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.17.0"
+version = "0.18.0"
 name = "Astra Modeler"
 tagline = "Create expressive rigged anime faces, hairstyles and bodies"
 maintainer = "Astra Modeler contributors"
@@ -36,6 +36,7 @@ paths = [
     "atelier/budget.py",
     "atelier/coiffure.py",
     "atelier/contact.py",
+    "atelier/contour.py",
     "atelier/couture.py",
     "atelier/coverage.py",
     "atelier/diagram.py",

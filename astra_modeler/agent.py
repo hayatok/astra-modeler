@@ -82,7 +82,7 @@ def main(argv):
 
                 result = check(args)
         if args.command in ("opinion", "doctor", "revise") or (
-            args.command == "workflow" and args.action != "inspect"
+            args.command == "workflow" and args.action not in ("inspect", "locate")
         ):
             print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
             return 0

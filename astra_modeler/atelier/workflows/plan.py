@@ -11,6 +11,17 @@ def study(title, modes, views, poses="current"):
 
 
 STUDIES = {
+    "balance": study("身体の支点と外形", "body silhouette full", "front side"),
+    "shift": study("片脚へ移る途中の量感", "body full", "turn knees", "stand half_present present"),
+    "planes": study("頬と顎の輪郭", "bare_form bare full", "quarter profile"),
+    "leg_form": study("膝の前面とふくらはぎ", "body full", "knees leg_side", "stand"),
+    "acting": study("閉眼・視線・笑顔の切り分け", "rest half closed gaze smile", "quarter profile"),
+    "parting": study("分け目から頬まで", "primary masses full", "crown quarter profile"),
+    "seam": study("袖の途中と縫い付け", "body cloth full", "shoulder_R", "arms_down mid_lift arms_up"),
+    "clay": study("明暗の形と塗り", "color clay clay_reverse full", "portrait"),
+    "reach": study("手足を含む可動域", "full", "wide", "arms_down arms_level arms_up hand_mouth"),
+    "read": study("小さな画面での第一印象", "full silhouette", "front portrait"),
+    "player": study("納品先で照合する画角", "full", "front portrait"),
     "lens": study("投影と距離", "full far near", "quarter"),
     "palm": study("指の付け根と掌の動き", "body", "hand", "fingers_open fingers_relaxed"),
     "shoulder": study("肩の支点と脇", "body full", "shoulder_R", "arms_down arms_level arms_up"),
@@ -31,6 +42,11 @@ STUDIES = {
     "overview": study("顔と全身、保留した角度", "full", "face front"),
 }
 MODES = {
+    "bare_form": "髪なし・造形灯",
+    "closed": "閉じ・視線固定",
+    "gaze": "視線だけ移動",
+    "clay": "造形灯・右から",
+    "clay_reverse": "造形灯・左から",
     "far": "透視・遠め",
     "near": "透視・近め",
     "exposed": "髪なし",
@@ -47,6 +63,8 @@ MODES = {
     "solo": "指定束と頭部",
     "without": "指定束を除く",
     "cloth": "素体＋服の本体",
+    "mounted": "素体＋指定した部品",
+    "removed": "指定した部品を隠す",
     "color": "地色・描き込み",
     "relit": "主光を反対側へ",
     "matte": "髪の鏡面反射なし",
@@ -75,7 +93,7 @@ STAGES = {
     "blockout": stage(
         "原画と全身ラフ",
         "最優先の絵と、崩したくない魅力を固定する。",
-        "shape body lens",
+        "balance shape body lens",
         [
             "主原画のカメラ、表情、左右、支持脚を記す。見えない側は仮説として分ける。",
             "頭・胸郭・骨盤と髪・服の外形を置き、正面と横の重なりを小さく表示して比べる。",
@@ -88,7 +106,7 @@ STAGES = {
     "body": stage(
         "身体造形",
         "面をつなぎ、姿勢に合う量感を作る。",
-        "body shoulder palm legs motion",
+        "body shoulder palm legs motion shift leg_form",
         [
             "横から顎下、胸郭、骨盤の傾きと脚の支点を見る。原画の誇張を残す。",
             "素体で首・鎖骨・三角筋・脇、骨盤・膝・足首を追い、関節の内と外で曲率を変える。",
@@ -104,7 +122,7 @@ STAGES = {
     "face": stage(
         "顔面造形",
         "原画の表情と視線を、違う角度でも読める形にする。",
-        "eyes blink light lens",
+        "eyes blink light lens acting planes",
         [
             "同じ表情、縮尺、カメラで比較。輪郭、眉とまぶたの間、目尻の余白、口角の位置を見る。",
             "髪を外し、地色、さらに顔の肌を単色にして確認。斜めの奥の目、横顔の鼻・上唇・顎を一か所ずつ調整。",
@@ -122,7 +140,7 @@ STAGES = {
     "hair": stage(
         "ヘアデザイン",
         "頭皮からの流れと、顔まわりに残す余白を設計する。",
-        "layers strand gloss eyes",
+        "parting layers strand gloss eyes",
         [
             "分け目、つむじ、耳、第一の曲がりを決め、主束で髪型と後頭部の量を作る。",
             "補助束と細い毛を順に加え、同じ束を横からも追う。くびれは隣の束を隠して原因を分ける。",
@@ -139,7 +157,7 @@ STAGES = {
     "clothing": stage(
         "衣装・装飾",
         "布の支持点と層を区別し、装飾の取り付けを確かめる。",
-        "sleeve contact folds legs ink",
+        "seam sleeve contact folds legs ink",
         [
             "型紙の継ぎ目、固定点、引かれる方向を決め、下地・重ね布・縫い付け・硬い部品に分類。",
             "素体、服本体、縁と金具の順で重ねる。しわは斜めで凹凸と線を分ける。",
@@ -157,7 +175,7 @@ STAGES = {
     "shading": stage(
         "質感と陰影",
         "画風に必要な明暗の面だけを残す。",
-        "light gloss folds ink",
+        "light gloss folds ink clay",
         [
             "同じ視点で地色・完成色・左右を変えた主光を見比べ、焼き込みと照明の影響を分ける。",
             "陰影の境界、影色、影の形を順に比較。法線の調整範囲は頬・鼻・眼球・唇で分ける。",
@@ -174,7 +192,7 @@ STAGES = {
     "rig": stage(
         "リグと表情",
         "静止形状、追従、補正のどこで崩れるか特定する。",
-        "motion shoulder palm blink legs sleeve",
+        "reach motion shoulder palm blink legs sleeve",
         [
             "元の姿勢を保存。肩・肘・前腕のひねり・手首屈伸を別々に動かし、その後で複合動作を見る。",
             "肘の内側の折りと外側の先端、腕を上げた脇、膝、手を口元に運ぶ時の干渉を点検。",
@@ -191,7 +209,7 @@ STAGES = {
     "impression": stage(
         "総合印象",
         "小さな表示と保留していた画角で採用を判断する。",
-        "overview eyes light lens",
+        "read overview eyes light lens",
         [
             "最初に残すと決めた特徴と原画を再読し、調整に使わなかった角度で初見の印象を見る。",
             "全身、顔、動作の順で見る。本人らしさ、魅力、技術上の問題を別々に記す。同点も許容。",
@@ -211,7 +229,7 @@ STAGES = {
     "delivery": stage(
         "出力の確認",
         "制作シーンと納品先の実物を比較する。",
-        "overview motion",
+        "player overview motion",
         [
             "採用した .blend の atelier レビューで技術エラーと要確認を分ける。ゲーム用は --glb も指定。",
             "対象プレイヤーで開き、顔・色・衣装・ボーン・表情と代表動作を確認。出力先の画面を証拠に残す。",
@@ -236,8 +254,10 @@ NEIGHBORS = {
     "rig": ("clothing",),
 }
 
-EDIT_SECTIONS = {"hair": "hair", "clothing": "layers", "rig": "joints"}
-SHOTS_AND_ARMS = (*SHOTS, "arms", "shoulder_R", "shoulder_L")
+EDIT_SECTIONS = {"face": "face", "body": "body", "hair": "hair", "clothing": "layers", "rig": "joints"}
+SHOTS_AND_ARMS = (*SHOTS, "leg_side", "wide", "arms", "shoulder_R", "shoulder_L")
+HALF_POSES = {"half_present": ("present", 0.5), "mid_lift": ("arms_up", 0.5)}
+FINISH_STUDIES = {"overview", "read", "player"}
 FINGER_POSES = ("fingers_open", "fingers_relaxed")
 COMMON = {
     "accept": "この工程を採用",
@@ -277,7 +297,7 @@ def make_plan(focus=None, holdout="reverse"):
     return recipe(dict(format="astra-plan-1", stages=order, holdout=holdout))
 
 
-def settings(plan, step, test=None, views=None, poses=None, lock=None):
+def settings(plan, step, test=None, views=None, poses=None, lock=None, piece=None):
     from ..edits import lock as lock_id
 
     test = test or plan.get("studies", {}).get(step) or STAGES[step]["studies"][0]
@@ -292,7 +312,7 @@ def settings(plan, step, test=None, views=None, poses=None, lock=None):
     hold = plan["holdout"]
     if views is None:
         views = list(definition["views"])
-        if check and test == "overview":
+        if check and test in FINISH_STUDIES and hold not in views:
             views.append(hold)
     if hold in views and not check:
         raise ValueError(
@@ -300,8 +320,17 @@ def settings(plan, step, test=None, views=None, poses=None, lock=None):
         )
     poses = definition["poses"] if poses is None else poses
     distinct(views, SHOTS_AND_ARMS, "views")
-    distinct(poses, (*POSES, *FINGER_POSES, "current"), "poses")
+    distinct(poses, (*POSES, *HALF_POSES, *FINGER_POSES, "current"), "poses")
     modes = definition["modes"]
+    if piece is not None:
+        from ..edits import part
+
+        if test != "seam":
+            raise ValueError("Use --piece with the seam study")
+        part(piece, pattern=True)
+        modes = ["removed", "mounted", "full"]
     if len(modes) * len(poses) * len(views) > 36:
         raise ValueError("Select up to 36 images per study")
-    return dict(test=test, title=definition["title"], modes=modes, views=views, poses=poses, lock=lock)
+    return dict(
+        test=test, title=definition["title"], modes=modes, views=views, poses=poses, lock=lock, piece=piece
+    )
