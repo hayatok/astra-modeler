@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "astra_modeler"
-version = "0.14.0"
+version = "0.15.0"
 name = "Astra Modeler"
 tagline = "Create expressive rigged anime faces, hairstyles and bodies"
 maintainer = "Astra Modeler contributors"
@@ -16,9 +16,11 @@ files = "Read references and recipes, save previews and model copies"
 # Blender includes its own manifest. The two release ZIPs share this explicit list.
 paths = [
     "ATELIER-ja.md",
+    "EXTENSIONS-ja.md",
     "LICENSE",
     "__init__.py",
     "agent.py",
+    "api.py",
     "atelier/__init__.py",
     "atelier/accents.py",
     "atelier/activewear.py",
@@ -29,14 +31,17 @@ paths = [
     "atelier/body.py",
     "atelier/bolero.py",
     "atelier/brush.py",
+    "atelier/budget.py",
     "atelier/coiffure.py",
     "atelier/contact.py",
+    "atelier/couture.py",
     "atelier/coverage.py",
     "atelier/diagram.py",
     "atelier/drapery.py",
     "atelier/face.py",
     "atelier/facial_forms.py",
     "atelier/fibres.py",
+    "atelier/frames.py",
     "atelier/game.py",
     "atelier/geometry.py",
     "atelier/groom.py",
@@ -50,20 +55,26 @@ paths = [
     "atelier/insignia.py",
     "atelier/iris.py",
     "atelier/joints.py",
+    "atelier/landmarks.py",
     "atelier/locks.py",
     "atelier/measure.py",
+    "atelier/options.py",
     "atelier/outline.py",
+    "atelier/pack_edit.py",
     "atelier/paint.py",
     "atelier/patterns.py",
     "atelier/pick.py",
     "atelier/pigment.py",
+    "atelier/pins.html",
     "atelier/pipeline.py",
     "atelier/plait.py",
     "atelier/playback.py",
     "atelier/player.html",
     "atelier/portrait.py",
     "atelier/pose.py",
+    "atelier/preflight.py",
     "atelier/references.py",
+    "atelier/retune.py",
     "atelier/review.html",
     "atelier/review.py",
     "atelier/revision.py",

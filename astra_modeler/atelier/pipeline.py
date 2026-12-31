@@ -7,90 +7,12 @@ import bpy
 
 from ..commands import save_as
 from ..observe import dump, fresh
-from ..spec import integer, read
+from ..spec import InputError, read
 from ..surface.stage import render
 from . import audit, measure, stage
+from .options import validate, weights_from_args
 from .pose import expression, set_pose
 from .settings import resolve
-
-DEFAULT = ("front", "turn", "side", "back", "portrait")
-
-
-def validate(args):
-    if args.fit_hair and (not args.guide or not args.drawing or args.blend or args.study_face):
-        raise ValueError("Use --fit-hair with a new design, --guide and --drawing")
-    if args.blend and (args.style or args.style_strength is not None):
-        raise ValueError("Use style controls on a new draft, not a saved scene")
-    if args.style == "auto" and not (args.guide and args.drawing):
-        raise ValueError("--style auto needs --guide and --drawing")
-    if args.trace_brows and not args.trace_face:
-        raise ValueError("Use --trace-brows with --trace-face")
-
-    if (args.study_face or args.face_parts) and not (args.fit and args.guide):
-        raise ValueError("Use --study-face and --face-parts with --guide and --fit")
-    if args.face_parts and args.fit_outline:
-        raise ValueError("Use --face-parts separately from body outline fitting")
-    if args.study_face and (
-        args.blend
-        or args.glb
-        or args.plan_hair
-        or args.views
-        or args.no_render
-        or args.pins
-        or args.hair_svg
-        or args.expression
-        or args.pose
-        or args.against
-        or args.require_pass
-        or args.fit_outline
-        or args.paint_svg
-        or args.emblem_svg
-        or (args.drawing and not args.trace_face and not args.fit_hair and args.style != "auto")
-    ):
-        raise ValueError("Use --study-face with a recipe, measurements and optional line sampling only")
-    if args.trace_face and not (args.fit and args.drawing and args.guide):
-        raise ValueError("Use --trace-face with --guide, --drawing and --fit")
-    if args.plan_hair and (
-        args.no_render
-        or args.pins
-        or args.views
-        or args.glb
-        or args.motion
-        or args.expression
-        or args.pose
-        or (args.drawing and not args.trace_face and not args.fit_hair and args.style != "auto")
-        or args.against
-        or (args.blend and args.guide)
-        or args.require_pass
-        or args.shading != "cel"
-    ):
-        raise ValueError(
-            "Use --plan-hair with an edited hair.blend, or with a recipe and optional fit. It produces no mesh."
-        )
-    integer(args.height, 192, 4096, "render height")
-    integer(args.samples, 1, 256, "samples")
-    if args.fit_outline and (args.blend or not args.drawing or args.plan_hair):
-        raise ValueError("Use --fit-outline for a new model after hair planning with --guide and --drawing")
-    if not args.emblem_svg and (args.mount or args.emblem_size is not None):
-        raise ValueError("Supply --emblem-svg for --mount and --emblem-size")
-    if args.blend and (args.recipe or args.fit or args.hair_svg or args.emblem_svg or args.paint_svg):
-        raise ValueError("Choose a saved Atelier scene or build from a recipe")
-    if (args.fit or args.drawing) and not args.guide:
-        raise ValueError("Provide --guide for fit or drawing comparison")
-    if args.pose_amount is not None and not args.pose:
-        raise ValueError("Choose --pose before using --pose-amount")
-    if args.drawing and (args.no_render or args.pose not in (None, "stand")):
-        raise ValueError("Use a standing pose and enabled rendering for alignment")
-    if not args.glb and (args.motion or args.shading != "cel"):
-        raise ValueError("Select --glb for game options")
-    views = args.views or DEFAULT
-    if set(views) - stage.SHOTS.keys() or len(set(views)) != len(views):
-        raise ValueError("Choose distinct views: " + ", ".join(stage.SHOTS))
-    if args.against and args.no_render:
-        raise ValueError("Enable rendering for a matched comparison")
-    if args.views and args.no_render:
-        raise ValueError("Choose views or --no-render")
-    return [] if args.no_render else list(views)
 
 
 def inputs(args):
@@ -144,7 +66,7 @@ def inputs(args):
     return resolve(settings), layout, fitted
 
 
-def select(context, args, settings):
+def select(context, args, settings, registry):
     if args.blend:
         scene = context.scene
         info = audit.read_stage(scene)
@@ -172,7 +94,9 @@ def select(context, args, settings):
         if bpy.data.filepath or not bpy.app.background:
             raise ValueError("Start the CLI in a clean background Blender process")
         initial = context.scene
-        scene, info = stage.make(context, settings, height=args.height, samples=args.samples)
+        scene, info = stage.make(
+            context, settings, registry=registry, height=args.height, samples=args.samples
+        )
         bpy.data.scenes.remove(initial)
         bpy.data.orphans_purge(do_recursive=True)
         stage.arrange(context, scene)
@@ -180,23 +104,22 @@ def select(context, args, settings):
     if args.pose:
         set_pose(arm, args.pose, 1.0 if args.pose_amount is None else args.pose_amount)
     if args.expression:
-        weights = {}
-        for item in args.expression:
-            name, _, value = item.partition("=")
-            if name in weights or not value:
-                raise ValueError("Supply each expression once as CHANNEL=AMOUNT")
-            weights[name] = float(value)
-        expression(arm, weights)
+        expression(arm, weights_from_args(args.expression))
     context.view_layer.update()
     return scene, info
 
 
 def run(context, args, out):
-    from . import game, pick, review, sheets
+    from . import game, pick, portrait, review, sheets
 
     views = validate(args)
+    from .preflight import register
+
     settings, layout, fit = inputs(args)
+    registry = register(args.extension)
     with fresh(out) as folder:
+        if settings and settings.get("extensions"):
+            settings["extensions"] = registry.save(settings, folder / "extensions")
         if args.fit_hair:
             dump(folder / "hair-fit.json", fit["portrait"]["hair"])
         if args.style == "auto":
@@ -222,6 +145,8 @@ def run(context, args, out):
                     proposal_px=study["proposal"]["rms_px"],
                     holdout_px=study["proposal"]["holdout_rms_px"],
                     adjusted=study["adjusted"],
+                    applied=study["applied"],
+                    protection=study.get("protection"),
                     sampled=len(layout["portrait"].get("sampled", [])),
                 )
         if args.hair_svg:
@@ -251,6 +176,8 @@ def run(context, args, out):
                 output=str(Path(out)),
                 plan_id=plan["plan_id"],
                 counts=plan["counts"],
+                hair_budget=plan["budget"],
+                protection=(fit or {}).get("portrait", {}).get("protection"),
                 design="index.html",
                 sheet="hair.svg",
                 editable_paths="strands.svg",
@@ -266,21 +193,45 @@ def run(context, args, out):
         if args.fit_outline:
             from .outline import refine
 
-            settings, contour = refine(settings, layout, args.drawing)
+            settings, contour = refine(settings, layout, args.drawing, registry=registry)
             dump(folder / "outline.json", contour)
-        scene, info = select(context, args, settings)
+        job = read(args.pins) if args.pins else None
+        frames = job is not None and job.get("format") == "astra-pins-2"
+        if frames:
+            # Inspect before normalizing the standard review cameras and pixel aspect.
+            selection, proposal = pick.propose(context, audit.read_stage(context.scene), job)
+        scene, info = select(context, args, settings, registry)
         snapshot = pick.capture(scene)
         if args.blend and layout and args.drawing:
             if not snapshot["can_move"]:
                 raise ValueError("Use a standing, aligned model or explicitly request --pose stand")
+        if args.pins and not frames:
+            selection, proposal = pick.propose(context, info, job, layout=layout)
         report = audit.inspect(context)
-        if args.require_pass and not report["passed"]:
-            raise ValueError("Atelier integrity checks failed: " + ", ".join(report["errors"]))
+        portrait.annotate(
+            report,
+            info["settings"],
+            layout,
+            fit=(fit or {}).get("portrait", {}).get("protection"),
+            outline=(contour or {}).get("protection"),
+            pins=selection.get("protection") if args.pins else None,
+        )
+        if ((args.require_pass or args.require_clean) and not report["passed"]) or (
+            args.require_clean and report["review"]
+        ):
+            raise InputError(
+                "audit_rejected",
+                "Atelier checks require attention",
+                status=report["status"],
+                errors=report["errors"],
+                review=report["review"],
+                extension_issues=report["extension_issues"],
+                protection=report.get("protection"),
+            )
         dump(folder / "audit.json", report)
         dump(folder / "recipe.json", info["settings"])
         dump(folder / "locks.json", info["locks"])
         if args.pins:
-            selection, proposal = pick.propose(context, info, read(args.pins))
             dump(folder / "selection.json", selection)
             if proposal:
                 dump(folder / "proposal.json", proposal)
@@ -327,6 +278,10 @@ def run(context, args, out):
             output=str(Path(out)),
             source_review=bool(args.blend),
             views=views,
+            status=report["status"],
+            protection=report.get("protection"),
+            hair_budget=report["hair_budget"],
+            extensions=report["extensions"],
             passed=report["passed"],
             errors=report["errors"],
             review=report["review"],
@@ -343,7 +298,7 @@ def run(context, args, out):
             result["revision"] = "revision.json"
         if fit and "before" in fit:
             result["fit"] = dict(
-                applied=args.fit,
+                applied=fit.get("body_applied", fit["applied"]),
                 before=fit["before"]["rms_per_1000"],
                 proposal=fit["proposal"]["rms_per_1000"],
             )

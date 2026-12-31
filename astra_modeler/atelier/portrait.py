@@ -8,187 +8,21 @@ feature can move. No back-view or holdout points enter either solve.
 
 import numpy as np
 
-from ..spec import keys, number, vector
 from . import balance
 from .face import GAZE_SPAN, Face
 from .geometry import Proportions
+from .landmarks import DETAIL as DETAIL
+from .landmarks import DIMS as DIMS
+from .landmarks import MARKS as MARKS
+from .landmarks import (
+    ORIGIN,
+    OUTLINES,
+    PAIRED,
+    SUPPORT,
+)
+from .landmarks import validate as validate
 from .measure import minimize
 from .settings import LIMITS, resolve
-
-DIMS = (
-    "eyes",
-    "spacing",
-    "eye_level",
-    "opening",
-    "tilt",
-    "lid_balance",
-    "lid_curve",
-    "lower_curve",
-    "lid_peak",
-    "lower_peak",
-    "lash",
-    "wing",
-    "wing_lift",
-    "iris_inset",
-    "iris_level",
-    "glint_x",
-    "glint_y",
-    "glint_size",
-    "iris",
-    "brow",
-    "brow_arch",
-    "brow_level",
-    "brow_span",
-    "brow_offset",
-    "brow_weight",
-    "width",
-    "jaw",
-    "cheeks",
-    "nose",
-    "nose_level",
-    "chin",
-    "chin_length",
-    "chin_round",
-    "mouth_shape",
-    "mouth_width",
-    "mouth_level",
-    "smile",
-    "mouth",
-)
-# Detailed points are optional. Sparse guides keep the designed style when
-# the relevant stroke (or one of its edges) cannot be seen.
-DETAIL = {
-    "upperIn": "上まぶた内側",
-    "upperOut": "上まぶた外側",
-    "lowerIn": "下まぶた内側",
-    "lowerOut": "下まぶた外側",
-    "lashTop": "上まつげの上端",
-    "wing": "目尻のはね",
-    "irisIn": "虹彩内縁",
-    "glint": "主ハイライト",
-    "glintEdge": "光の右端",
-    "browTop": "眉の上端",
-    "openSide": "下唇の途中",
-    "chinSide": "あご先の輪郭",
-}
-SUPPORT = {
-    "lid_curve": ("upperIn", "upperOut"),
-    "lid_peak": ("upperIn", "upperOut"),
-    "lower_curve": ("lowerIn", "lowerOut"),
-    "lower_peak": ("lowerIn", "lowerOut"),
-    "lash": ("lashTop",),
-    "wing": ("wing",),
-    "wing_lift": ("wing",),
-    "iris_inset": ("irisIn", "pupil"),
-    "iris_level": ("irisIn", "pupil", "rim"),
-    "glint_x": ("glint",),
-    "glint_y": ("glint",),
-    "glint_size": ("glintEdge",),
-    "brow_span": ("browIn", "browOut"),
-    "brow_offset": ("brow", "browIn", "browOut"),
-    "brow_weight": ("browTop",),
-    "chin_round": ("chinSide",),
-    "mouth_shape": ("openSide",),
-}
-OUTLINES = ("cheek.", "jaw.", "chinSide.")
-PAIRED = (
-    *DETAIL,
-    "inner",
-    "outer",
-    "upper",
-    "lower",
-    "pupil",
-    "rim",
-    "browIn",
-    "brow",
-    "browOut",
-    "corner",
-    "cheek",
-    "jaw",
-)
-MARKS = ("chin", "nose", "lip", "open", *(key + "." + side for side in ("R", "L") for key in PAIRED))
-ORIGIN = [0.0, 0.0, 118.0]
-
-
-def validate(item):
-    keys(
-        item,
-        ("crop", "yaw", "pitch", "marks", "check", "adjust", "camera", "gaze", "sampled"),
-        ("crop", "marks"),
-        "portrait",
-    )
-    crop = vector(item["crop"], 4, "portrait.crop")
-    x, y, w, h = crop
-    if (
-        min(x, y) < 0
-        or min(w, h) < 64
-        or max(w, h) > 4096
-        or w * h > 6000000
-        or any(int(x) != x for x in crop)
-    ):
-        raise ValueError("Give a portrait crop in pixels, 64 to 4096 per edge and up to 6 MP")
-    marks = {}
-    for key, p in keys(item["marks"], MARKS, location="portrait.marks").items():
-        a, b = vector(p, 2, "portrait." + key)
-        if not (0 <= a < w and 0 <= b < h):
-            raise ValueError("Point outside the portrait crop: " + key)
-        marks[key] = [a, b]
-
-    def names(field, allowed, default):
-        values = item.get(field, default)
-        if (
-            not isinstance(values, list)
-            or any(not isinstance(k, str) or k not in allowed for k in values)
-            or len(set(values)) != len(values)
-        ):
-            raise ValueError("Choose distinct portrait " + field + " from " + ", ".join(allowed))
-        return values
-
-    check = names("check", marks, [])
-    dims = names("adjust", DIMS, list(DIMS))
-    train = marks.keys() - set(check)
-    if (
-        sum(not k.startswith(OUTLINES) for k in train) < 6
-        or not {"chin", "nose"} <= train
-        or not all(
-            any(p + "." + s in train for p in ("inner", "outer", "upper", "lower", "pupil"))
-            for s in ("L", "R")
-        )
-    ):
-        raise ValueError("Mark the chin, nose and both eyes. Use at least six fitting points.")
-    if np.linalg.norm(np.subtract(marks["chin"], marks["nose"])) < 6:
-        raise ValueError("Separate nose and chin by six or more pixels")
-    cell = dict(
-        crop=list(map(int, crop)),
-        marks=marks,
-        check=check,
-        adjust=dims,
-        yaw=number(item.get("yaw", 0), -48, 48, "portrait.yaw"),
-        pitch=number(item.get("pitch", 0), -23, 23, "portrait.pitch"),
-    )
-    if "sampled" in item:
-        cell["sampled"] = names("sampled", marks, [])
-    if "gaze" in item:
-        if item["gaze"] == "fit":
-            if not any(k.startswith(("pupil.", "rim.")) for k in train):
-                raise ValueError("To fit gaze, mark at least one non-reserved iris edge or pupil")
-            cell["gaze"] = "fit"
-        else:
-            cell["gaze"] = number(item["gaze"], -1.0, 1.0, "portrait.gaze")
-    if "camera" in item:
-        fields = ("yaw", "pitch", "roll", "scale", "offset")
-        cam = keys(item["camera"], fields, fields, "portrait.camera")
-        offset = vector(cam["offset"], 2, "portrait centre")
-        if max(map(abs, offset)) > 20000:
-            raise ValueError("Portrait camera centre outside work area")
-        cell["camera"] = dict(
-            yaw=number(cam["yaw"], -55, 55, "portrait yaw"),
-            pitch=number(cam["pitch"], -28, 28, "portrait pitch"),
-            roll=number(cam["roll"], -40, 40, "portrait roll"),
-            scale=number(cam["scale"], 0.15, 120, "portrait scale"),
-            offset=offset,
-        )
-    return cell
 
 
 def basis(yaw, pitch, roll=0.0):
@@ -419,7 +253,62 @@ def calibrate(space, params, cell, train):
     return camera
 
 
-def solve(cfg, cell, *, apply=False):
+def protected(cfg, layout):
+    """Measure the active recipe in the artist-confirmed crop. Never recalibrate here."""
+    cell = (layout or {}).get("portrait", {})
+    if "protect" not in cell:
+        return None
+    limits = cell["protect"]["tolerances_px"]
+    names = list(limits)
+    params = {**cfg["face"], "gaze": cell.get("gaze", 0.0)}
+    space = Proportions(cfg["body"], cfg["sculpt"], cfg["outfit"]["sleeve"])
+    target = np.array([cell["marks"][k] for k in names])
+    result = project(space, params, names, cell["camera"], target)
+    residual = np.linalg.norm(result - target, axis=1)
+    points = {
+        k: dict(
+            target=cell["marks"][k],
+            projected=p.round(5).tolist(),
+            error_px=float(d),
+            tolerance_px=limits[k],
+        )
+        for k, p, d in zip(names, result, residual)
+    }
+    outside = [k for k in names if points[k]["error_px"] > limits[k]]
+    return dict(within=not outside, outside=outside, points=points)
+
+
+def guard(original, proposal, layout, *, requested=True):
+    candidate = protected(proposal, layout)
+    if candidate is None:
+        return None
+    return dict(
+        before=protected(original, layout),
+        proposal=candidate,
+        blocked=bool(requested and not candidate["within"]),
+        requested=bool(requested),
+    )
+
+
+def annotate(report, cfg, layout, **changes):
+    from .options import status
+
+    active = protected(cfg, layout)
+    if active is None:
+        return
+    checks = {k: v for k, v in changes.items() if v}
+    report["protection"] = dict(
+        active=active,
+        changes=checks,
+        scope="Recipe landmarks in one confirmed orthographic portrait. Does not measure hand edits, expressions or visual appeal.",
+    )
+    if not active["within"]:
+        report["review"].append("portrait.outside")
+    report["review"].extend("portrait." + k + "_blocked" for k, v in checks.items() if v["blocked"])
+    report["status"] = status(report["errors"], report["review"])
+
+
+def solve(cfg, cell, *, apply=False, original=None):
     initial_look = cell.get("gaze", 0.0)
     fit_look = initial_look == "fit"
     params = {**cfg["face"], "gaze": 0.0 if fit_look else initial_look}
@@ -502,6 +391,14 @@ def solve(cfg, cell, *, apply=False):
     for state in ("before", "proposal"):
         row = report[state]
         row["intervals"] = balance.compare(cell, row["projected"], camera)
+    source = original if original is not None else cfg
+    policy = guard(source, config, {"portrait": cell}, requested=apply)
+    if policy:
+        report["protection"] = policy
+        if policy["blocked"]:
+            report["applied"] = False
+            report["gaze"]["active"] = params["gaze"]
+            return source, report
     return (config if apply else cfg), report
 
 

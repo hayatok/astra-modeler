@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Low A, supported contrapposto and a joint stress pose on ordinary Blender bones."""
 
+import json
 from math import radians, sqrt
 
 import numpy as np
 from mathutils import Euler, Quaternion, Vector
 
 from ..spec import number
-from .face import EXPRESSIONS
+from .options import EXPRESSIONS, expression_mix
 
 POSES = {
     "stand": {},
@@ -79,14 +80,19 @@ POSES = {
 }
 
 
+def channels(arm):
+    from ..api import _label
+
+    extra = json.loads(arm.get("astra_channels", "[]"))
+    if not isinstance(extra, list) or any(_label(k, "channel", 31) not in arm for k in extra):
+        raise ValueError("Invalid registered rig channels")
+    return (*EXPRESSIONS, *extra)
+
+
 def expression(arm, settings):
-    if not isinstance(settings, dict) or settings.keys() - EXPRESSIONS.keys():
-        raise ValueError("Choose an Atelier expression")
-    for group in (("Rest", "Joy", "Resolve", "Concern"), ("Look.L", "Look.R")):
-        if sum(number(settings.get(k, 0), 0, 1, k) for k in group) > 1.00001:
-            raise ValueError("Do not mix conflicting expressions above 100%")
-    for k in EXPRESSIONS:
-        arm[k] = number(settings.get(k, 0), 0, 1, k)
+    values = expression_mix(settings, channels(arm))
+    for k, v in values.items():
+        arm[k] = v
     arm.update_tag()
 
 

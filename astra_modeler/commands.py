@@ -16,6 +16,73 @@ def _source(p, optional=False):
 
 
 def add_commands(commands):
+    capture = commands.add_parser("capture", help="Record pixel projection for saved animation frames")
+    pick = commands.add_parser(
+        "pick", help="Inspect recorded pixels on a saved model, without rendering or rebuilding"
+    )
+    for parser in (capture, pick):
+        _source(parser)
+        _output(parser)
+    capture.add_argument("--frames", type=int, nargs="+", help="Timeline frames. Default: current frame")
+    capture.add_argument(
+        "--camera", help="Exact camera object name. Default: active scene camera per frame"
+    )
+    capture.add_argument(
+        "--size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"), help="Pixel size override"
+    )
+    capture.add_argument(
+        "--render", action="store_true", help="Save raw PNGs and a clickable local pin editor"
+    )
+    capture.add_argument("--samples", type=int, default=8)
+    pick.add_argument(
+        "--pins", required=True, type=Path, help="astra-pins-2 or inspection-only astra-pins-1"
+    )
+    doctor = commands.add_parser("doctor", help="Check local inputs and budgets without launching Blender")
+    _source(doctor, optional=True)
+    doctor.add_argument(
+        "-o", "--output", type=Path, help="Check that this output is available, without creating it"
+    )
+    doctor.add_argument("--recipe", type=Path)
+    doctor.add_argument("--guide", type=Path)
+    revise = commands.add_parser("revise", help="Prepare a new pack and recipe without running Blender")
+    _output(revise)
+    revise.add_argument("--recipe", type=Path, required=True)
+    revise.add_argument("--guide", type=Path)
+    revise.add_argument("--pack", default="stage", help="ID to create or update (default: stage)")
+    revise.add_argument("--vowels", action="store_true", help="Add missing Japanese singing vowels")
+    revise.add_argument("--cuffs", action="store_true", help="Add matching left and right cuff trim")
+    revise.add_argument(
+        "--adopt", action="store_true", help="Accept an explicitly edited version of this pack"
+    )
+    revise.add_argument(
+        "--expression",
+        nargs="+",
+        action="append",
+        metavar=("NAME", "CONTROL=VALUE"),
+        help="Set a named expression, e.g. Vowel.A mouth=0.9 smile=0.5",
+    )
+    revise.add_argument(
+        "--garment",
+        nargs="+",
+        action="append",
+        metavar=("NAME", "FIELD=VALUE"),
+        help="Update one garment, e.g. Braid.R radius=1.1 role=gold",
+    )
+    retune = commands.add_parser("retune", help="Edit existing mouth keys in a copy of a finished scene")
+    _source(retune)
+    _output(retune)
+    retune.add_argument("--pack", default="stage", help="Pack ID for the existing expressions")
+    retune.add_argument(
+        "--expression",
+        nargs="+",
+        action="append",
+        required=True,
+        metavar=("NAME", "CONTROL=VALUE"),
+        help="E.g. Vowel.A mouth=0.93 smile=0.4",
+    )
+    retune.add_argument(
+        "--glb", action="store_true", help="Export the edited model as a static GLB as well"
+    )
     opinion = commands.add_parser(
         "opinion", help="Check a completed offline visual ballot and reveal versions"
     )
@@ -100,7 +167,7 @@ def add_commands(commands):
         "--expression",
         action="append",
         metavar="CHANNEL=AMOUNT",
-        help="Blink, Joy, Rest, Concern, Resolve, Look.L or Look.R",
+        help="Blink, Joy, Rest, Concern, Resolve, Look.L, Look.R or a registered expression",
     )
     atelier.add_argument(
         "--views", nargs="+", help="Distinct shot IDs including front turn side back portrait"
@@ -115,6 +182,19 @@ def add_commands(commands):
     )
     atelier.add_argument("--shading", choices=("cel", "pigment"), default="cel", help="glTF vertex shading")
     atelier.add_argument("--motion", action="store_true", help="Include a short Wave clip in the GLB")
+    atelier.add_argument(
+        "--require-clean",
+        action="store_true",
+        help="Reject technical errors and review warnings. Visual review remains pending.",
+    )
+    for parser in (doctor, atelier, revise, retune):
+        parser.add_argument(
+            "--extension",
+            type=Path,
+            action="append",
+            metavar="PACK.json",
+            help="Explicitly register a trusted JSON pack. Repeat for multiple packs.",
+        )
     atelier.add_argument("--require-pass", action="store_true", help="Reject topology or skinning errors")
 
 
@@ -143,4 +223,12 @@ def execute_command(context, args):
         raise ValueError("Use a new output directory")
     if args.blend and (not bpy.data.filepath or Path(bpy.data.filepath).resolve() != args.blend.resolve()):
         raise ValueError("Blender did not load the requested source.")
+    if args.command == "retune":
+        from .atelier.retune import run as retune
+
+        return retune(context, args)
+    if args.command in ("pick", "capture"):
+        from .atelier.frames import run_frames
+
+        return run_frames(context, args)
     return run(context, args, args.output.resolve())

@@ -17,6 +17,7 @@ from bpy.props import (
 )
 from bpy.types import Operator, Panel, PropertyGroup
 
+from ..api import Registry
 from ..character.geometry import rgb
 from ..i18n import ATELIER
 from ..observe import dump, fresh
@@ -25,10 +26,93 @@ from ..spec import read
 from ..surface.stage import _set
 from ..ui import blend_path, choices, new_folder, path_field
 from . import audit, game, guides, measure, stage
-from .face import EXPRESSIONS
 from .insignia import SITES
-from .pose import POSES, expression, set_pose
+from .options import EXPRESSIONS
+from .pack_edit import VOICE
+from .pose import POSES, channels, expression, set_pose
 from .settings import CHOICES, FEATURES, LIMITS, resolve
+
+# Registry contents never become file paths that Blender follows when opening a scene.
+_registry = Registry()
+
+
+@bpy.app.handlers.persistent
+def _clear_registry(_):
+    global _registry
+    _registry = Registry()
+
+
+def _register_pack(s, cfg, planning):
+    pack = read(Path(bpy.path.abspath(s.pack_file)))
+    ref = Registry().register(pack)
+    refs = cfg.setdefault("extensions", [])
+    existing = next((r for r in refs if r["id"] == ref["id"]), None)
+    if existing:
+        if any(ref[k] != v for k, v in existing.items()):
+            raise ValueError("Use the requested version and digest of " + ref["id"])
+        existing.update(ref)
+    elif planning:
+        raise ValueError("Attach a new extension in the draft before creating guide curves")
+    else:
+        refs.append(ref)
+    cfg = resolve(cfg)
+    if ref not in _registry.registered:
+        _registry.register(pack)
+    if not planning:
+        restore(s, cfg)
+    s.pack_id = ref["id"]
+    return ref["id"] + " " + ref["version"]
+
+
+def _voice_edits(s):
+    return {s.voice_name: {key: round(getattr(s, "voice_" + key), 6) for key in VOICE}}
+
+
+def _live_voice(context, s):
+    global _registry
+    from ..api import retune
+
+    cfg = draft(s)
+    if cfg.get("extensions") != audit.read_stage(context.scene)["settings"].get("extensions"):
+        raise ValueError(tr("Load this design"))
+    updated, revised, _ = retune(context, registry=_registry, name=s.pack_id, expressions=_voice_edits(s))
+    # The current model and the editable draft can differ. Synchronize only the pack references.
+    cfg["extensions"] = revised["extensions"]
+    s.saved = json.dumps(cfg, allow_nan=False)
+    _registry = updated
+    s.pack_file = ""
+    return s.voice_name + " · " + tr("Mouth key updated")
+
+
+def _edit_pack(s, task):
+    global _registry
+    cfg = draft(s)
+    name = s.pack_id
+    if task == "voice_load":
+        voices = _registry.pack(name).get("expressions", {})
+        if s.voice_name not in voices:
+            raise ValueError(f"{name}: choose one of {', '.join(voices)}")
+        for field in VOICE:
+            setattr(s, "voice_" + field, voices[s.voice_name].get(field, cfg["face"][field]))
+        return s.voice_name
+    kwargs = {}
+    if task == "voice_save":
+        kwargs["expressions"] = _voice_edits(s)
+    elif task == "pack_cuffs":
+        kwargs["cuffs"] = True
+        kwargs["garments"] = {
+            "Braid." + side: dict(position=round(s.trim_position, 6), radius=round(s.trim_radius, 6))
+            for side in ("R", "L")
+        }
+    elif task == "pack_vowels":
+        kwargs["vowels"] = True
+    updated, revised = _registry.revise(cfg, name, **kwargs)
+    restore(s, revised)
+    _registry = updated
+    s.pack_file = ""
+    ref = next(r for r in revised["extensions"] if r["id"] == name)
+    return name + " " + ref["version"] + " · " + tr("Draft updated")
+
 
 SWATCHES = (
     "skin",
@@ -118,6 +202,17 @@ class ASTRA_PG_Atelier(PropertyGroup):
         name="Emblem size", translation_context=ATELIER, min=0.45, max=1.24, default=1
     )
     strands: blend_path(translation_context=ATELIER, name="Hair paths SVG", subtype="FILE_PATH")
+    pack_id: StringProperty(translation_context=ATELIER, name="Pack ID", default="stage", maxlen=32)
+    voice_name: StringProperty(
+        translation_context=ATELIER, name="Expression name", default="Vowel.A", maxlen=31
+    )
+    trim_radius: FloatProperty(
+        translation_context=ATELIER, name="Trim radius", default=1.3, min=0.12, max=1.9
+    )
+    trim_position: FloatProperty(
+        translation_context=ATELIER, name="Trim position", default=0.52, min=0.04, max=0.96
+    )
+    pack_file: blend_path(translation_context=ATELIER, name="Extension JSON", subtype="FILE_PATH")
     file: blend_path(translation_context=ATELIER, name="Recipe JSON", subtype="FILE_PATH")
     guide: blend_path(translation_context=ATELIER, name="Measurements", subtype="FILE_PATH")
     drawing: blend_path(translation_context=ATELIER, name="Reference sheet", subtype="FILE_PATH")
@@ -178,6 +273,12 @@ def controls():
                 )
             else:
                 props[section + "_" + k] = enum(label(k), items)
+    # Isolated controls allow authoring a phoneme without changing the neutral face.
+    for key in VOICE:
+        start, low, high = LIMITS["face"][key]
+        props["voice_" + key] = FloatProperty(
+            translation_context=ATELIER, name=label(key), default=start, min=low, max=high, precision=3
+        )
     colors = resolve({})["palette"]
     for k in SWATCHES:
         props["palette_" + k] = FloatVectorProperty(
@@ -235,6 +336,12 @@ def action(context, op):
     def copy_paths(target):
         for key in (
             "file",
+            "pack_file",
+            "pack_id",
+            "voice_name",
+            "trim_radius",
+            "trim_position",
+            *("voice_" + key for key in VOICE),
             "folder",
             "guide",
             "drawing",
@@ -255,6 +362,22 @@ def action(context, op):
     if task in ("primary", "secondary", "accent"):
         n = guides.reveal(context, task)
         return tr("Visible clumps") + "  " + str(n)
+    if task == "voice_live":
+        return _live_voice(context, s)
+    if task in ("pack_cuffs", "pack_vowels", "voice_save", "voice_load"):
+        if planning:
+            raise ValueError("Edit a pack from the character draft")
+        return _edit_pack(s, task)
+    if task == "pack_register":
+        return _register_pack(s, working(), planning)
+    if task == "pack_clear":
+        if not planning:
+            cfg = draft(s)
+            cfg.pop("extensions", None)
+            restore(s, cfg)
+        _clear_registry(None)
+        s.pack_file = ""
+        return tr("Registration cleared")
     if task == "output":
         if not s.last or not Path(s.last).is_dir():
             raise ValueError("Write a file before opening the folder")
@@ -310,7 +433,8 @@ def action(context, op):
         from .pick import propose
 
         info = audit.read_stage(scene)
-        hits, proposal = propose(context, info, read(Path(bpy.path.abspath(s.pins))))
+        layout = measure.guide(read(Path(bpy.path.abspath(s.guide)))) if s.guide else None
+        hits, proposal = propose(context, info, read(Path(bpy.path.abspath(s.pins))), layout=layout)
         output = new_folder(s, "selection")
         with fresh(output) as temp:
             dump(temp / "selection.json", hits)
@@ -320,6 +444,8 @@ def action(context, op):
         if proposal:
             restore(s, proposal)
             return tr("Draft updated") + "  +" + str(hits["new_layers"])
+        if hits.get("protection", {}).get("blocked"):
+            return tr("Protected marks exceeded")
         return ", ".join(x["piece"] for x in hits["selected"])
     if task in ("diagram", "editor", "board"):
         output = new_folder(s, task)
@@ -354,12 +480,14 @@ def action(context, op):
         if not s.drawing or not s.guide:
             raise ValueError("Select a reference sheet and its measurement JSON")
         layout = measure.guide(read(Path(bpy.path.abspath(s.guide))))
-        fitted, comparison = refine(draft(s), layout, Path(bpy.path.abspath(s.drawing)))
+        fitted, comparison = refine(draft(s), layout, Path(bpy.path.abspath(s.drawing)), registry=_registry)
         output = new_folder(s, "outline")
         with fresh(output) as temp:
             dump(temp / "outline.json", comparison)
             dump(temp / "recipe.json", fitted)
         s.last = str(output)
+        if comparison.get("protection", {}).get("blocked"):
+            return tr("Protected marks exceeded")
         if not comparison["applied"]:
             return tr("Draft unchanged")
         restore(s, fitted)
@@ -431,6 +559,8 @@ def action(context, op):
         restore(s, fitted)
         if "portrait" in stats:
             row = stats["portrait"]
+            if row.get("protection", {}).get("blocked"):
+                return tr("Protected marks exceeded")
             return tr("Draft updated") + "  %.2f → %.2f px" % (
                 row["before"]["rms_px"],
                 row["proposal"]["rms_px"],
@@ -440,7 +570,7 @@ def action(context, op):
             stats["proposal"]["rms_per_1000"],
         )
     elif task == "build":
-        scene, info = stage.make(context, working())
+        scene, info = stage.make(context, working(), registry=_registry)
         dest = scene.astra_builder
         restore(dest, info["settings"])
         copy_paths(dest)
@@ -452,7 +582,10 @@ def action(context, op):
     elif task == "save":
         output = new_folder(s, "recipe")
         with fresh(output) as temp:
-            dump(temp / "recipe.json", working())
+            cfg = working()
+            if cfg.get("extensions") and _registry.registered:
+                cfg["extensions"] = _registry.save(cfg, temp / "extensions")
+            dump(temp / "recipe.json", cfg)
         s.last = str(output)
         s.file = str(output / "recipe.json")
         return s.file
@@ -461,10 +594,10 @@ def action(context, op):
         output = new_folder(s, "inspection")
         with fresh(output) as temp:
             dump(temp / "audit.json", report)
-        problems = report["errors"] + report["review"]
+        status = report["status"]
         s.last = str(output)
         op.report({"INFO"}, str(output))
-        return tr("Review") + "  " + ", ".join(problems) if problems else tr("Checks clear")
+        return f"{tr('Errors')} {status['error_count']}   {tr('Review')} {status['review_count']}   {tr('Visual pending')}"
     elif task == "export":
         from . import diagram, playback
 
@@ -518,6 +651,13 @@ class ASTRA_OT_Atelier(Operator):
             "board",
             "pins",
             "load",
+            "pack_register",
+            "pack_clear",
+            "pack_cuffs",
+            "pack_vowels",
+            "voice_load",
+            "voice_save",
+            "voice_live",
             "recall",
             "save",
             "reset",
@@ -615,6 +755,36 @@ class ASTRA_PT_Atelier(Panel):
             button(ui, "output", "Open latest folder", "FILE_FOLDER")
         if not bpy.data.is_saved and (not s.folder or s.folder.startswith("//")):
             ui.label(text_ctxt=ATELIER, text="Choose a folder to keep files", icon="INFO")
+        if planning or s.section == "files":
+            header, pane = ui.panel("astra_packs", default_closed=True)
+            header.label(text_ctxt=ATELIER, text="Costume and expression packs")
+            if pane:
+                path_field(pane, s, "pack_file")
+                button(pane, "pack_register", "Register JSON", "IMPORT")
+                for ref in _registry.registered:
+                    pane.label(text=ref["id"] + "  " + ref["version"], translate=False)
+                button(pane, "pack_clear", "Clear registration" if planning else "Detach and clear", "X")
+                if not planning:
+                    pane.separator()
+                    pane.prop(s, "pack_id")
+                    button(pane, "pack_vowels", "Add five vowels", "ADD")
+                    head, edit = pane.panel("astra_voice_edit", default_closed=True)
+                    head.label(text_ctxt=ATELIER, text="Edit a mouth shape")
+                    if edit:
+                        edit.prop(s, "voice_name")
+                        button(edit, "voice_load", "Load expression values", "IMPORT")
+                        for field in VOICE:
+                            edit.prop(s, "voice_" + field)
+                        button(edit, "voice_save", "Apply to expression", "CHECKMARK")
+                        if built:
+                            button(edit, "voice_live", "Update current mouth key", "FILE_REFRESH")
+                    head, trim = pane.panel("astra_cuff_edit", default_closed=True)
+                    head.label(text_ctxt=ATELIER, text="Cuff trim")
+                    if trim:
+                        trim.prop(s, "trim_radius")
+                        trim.prop(s, "trim_position")
+                        button(trim, "pack_cuffs", "Set both trims", "CHECKMARK")
+                    button(pane, "save", "Save recipe and packs", "FILE_TICK")
         if planning:
             ui.label(text_ctxt=ATELIER, text="Hair guide curves", icon="CURVE_DATA")
             row = ui.row(align=True)
@@ -648,7 +818,12 @@ class ASTRA_PT_Atelier(Panel):
                 header, body = ui.panel("astra_atelier_emote", default_closed=True)
                 header.label(text_ctxt=ATELIER, text="Expression")
                 if body:
-                    for name in EXPRESSIONS:
+                    try:
+                        labels = channels(arm)
+                    except (ValueError, TypeError):
+                        labels = EXPRESSIONS
+                        body.label(text_ctxt=ATELIER, text="Inspect deformations", icon="ERROR")
+                    for name in labels:
                         if name in arm:
                             body.prop(arm, '["' + name + '"]', text=name, text_ctxt=ATELIER, slider=True)
                     button(body, "clear", "Clear expression")
@@ -766,9 +941,12 @@ def register():
     for c in CLASSES:
         bpy.utils.register_class(c)
     bpy.types.Scene.astra_builder = PointerProperty(type=ASTRA_PG_Atelier)
+    bpy.app.handlers.load_pre.append(_clear_registry)
 
 
 def unregister():
+    bpy.app.handlers.load_pre.remove(_clear_registry)
+    _clear_registry(None)
     del bpy.types.Scene.astra_builder
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)

@@ -14,7 +14,8 @@ from mathutils.bvhtree import BVHTree
 
 from ..scene import array, local_vertices, transform
 from . import joints
-from .pose import POSES, PRESENT_KEYS, set_pose
+from .options import status
+from .pose import POSES, PRESENT_KEYS, channels, set_pose
 from .stage import STAMP
 
 BODY = "Body.Skin"
@@ -241,7 +242,52 @@ def restore_pose(context, arm):
         context.view_layer.update()
 
 
-def check_pose(context, parts, *, all_pieces=False, locks=None):
+def registered_issues(arm, parts, info):
+    """Check the baked contract without loading project files when a scene is reopened."""
+    meta = info.get("extensions", {})
+    issues = []
+    if info["settings"].get("extensions", []) != meta.get("requires", []):
+        issues.append("extension_manifest")
+    for key, item in meta.get("garments", {}).items():
+        for name in (key, item["anchor"], *item["check_against"]):
+            if name not in parts:
+                issues.append(name + ".missing")
+        if key in parts:
+            obj = parts[key]
+            influences = {g.group for v in obj.data.vertices for g in v.groups if g.weight > 0}
+            used = {g.name for g in obj.vertex_groups if g.index in influences and g.name in arm.data.bones}
+            if not used or used - set(item["bones"]):
+                issues.append(key + ".binding")
+    expected = meta.get("expressions", {})
+    if expected:
+        try:
+            labels = channels(arm)
+        except (ValueError, TypeError):
+            labels = ()
+        driven = dict.fromkeys(expected, 0)
+        for obj in parts.values():
+            shapes = obj.data.shape_keys
+            if not shapes or not shapes.animation_data:
+                continue
+            for curve in shapes.animation_data.drivers:
+                driver = curve.driver
+                if curve.mute or driver.type != "AVERAGE" or len(driver.variables) != 1:
+                    continue
+                target = driver.variables[0].targets[0]
+                if target.id != arm or driver.variables[0].type != "SINGLE_PROP":
+                    continue
+                label = target.data_path[2:-2]
+                if label in expected and target.data_path == f'["{label}"]':
+                    shape = shapes.key_blocks.get(label)
+                    if shape and not shape.mute and curve.data_path == shape.path_from_id("value"):
+                        driven[label] += 1
+        for label, count in driven.items():
+            if label not in labels or not count or count != info["rig"]["expressions"].get(label):
+                issues.append(label + ".driver")
+    return sorted(set(issues))
+
+
+def check_pose(context, parts, *, all_pieces=False, locks=None, garments=None):
     context.view_layer.update()
     deps = context.evaluated_depsgraph_get()
     falling = sorted(
@@ -251,7 +297,11 @@ def check_pose(context, parts, *, all_pieces=False, locks=None):
         k for k in parts if k.endswith((".Plait1", ".Plait2")) and k.rsplit(".", 1)[0] in falling
     )
     pairs = FREEDOM + [(name, panel) for name in falling for panel in DRAPE if panel in parts]
+    garments = garments or {}
+    pairs.extend((k, target) for k, item in garments.items() for target in item["check_against"])
     keys = {k for pair in pairs for k in pair}
+    for k, item in garments.items():
+        keys.update((k, item["anchor"]))
     anchors = {}
     for key in parts:
         if ".Emblem." not in key or not key.endswith(".Peg"):
@@ -287,7 +337,22 @@ def check_pose(context, parts, *, all_pieces=False, locks=None):
             separated.append(plate)
         if not any(k in surfaces and pin.overlap(surfaces[k].tree) for k in support):
             separated.append(key)
+    mounts = {}
+    for key, item in garments.items():
+        anchor = item["anchor"]
+        if key in surfaces and anchor in surfaces:
+            support = surfaces[anchor].tree
+            piece = surfaces[key]
+            gap = (
+                0.0
+                if piece.tree.overlap(support)
+                else min(support.find_nearest(point)[3] * 1000 for point in piece.xyz)
+            )
+            if gap > item["max_gap_mm"]:
+                separated.append(key)
+            mounts[key] = dict(anchor=anchor, nearest_vertex_mm=round(gap, 5), limit_mm=item["max_gap_mm"])
     result = dict(
+        garment_mounts=mounts,
         section_area_ratio=joints.inspect(parts[BODY], deps, surfaces[BODY].xyz),
         checked_posts=len(anchors),
         separated=separated,
@@ -326,10 +391,16 @@ def inspect(context, *, poses=True):
     absent = sorted(set(info.get("pieces", ())) - parts.keys())
     if absent:
         errors.append("missing_pieces")
+    issues = registered_issues(arm, parts, info)
+    if issues:
+        errors.append("extensions")
+    garments = info.get("extensions", {}).get("garments", {})
     trials = {}
     unavailable = {}
     with surfaces_only(context, parts):
-        trials["current"] = check_pose(context, parts, all_pieces=True, locks=info.get("locks"))
+        trials["current"] = check_pose(
+            context, parts, all_pieces=True, locks=info.get("locks"), garments=garments
+        )
         if poses:
             with restore_pose(context, arm):
                 for k in POSES:
@@ -339,7 +410,7 @@ def inspect(context, *, poses=True):
                         errors.append(k + ".rig")
                         unavailable[k] = str(exc)
                         continue
-                    trials[k] = check_pose(context, parts, locks=info.get("locks"))
+                    trials[k] = check_pose(context, parts, locks=info.get("locks"), garments=garments)
     review = []
     hair = trials["current"].get("hair")
     if hair:
@@ -364,7 +435,11 @@ def inspect(context, *, poses=True):
         if set(trial["self_intersections"]) - {BODY} or set(trial["degenerate_triangles"]) - {BODY}:
             review.append(k + ".pieces")
     return dict(
+        status=status(errors, review),
         passed=not errors,
+        extensions=info.get("extensions", {}),
+        extension_issues=issues,
+        hair_budget=info.get("hair_budget"),
         errors=errors,
         review=review,
         body=body,
@@ -374,5 +449,5 @@ def inspect(context, *, poses=True):
         meshes=len(parts),
         poses=trials,
         unavailable_poses=unavailable,
-        scope="Evaluated body and bindings. Check elbow and knee loop vector areas relative to the bind mesh (review outside 80–125%). Costume warnings cover selected pairs only. No aesthetic score.",
+        scope="Evaluated body and bindings. Check elbow and knee loop vector areas relative to the bind mesh (review outside 80–125%). Costume warnings cover selected pairs only. Mount checks estimate minimum attachment distance from overlap or the nearest garment vertex. No aesthetic score.",
     )

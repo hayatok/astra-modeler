@@ -63,6 +63,12 @@ canvas{display:block;touch-action:none;cursor:crosshair;max-height:100%;max-widt
     <label><input id="look" type="checkbox">このカットだけ左右の視線を合わせる</label>
     <p>瞳を検証用に残して視線も合わせるときは、虹彩の外縁を1点以上示します。左右は本人から見た向きです。</p>
     <button id="recalibrate" hidden>保存したカメラを解除</button>
+    <details id="guard" hidden><summary>計測点の保護</summary>
+    <p>視点と倍率が正しいことを確認し、手動で確かめた点を選びます。原画との距離が許容差を超える変更は見送ります。</p>
+    <label><input type="checkbox" id="confirmed">カメラと視線を確認済み</label>
+    <div class="angles"><label>許容差（px）<input type="number" min=".01" max="512" step=".1" id="limit" value="2"></label>
+    <button id="protect">この点を保護</button><button id="release">解除</button></div>
+    <p id="locked"></p></details>
   </div>
   <p id="help" aria-live="polite">設定画を開き、ひとり分の範囲をドラッグしてください。</p>
   <nav id="tabs" hidden style="margin:8px 0"><button data-group="basic">基本の点</button><button data-group="detail">細部の点</button></nav>
@@ -137,6 +143,12 @@ function check(all) {
        if(!Array.isArray(item.sampled)||new Set(item.sampled).size!==item.sampled.length||item.sampled.some(k=>!Object.hasOwn(marks,k)))throw Error('自動点の一覧を確認してください。');
        out.portrait.sampled=item.sampled;
      }
+     if(item.protect){
+       const guard=item.protect,limits=guard.tolerances_px;
+       if(!item.camera||item.gaze==='fit'||guard.confirmed!==true||!limits||!Object.keys(limits).length||
+          Object.entries(limits).some(([k,v])=>!Object.hasOwn(marks,k)||item.sampled?.includes(k)||!Number.isFinite(v)||v<.01||v>512))throw Error('保護点と固定カメラを確認してください。');
+       out.portrait.protect=guard;
+     }
      for(const key of ['camera','adjust','gaze'])if(key in item)out.portrait[key]=item[key];
      continue;
    }
@@ -193,6 +205,7 @@ function step(k) {
    b.disabled=(!pic||(!entry()&&key!=='crop'));
    b.setAttribute('aria-pressed',key===mode);
    if(entry()?.sampled?.includes(key))b.classList.add('sample');
+   if(entry()?.protect?.tolerances_px[key])b.textContent="◆ "+title;
    b.title=fields()[key][1];
    b.onclick=()=>{
      if(lens){
@@ -213,6 +226,15 @@ function step(k) {
    id('look').disabled=!cell;id('look').checked=!!cell?.gaze;
    id('reserve').indeterminate=!!cell&&Object.keys(cell.marks).filter(k=>k.startsWith('pupil.')).length===2&&cell.check?.filter(k=>k.startsWith('pupil.')).length===1;
    id('recalibrate').hidden=!cell?.camera;
+   const locked=cell?.protect?.tolerances_px||{};
+   const fixed=!!cell?.protect,held=!!locked[k];
+   id('guard').hidden=!cell?.camera||cell.gaze==="fit";
+   id('look').disabled=!cell||fixed;id('recalibrate').disabled=fixed;
+   id('clear').disabled=!cell||fixed;id('del').disabled=held||!exists(k)||k==="crop";
+   id('confirmed').checked=fixed;id('confirmed').disabled=fixed;
+   id('protect').disabled=!fixed||k==="crop"||!exists(k)||cell?.sampled?.includes(k);
+   id('release').disabled=!held;id('limit').value=locked[k]??2;
+   id('locked').textContent=Object.entries(locked).map(([key,n])=>portrait[key][0]+" "+n+" px").join(" ／ ")||"保護中の点はありません。";
  }
  id('download').disabled=true;
  try {check(book);id('download').disabled=false;} catch(e){if(book.portrait||book.front&&Object.values(book).every(item=>item.origin.every(Number.isFinite)))id('err').textContent=e.message;}
@@ -298,6 +320,22 @@ for(const el of document.querySelectorAll('[data-lens]'))el.onclick=()=>{
  else if(lens)step((group==='basic'?'upper.':'upperIn.')+lens);
  else step(mode);
 };
+id('confirmed').onchange=()=>{
+ id('protect').disabled=!id('confirmed').checked||mode==="crop"||!exists(mode)||entry()?.sampled?.includes(mode);
+};
+id('protect').onclick=()=>{
+ const cell=entry(),n=id('limit').valueAsNumber;
+ if(!cell?.camera||!id('confirmed').checked||!exists(mode)||mode==="crop"||cell.sampled?.includes(mode))return;
+ if(!(n>=.01&&n<=512)){id('err').textContent="許容差は0.01から512 pxです。";return;}
+ saveState();cell.protect??={confirmed:true,tolerances_px:{}};
+ cell.protect.tolerances_px[mode]=n;step(mode);
+};
+id('release').onclick=()=>{
+ const cell=entry();if(!cell?.protect)return;
+ saveState();delete cell.protect.tolerances_px[mode];
+ if(!Object.keys(cell.protect.tolerances_px).length)delete cell.protect;
+ step(mode);
+};
 id('projected').onchange=paint;
 id('discard').onclick=()=>{
  saveState();const cell=entry();
@@ -305,7 +343,7 @@ id('discard').onclick=()=>{
  cell.sampled=[];reserveEyes();step(mode);
 };
 document.addEventListener('keydown',e=>{
- if(!facial()||mode==='crop'||!exists(mode)||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!facial()||mode==='crop'||!exists(mode)||entry()?.protect?.tolerances_px[mode]||e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return;
  const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
  if(!d)return;
  e.preventDefault();saveState();const cell=entry();
@@ -318,6 +356,9 @@ function progress(){
 }
 canvas.onpointerdown=e=>{
  if(drag||e.button!==0||!pic)return;
+ if(entry()?.protect&&(mode==="crop"||entry().protect.tolerances_px[mode])){
+  id("err").textContent="保護を解除してから変更してください。";return;
+ }
  if(mode==='crop'){
   const start=locate(e,true);canvas.setPointerCapture(e.pointerId);
   drag={id:e.pointerId,start,rect:[...start,0,0]};

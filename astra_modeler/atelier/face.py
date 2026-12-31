@@ -6,6 +6,7 @@ import numpy as np
 from ..character.geometry import angles, mix, rgb, section, stack
 from . import facial_forms
 from .geometry import bell, ramp, ribbon, stroke
+from .options import EXPRESSIONS as EXPRESSIONS
 from .style import Look
 
 # Down, half width, anterior/posterior limits, exponent of frontal curvature.
@@ -32,17 +33,6 @@ PROFILE = [
     (164.75, 1.9, -38.1, -35.2, 1.0),
     (165, 0, -37, -37, 1.0),
 ]
-EXPRESSIONS = {
-    "Blink": {"blink": 1.0},
-    "Joy": {"smile": 1.0, "mouth": 1.0, "brow": -0.08, "lift": 1.0},
-    "Rest": {"smile": 0.18, "mouth": 0.0},
-    "Concern": {"smile": -0.73, "mouth": 0.11, "brow": -0.92},
-    "Resolve": {"smile": -0.14, "mouth": 0.0, "brow": 0.97},
-    "Look.L": {"gaze": 1.0},
-    "Look.R": {"gaze": -1.0},
-}
-
-
 GAZE_SPAN = 3.54
 
 

@@ -74,6 +74,9 @@ $briefs
 <p>生成時の検査です。項目から束を選び、別角度でも確認してください。編集後は再生成して調べます。</p>
 <div id="flags"></div></div>
 <select id="parts" aria-label="編集する毛束"></select><p id="brief">毛束を選ぶと、4方向で同じ制御点を移動できます。</p>
+<details><summary>毛束とボーンの配分</summary>
+<p id="capacity"></p><table><thead><tr><th>領域</th><th>束</th><th>自動骨</th><th>追加骨</th><th>追従</th></tr></thead><tbody id="regions"></tbody></table>
+<p>編集できる毛束は既存の上書きを含め160束、追加の骨は80本までです。追従は主束の骨を共有し、束の形は変えません。</p></details>
 <details id="design"><summary>毛束を作る・左右に写す</summary>
 <div class="duo">
 <label>生え方<select id="root"><option value="temple">こめかみから</option><option value="fringe">分け目から</option><option value="crown">つむじから</option><option value="back">襟足から</option></select></label>
@@ -88,6 +91,9 @@ $briefs
 <label>描き込み<select id="strandDetail"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
 <label>編み目（0で解除）<input id="weave" type="number" min="0" max="16" step="1"></label>
 <label>可動の骨数<select id="joints"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>追従先<select id="follows"></select></label>
+<label>始点（0〜1）<input id="fromStation" type="number" min="0" max="1" step=".01"></label>
+<label>終点（0〜1）<input id="toStation" type="number" min="0" max="1" step=".01"></label>
 <button id="removeLock" class="danger">追加束を削除</button>
 </div><p id="section-info">追加した束は根元から毛先へ形を整え、横と上から厚みを確認します。</p></details>
 <hr><label>ドラッグで動かす範囲
@@ -154,7 +160,7 @@ const fixed=v=>Math.round(v*1000)/1000;
 const choice=(select,value,text)=>{const op=document.createElement("option");op.value=value;op.textContent=text;select.appendChild(op);};
 const changed=k=>JSON.stringify(paths[k])!==JSON.stringify(clumps[k].path);
 function annotation(c){
- return {rank:c.rank,zone:c.zone,facing:c.facing,detail:c.detail,turn:c.turn,tone:c.palette,segments:c.segments,weave:c.weave||0};
+ return {rank:c.rank,zone:c.zone,facing:c.facing,detail:c.detail,turn:c.turn,tone:c.palette,segments:c.segments,weave:c.weave||0,...(c.follow?{follow:c.follow,follow_range:c.follow_range}:{})};
 }
 function styleDiff(k){
  return !Object.hasOwn(sourceClumps,k)||
@@ -163,13 +169,51 @@ function styleDiff(k){
 for(const [v,text] of Object.entries(zoneName))choice(id("strandZone"),v,text);
 for(const [v,text] of Object.entries(rankName))choice(id("strandRank"),v,text);
 const arcFields={strandRank:"rank",strandZone:"zone",twist:"turn",tone:"palette",strandDetail:"detail",joints:"segments",weave:"weave"};
+function master(k){
+ const c=clumps[k];
+ return c&&!c.parent&&!c.follow&&(c.segments>0||(!authoredKeys.has(k)&&plan.budget.masters.includes(k)));
+}
+function hasFollowers(k){
+ return Object.values(clumps).some(c=>c.follow===k);
+}
+function capacity(){
+ let used=0,bones=0;
+ const regions=Object.fromEntries(Object.entries(plan.budget.regions).map(([k,v])=>[k,[0,v.generated_bones,0,0]]));
+ for(const [name,c] of Object.entries(clumps)){
+  const row=regions[c.zone]??=[0,0,0,0];
+  row[0]++;
+  if(c.follow)row[3]++;
+  if(Object.hasOwn(recipe.locks,name)||changed(name)||styleDiff(name))used++;
+  const n=authoredKeys.has(name)?c.segments:(recipe.lock_style[name]?.segments||0);
+  row[2]+=n;bones+=n;
+ }
+ id("regions").replaceChildren();
+ for(const [zone,row] of Object.entries(regions)){
+  if(!row[0])continue;
+  const tr=document.createElement("tr");
+  for(const value of [zoneName[zone],...row]){
+   const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+  }
+  id("regions").appendChild(tr);
+ }
+ id("capacity").textContent="個別編集 "+used+" / 160 束　追加骨 "+bones+" / 80 本";
+}
 function updateAuthored(){
  const c=clumps[current],canWrite=authoredKeys.has(current);
  id("style").hidden=!canWrite;
  id("mirror").disabled=id("copyLock").disabled=!c;
  if(canWrite){
   for(const [input,key] of Object.entries(arcFields))id(input).value=c[key];
-  id("removeLock").disabled=recipe.hair.style==="free"&&authoredKeys.size===1;
+  const select=id("follows");
+  select.replaceChildren();choice(select,"","独立");
+  for(const k of Object.keys(clumps))if(k!==current&&master(k))choice(select,k,k);
+  select.value=c.follow||"";
+  select.disabled=hasFollowers(current);
+  id("fromStation").value=c.follow_range?.[0]??0;
+  id("toStation").value=c.follow_range?.[1]??1;
+  id("fromStation").disabled=id("toStation").disabled=!c.follow;
+  id("joints").disabled=Boolean(c.follow);
+  id("removeLock").disabled=hasFollowers(current)||(recipe.hair.style==="free"&&authoredKeys.size===1);
  }
  id("section-info").textContent=canWrite?"追加束は自由に編集できます。編み込み・ねじり・色・描き込み・骨の効果は生成後のモデルで確認します。":
  "追加した束は根元から毛先へ形を整え、横と上から厚みを確認します。複製には専用の骨や親子関係を引き継ぎません。";
@@ -222,7 +266,7 @@ function addSection(mode){
  const k="Lock"+i,s=Number(id("direction").value);
  const c=mode==="new"?seed(id("root").value,s):structuredClone(clumps[current]);
  if(mode!=="new"){
-  c.parent=null;c.edited=true;c.segments=0;
+  c.parent=null;c.edited=true;c.segments=0;delete c.follow;delete c.follow_range;
   c.path=structuredClone(paths[current]);
   c.turn=Math.min(170,Math.max(-170,c.turn));c.palette=Math.min(1.6,Math.max(.2,c.palette));
   if(mode==="mirror"){
@@ -244,6 +288,9 @@ for(const [input,key] of Object.entries(arcFields)){
  id(input).onchange=e=>{
   if(!authoredKeys.has(current))return;
   const el=e.target;
+  if(key==="segments"&&hasFollowers(current)&&Number(el.value)===0){
+   tools();id("error").textContent="追従中の束を独立させてから骨を外してください。";return;
+  }
   if(!el.value||(key==="weave"&&!Number.isInteger(Number(el.value)))||(el.min!==undefined&&(Number(el.value)<Number(el.min)||Number(el.value)>Number(el.max)))){
    tools();id("error").textContent="範囲内で指定してください。ねじり角は ±170、色は 0.2 〜 1.6 です。";return;
   }
@@ -252,6 +299,22 @@ for(const [input,key] of Object.entries(arcFields)){
   redrawStyle(current);scope(current);refresh(current);
  };
 }
+id("follows").onchange=()=>{
+ const c=clumps[current],key=id("follows").value;
+ if(!authoredKeys.has(current)||hasFollowers(current))return;
+ remember([current],true);
+ if(key){c.segments=0;c.follow=key;c.follow_range=[0,1];}
+ else{delete c.follow;delete c.follow_range;}
+ refresh(current);
+};
+id("fromStation").onchange=id("toStation").onchange=()=>{
+ const a=id("fromStation").valueAsNumber,b=id("toStation").valueAsNumber;
+ if(!clumps[current]?.follow)return;
+ if(!(0<=a&&a<b&&b<=1)){
+  tools();id("error").textContent="始点と終点は0から1の間で、始点を終点より小さくしてください。";return;
+ }
+ remember([current],true);clumps[current].follow_range=[a,b];refresh(current);
+};
 id("newLock").onclick=()=>addSection("new");
 id("copyLock").onclick=()=>addSection("copy");
 id("mirror").onclick=()=>addSection("mirror");
@@ -415,7 +478,7 @@ function tools(){
  }
  id("prev").disabled=!row||index===0;id("next").disabled=!row||index===paths[current].length-1;
  id("undo").disabled=!historyStack.length;id("reset").disabled=!row||!changed(current);id("none").disabled=!row;
- updateAuthored();
+ updateAuthored();capacity();
  const edited=Object.keys(paths).filter(k=>changed(k)||styleDiff(k)).length;
  const removed=authored.filter(name=>!authoredKeys.has(name)).length;
  svg.querySelector("[data-counts]").textContent=Object.keys(rankName).map(k=>

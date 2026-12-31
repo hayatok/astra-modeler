@@ -1,0 +1,192 @@
+{
+  "blender": "4.5.10 LTS",
+  "fit": {
+    "before_px": 5.209036750851231,
+    "all_px": 2.7463438041968393,
+    "blocked": [
+      "outer.R"
+    ],
+    "lips_px": 2.7540743601992648,
+    "limit_px": 1.2,
+    "right_px": [
+      1.258563380450972,
+      1.173772754155009
+    ]
+  },
+  "capacity": {
+    "paths": 160,
+    "extra_bones": 80,
+    "followers": 140
+  },
+  "meshes": 305,
+  "poses": [
+    "current",
+    "stand",
+    "present",
+    "wave",
+    "bend"
+  ],
+  "status": {
+    "overall": "visual_pending",
+    "technical": "passed",
+    "review": "clear",
+    "visual": "pending",
+    "error_count": 0,
+    "review_count": 0
+  },
+  "mounts": 4,
+  "hair_bones": 57,
+  "locks": 89,
+  "movement_mm": {
+    "Ripple": 25.55573,
+    "Fall7": 25.07716,
+    "Fall2": 0.00012
+  },
+  "picks": [
+    "PERSP",
+    "ORTHO"
+  ],
+  "reimport": {
+    "joints": 119,
+    "vertices": 93198,
+    "triangles": 183480,
+    "targets": [
+      "Blink",
+      "Concern",
+      "Joy",
+      "Look.L",
+      "Look.R",
+      "Resolve",
+      "Rest",
+      "Vowel.A",
+      "Vowel.E",
+      "Vowel.I",
+      "Vowel.O",
+      "Vowel.U"
+    ],
+    "distinct_vowels": 5
+  },
+  "extension": {
+    "id": "concert",
+    "version": "1.0.0",
+    "sha256": "3e0e9cabbf27365857e0e4884d48955d3268af35328d06602295bba704684f6f"
+  },
+  "picks_by_frame": [
+    {
+      "frame": 1,
+      "piece": "Hair.Ripple",
+      "lock": "Ripple",
+      "camera": "Orbit",
+      "nearby": {
+        "Hair.Ripple": 8,
+        "Hair.Echo7": 1
+      },
+      "boundary": true,
+      "design_point": [
+        2.83429,
+        71.4171,
+        94.14813
+      ],
+      "at": [
+        315,
+        248
+      ]
+    },
+    {
+      "frame": 9,
+      "piece": "Hair.Ripple",
+      "lock": "Ripple",
+      "camera": "Orbit",
+      "nearby": {
+        "Hair.Ripple": 9
+      },
+      "boundary": false,
+      "design_point": [
+        3.58428,
+        71.14267,
+        94.79632
+      ],
+      "at": [
+        324,
+        248
+      ]
+    },
+    {
+      "frame": 17,
+      "piece": "Hair.Ripple",
+      "lock": "Ripple",
+      "camera": "Orbit",
+      "nearby": {
+        "Hair.Ripple": 9
+      },
+      "boundary": false,
+      "design_point": [
+        1.51738,
+        71.61572,
+        93.94836
+      ],
+      "at": [
+        299,
+        248
+      ]
+    }
+  ],
+  "source": "examples/v15/singer.json",
+  "status_test": {
+    "code": "audit_rejected",
+    "message": "Atelier checks require attention",
+    "status": {
+      "overall": "needs_review",
+      "technical": "passed",
+      "review": "required",
+      "visual": "pending",
+      "error_count": 0,
+      "review_count": 1
+    },
+    "errors": [],
+    "review": [
+      "portrait.outside"
+    ],
+    "extension_issues": [],
+    "protection": {
+      "active": {
+        "within": false,
+        "outside": [
+          "outer.L"
+        ],
+        "points": {
+          "outer.L": {
+            "target": [
+              641.0,
+              384.0
+            ],
+            "projected": [
+              640.41183,
+              384.55998
+            ],
+            "error_px": 0.8121108065141944,
+            "tolerance_px": 0.15
+          },
+          "outer.R": {
+            "target": [
+              254.0,
+              385.0
+            ],
+            "projected": [
+              255.08817,
+              384.55998
+            ],
+            "error_px": 1.173772754155009,
+            "tolerance_px": 1.2
+          }
+        }
+      },
+      "changes": {},
+      "scope": "Recipe landmarks in one confirmed orthographic portrait. Does not measure hand edits, expressions or visual appeal."
+    }
+  },
+  "verified_blender": [
+    "4.5.10 LTS",
+    "5.2.0 LTS"
+  ]
+}

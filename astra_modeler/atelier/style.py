@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A drawing treatment, independent of likeness, expression, camera and lighting."""
 
-import numpy as np
-
 PRESETS = ("standard", "cel", "wash", "ink", "jewel")
 CONTROLS = {
     "strength": (1.0, 0.0, 1.0),
@@ -40,6 +38,8 @@ class Look:
 
     def mono(self, colour):
         if self.ink:
+            import numpy as np
+
             source = np.asarray(colour)
             grey = source @ [0.2126, 0.7152, 0.0722]
             return source + self.ink * (grey[..., None] - source)
@@ -48,6 +48,8 @@ class Look:
     def line(self, colour, width, role, palette):
         if not self.amount:
             return colour, width
+        import numpy as np
+
         from ..character.geometry import mix, rgb
         from ..projection import to_srgb
 
@@ -67,6 +69,8 @@ class Look:
 
 def recommend(rgb, cell):
     """Observable heuristics for *starting points*, not a genre classifier."""
+    import numpy as np
+
     from .impression import Study
 
     cam = cell.get("camera", cell)

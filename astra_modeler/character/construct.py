@@ -1,18 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
-import re
-
 import bpy
 import numpy as np
 
 from ..scene import array
-
-
-def collection_name(name):
-    if not isinstance(name, str) or not re.fullmatch(r"[\w-]{1,22}", name) or len(name.encode()) > 25:
-        raise ValueError("Use 1 to 22 letters, digits, _ or - (up to 25 UTF-8 bytes) for a character name")
-    return "Astra." + name
 
 
 def _new_mesh(name, piece, origin, txn, frame):

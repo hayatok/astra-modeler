@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compact, replayable displacement layers shared by body, clothes, morphs and rig."""
 
-import numpy as np
+from math import hypot
 
 from ..spec import boolean_flags, keys, number, vector
 
@@ -22,7 +22,7 @@ def layers(value):
         scope = item.get("scope", "figure")
         if scope not in ("figure", "body", "head"):
             raise ValueError("Choose figure, body or head for sculpt scope")
-        if max(map(abs, at)) > 1400 or np.linalg.norm(change) > 0.275 * radius:
+        if max(map(abs, at)) > 1400 or hypot(*change) > 0.275 * radius:
             raise ValueError(
                 "Keep each movement under 27.5% of its brush radius. Increase the radius or shorten the move."
             )
@@ -34,6 +34,8 @@ def layers(value):
 
 def move(points, warped, region, edits):
     """Evaluate in stable design coordinates. Later layers do not drift from the first."""
+    import numpy as np
+
     if not edits:
         return warped
     result = warped.copy()

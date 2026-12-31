@@ -12,10 +12,16 @@ from pathlib import Path
 PREFIX = "ASTRA_RESULT "
 
 
+class AgentParser(argparse.ArgumentParser):
+    """Keep errors machine-readable even before a command is selected."""
+
+    def error(self, message):
+        issue = dict(code="invalid_arguments", command=self.prog, message=message)
+        self.exit(2, json.dumps(dict(ok=False, error=issue)) + "\n")
+
+
 def arguments(argv):
-    parser = argparse.ArgumentParser(
-        description="Astra Modeler • plan hair, construct, compare and animate characters"
-    )
+    parser = AgentParser(description="Astra Modeler • plan hair, construct, compare and animate characters")
     commands = parser.add_subparsers(dest="command", required=True)
     spec = importlib.util.spec_from_file_location(
         "_astra_arguments", Path(__file__).resolve().with_name("commands.py")
@@ -26,13 +32,17 @@ def arguments(argv):
     return parser.parse_args(argv)
 
 
-def run(args):
+def _package():
     # Also works after extracting the extension ZIP under a differently named folder.
     root = Path(__file__).resolve().parent
     spec = importlib.util.spec_from_file_location("_astra_local", root / "__init__.py")
     pkg = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = pkg
     spec.loader.exec_module(pkg)
+
+
+def run(args):
+    _package()
     if args.command == "opinion":
         from _astra_local.atelier.ballot import check
 
@@ -44,18 +54,37 @@ def run(args):
     return execute_command(bpy.context, args)
 
 
+ERROR = "ASTRA_ERROR "
+EXPECTED = (OSError, ValueError, KeyError, TypeError, OverflowError, RuntimeError)
+
+
+def failure(exc):
+    return dict(ok=False, error=getattr(exc, "issue", dict(code="invalid_input", message=str(exc))))
+
+
 def main(argv):
     args = arguments(argv)
-    if args.command == "opinion":
-        try:
-            print(json.dumps(run(args), ensure_ascii=False, indent=2, allow_nan=False))
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            raise SystemExit(str(exc)) from exc
-        return 0
+    try:
+        if args.command == "opinion":
+            result = run(args)
+        else:
+            _package()
+            if args.command == "revise":
+                from _astra_local.atelier.pack_edit import run as revise
+
+                result = revise(args)
+            else:
+                from _astra_local.atelier.preflight import check
+
+                result = check(args)
+        if args.command in ("opinion", "doctor", "revise"):
+            print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+            return 0
+    except EXPECTED as exc:
+        print(json.dumps(failure(exc), allow_nan=False), file=sys.stderr)
+        return 2
     cmd = [os.environ.get("BLENDER", "blender"), "--background", "--factory-startup", "--disable-autoexec"]
     if getattr(args, "blend", None) is not None:
-        if not args.blend.is_file():
-            raise SystemExit(f"Missing .blend file: {args.blend}")
         cmd.append(str(args.blend.resolve()))
     cmd += [
         "--python-exit-code",
@@ -76,11 +105,29 @@ def main(argv):
             errors="replace",
             env=env,
         )
-    except FileNotFoundError:
-        raise SystemExit("Blender not found. Set BLENDER to its executable path.")
+    except OSError as exc:
+        print(
+            json.dumps(
+                dict(
+                    ok=False,
+                    error=dict(
+                        code="blender_launch", message=f"{exc}. Set BLENDER to its executable path."
+                    ),
+                )
+            ),
+            file=sys.stderr,
+        )
+        return 2
+    errors = [line[len(ERROR) :] for line in proc.stdout.splitlines() if line.startswith(ERROR)]
+    if errors:
+        print(errors[-1], file=sys.stderr)
+        return proc.returncode or 1
     messages = [line[len(PREFIX) :] for line in proc.stdout.splitlines() if line.startswith(PREFIX)]
     if proc.returncode or not messages:
-        sys.stderr.write(proc.stdout)
+        print(
+            json.dumps(dict(ok=False, error=dict(code="blender_process", message=proc.stdout[-2400:]))),
+            file=sys.stderr,
+        )
         return proc.returncode or 1
     print(json.dumps(json.loads(messages[-1]), ensure_ascii=False, indent=2))
     return 0
@@ -88,7 +135,11 @@ def main(argv):
 
 if __name__ == "__main__":
     if "--" in sys.argv and sys.argv[sys.argv.index("--") + 1 :][:1] == ["--astra-worker"]:
-        payload = run(arguments(sys.argv[sys.argv.index("--") + 2 :]))
+        try:
+            payload = run(arguments(sys.argv[sys.argv.index("--") + 2 :]))
+        except EXPECTED as exc:
+            print(ERROR + json.dumps(failure(exc), allow_nan=False), flush=True)
+            raise
         print(PREFIX + json.dumps(payload, allow_nan=False), flush=True)
     else:
         sys.exit(main(sys.argv[1:]))

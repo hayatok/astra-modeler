@@ -123,7 +123,22 @@ class Layout(Patterns):
                 raise ValueError("Reserved hairpiece name " + k)
             self.add(k, path, "custom", "secondary", (0, -1, 0), 1, 0, 1.0)
         self.paths = {k: rec["path"] for k, rec in self.records.items()}
+        from .budget import automatic
+
         for name, entry in self.records.items():
+            follower = self.annotations.get(name, {}).get("follow")
+            if follower:
+                if name not in self.independent or automatic(name, cfg["style"]):
+                    raise ValueError(name + ": only an independent accessory may follow a master")
+                master = self.records.get(follower)
+                if (
+                    not master
+                    or master["parent"]
+                    or not (master["segments"] or automatic(follower, cfg["style"]))
+                ):
+                    raise ValueError(name + ": unavailable master chain " + follower)
+                entry["follow"] = follower
+                entry["follow_range"] = self.annotations[name].get("follow_range", [0.0, 1.0])
             if entry["weave"] and name not in self.independent:
                 raise ValueError("Apply a weave to an independent lock. Copy " + name + " first.")
 
@@ -559,7 +574,9 @@ class Layout(Patterns):
         )
         if self.cut:
             data["hair_outline"] = self.outline
-        return dict(plan_id=fingerprint(data), **data)
+        from .budget import planned
+
+        return dict(plan_id=fingerprint(data), budget=planned(self), **data)
 
     def plait(self):
         """Three time-shifted tracks on a figure eight. The second harmonic

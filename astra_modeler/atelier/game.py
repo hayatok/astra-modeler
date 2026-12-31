@@ -13,7 +13,7 @@ from mathutils import Matrix, Quaternion
 
 from ..scene import array, local_vertices, transform
 from . import accents, joints, paint
-from .audit import bindings, members, read_stage
+from .audit import bindings, members, read_stage, registered_issues
 from .geometry import unit
 from .pose import angles_for, orient
 
@@ -203,6 +203,8 @@ def geometry(asset, arm, parts, num, info, shading):
     ids = asset.put(triangles.ravel(), 5123 if n <= 65535 else 5125, target=34963)
     primitive = dict(attributes=attrs, indices=ids, material=0)
     mesh = dict(name=info["name"], primitives=[primitive], extras={"astraRanges": offsets})
+    if "extensions" in info:
+        mesh["extras"]["astraExtensions"] = info["extensions"]
     if changes:
         primitive["targets"] = []
         for parts in changes.values():
@@ -299,9 +301,19 @@ def export(scene, path, *, shading="cel", motion=False):
     visible = {k: o for k, o in parts.items() if not o.hide_render}
     if not visible:
         raise ValueError("No visible Atelier geometry")
+    issues = registered_issues(arm, visible, info)
+    if issues:
+        raise ValueError("Repair registered targets: " + ", ".join(issues))
     asset = Glb()
     root, num = skeleton(asset, arm)
     vertices, triangles, labels = geometry(asset, arm, visible, num, info, shading)
+    if "extensions" in info:
+        meta = info["extensions"]
+        absent = sorted(set(meta["garments"]) - visible.keys()) + sorted(
+            set(meta["expressions"]) - set(labels)
+        )
+        if absent:
+            raise ValueError("Missing registered export targets: " + ", ".join(absent))
     node = len(num)
     asset.doc["nodes"].append(dict(name=info["name"], mesh=0, skin=0))
     asset.doc["scenes"] = [dict(name=info["name"], nodes=[root, node])]
@@ -315,6 +327,7 @@ def export(scene, path, *, shading="cel", motion=False):
         triangles=triangles,
         joints=len(num),
         targets=labels,
+        extensions=info.get("extensions", {}),
         animated=motion,
         preserve_volume_unsupported=rig["preserve_volume"],
         shading=shading,

@@ -116,7 +116,7 @@ def validate():
     for opt in (dict(facing=[0, 0, 0]), dict(turn=199), dict(rank="bad"), dict(detail=3.1)):
         rejects(resolve, dict(locks={"New": path}, lock_style={"New": opt}))
     rejects(Layout, resolve(dict(locks={"Cap": path})))
-    rejects(Layout, resolve(dict(locks={"Bad": [path[0], path[0], path[2]]})))
+    rejects(resolve, dict(locks={"Bad": [path[0], path[0], path[2]]}))
     g = Layout(resolve({"hair": {"construction": "pattern"}}))
     old = np.array(g.paths["Center"])
     changed = old.copy()

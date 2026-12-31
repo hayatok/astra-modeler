@@ -3,85 +3,11 @@
 
 import numpy as np
 
-from ..spec import keys, number, vector
 from .geometry import Proportions
+from .landmarks import FORMAT as FORMAT
+from .landmarks import PIVOTS
+from .landmarks import guide as guide
 from .settings import LIMITS, resolve
-
-FORMAT = "astra-measure-1"
-VIEWS = ("front", "side", "back")
-# Rest design stations. Mark joint pivots, not the outside of the garment.
-PIVOTS = {
-    "head": {"eye": [19.5, -49, 118], "chin": [0, -37, 165], "temple": [39, -8, 110]},
-    "arm": {
-        "shoulder": [66, 4, 214],
-        "elbow": [95, 11, 324],
-        "wrist": [139, -9, 433],
-        "bicep": [88, 6, 255],
-        "forearm": [122, 9, 354],
-    },
-    "torso": {
-        "waist": [44.5, -5, 325],
-        "chest": [55, 0, 258],
-        "hip": [83, 8, 434],
-        "nape": [0, 18, 172],
-        "seat": [0, 60, 424],
-        "stomach": [0, -39, 325],
-        "bust": [0, -86, 258],
-    },
-    "leg": {"thigh": [82, 4, 536], "knee": [44, -8, 632], "shin": [87, 14, 716], "ankle": [67, 6, 879]},
-}
-NAMES = set().union(*(d.keys() for d in PIVOTS.values()))
-VARIABLES = tuple(k for k in LIMITS["body"] if k not in ("height", "definition", "grip"))
-
-
-def guide(data):
-    """All points, including the scale anchors, are local to a view's crop."""
-    keys(data, ("format", "views", "adjust", "threshold", "portrait"), ("format",), "guide")
-    if data["format"] != FORMAT:
-        raise ValueError("Expected " + FORMAT)
-    required = () if "portrait" in data and not data.get("views") else ("front",)
-    views = keys(data.get("views", {}), VIEWS, required, "guide.views")
-    adjust = data.get("adjust", list(VARIABLES))
-    if (
-        not isinstance(adjust, list)
-        or not all(k in VARIABLES for k in adjust)
-        or len(adjust) != len(set(adjust))
-    ):
-        raise ValueError("Use distinct adjustable body dimensions")
-    threshold = number(data.get("threshold", 28), 4, 180, "background threshold")
-    cells = {}
-    for view, cell in views.items():
-        keys(cell, ("crop", "origin", "marks"), ("origin", "crop"), "measure." + view)
-        crop = vector(cell["crop"], 4, "crop")
-        left, top, w, h = crop
-        if (
-            any(v != int(v) for v in crop)
-            or min(left, top) < 0
-            or min(w, h) < 32
-            or max(w, h) > 4096
-            or w * h > 6000000
-            or w > h
-        ):
-            raise ValueError("Use a portrait crop [x, y, width, height] of at least 32 px and at most 6 MP")
-        mid, top, ground = vector(cell["origin"], 3, "centre, crown, floor")
-        if not (0 < mid < w and 0 <= top < ground <= h and ground - top >= 0.53 * h):
-            raise ValueError("Locate a centred, full-height standing character in " + view)
-        marks = keys(cell.get("marks", {}), NAMES, location=view + ".marks")
-        if marks and view == "back":
-            raise ValueError("Reserve the back for independent inspection")
-        pts = {}
-        for key, p in marks.items():
-            x, y = vector(p, 2, view + "." + key)
-            if not (0 <= x < w and 0 <= y < h):
-                raise ValueError(f"{view}.{key} falls outside its crop")
-            pts[key] = [x, y]
-        cells[view] = dict(crop=list(map(int, crop)), origin=[mid, top, ground], marks=pts)
-    layout = dict(format=FORMAT, views=cells, adjust=adjust, threshold=threshold)
-    if "portrait" in data:
-        from . import portrait
-
-        layout["portrait"] = portrait.validate(data["portrait"])
-    return layout
 
 
 def markers(body, face, sculpt=(), sleeve="bare"):
@@ -208,7 +134,9 @@ def solve(settings, layout, *, apply=False):
 
     body = layout["adjust"] and any(cell["marks"] for cell in layout["views"].values())
     cfg, report = dimensions(settings, layout, apply=apply and bool(body))
-    cfg, report["portrait"] = portrait.solve(cfg, layout["portrait"], apply=apply)
+    cfg, report["portrait"] = portrait.solve(cfg, layout["portrait"], apply=apply, original=settings)
+    if report["portrait"].get("protection", {}).get("blocked"):
+        report["applied"] = False
     report["body_applied"] = report["applied"]
     report["applied"] |= report["portrait"]["applied"]
     return cfg, report

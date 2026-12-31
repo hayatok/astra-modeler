@@ -14,30 +14,9 @@ from . import joints, paint
 from .assembly import Character
 from .brush import ATTRIBUTE
 from .geometry import Proportions
+from .options import SHOTS as SHOTS
 
 STAMP = "astra_atelier"
-# Yaw, elevation, target row, vertical extent, width/height
-SHOTS = {
-    "front": (0, 0, 494, 1054, 0.573),
-    "turn": (34, 0, 494, 1054, 0.573),
-    "other": (-37, 0, 494, 1054, 0.573),
-    "side": (90, 0, 494, 1054, 0.573),
-    "back": (180, 0, 494, 1054, 0.573),
-    "face": (0, 0, 113, 247, 1.0),
-    "portrait": (-19, 2, 128, 281, 1.0),
-    "quarter": (35, 0, 109, 242, 1.0),
-    "reverse": (-35, 0, 109, 242, 1.0),
-    "profile": (90, 0, 109, 242, 1.0),
-    "opposite": (-90, 0, 109, 242, 1.0),
-    "high": (38, 32, 111, 269, 1.0),
-    "crown": (0, 78, 103, 253, 1.0),
-    "nape": (180, 0, 162, 348, 1.0),
-    "low": (-39, -22, 122, 238, 1.0),
-    "chest": (0, 0, 262, 240, 1.0),
-    "knees": (20, 0, 634, 283, 1.0),
-    "boot": (48, 2, 897, 263, 1.0),
-    "hand": (21, 3, 441, 190, 1.0),
-}
 
 
 def hair_frame(cfg, paths=None):
@@ -112,10 +91,10 @@ def cameras(scene, collection, cfg, paths=None):
     return out
 
 
-def make(context, settings, *, samples=8, height=1200):
+def make(context, settings, *, samples=8, height=1200, registry=None):
     if context.mode != "OBJECT" or not context.window:
         raise ValueError("Switch to Object Mode to build a new character scene")
-    figure = Character(settings)
+    figure = Character(settings, registry=registry)
     name = figure.cfg["name"]
     source = context.scene
     started = stage._ids()
@@ -143,9 +122,13 @@ def make(context, settings, *, samples=8, height=1200):
             objects[key] = obj
         context.view_layer.update()
         info = dict(format=STAMP, name=name, settings=figure.cfg, meshes=len(objects))
+        if figure.selected:
+            info["extensions"] = figure.extensions
         info["pieces"] = sorted(objects)
         info["locks"] = figure.locks.paths
-        info["hair_plan_id"] = figure.locks.layout.description()["plan_id"]
+        plan = figure.locks.layout.description()
+        info["hair_plan_id"] = plan["plan_id"]
+        info["hair_budget"] = plan["budget"]
         from .rig import create
 
         info["rig"] = create(context, figure, objects, stage._group(scene, name + " • Controls"))

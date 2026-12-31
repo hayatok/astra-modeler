@@ -184,8 +184,18 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
                 moves_allowed=capture["can_move"],
                 coordinates="Image pixels from top left. Pick inside a mesh. Pass --pins pins.json on the same pose to inspect selection.json and optionally rebuild from proposal.json.",
             ),
+            status=report["status"],
+            protection=report.get("protection"),
             integrity=dict(passed=report["passed"], report="audit.json"),
+            errors=report["errors"],
+            review=report["review"],
+            extensions=report.get("extensions", {}),
             inputs=["recipe.json", "locks.json", "hair.json"],
+            extension_files=[
+                f"extensions/{ref['id']}.json"
+                for ref in info.get("extensions", {}).get("requires", [])
+                if (folder / "extensions" / (ref["id"] + ".json")).is_file()
+            ],
             emblem=artwork,
             surface_design=dict(
                 inventory="surfaces.json",
@@ -196,6 +206,7 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             ),
             reference_policy=references.POLICY,
             reference_requests=requests,
+            hair_budget=plan["budget"],
             hair_design=dict(
                 plan_id=plan["plan_id"],
                 diagram="hair.svg",
@@ -272,6 +283,11 @@ def publish(folder, info, views, report, comparison, glb, *, source, capture, he
             <img alt="輪郭の差" src="{k}-delta.png"></div>
             <label>重ね合わせ<input type="range" min="0" max="100" value="0">設定画</label></section>"""
     issues = escape(", ".join(report["errors"] + report["review"]) or "対象範囲内で検出なし")
+    status = report["status"]
+    issues = (
+        f"技術検査　エラー {status['error_count']} 件　／　要確認 {status['review_count']} 件　／　目視待ち<br>"
+        + issues
+    )
     stats = f"{report['triangles']:,} triangles　　{report['rig']['bones']} bones"
     page = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
 
@@ -315,6 +331,9 @@ def current(context, folder, views, height=800, *, drawing=None, layout=None, ag
         if not state["can_move"]:
             raise ValueError("Use a standing, aligned model to compare a reference sheet")
     report = audit.inspect(context)
+    from .portrait import annotate
+
+    annotate(report, info["settings"], layout)
     comparison = None
     settings = scene.render
     attrs = (

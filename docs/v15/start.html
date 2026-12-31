@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'">
+<title>Astra Modeler 0.15.0　制作を始める</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c3236;--sea:#15434a;--rust:#9c462c;--rule:#c3c3b9;--paper:#f6f3ed}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(20px,4vw,62px) 32px}
+header,footer,.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+header{border-bottom:2px solid;padding:23px 0 16px}
+strong{letter-spacing:.07em}
+small,b{font:700 13px/1.4 ui-monospace,monospace;color:var(--rust);letter-spacing:.11em}
+h1,h2{line-height:1.45;margin:10px 0;text-wrap:balance}
+h1{font-size:clamp(29px,3.35vw,44px);letter-spacing:.025em}
+h2{font-size:23px}
+p{margin:10px 0 20px}
+a{color:#125954;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible{outline:3px solid #be682c;outline-offset:5px}
+.hero{display:grid;grid-template-columns:1fr 47%;align-items:center;gap:5%;padding:38px 0}
+figure{margin:0}
+figure a{display:block}
+img{width:100%;display:block;border:1px solid var(--rule)}
+figcaption{font-size:13px;margin-top:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions a{padding:10px 15px;border:1px solid var(--sea);text-decoration:none;font-weight:650}
+.actions a:first-child{background:var(--sea);color:#fff}
+.actions a:hover{color:#fff;background:var(--rust);border-color:var(--rust)}
+section,.links,footer{border-top:1px solid var(--rule);padding:24px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding-bottom:6px}
+code,pre{font:14px/1.75 ui-monospace,monospace;overflow-wrap:anywhere}
+code{background:#e9e6dd;padding:2px 4px}
+pre{white-space:pre-wrap;background:var(--sea);padding:18px 20px;color:#fffcf5}
+.links{justify-content:flex-start;gap:12px 28px}
+footer{font-size:13px;padding-bottom:0}
+@media(max-width:730px){.hero,.split{grid-template-columns:1fr;gap:18px}.hero{padding:22px 0}.actions a{font-size:14px}.split{gap:0}section{padding:18px 0}.links{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>ASTRA MODELER</strong><small>ATELIER　/　0.15.0</small></header>
+<div class="hero">
+<div>
+<b>JEWEL　/　CONCERT</b>
+<h1>衣装と表情を、<br>次の稿にも。</h1>
+<p>ナオのステージ衣装を作りながら、喋る口の形や腕に沿う装飾を試せます。まず一括版を展開し、下のリンクから使うファイルを選びます。</p>
+<nav class="actions" aria-label="制作に使うファイル">
+<a href="astra_modeler-0.15.0.zip">Blender 拡張</a>
+<a href="astra-modeler-codex-0.15.0.zip">Codex スキル</a>
+<a href="Astra-0.15.0-Example.zip">ナオの作例</a>
+</nav>
+</div>
+<figure><a href="checks.jpg"><img src="checks.jpg" alt="口形6種、袖口の3姿勢、回転する後頭部の同じ飾り束を示す検証図"></a>
+<figcaption>画像を開くと、口形・装飾・飾り束を拡大して確認できます。</figcaption></figure>
+</div>
+<section class="split">
+<div>
+<b>01　/　BLENDER</b>
+<h2>作例を読み込む</h2>
+<p>Blender 4.3 以降の「プリファレンス → エクステンションを入手 → ディスクからインストール」で拡張 ZIP を選択します。作例 ZIP は展開します。</p>
+<p>3D ビューで N キーを押し、Astra アトリエの「読み込み・保存」で <code>singer.json</code> を開きます。「衣装・表情パック」で <code>concert.json</code> を選び「JSON を登録」します。</p>
+</div>
+<div>
+<b>02　/　EXPRESSION</b>
+<h2>発音と袖口を確認する</h2>
+<p>「別シーンに生成」を押し、表情で <code>Vowel.A</code> を上げます。表情を戻し、残る4母音を一つずつ試します。腕を曲げて縁と宝石の位置を確認します。</p>
+<p>「口形を編集」で値を読み込み、調整して「このシーンの口形だけ更新」を押すと、全身を作り直さずに済みます。再生成用のレシピとパック、手直ししたシーンを一緒に残します。</p>
+</div>
+</section>
+<section>
+<b>03　/　CODEX</b>
+<h2>コマンドから再生成する</h2>
+<p>スキルを展開してプロジェクトの <code>.agents/skills/astra-modeler/</code> に置きます。作例の <code>concert</code> フォルダーで、Python 3.11 以降を使います。下の <code>agent.py</code> をスキル内の <code>scripts/astra_modeler/agent.py</code> の絶対パスに置き換えます。</p>
+<pre>python agent.py doctor --recipe singer.json --extension concert.json --guide guide.json -o draft
+python agent.py atelier --recipe singer.json --extension concert.json --guide guide.json --views face turn profile nape front --glb --require-pass -o draft</pre>
+<p>Blender が見つからない場合は環境変数 <code>BLENDER</code> に実行ファイルのパスを指定します。出力先は毎回新しくして、完成時に <code>draft/index.html</code> を開きます。</p>
+</section>
+<nav class="links" aria-label="制作資料">
+<a href="ATELIER-ja.md">制作手順</a>
+<a href="EXTENSIONS-ja.md">衣装・表情の公開 API</a>
+<a href="Astra-0.15.0-Guide-ja.html">原画の計測</a>
+<a href="results-ja.md">検証結果と限界</a>
+<a href="astra_modeler_godot-0.15.0.zip">Godot 連携</a>
+</nav>
+<footer><span>Astra Modeler 0.15.0　／　オフライン版</span><a href="SHA256SUMS.txt">ファイルの照合</a></footer>
+</main>
+</body>
+</html>

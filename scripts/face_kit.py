@@ -184,7 +184,7 @@ def means(data):
     }
 
 
-def study():
+def study(*, version=VERSION):
     scores = tally(read(EVIDENCE / "order.json"), read(EVIDENCE / "ballots.json"))
     files = code()
     records = {method: read(EVIDENCE / ("captures-" + method + ".json")) for method in METHODS}
@@ -194,7 +194,7 @@ def study():
     }
     features = read(EVIDENCE / "features.json")
     meta = dict(
-        version=VERSION,
+        version=version,
         baseline_sha256=digest(EXT_OLD),
         recipe_pack_sha256=digest(BASE),
         sources={method: {p: stamp(v) for p, v in runtime.items()} for method, runtime in files.items()},

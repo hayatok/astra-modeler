@@ -123,6 +123,7 @@ def verify(exe, examples=False):
     run(python, "tests/atelier/install.py", EXT, SKILL)
     for name in (
         "atelier/suite",
+        "atelier/extensions",
         "atelier/hairfit",
         "atelier/outline",
         "atelier/portrait",
@@ -145,8 +146,9 @@ def verify(exe, examples=False):
             f"tests/{name}.py",
         )
     if examples:
-        # Exercise the actual handoff, including opening individual files on an
-        # unconfigured Blender and rebuilding the whole recipe pack after install.
+        # Keep the six archived drawings as independent regression inputs.
+        # The current project pack is exercised by atelier/extensions above.
+        fixture_version = "0.14.0"
         run(
             exe,
             "-b",
@@ -160,13 +162,13 @@ def verify(exe, examples=False):
             "-P",
             "tests/atelier/portable.py",
             "--",
-            DIST / f"Astra-{VERSION}-Portraits.zip",
+            DIST / f"Astra-{fixture_version}-Portraits.zip",
         )
         with tempfile.TemporaryDirectory(prefix="examples-") as folder:
             run(
                 python,
                 "tests/atelier/recipes.py",
-                DIST / f"Astra-{VERSION}-Recipes.zip",
+                DIST / f"Astra-{fixture_version}-Recipes.zip",
                 Path(folder) / "installed.json",
             )
     print("PLATFORM PASS", VERSION, platform.system(), platform.machine(), flush=True)

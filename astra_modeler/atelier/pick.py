@@ -61,15 +61,15 @@ def capture(scene):
     return dict(capture_id=fingerprint(imprint), can_move=bool(neutral))
 
 
-def geometry(context, parts):
+def geometry(context, parts, *, state=None, build=True):
     deps = context.evaluated_depsgraph_get()
     blocks = []
     rest = []
     faces = []
     owners = []
     n = 0
-    for k, obj in parts.items():
-        if obj.hide_render:
+    for k, obj in sorted(parts.items()):
+        if obj.hide_render or not obj.visible_camera or obj.name not in context.view_layer.objects:
             continue
         ev = obj.evaluated_get(deps)
         mesh = ev.data
@@ -81,13 +81,21 @@ def geometry(context, parts):
         if not np.isfinite(xyz).all() or not np.isfinite(local).all():
             raise ValueError("Nonfinite vertex coordinates")
         tris = array(mesh.loop_triangles, "vertices", 3, np.int32)
-        blocks.append(xyz)
-        rest.append(local)
-        faces.append(n + tris)
-        owners.extend([k] * len(tris))
+        if state is not None:
+            state.update(k.encode() + b"\0")
+            state.update(np.rint(xyz * 100000).astype("<i8").tobytes())
+            state.update(local.astype("<f4").tobytes())
+            state.update(tris.astype("<i4").tobytes())
+        if build:
+            blocks.append(xyz)
+            rest.append(local)
+            faces.append(n + tris)
+            owners.extend([k] * len(tris))
         n += len(xyz)
-    if not blocks:
+    if not n:
         raise ValueError("No selectable surfaces")
+    if not build:
+        return None
     points = np.concatenate(blocks)
     design = np.concatenate(rest)
     tris = np.concatenate(faces)
@@ -147,7 +155,35 @@ def request(scene, cell, unit):
     return origin, axis, move
 
 
-def propose(context, info, job):
+def intersection(mesh, cell, origin, axis, info, distance=None):
+    tree, pts, rest, tris, owners = mesh
+    pos, normal, index, dist = (
+        tree.ray_cast(origin, axis, distance) if distance is not None else tree.ray_cast(origin, axis)
+    )
+    if index is None:
+        raise ValueError("Pin missed the mesh. Select a point inside the silhouette")
+    key = owners[index]
+    if "expect" in cell and cell["expect"] != key:
+        raise ValueError("Selected " + key + " instead of the expected piece")
+    rows = tris[index]
+    center = barycentric_transform(pos, *map(Vector, pts[rows]), *map(Vector, rest[rows]))
+    lock = key.split(".")[1] if key.startswith("Hair.") else None
+    return dict(
+        piece=key,
+        lock=lock if lock in info.get("locks", {}) else None,
+        design_point=np.array(center).round(5).tolist(),
+        world_point_m=list(pos),
+        normal=list(normal),
+        depth_m=dist,
+        pin=cell,
+    )
+
+
+def propose(context, info, job, *, layout=None):
+    if job.get("format") == "astra-pins-2":
+        from .frames import select
+
+        return select(context, info, job), None
     keys(job, ("format", "recipe_id", "capture_id", "pins"), ("format", "pins"), "picks")
     pins = job["pins"]
     if job["format"] != "astra-pins-1" or not isinstance(pins, list) or not 1 <= len(pins) <= MAX_LAYERS:
@@ -175,32 +211,26 @@ def propose(context, info, job):
     selected = []
     for cell in pins:
         origin, axis, move = request(context.scene, cell, unit)
-        pos, normal, index, dist = tree.ray_cast(origin, axis)
-        if index is None:
-            raise ValueError("Pin missed the mesh. Select a point inside the silhouette")
-        key = owners[index]
-        if "expect" in cell and cell["expect"] != key:
-            raise ValueError("Selected " + key + " instead of the expected piece")
-        rows = tris[index]
-        center = barycentric_transform(pos, *map(Vector, pts[rows]), *map(Vector, rest[rows]))
-        anchor = np.array(center).round(5).tolist()
-        selected.append(
-            dict(
-                piece=key,
-                design_point=anchor,
-                world_point_m=list(pos),
-                normal=list(normal),
-                depth_m=dist,
-                pin=cell,
-            )
-        )
+        hit = intersection((tree, pts, rest, tris, owners), cell, origin, axis, info)
+        selected.append(hit)
+        anchor = hit["design_point"]
         if move is not None:
             edits.append(dict(at=anchor, **move))
     proposal = resolve({**cfg, "sculpt": [*cfg.get("sculpt", []), *edits]}) if edits else None
-    return dict(
+    result = dict(
         format="astra-selection-1",
         recipe_id=stamp,
         selected=selected,
         new_layers=len(edits),
         note="The proposal is a new procedural draft. Hand edits stay in the source file.",
-    ), proposal
+    )
+    if proposal and layout:
+        from .portrait import guard
+
+        policy = guard(cfg, proposal, layout)
+        if policy:
+            result["protection"] = policy
+            if policy["blocked"]:
+                result["new_layers"] = 0
+                return result, None
+    return result, proposal

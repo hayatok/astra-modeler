@@ -14,8 +14,8 @@ from package import EXT, GODOT, ROOT, SKILL, VERSION, package
 
 
 def start():
-    """Return a self-contained production guide without any reference images."""
-    root = ROOT / "docs/v14"
+    """Return the offline landing page shared by the packaged assets."""
+    root = ROOT / "docs/v15"
     source = (root / "start.html").read_text(encoding="utf-8")
     if VERSION not in source:
         raise ValueError("Start guide must describe this release")
@@ -23,26 +23,8 @@ def start():
 
 
 def portable_results():
-    """Keep every figure and citation reachable when the Markdown is downloaded alone."""
-    document = ROOT / "docs/v14/results-ja.md"
-    source = document.read_text(encoding="utf-8")
-    repo = "hayatok/astra-modeler"
-
-    def resolve(match):
-        label, target = match.groups()
-        if target.startswith(("https://", "#")):
-            return match.group()
-        name, marker, section = target.partition("#")
-        linked = (document.parent / name).resolve(strict=True)
-        path = linked.relative_to(ROOT).as_posix()
-        if label.startswith("!"):
-            url = f"https://raw.githubusercontent.com/{repo}/v{VERSION}/{path}"
-        else:
-            tab = "tree" if linked.is_dir() else "blob"
-            url = f"https://github.com/{repo}/{tab}/v{VERSION}/{path}"
-        return f"{label}({url}{marker}{section})"
-
-    return re.sub(r"(!?\[[^\]]+\])\(([^\s)]+)\)", resolve, source).encode("utf-8")
+    """Keep checks.jpg beside this document in the downloadable set."""
+    return (ROOT / "docs/v15/results-ja.md").read_bytes()
 
 
 COLLECTION = f"Astra-{VERSION}-Complete-ja.zip"
@@ -57,12 +39,25 @@ def sums(assets):
 def bundle(assets):
     """Keep the installer and all sibling links intact when the outer ZIP is extracted."""
     items = {**assets, "SHA256SUMS.txt": sums(assets)}
+    return zip_items(items, f"Astra-{VERSION}")
+
+
+def example():
+    source = ROOT / "examples/v15"
+    entries = {
+        k: (source / k).read_bytes() for k in ("concert.json", "singer.json", "guide.json", "README-ja.md")
+    }
+    entries["Jewel.png"] = (ROOT / "examples/styles/Jewel.png").read_bytes()
+    return zip_items({**entries, "SHA256SUMS.txt": sums(entries)}, "concert")
+
+
+def zip_items(items, directory):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
         for name, data in sorted(items.items()):
             if name != Path(name).name or "\\" in name or name in (".", ".."):
                 raise ValueError("Expected a flat asset set")
-            entry = zipfile.ZipInfo(f"Astra-{VERSION}/{name}", (2026, 1, 1, 0, 0, 0))
+            entry = zipfile.ZipInfo(f"{directory}/{name}", (2026, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data, compress_type=zipfile.ZIP_STORED)
@@ -91,15 +86,13 @@ def files():
         SKILL,
         GODOT,
         ROOT / "astra_modeler/ATELIER-ja.md",
-        ROOT / "dist" / f"Astra-{VERSION}-Review-ja.html",
-        ROOT / "dist" / f"Astra-{VERSION}-Recipes.zip",
-        ROOT / "dist" / f"Astra-{VERSION}-Mio-ja.html",
-        ROOT / "dist" / f"Astra-{VERSION}-Portraits.zip",
-        ROOT / "dist" / f"Astra-{VERSION}-Game.zip",
+        ROOT / "astra_modeler/EXTENSIONS-ja.md",
+        ROOT / "docs/v15/checks.jpg",
     ]
     assets = {
         **{p.name: p.read_bytes() for p in result},
         "results-ja.md": portable_results(),
+        f"Astra-{VERSION}-Example.zip": example(),
         f"Astra-{VERSION}-Start-ja.html": start(),
         f"Astra-{VERSION}-Guide-ja.html": (ROOT / "astra_modeler/atelier/guide.html").read_bytes(),
     }

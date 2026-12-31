@@ -155,12 +155,25 @@ def combine(key, pair, old):
         raise ValueError("Supply paired anchors and data-sections together for " + key)
     radii = sections(attributes["data-sections"], count) if "data-sections" in attributes else old[:, 3:]
     params = {}
-    for field in ("zone", "rank", "turn", "tone", "segments", "detail", "facing", "weave"):
-        raw = attributes.get("data-" + field)
+    for field in (
+        "zone",
+        "rank",
+        "turn",
+        "tone",
+        "segments",
+        "detail",
+        "facing",
+        "weave",
+        "follow",
+        "follow_range",
+    ):
+        raw = attributes.get("data-" + field.replace("_", "-"))
         if raw is None:
             continue
-        if field in ("zone", "rank"):
+        if field in ("zone", "rank", "follow"):
             params[field] = raw
+        elif field == "follow_range":
+            params[field] = vector.points(raw, 2).tolist()
         elif field == "facing":
             params[field] = vector.points(raw, 3).tolist()
         elif field in ("segments", "detail", "weave"):

@@ -1,6 +1,17 @@
 # Astra アトリエで顔、髪、全身を設計する
 
-Astra Modeler 0.14.0 の新規キャラクター用ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+Astra Modeler 0.15.0 のキャラクター制作ツールです。Blender 4.3 以降で動きます。最初に髪の流れを決めてから、顔、連続した身体、服、手指を作ります。下の例では立ち姿を確認し、表情とポーズを変え、最後にゲーム用の GLB を開き直します。設定画は任意です。ネット接続や API キーは要りません。
+
+## まず一体を仕上げる
+
+主原画と補助資料を決めて、顔・横顔・全身を確認します。次に「直す部位」と「維持する部位」を決め、必要な変更だけを別のフォルダーで試します。判断を変える具体的な不具合が残らなければ、表情、変形、書き出した GLB の再読込を確認して終了します。既に振り付けがある場合はその動作で検査します。サンプルの手振りが必要なときだけ `--motion` を付けます。
+
+- 衣装と表情を [公開 API と JSON パック](EXTENSIONS-ja.md) で追加できます。「読み込み・保存」の「衣装・表情パック」から、信頼する JSON を明示的に登録してください。生成後にシーンを開き直すだけなら再登録は不要です。
+- 「5母音を追加」と「袖口の縁」はパックの自作にも使えます。`revise` はレシピと拡張の版を一緒に更新し、`retune` は仕上げ済みのシーンの口形を局所調整します。手順は [衣装と表情の編集](EXTENSIONS-ja.md) にあります。書き出し後は GLB ビューアの「口元」で2表情を混ぜて確認します。
+- CLI の `doctor` は Python 3.11 以降の標準ライブラリで入力、版、出力先を点検します。成功時は標準出力、入力エラー時は標準エラーに JSON を返します。
+- `status` は技術検査・要確認・目視待ちを分けます。`--require-pass` は技術エラーで停止し、`--require-clean` は要確認も含めて停止します。画像を見た結果は別に記録してください。
+- 毛束の編集画面で、領域ごとの本数と残り枠を確認できます。追加束の「追従先」で主束を選ぶと骨を共有します。既存の回転映像の部品は、撮影元のシーンを使って `capture` と `pick` で逆引きできます。
+- 顔の計測後、`face-guide.html` の「計測点の保護」で視点を確認し、残したい点に許容差を設定します。元の計測点からの距離で判定します。カメラを決められない場合、保護を指定せず画像で確認してください。
 
 ## 顔を見比べる
 
@@ -18,7 +29,7 @@ Astra Modeler 0.14.0 の新規キャラクター用ツールです。Blender 4.3
 
 ~~~bash
 python astra_modeler/agent.py atelier --recipe seed.json --guide guide.json --drawing sheet.png --plan-hair --fit-hair -o hair
-python astra_modeler/agent.py atelier --recipe hair/recipe.json --guide hair/guide.json --drawing sheet.png --views face quarter reverse profile high crown nape back --require-pass --glb --motion -o model
+python astra_modeler/agent.py atelier --recipe hair/recipe.json --guide hair/guide.json --drawing sheet.png --views face quarter reverse profile high crown nape back --require-pass --glb -o model
 ~~~
 
 - `--fit-hair` は、顔の計測で定めたカメラを使います。傾きは各軸 3° 以内、正面の上両隅に背景が写る画像を選びます。顔も同時に調整する場合は 1 行目に `--fit --trace-face` を追加します。
@@ -76,7 +87,7 @@ python astra_modeler/agent.py atelier --recipe hair/recipe.json --guide hair/gui
 ~~~sh
 python agent.py atelier --recipe seed.json --guide marks.json --drawing art.png --fit --trace-face --style auto --study-face -o study
 python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --style standard -o first
-python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --against first --glb --motion -o next
+python agent.py atelier --recipe study/recipe.json --guide study/guide.json --drawing art.png --views face quarter --against first --glb -o next
 ~~~
 
 最初のコマンドが保存した style.json に採用理由と適用値があります。2 回目と 3 回目は同じ計測点で画風を比べます。スタイルの一部を調整する場合は生成条件のコピーを編集し、改めて自動提案をかけずに作成します。保存済みの .blend に対しては画風を指定できません。
@@ -85,7 +96,7 @@ python agent.py atelier --recipe study/recipe.json --guide study/guide.json --dr
 
 顔の計測点と原画を付けてレンダリングすると impression.html ができます。遠目、全体、顔の中心の順に確認します。同じ原画・切り抜き・カメラの前案を --against で渡せば版を隠した A/B 比較になります。別角度は指定したビューから選ばれます。視線とポーズやサンプル数は自分でも合わせてください。比較が成立しなければ revision.json の skipped を確認します。
 
-各項目を 1～5 で採点して根拠を記入すると、回答を JSON に保存できます。エージェントで採点するときは blind フォルダーだけを見せ、request.json の指示に沿って ballot.json のコピーを埋めます。評価できない項目がある場合は提出を見送ります。次のコマンドで画像の対応を確かめ、版ごとの結果を読みます。
+複数の候補で採用判断が変わり、作者や版を知らない独立した評価者がいるときに限り、以下の投票を使います。各項目を 1～5 で採点して根拠を記入すると、回答を JSON に保存できます。エージェントで採点するときは blind フォルダーだけを見せ、request.json の指示に沿って ballot.json のコピーを埋めます。評価できない項目がある場合は提出を見送ります。次のコマンドで画像の対応を確かめ、版ごとの結果を読みます。
 
 ~~~sh
 python agent.py opinion next opinion.json
@@ -153,7 +164,7 @@ Blender の **装飾のSVG** で配置先と倍率を選び、**装飾のSVGを�
 
 ~~~bash
 python astra_modeler/agent.py atelier --recipe examples/atelier/yura.json --guide examples/atelier/yura-guide.json --fit --hair-svg examples/atelier/yura-locks.svg --emblem-svg examples/atelier/moon.svg --mount chest hair.L boot.L boot.R --plan-hair -o yura-plan
-python astra_modeler/agent.py atelier --recipe yura-plan/recipe.json --guide yura-plan/guide.json --drawing examples/atelier/Yura.png --fit-outline --glb --motion -o yura-model
+python astra_modeler/agent.py atelier --recipe yura-plan/recipe.json --guide yura-plan/guide.json --drawing examples/atelier/Yura.png --fit-outline --glb -o yura-model
 ~~~
 
 前髪を上げた案を選ぶ場合は 2 行目の入力を yura-plan/fringe-option.json に置き換えます。形状はすでに JSON に含まれます。同じ SVG や --fit を繰り返し適用しません。形状の再編集には出力先の strands.svg と emblem.svg を使えます。
@@ -178,7 +189,7 @@ python astra_modeler/agent.py atelier --recipe yura-plan/recipe.json --guide yur
 上の例を colour.svg として保存し、リポジトリのルートから実行できます。
 
 ~~~bash
-python astra_modeler/agent.py atelier --recipe examples/atelier/nagi.json --paint-svg colour.svg --views front back turn hand chest boot --glb --motion -o painted
+python astra_modeler/agent.py atelier --recipe examples/atelier/nagi.json --paint-svg colour.svg --views front back turn hand chest boot --glb -o painted
 ~~~
 
 - **広い色分け**　`data-pieces` に空白区切りの部品名を指定します。? は1文字に一致します。`data-side` は front、back、both のいずれかです。前後の境界は設計時の Y が 0 の位置です。既定の tint は明暗を残して頂点色を変えます。小さな模様は頂点の間でぼけます。
@@ -213,7 +224,7 @@ python agent.py atelier --recipe plan/recipe.json --height 900 --samples 6 --vie
 
 ~~~bash
 python agent.py atelier edited-hair.blend --plan-hair -o adjusted
-python agent.py atelier --recipe adjusted/recipe.json --glb --motion --require-pass -o character
+python agent.py atelier --recipe adjusted/recipe.json --glb --require-pass -o character
 ~~~
 
 新規生成では出力先に model.blend、recipe.json、audit.json、handoff.json ができ、通常は画像と確認画面も付きます。既存の .blend を入力した場合は、アクティブシーンの実物を検査し、ファイルに上書きしません。出力したポーズや表情は確認用です。既存の .blend を使う場合は信頼できるファイルに限ってください。
@@ -288,7 +299,7 @@ python astra_modeler/agent.py atelier --recipe rei-face/recipe.json --guide rei-
 ~~~bash
 python agent.py atelier --study-face --recipe design.json --guide marks.json --drawing sheet.png --fit --trace-face -o study
 python agent.py atelier --study-face --recipe study/recipe.json --guide corrected.json --fit --face-parts eyebrows lips -o revise
-python agent.py atelier --recipe revise/recipe.json --guide revise/guide.json --drawing sheet.png --views face quarter reverse profile --glb --motion --require-pass -o character
+python agent.py atelier --recipe revise/recipe.json --guide revise/guide.json --drawing sheet.png --views face quarter reverse profile --glb --require-pass -o character
 ~~~
 
 `--study-face` は全身生成とレンダーを省き、体型を固定して顔の提案を保存します。`--trace-face` は任意です。眉も試す場合のみ `--trace-brows` を足します。`--face-parts` はその回だけ効き、指定できる範囲は次のとおりです。ガイドの `portrait.adjust` があれば、その範囲内に絞ります。検証点と輪郭点を除いて 6 点以上が必要です。視線も合わせるなら irises を含めます。
@@ -311,6 +322,19 @@ python agent.py atelier --recipe revise/recipe.json --guide revise/guide.json --
 
 姿勢違い、腕の重なり、大きな衣装、背景色に近い部分は誤差を生じます。自動調整は選択式です。数値が改善しても表情や自然さが改善したとは限りません。
 
+### 顔の計測点に許容差を付ける
+
+`--study-face` が書き出した計測ファイルを、同じ原画の同じトリミングで開き、カメラの位置・倍率・視線を確認します。`portrait` の中に、次のように `protect` を追加します。下は追加する項目だけです。
+
+~~~json
+{"protect":{"confirmed":true,"tolerances_px":{"outer.R":1.2,"outer.L":1.0}}}
+~~~
+
+- `camera` が固定されていて、`gaze` が数値または未指定のガイドだけが対象です。右目尻は本人の右です。自動で推定した点は原画を確認して手動で置き直してください。保護した点を移動するには保護を解除します。
+- 許容差は原画の指定点と設計上の投影点の直線距離です。前稿との差分ではありません。設定した上限を1点でも超えると、一括フィットでは顔と体型をまとめて元に戻し、輪郭調整とピンによる提案はそれぞれの適用前に止めます。`fit.json` の `portrait.protection`、`outline.json`、`selection.json` を確認します。
+- 自分で編集済みのレシピには前の形を推測して戻す機能がありません。`--guide` を付けた生成で `portrait.outside` が出るときは、前のレシピとの差を確認してください。`--require-clean` も使うと出力の確定を止められます。保護の判定に使った検証点は独立した評価から外してください。
+- 造形後の手作業やポーズ・表情による変形は計測の対象外です。別の角度からもモデルを確認します。
+
 ## 5　画像上のピンで局所修正する
 
 1. first/index.html で画像を選びます。クリックは部位の照会、短いドラッグは移動案です。半径はその画像で指定します。左右対称を有効にすると中心軸の反対側にも反映します。視線に沿う奥行きの修正は別角度から行います。髪内部の構成を変えるときは毛束の設計に戻ります。
@@ -319,12 +343,27 @@ python agent.py atelier --recipe revise/recipe.json --guide revise/guide.json --
 
 ~~~bash
 python agent.py atelier first/model.blend --pins pins.json --no-render -o edit
-python agent.py atelier --recipe edit/proposal.json --guide first/guide.json --drawing sheet.png --height 900 --samples 6 --views front side back portrait --against first --glb --motion --require-pass -o second
+python agent.py atelier --recipe edit/proposal.json --guide first/guide.json --drawing sheet.png --height 900 --samples 6 --views front side back portrait --against first --glb --require-pass -o second
 python agent.py atelier second/model.blend --pose wave --expression Joy=0.85 --views turn hand portrait -o wave
 python agent.py atelier second/model.blend --pose bend --expression Blink=1 --views other side knees quarter low -o bend
 ~~~
 
 修正は立ち姿で行います。撮影後に形やカメラを変えたときは再撮影します。sculpt は最大 32 層で、1 回の移動は半径の 27.5% までです。影響範囲の身体、服、表情形状、骨を生成時に一緒に移動します。既存ファイルを直接修正する機能ではありません。過去の手作業を残すには、元ファイルのコピーを編集対象としてください。
+
+### 自分のカメラと回転中のフレーム
+
+~~~sh
+python agent.py capture turn.blend --camera Orbit --frames 1 9 17 --render -o frames
+python agent.py pick turn.blend --pins pins.json -o found
+python agent.py atelier turn.blend --pins pins.json --no-render -o checked
+~~~
+
+1. 撮影元のシーンを指定し、画素を拾いたいフレームを選びます。カメラを省略すると各フレームのシーンカメラを使います。`--size 1280 720` で撮影サイズを指定できます。シフトと非正方画素を含む透視・平行投影に対応します。パノラマ、ステレオ、部分レンダーは対象外です。
+2. `frames/index.html` を開き、必要なら拡大してクリックします。複数フレームを合わせて32点まで選べます。「ピンを保存」で `pins.json` を取得します。左上を [0,0] として画素の中心を通る線を使います。手元に同一条件の画像があるときは `--render` を省略して `frames.json` だけ取得できます。
+3. 素早く調べるときは `pick` を使います。監査も必要なら3行目を使います。`selection.json` の `piece` が部品名、`lock` が毛束名、`design_point` が作図位置です。`nearby` は周囲3×3画素の内訳で、`boundary` が真なら隣の部品も確認します。
+4. 標準の輪郭用シェルを一時的に除き、Astra の名前付きメッシュを調べます。映像だけからの推定や他のオブジェクトによる遮蔽判定は行いません。被写界深度、後処理、リサイズの影響がある画像には再撮影が必要です。撮影後にカメラや形状が変わると再指定を求めます。
+
+プログラムでは `api.capture_frame(bpy.context, camera="Orbit", frame=9)` の戻り値を `capture` に入れ、`{"format":"astra-pins-2","pins":[{"capture":記録,"at":[324,248]}]}` の形で `api.pick` に渡します。フレーム上の選択は調査専用です。移動量を指定する従来のピンは、基本姿勢の標準カメラで使います。
 
 ## 6　よく使う生成条件
 
@@ -362,11 +401,17 @@ python agent.py atelier second/model.blend --pose bend --expression Blink=1 --vi
 
 各点は [左右、奥行き、下方向、半幅、厚み]。正面から見て右が正、奥へ正、頭頂の基準が 42、床が 988 の設計座標です。1 束に 3〜36 点、先端だけ幅と厚みをゼロにします。束名は半角英数字 1〜16 文字、locks は最大 160 束です。rank は primary、secondary、accent。zone は fringe、temple、crown、back、tail、custom。facing は束の表を向ける方向、turn は回転角、tone は明るさ、detail は線や反射の細かさです。独立した束には segments を 0〜4 で指定して変形用の骨を追加できます。weave は 0 で編み込みなし、1〜16 で編み目の数を指定します。既定の結び髪、共有の編み込みや親に従う枝には専用の規則があります。
 
+### 主束と飾り束で骨を共有する
+
+個別に指定した束と上書きは合わせて160本、`segments` の合計は80本までです。`doctor` の `hair_budget.remaining` が残り枠です。幅を誤った場合などには、`error.lock`、1始まりの `point`、0始まりの `index`、`field`、`actual_type`、`budget` を使って直します。自動生成される主束と骨は、設計後に `hair.json` の `budget.regions` で加算します。複数の束が共有する組みひもと結び髪の骨は最初の取付領域で1回だけ数えます。
+
+追加束を主束の途中から先端へ沿わせる場合、`lock_style` の該当する束に `"follow":"Fall7","follow_range":[0.35,1]` を追加します。追従先は同じ設計の `budget.masters` から選びます。`follow_range` を省略すると全長に追従します。独立した追加束にのみ指定でき、専用の骨や追従の連鎖とは併用できません。形は作図したまま、骨の回転を共有します。SVG の正面パスでも `data-follow="Fall7" data-follow-range="0.35 1"` を指定できます。
+
 ## 7　書き出した後の確認
 
 audit.json の errors は構造上の問題、review は再確認の候補です。--require-pass は構造上の問題で処理を止めます。検査した姿勢と部品の組み合わせに限るため、すべての動きや布の接触を保証しません。瞳が髪に隠れる割合は視点別に見ます。隠すことが意図されたデザインはそのまま残せます。
 
-GLB にはスキニング、7 つの表情、頂点色が入り、--motion または **手振りの動作を含める** で短い Wave が付きます。--shading cel は陰影を含む固定色、pigment は地色です。Blender の視点依存の縁取りやシェーダーは同じ見た目になりません。対象エンジンで頂点色と KHR_materials_unlit が使えることを確認します。ゲームへの採用前に実際の三角形数、ボーン数、画面上の大きさを確認し、必要ならメッシュ削減、UV 展開、物理設定を別途行います。任意の後付けオブジェクトを出力する汎用エクスポーターではありません。
+GLB にはスキニング、標準7系統と登録した表情、頂点色が入り、--motion または **手振りの動作を含める** で短い Wave が付きます。--shading cel は陰影を含む固定色、pigment は地色です。Blender の視点依存の縁取りやシェーダーは同じ見た目になりません。対象エンジンで頂点色と KHR_materials_unlit が使えることを確認します。ゲームへの採用前に実際の三角形数、ボーン数、画面上の大きさを確認し、必要ならメッシュ削減、UV 展開、物理設定を別途行います。任意の後付けオブジェクトを出力する汎用エクスポーターではありません。
 
 ### 身体と衣装を動かして見る
 

@@ -380,7 +380,7 @@ def pleats(g, options):
     return grid
 
 
-def cuffs(g, cfg):
+def cuffs(g, cfg, cloth=None):
     for s, side in SIDES:
         glove = cfg["outfit"]["sleeve"] == "glove"
         heights = (
@@ -400,13 +400,15 @@ def cuffs(g, cfg):
             t - np.sin(a) * slope,
         )
         f = g.child("Arm." + side)
+        if cloth is not None:
+            cloth[f"Arm.{side}.Cuff"] = p
         f.rings("Cuff", "jacket", np.concatenate([p, (p - axis * 2.8)[::-1]]), closed=True)
         stroke(f, "Rim", "gold", p[0], 1.64, closed=True)
         stroke(f, "Hem", "lining", p[-1], 1.1, closed=True)
         badge(f, "Stud", [s * 136, -22.8, 420.5], 6.1, 4, 0.44, rot=s * -18)
 
 
-def make(g, cfg, cage):
+def make(g, cfg, cage, *, cloth=None):
     bodice(g.child("Uniform"), cfg)
     shorts(g, cage)
     opts = cfg["outfit"]
@@ -435,7 +437,7 @@ def make(g, cfg, cage):
 
             mitts(g, cage)
     elif opts["style"] != "training":
-        cuffs(g, cfg)
+        cuffs(g, cfg, cloth)
 
 
 def shoes(g, opts, sites=()):

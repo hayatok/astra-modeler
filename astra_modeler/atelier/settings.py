@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The same bounded, inert design inputs are used by Blender, the CLI and the skill."""
 
-from ..character.construct import collection_name
 from ..character.materials import palette
-from ..spec import integer, keys, number, vector
+from ..spec import collection_name, integer, keys, number, vector
 from .brush import layers
 from .style import CONTROLS, PRESETS
 
@@ -230,11 +229,12 @@ COLORS = dict(
 )
 
 
-def resolve(src):
+def resolve(src, *, preflight=False):
     keys(
         src,
         (
             "format",
+            "extensions",
             "name",
             "quality",
             "palette",
@@ -269,6 +269,10 @@ def resolve(src):
         light=light,
         sculpt=layers(src.get("sculpt", [])),
     )
+    if "extensions" in src:
+        from ..api import requirements
+
+        result["extensions"] = requirements(src["extensions"])
     for group, bounds in LIMITS.items():
         choices = CHOICES.get(group, {})
         data = keys(src.get(group, {}), (*bounds, *choices), location=group)
@@ -300,11 +304,48 @@ def resolve(src):
         for key, val in (("shoes", "runner"), ("sleeve", "glove")):
             if key not in src.get("outfit", {}):
                 result["outfit"][key] = val
-    if "emblem" in src:
+    if "emblem" in src and not preflight:
         from .insignia import validate
 
         result["emblem"] = validate(src["emblem"])
-    if "paint" in src:
+    if "paint" in src and not preflight:
+        from . import pigment
+
+        result["paint"] = pigment.validate(src["paint"], settings=result)
+    if "hair_outline" in src:
+        raw = src["hair_outline"]
+        if not isinstance(raw, list) or not 3 <= len(raw) <= 48:
+            raise ValueError("Use 3 to 48 outline stations")
+        outline = [vector(v, 3, "row, image-left radius, image-right radius") for v in raw]
+        last = -1
+        for t, left, right in outline:
+            if not 10 <= t <= 500 or t - last < 1 or not 10 <= min(left, right) <= max(left, right) <= 220:
+                raise ValueError(
+                    "Order outline rows at least one unit apart. Use positive radii from 10 to 220"
+                )
+            last = t
+        result["hair_outline"] = outline
+    from .budget import paths, validate_styles
+
+    result["locks"] = paths(src)
+    if result["hair"]["style"] == "free" and "clips" not in src.get("hair", {}):
+        result["hair"]["clips"] = "none"
+    if result["hair"]["style"] != "tail":
+        result["hair"]["ribbon"] = "none"
+    if result["outfit"]["style"] != "pleated":
+        result["outfit"].update(sash="none", trim="piping")
+    if result["outfit"]["style"] == "training":
+        result["outfit"].update(neck="plain", sash="none", sleeve="bare")
+    if result["outfit"]["style"] == "sport":
+        result["outfit"]["neck"] = "plain"
+        for key, val in (("shoes", "runner"), ("sleeve", "glove")):
+            if key not in src.get("outfit", {}):
+                result["outfit"][key] = val
+    if "emblem" in src and not preflight:
+        from .insignia import validate
+
+        result["emblem"] = validate(src["emblem"])
+    if "paint" in src and not preflight:
         from . import pigment
 
         result["paint"] = pigment.validate(src["paint"], settings=result)
@@ -350,7 +391,20 @@ def resolve(src):
     for k, style in styles.items():
         where = "lock_style." + k
         keys(
-            style, ("zone", "rank", "facing", "turn", "tone", "detail", "segments", "weave"), location=where
+            style,
+            (
+                "zone",
+                "rank",
+                "facing",
+                "turn",
+                "tone",
+                "detail",
+                "segments",
+                "weave",
+                "follow",
+                "follow_range",
+            ),
+            location=where,
         )
         opt = {}
         for field, choices in (("zone", ZONE), ("rank", RANK)):
@@ -371,9 +425,23 @@ def resolve(src):
         ):
             if field in style:
                 opt[field] = check(style[field], lo, hi, where + "." + field)
+        if "follow" in style:
+            master = style["follow"]
+            if (
+                not isinstance(master, str)
+                or not master.isascii()
+                or not master.isalnum()
+                or len(master) > 16
+            ):
+                raise ValueError(f"{where}.follow must name a master lock")
+            opt["follow"] = master
+        if "follow_range" in style:
+            start, end = vector(style["follow_range"], 2, where + ".follow_range")
+            if "follow" not in style or not 0 <= start < end <= 1:
+                raise ValueError(f"{where}.follow_range needs a master and increasing stations from 0 to 1")
+            opt["follow_range"] = [start, end]
         result["lock_style"][k] = opt
     if sum(v.get("weave", 0) for v in result["lock_style"].values()) > 128:
         raise ValueError("Use up to 128 braid repeats in a hairstyle")
-    if sum(v.get("segments", 0) for v in result["lock_style"].values()) > 80:
-        raise ValueError("Use up to 80 extra hair bones")
+    validate_styles(result)
     return result

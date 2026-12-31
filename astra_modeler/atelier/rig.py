@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Topology-aware skinning, secondary bone chains and coordinated expression morphs."""
 
+import json
+
 import numpy as np
 
 from ..character.geometry import Frame
@@ -70,6 +72,10 @@ class Plan(Skeleton):
         self.limb_rig()
         self.skin()
         self.accessories()
+        if getattr(figure, "selected", None):
+            from .couture import bind as bind_costume
+
+            bind_costume(self)
         if set(self.assigned) != set(figure.frame.pieces):
             raise ValueError("Missing bone assignment")
 
@@ -238,14 +244,27 @@ class Plan(Skeleton):
                 raise ValueError("Separate guide joints on " + key)
             strands[key] = self.chain("Lock." + key, w(pts, "head"), "Head", "Hair")
         for name, local in f.local.items():
-            if name in self.assigned:
+            if name in self.assigned or name.startswith("Costume."):
                 continue
             group = name.partition(".")[0]
             x, y, t = local.T
             k = name.split(".")[1]
             if group == "Hair":
                 if k in f.locks.layout.records:
-                    k = f.locks.layout.records[k]["parent"] or k
+                    record = f.locks.layout.records[k]
+                    if "follow" in record:
+                        master = record["follow"]
+                        if master[:6] in ropes:
+                            chain = ropes[master[:6]][0]
+                        elif master.startswith("Tail") and hair["style"] == "tail":
+                            chain = tail
+                        else:
+                            chain = strands[master]
+                        lo, hi = record["follow_range"]
+                        stations = f.locks.stations[name]
+                        self.follow(name, chain, (lo + (hi - lo) * stations) * (len(chain) - 1))
+                        continue
+                    k = record["parent"] or k
                 if k[:6] in ropes:
                     rope, knots = ropes[k[:6]]
                     interp = np.interp(t, np.maximum.accumulate(knots[:, 2]), np.arange(len(rope)))
@@ -327,11 +346,13 @@ class Plan(Skeleton):
 
 def expressions(arm, figure, objects):
     counts = {}
-    for label in EXPRESSIONS:
+    extras = figure.extensions["expressions"]
+    if extras:
+        arm["astra_channels"] = json.dumps(list(extras))
+    for label in (*EXPRESSIONS, *extras):
         frame = Frame(figure.frame.palette, figure.frame.quality)
-        Face(frame.child("Face"), figure.cfg["face"], label, style=figure.cfg["style"]).draw(
-            moving_only=True
-        )
+        params = {**figure.cfg["face"], **extras.get(label, {}).get("controls", {})}
+        Face(frame.child("Face"), params, label, style=figure.cfg["style"]).draw(moving_only=True)
         arm[label] = 0.0
         arm.id_properties_ui(label).update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=0.0)
         count = 0
@@ -357,6 +378,8 @@ def expressions(arm, figure, objects):
             count += 1
         if count:
             counts[label] = count
+        elif label in extras:
+            raise ValueError(f"{label}: expression does not move this face")
     return counts
 
 

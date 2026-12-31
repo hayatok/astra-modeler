@@ -20,8 +20,8 @@ from .sheets import expanded, margin, mask
 class Cloud:
     """The same rest points as the assembly. Subset them for fast derivatives."""
 
-    def __init__(self, cfg):
-        figure = Character(cfg)
+    def __init__(self, cfg, registry=None):
+        figure = Character(cfg, registry=registry)
         points, faces, parts, weights, allowed = [], [], [], [], []
         base = 0
         for k, piece in figure.frame.pieces.items():
@@ -29,7 +29,8 @@ class Cloud:
                 continue
             p = figure.local[k]
             is_body = k in figure.cage.transfer
-            parts.extend(["skin" if is_body else figure.space.location(k)] * len(p))
+            region = figure.extensions["garments"].get(k, {}).get("space", figure.space.location(k))
+            parts.extend(["skin" if is_body else region] * len(p))
             weights.append(figure.cage.transfer[k][1][:, :2].sum(axis=1) if is_body else np.zeros(len(p)))
             points.append(p)
             faces.extend(
@@ -205,7 +206,7 @@ def plates(layout, drawing, height):
     return out
 
 
-def refine(cfg, layout, drawing, *, rounds=5):
+def refine(cfg, layout, drawing, *, rounds=5, registry=None):
     """Fit only body controls and require progress in the front/side projection."""
     if "front" not in layout["views"]:
         raise ValueError("An outline fit requires a front full-body crop")
@@ -216,7 +217,7 @@ def refine(cfg, layout, drawing, *, rounds=5):
     if not dims:
         raise ValueError("Choose at least one adjustable body dimension for the outline")
     images = plates(layout, drawing, body["height"])
-    cloud = Cloud(cfg)
+    cloud = Cloud(cfg, registry)
     evaluate = cloud.sample()
     start = np.array([body[k] for k in dims])
     _, lo, hi = np.array([LIMITS["body"][k] for k in dims], float).T
@@ -312,7 +313,7 @@ def refine(cfg, layout, drawing, *, rounds=5):
             break
     result = {k: round(v, 6) if len(trace) and k in dims else v for k, v in design(point).items()}
     fitted = resolve({**cfg, "body": result})
-    return fitted, dict(
+    report = dict(
         applied=bool(trace),
         before=before,
         after=current,
@@ -321,3 +322,12 @@ def refine(cfg, layout, drawing, *, rounds=5):
         adjustments={k: result[k] for k in dims if result[k] != body[k]},
         scope="Sampled mesh projections below face height. Back view withheld. No edits to clumps or facial controls. Final renders in comparison.json.",
     )
+    from .portrait import guard
+
+    policy = guard(cfg, fitted, layout, requested=bool(trace))
+    if policy:
+        report["protection"] = policy
+        if policy["blocked"]:
+            report.update(applied=False, proposal=current, after=before)
+            return cfg, report
+    return fitted, report

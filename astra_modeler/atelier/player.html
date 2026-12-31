@@ -47,7 +47,11 @@ label output{width:24px;text-align:right}
 summary{cursor:pointer;margin:0}
 nav,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
-nav button,.pair button{padding-inline:0}
+nav button,.pair button{padding-inline:0;overflow-wrap:anywhere}
+#transition{padding-top:12px}
+#transition select{min-width:0;padding-inline:4px}
+#transition label{margin-top:9px}
+#transition output{width:40px}
 #target{display:block;max-width:100%;color:var(--teal);font-size:15px;overflow-wrap:anywhere;margin:6px 0}
 #choice{display:block;width:100%;min-width:0;text-align:left}
 #jump{display:inline-flex;margin:6px 0 0;border:0;background:#e2f1ea;color:var(--teal)}
@@ -93,13 +97,18 @@ dd{text-align:right;margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
 </nav>
 <div style="height:12px"></div>
 <nav id="regions">
-<button data-frame="full">全身</button><button data-frame="face">顔</button><button data-frame="hair">髪</button>
+<button data-frame="full">全身</button><button data-frame="face">顔</button><button data-frame="mouth">口元</button>
+<button data-frame="hair">髪</button>
 <button data-frame="chest">上半身</button><button data-frame="hands">手</button><button data-frame="legs">脚</button>
 </nav>
 </section>
 <section id="features">
 <h2>表情を試す</h2>
 <nav id="moods"></nav>
+<div id="transition" hidden>
+<div class="pair"><select id="sourceFace" aria-label="最初の表情"></select><select id="targetFace" aria-label="次の表情"></select></div>
+<label>移り変わり<input id="blendFace" type="range" min="0" max="100" value="0"><output id="weightFace" for="blendFace">—</output></label>
+</div>
 <div id="blend" style="margin-top:10px"></div>
 </section>
 <section><h2>部品を調べる</h2>
@@ -252,9 +261,11 @@ function actor(file){
  const head=group(/^Face\.Head$/, [0,height*.90,0]);
  const hand=group(/^Hand\.R\./,[-height*.14,height*.58,0]);
  const hair=group(/^Hair\./,head.center);
+ const lip=group(/^Face\.Lip\.Smile$/,head.center);
  const regions={
    full:[[0,(bounds.max[1]+bounds.min[1])/2,0],1.09*height],
    face:[head.center,1.88*head.size[1]],
+   mouth:[lip.center,Math.max(2.45*lip.size[0],.33*head.size[1])],
    hair:[hair.center,1.17*Math.max(...hair.size)],
    chest:[[0,height*.727,0],height*.51],
    hands:[hand.center,Math.max(height*.18,1.9*hand.size[1])],
@@ -262,7 +273,7 @@ function actor(file){
  };
  const headNode=doc.nodes.findIndex(n=>n.name==="Head"),handNode=doc.nodes.findIndex(n=>n.name==="Hand.R");
  function focus(region){
-   const [where,size]=regions[region],id=region==="hands"?handNode:["face","hair"].includes(region)?headNode:-1;
+   const [where,size]=regions[region],id=region==="hands"?handNode:["face","mouth","hair"].includes(region)?headNode:-1;
    const [x,y,z]=where,m=palette.subarray(16*id);
    return [id<0?where:[0,1,2].map(r=>m[r]*x+m[r+4]*y+m[r+8]*z+m[r+12]),size];
  }
@@ -513,6 +524,12 @@ async function start(){
        const value=Math.round(factors[labels.indexOf(key)]*100);el.value=value;out.textContent=value;
     }
     for(const [key,btn] of moodButtons)mark(btn,key===""?state.manual===null:factors[labels.indexOf(key)]>.99);
+    if(!$("transition").hidden){
+       const a=labels.indexOf($("sourceFace").value),b=labels.indexOf($("targetFace").value);
+       const matches=state.manual && a!==b && Math.abs(factors[a]+factors[b]-1)<1e-4;
+       if(matches)$("blendFace").value=Math.round(100*factors[b]);
+       $("weightFace").textContent=matches?$("blendFace").value+"%":"—";
+    }
     return factors;
  }
  function changeFace(key,weight){
@@ -540,6 +557,29 @@ async function start(){
        const btn=document.createElement("button");btn.textContent=key?names[key]||key:"元に戻す";
        btn.onclick=()=>changeFace(key,1);$("moods").append(btn);moodButtons.set(key,btn);
     }
+ }
+ // Use the exported morphs, preserving gaze and blink while mixing two mouth shapes.
+ const moods=labels.filter(key=>!manualInputs.has(key));
+ if(moods.length>1){
+   const from=$("sourceFace"),to=$("targetFace"),mix=$("blendFace");
+   for(const el of [from,to])for(const k of moods)el.add(new Option(names[k]||k,k));
+   from.value=moods.includes("Vowel.A")?"Vowel.A":moods[0];
+   to.value=moods.includes("Vowel.U")?"Vowel.U":moods.find(k=>k!==from.value);
+   function combine(e){
+      if(from.value===to.value){
+          const other=e.target===from?to:from;
+          other.value=moods.find(k=>k!==e.target.value);
+      }
+      state.play=false;
+      const factors=Array.from(state.manual||draw(state,null));
+      for(const k of moods)factors[labels.indexOf(k)]=0;
+      const blend=Number(mix.value)/100;
+      factors[labels.indexOf(from.value)]=1-blend;
+      factors[labels.indexOf(to.value)]=blend;
+      state.manual=factors;redraw();
+   }
+   from.onchange=to.onchange=mix.oninput=combine;
+   $("transition").hidden=false;
  }
  let last=0,scheduled=false;
  function tick(now){
@@ -616,6 +656,17 @@ async function start(){
     if(!delta)return;
     e.preventDefault();state.turn=false;state.yaw+=delta[0];state.pitch+=delta[1];redraw();
  };
+ if(location.hash==="#mouth"||location.hash.startsWith("#mouth=")){
+    state.yaw=0;state.frame="mouth";
+    const request=location.hash.slice(7)||"Vowel.A";
+    if(moods.includes(request)){
+       if(moods.length>1){
+          if($("targetFace").value===request)$("targetFace").value=moods.find(k=>k!==request);
+          $("sourceFace").value=request;
+       }
+       changeFace(request,1);
+    }
+ }
  const ro=new ResizeObserver(redraw);ro.observe($("image"));redraw();
  canvas.dataset.ready="yes";
 }

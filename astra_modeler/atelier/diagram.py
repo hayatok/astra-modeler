@@ -272,6 +272,8 @@ def write(folder, cfg, *, planning=False, check=None):
                 if (folder / "face-guide.html").is_file()
                 else None,
                 plan_id=data["plan_id"],
+                hair_budget=data["budget"],
+                extensions=cfg.get("extensions", []),
                 eye_clearance=forecast,
                 fringe_taper=taper,
                 outline_report="hair-distance.json" if distance else None,

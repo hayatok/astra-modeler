@@ -1,22 +1,28 @@
-# 最初の一体を作る ｜ Astra Modeler 0.14.0
+# Astra Modeler 0.15.0 を使い始める
 
-[一括版](https://github.com/hayatok/astra-modeler/releases/download/v0.14.0/Astra-0.14.0-Complete-ja.zip)を展開し、`Astra-0.14.0-Start-ja.html` を開きます。[比較画面](https://github.com/hayatok/astra-modeler/releases/download/v0.14.0/Astra-0.14.0-Review-ja.html)だけでも、設定画と3方式を同じ倍率で見比べられます。「初回」で配布済みの 0.13.1 と試作2案、「再試験」で不具合を直した3案を表示します。画像を押すと拡大します。正面・斜め・表情を見てから「方式名と判定を見る」を押すと、作品ごとの理由と総合点を確認できます。
+## Blender で再生成する
 
-## 配布作例を開く
+1. [Blender 拡張](dist/astra_modeler-0.15.0.zip) を保存します。Blender 4.3 以降の「プリファレンス → エクステンションを入手 → ディスクからインストール」で、この ZIP を選択します。一括版を使うときは、先に外側の ZIP を展開します。
+2. [作例のフォルダー](examples/v15) を用意します。一括版では `Astra-0.15.0-Example.zip` の中の `concert` フォルダーです。
+3. 3D ビューで N キーを押し、Astra アトリエの「読み込み・保存」で `singer.json` を読み込みます。「衣装・表情パック」から `concert.json` を明示的に登録します。登録元に信頼できる資料を使ってください。
+4. 「別シーンに生成」を選び、「表情」で `Vowel.A` を動かします。次の母音に進む前に前の母音をゼロへ戻してください。腕を曲げて袖口の縁と宝石を確認します。
+5. 「ポーズと接続を検査」でエラーと要確認を分けて読み、顔と全身を原画と見比べます。保存した Blender シーンは後から単体でも動かせます。再生成に備え、レシピと登録した JSON を一緒に保管してください。
 
-1. Blender 4.3 以降で「プリファレンス → エクステンションを入手 → ディスクからインストール」を選び、`astra_modeler-0.14.0.zip` を指定します。本体の ZIP は展開しません。
-2. `Astra-0.14.0-Recipes.zip` を展開し、3D ビューで N キーを押します。Astra → Astra アトリエ → 読み込み・保存 で `Mio/recipe.json` を読み込み、書き込み可能な出力先を選んで生成します。F12 で顔の正面を確認します。まばたきと笑顔を試し、斜めからも目と口を確認してください。
-3. 計測から試すときは `Mio/seed.json` を読み込みます。「髪」から `Mio/Mio.png` と `Mio/guide.json` を指定し「原画の髪に合わせる」を押します。計測後の幅と手で決めた密度を含む下書きができます。
-4. 「毛束の設計図を出力」から `index.html` を開きます。緑の破線が計測した幅です。ずれの一覧を押すと、その高さで外側にある毛束を選べます。前髪の一覧では、急に細くなっている場所を名前からたどれます。65%は見直しの目安で、数値に合わせて形を自動で変えることはありません。形を変えたら JSON を保存して読み込み直し、別シーンに生成します。
+## 自分のキャラクターに使う
 
-[編集用ファイル](https://github.com/hayatok/astra-modeler/releases/download/v0.14.0/Astra-0.14.0-Portraits.zip)の `hair.blend` は Blender の曲線で毛束を調整するためのファイルです。`model.blend` には髪と全身のリグが入っています。ファイルを開く場合は Blender 4.5 LTS 以降を使ってください。
+「衣装・表情パック」で「5母音を追加」を押します。「口形を編集」で表情の値を読み込んで調整し、「下書きの表情に反映」してから「別シーンに生成」を使います。既存の表情を調整する場合は「このシーンの口形だけ更新」で、手直しした髪や衣装をそのまま使えます。「レシピとパックを保存」を押し、編集後のシーンも別名で保存します。
 
-## 自分の設定画を使う
+## Codex から使う
 
-[計測画面](https://github.com/hayatok/astra-modeler/releases/download/v0.14.0/Astra-0.14.0-Guide-ja.html)を保存して開き、上の両隅に無地の背景がある正面の顔を囲みます。あご、鼻、左右の目頭・目尻と上下まぶたを指定します。左右は本人から見た方向です。目と眉、口を決め、計測点の JSON を保存します。
+[スキル ZIP](dist/astra-modeler-codex-0.15.0.zip) を展開し、プロジェクトの `.agents/skills/astra-modeler/SKILL.md` と `.agents/skills/astra-modeler/scripts` が並ぶように配置します。Python 3.11 以降と Blender のパスを確認します。作例のフォルダーを作業場所にし、`AGENT` に展開した `scripts/astra_modeler/agent.py` の絶対パスを設定すると以下を実行できます。
 
-最初に顔の位置と大きさを合わせます。「顔の原画から画風を提案」で下書きを作り、パレットで肌、瞳、髪の色を選びます。「髪」で「輪郭から設計」を選び、髪型、分け目、前髪、耳を見せる側を指定してから計測します。計測できるのは正面の外形と、条件が合うときの額の開きや生え際です。耳や髪留めがはみ出している場所は、レンダーで確認してください。
+~~~sh
+python "$AGENT" doctor --recipe singer.json --extension concert.json --guide guide.json -o draft
+python "$AGENT" atelier --recipe singer.json --extension concert.json --guide guide.json --views face turn profile front --glb --require-pass -o draft
+~~~
 
-正面では眉の見え方と頬の余白、斜めではこめかみから耳への流れ、横では後頭部の膨らみを見ます。頭頂と背面では毛束の根元と結び目を確認します。原画に描かれていない箇所は別案として残し、修正前後を同じカメラで比べてください。
+Codex には次のように依頼できます。
 
-[レシピの読み方](docs/v14/recipes-ja.md) ・ [Codex への依頼例](docs/v14/codex-ja.md) ・ [全身モデル](docs/v14/portraits-ja.md) ・ [ゲームへの書き出し](docs/v14/game-ja.md) ・ [比較結果](docs/v14/results-ja.md) ・ [制作マニュアル](astra_modeler/ATELIER-ja.md)
+> 添付した主原画と側面図を使って、前髪の分け目と目尻を維持しながら、袖口の装飾だけを調整してください。元のシーンは残してください。手を振ったときの留め具、瞬きと視線、書き出した GLB を確認して、修正前後で気になった点を報告してください。
+
+[入力・調整・出力の手引き](astra_modeler/ATELIER-ja.md) ・ [衣装と表情を追加する](astra_modeler/EXTENSIONS-ja.md) ・ [実測結果と限界](docs/v15/results-ja.md)

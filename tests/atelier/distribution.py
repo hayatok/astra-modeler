@@ -98,9 +98,9 @@ def commands():
         ROOT / "README.md",
         ROOT / "codex/SKILL.md",
         SOURCE / "ATELIER-ja.md",
-        ROOT / "docs/v14/start.html",
-        ROOT / "docs/v14/recipes-ja.md",
-        ROOT / "docs/v14/codex-ja.md",
+        SOURCE / "EXTENSIONS-ja.md",
+        ROOT / "examples/v15/README-ja.md",
+        ROOT / "docs/v15/start.html",
     ):
         doc = p.read_text(encoding="utf-8")
         assert VERSION in doc
@@ -112,6 +112,9 @@ def commands():
             args = arguments(shlex.split(line))
             assert args.command == "atelier" and args.output is not None
             total += 1
+            for pack in args.extension or []:
+                if pack.parts[:1] == ("examples",):
+                    assert (ROOT / pack).is_file(), (p, pack)
             for option in ("recipe", "guide", "drawing"):
                 v = getattr(args, option, None)
                 if v and v.parts[:1] == ("examples",):
